@@ -32,13 +32,18 @@ const easyGames = memoryGames.filter(game => game.difficulty === 'Easy');
 const mediumGames = memoryGames.filter(game => game.difficulty === 'Medium');
 const hardGames = memoryGames.filter(game => game.difficulty === 'Hard');
 
+const pageTitle = '無料の記憶ゲーム・神経衰弱 | EduGameHQ';
+const pageDescription = 'カードをめくって絵柄をそろえる神経衰弱や、順番・模様を覚える記憶ゲーム。ブラウザですぐに遊べます。';
+const canonical = new URL('/ja/memory-games/', Astro.site).href;
+
 // 🔧 GEO优化：生成CollectionPage结构化数据（帮助AI理解分类页面和游戏集合）
 const collectionPageData = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Memory Games Collection - EduGameHQ",
-  "description": "Boost your memory and cognitive skills through play! Our collection of memory games helps improve concentration, recall, and mental agility for all ages.",
-  "url": "https://www.edugamehq.com/memory-games",
+  "name": pageTitle,
+  "description": pageDescription,
+  "url": canonical,
+  "inLanguage": "ja",
   "mainEntity": {
     "@type": "ItemList",
     "numberOfItems": memoryGames.length,
@@ -47,9 +52,9 @@ const collectionPageData = {
       "position": index + 1,
       "item": {
         "@type": "Game",
-        "name": game.title,
-        "description": game.description,
-        "url": `https://www.edugamehq.com/games/${game.slug}`,
+        "name": game.localized?.ja?.title || game.title,
+        "description": game.localized?.ja?.description || game.description,
+        "url": new URL(`/ja/games/${game.slug}/`, Astro.site).href,
         "image": game.thumbnailUrl || "/images/logo.svg",
         "genre": "Educational Memory Game",
         "educationalLevel": game.ageRange,
@@ -69,7 +74,7 @@ const collectionPageData = {
 };
 ---
 
-<BaseLayout additionalStructuredData={collectionPageData}>
+<BaseLayout title={pageTitle} description={pageDescription} additionalStructuredData={collectionPageData}>
   <main class="main-content">
     <div class="content-wrapper">
 
@@ -82,10 +87,9 @@ const collectionPageData = {
             </div>
           </div>
           <div class="header-text">
-            <h1 class="page-title">{t(translations, 'category_pages.memory_games.title', 'Memory Games')}</h1>
-            <p class="page-description">
-              {t(translations, 'category_pages.memory_games.description', 'Boost your memory and cognitive skills through play! Our collection of memory games helps improve concentration, recall, and mental agility for all ages. From simple matching games to complex pattern recognition, discover the joy of training your brain through engaging gameplay.')}
-            </p>
+            <h1 class="page-title">無料の記憶ゲーム</h1>
+            <p class="page-description">同じ絵柄のカードを探したり、表示された順番を覚えたりする無料の記憶ゲームです。初めてなら、見分けやすい絵柄のカードから始めましょう。</p>
+            <p class="page-description"><a href="/ja/games/animal-matching/">動物の絵合わせ</a>では、めくったカードの場所を覚えて同じ動物を探します。</p>
           </div>
         </div>
       </section>

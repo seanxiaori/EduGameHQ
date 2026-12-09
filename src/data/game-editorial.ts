@@ -17,6 +17,46 @@ interface GameEditorial {
 }
 
 export const gameEditorial: Partial<Record<string, GameEditorial>> = {
+  'animal-matching': {
+    title: 'Animal Memory Match – Flip Cards and Find Pairs',
+    description: 'Flip animal cards and find two of the same animal. Remember where each animal was hiding and match every pair to clear the board.',
+    steps: [
+      'Turn over two cards to see which animals are hiding underneath.',
+      'If the animals differ, remember both positions before choosing again.',
+      'When you find a familiar animal, return to the place where you saw its partner.',
+    ],
+    tip: 'Name each animal and its spot aloud, such as “lion, top left.”',
+  },
+  'memory-match-game': {
+    title: 'Memory Match – Online Card Pair Matching Game',
+    description: 'Turn over illustrated cards and remember where their pictures are. Find identical pairs to clear the board in this online memory matching game.',
+    steps: [
+      'Flip two cards and compare their pictures.',
+      'If the pictures differ, remember which row each one was in.',
+      'Pair a new card with a picture you remember, and continue until all pairs are found.',
+    ],
+    tip: 'Work across one row at a time so the cards you have seen are easier to locate.',
+  },
+  'piles-of-mahjong-jhb': {
+    title: 'Piles of Mahjong – Match Three Tiles Online',
+    description: 'Clear a stack by matching three identical mahjong tiles. Plan around the seven-slot tray so you have room for the next match.',
+    steps: [
+      'Select a tile to move it into the tray at the bottom.',
+      'Collect three copies of a tile to clear those spaces.',
+      'Clear the stack before the tray fills up with unmatched tiles.',
+    ],
+    tip: 'Locate a possible third tile before picking up a pair, especially when the tray is nearly full.',
+  },
+  'soccer-random': {
+    title: 'Soccer Random – Play the Two-Player Football Game',
+    description: 'Play a two-player soccer game with bouncy physics and unpredictable rounds. Time your jumps to connect with the ball and score.',
+    steps: [
+      'Choose one-player mode or share a keyboard in two-player mode.',
+      'In two-player mode, use W for the first team and the Up Arrow for the second.',
+      'Adjust your timing as the field, ball, or players change between rounds.',
+    ],
+    tip: 'Wait until the ball is close enough to reach before you jump.',
+  },
   'flags-quiz': {
     title: 'Flags Quiz – Identify Country Flags',
     description: 'Identify the country shown by each flag. Use colors, stripe direction, and symbols as clues, then review the flags you confused.',
