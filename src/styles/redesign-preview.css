@@ -927,34 +927,37 @@
   position: relative;
   display: grid;
   place-items: stretch;
-  min-height: 112px;
+  min-height: 134px;
   padding: 10px;
   border: 1px dashed #bdd0e4;
   border-radius: var(--preview-radius);
   color: #7590aa;
   background: #f8fbfd;
   font-weight: 900;
-  transition: min-height 0.2s ease, padding 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  width: 100%;
+  min-width: 0;
+  align-content: start;
+  gap: 8px;
 }
 
-.preview-ad .adsbygoogle {
+.preview-ad [data-ad-unit] {
   width: 100%;
   min-height: 90px;
 }
 
 .preview-ad[data-ad-reserve="leaderboard"] {
-  min-height: 112px;
+  min-height: 134px;
 }
 
-.preview-ad[data-ad-reserve="leaderboard"] .adsbygoogle {
+.preview-ad[data-ad-reserve="leaderboard"] [data-ad-unit] {
   min-height: 90px;
 }
 
 .preview-ad[data-ad-reserve="rectangle"] {
-  min-height: 280px;
+  min-height: 294px;
 }
 
-.preview-ad[data-ad-reserve="rectangle"] .adsbygoogle {
+.preview-ad[data-ad-reserve="rectangle"] [data-ad-unit] {
   min-height: 250px;
 }
 
@@ -967,24 +970,33 @@
   overflow: hidden;
 }
 
-.preview-ad[data-ad-state="empty"] .adsbygoogle,
+.preview-ad[data-ad-state="empty"] [data-ad-unit],
 .preview-ad[data-ad-state="empty"] .preview-ad-label {
   display: none !important;
 }
 
+.preview-grid > .preview-ad {
+  grid-column: 1 / -1;
+  margin-block: 20px;
+}
+
+.preview-game-below {
+  min-height: 150px;
+}
+
+.preview-game-after-info {
+  margin-block: 18px;
+}
+
 .preview-ad-label {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  z-index: 1;
-  padding: 2px 6px;
-  border-radius: 999px;
+  display: block;
   color: #64748b;
-  background: rgba(248, 251, 253, 0.92);
-  font-size: 0.62rem;
-  font-weight: 850;
-  line-height: 1;
-  pointer-events: none;
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 .preview-home-ad-top {
@@ -2125,5 +2137,24 @@
   .preview-social-button {
     width: 40px;
     height: 40px;
+  }
+}
+
+/* Keep the first content break reachable on phones; all games remain in the shelves. */
+@media (max-width: 640px) {
+  .preview-feature-board .preview-hero-carousel {
+    aspect-ratio: 16 / 9;
+  }
+  .preview-feature-board .hero-side {
+    display: none;
+  }
+  .preview-ad[data-ad-reserve="leaderboard"] {
+    min-height: 144px;
+  }
+  .preview-ad[data-ad-reserve="leaderboard"] [data-ad-unit] {
+    min-height: 100px;
+  }
+  .preview-ad[data-ad-state="empty"] {
+    min-height: 0;
   }
 }

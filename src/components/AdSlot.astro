@@ -11,7 +11,7 @@ interface Props {
 const {
   className = '',
   format = 'auto',
-  label = '',
+  label = 'Advertisement',
   placement = 'content',
   reserve = format === 'rectangle' ? 'rectangle' : format === 'horizontal' ? 'leaderboard' : 'compact',
   slot = '3769513448',
@@ -22,49 +22,17 @@ const {
   <div class="ad-slot-inner">
     {label && <div class="ad-slot-label">{label}</div>}
     <ins
-      class="adsbygoogle"
+      data-ad-unit
       style="display:block"
       data-ad-client="ca-pub-6509438403900392"
       data-ad-slot={slot}
       data-ad-format={format}
-      data-full-width-responsive="true"
+      data-full-width-responsive="false"
     ></ins>
-    <script is:inline>
-      (() => {
-        const script = document.currentScript;
-        const container = script?.closest('[data-ad-container]');
-        const ad = container?.querySelector('.adsbygoogle');
-        if (!container || !ad || ad.dataset.adRequested === 'true') return;
-
-        ad.dataset.adRequested = 'true';
-        container.dataset.adState = 'requested';
-
-        const updateState = () => {
-          const status = ad.getAttribute('data-ad-status');
-          if (status === 'filled') container.dataset.adState = 'filled';
-          if (status === 'unfilled') container.dataset.adState = 'empty';
-        };
-
-        try {
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        } catch {
-          container.dataset.adState = 'empty';
-          return;
-        }
-
-        new MutationObserver(updateState).observe(ad, {
-          attributes: true,
-          attributeFilter: ['data-ad-status'],
-        });
-
-        window.setTimeout(() => {
-          if (container.dataset.adState !== 'filled') updateState();
-        }, 2500);
-
-        window.setTimeout(() => {
-          if (container.dataset.adState !== 'filled') container.dataset.adState = 'empty';
-        }, 6500);
-      })();
+    <script>
+      import { initAdSlots } from '../scripts/ad-slots.js';
+      initAdSlots();
+      document.addEventListener('astro:page-load', () => initAdSlots());
     </script>
   </div>
 </section>
@@ -75,7 +43,6 @@ const {
     margin: 1.5rem 0 2rem;
     display: flex;
     justify-content: center;
-    transition: min-height 0.2s ease, margin 0.2s ease, opacity 0.2s ease;
   }
 
   .ad-slot-inner {
@@ -123,12 +90,16 @@ const {
   }
 
   .ad-slot--game-below-player {
-    margin-top: 1rem;
+    margin-top: 150px;
   }
 
   @media (max-width: 767px) {
     .ad-slot {
       margin: 1.25rem 0 1.75rem;
+    }
+
+    .ad-slot--game-below-player {
+      margin-top: 150px;
     }
 
     .ad-slot-inner,
