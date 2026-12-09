@@ -7,6 +7,7 @@ import PreviewSearchForm from './PreviewSearchForm.astro';
 import PreviewAdSlot from './PreviewAdSlot.astro';
 import PreviewSidebar from './PreviewSidebar.astro';
 import type { Game } from '../../types/game';
+import { FLAG_QUIZ_PATH, gameEditorial } from '../../data/game-editorial';
 import '../../styles/redesign-preview.css';
 
 interface Props {
@@ -15,19 +16,21 @@ interface Props {
 }
 
 const { game, allGames } = Astro.props;
+const editorial = gameEditorial[game.slug];
 const title = game.localized?.en?.title || game.title;
-const description = game.localized?.en?.description || game.description || `Play ${title} online for free.`;
+const description = editorial?.description || game.localized?.en?.description || game.description || `Play ${title} online for free.`;
 const iframeUrl = game.iframeUrl || game.embedUrl || '';
 const image = game.image || game.thumbnailUrl || '/images/logo.svg';
 const categoryName = game.categoryName || game.category;
 const related = allGames.filter((item) => item.slug !== game.slug && item.category === game.category).slice(0, 14);
 const featured = allGames.filter((item) => item.slug !== game.slug && (item.featured || item.trending || item.isNew)).slice(0, 10);
 const guide = game.localized?.en?.gameGuide || game.gameGuide;
+const steps = editorial?.steps ?? guide?.howToPlay?.slice(0, 4);
 const age = game.ageRange || `${game.minAge || 6}-${game.maxAge || 18}`;
 const canonical = `https://www.edugamehq.com/games/${game.slug}/`;
 ---
 
-<PreviewLayout title={`${title} - Free ${categoryName} Game | EduGameHQ`} description={description} robots="index, follow" canonical={canonical}>
+<PreviewLayout title={editorial ? `${editorial.title} | EduGameHQ` : `${title} - Free ${categoryName} Game | EduGameHQ`} description={description} robots="index, follow" canonical={canonical}>
   <main id="top" class="redesign-preview">
     <header class="preview-topbar">
       <PreviewLogo href="/" />
@@ -80,14 +83,16 @@ const canonical = `https://www.edugamehq.com/games/${game.slug}/`;
               <article class="preview-panel preview-info-block">
                 <h2>About {title}</h2>
                 <p>{description}</p>
-                {guide?.howToPlay && (
+                {!!steps?.length && (
                   <>
                     <h3>How to Play</h3>
-                    <ul>
-                      {guide.howToPlay.slice(0, 4).map((step) => <li>{step}</li>)}
-                    </ul>
+                    <ol>
+                      {steps.map((step) => <li>{step}</li>)}
+                    </ol>
                   </>
                 )}
+                {editorial && <p><strong>Practice tip:</strong> {editorial.tip}</p>}
+                {editorial?.flagCollection && <p>Keep practicing with our <a href={FLAG_QUIZ_PATH}>flag quiz games</a>.</p>}
               </article>
               <aside class="preview-game-side-info">
                 <div class="preview-panel preview-facts">

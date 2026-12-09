@@ -1,0 +1,128 @@
+export const FLAG_QUIZ_PATH = '/flag-quiz-games/';
+export const flagQuizGameSlugs = [
+  'flags-quiz',
+  'kids-country-flag-quiz',
+  'guess-flag-game',
+  '195-country-flag-quiz',
+  'find-the-flag-world-cup-2022',
+  'world-cup-flag-match',
+] as const;
+
+interface GameEditorial {
+  title: string;
+  description: string;
+  steps: readonly string[];
+  tip: string;
+  flagCollection?: boolean;
+}
+
+export const gameEditorial: Partial<Record<string, GameEditorial>> = {
+  'flags-quiz': {
+    title: 'Flags Quiz – Identify Country Flags',
+    description: 'Identify the country shown by each flag. Use colors, stripe direction, and symbols as clues, then review the flags you confused.',
+    steps: [
+      'Look at the flag and note which colors and shapes are visible.',
+      'Select the country that matches the flag.',
+      'After a miss, compare the correct answer with the country you chose and name one visual difference.',
+    ],
+    tip: 'When two flags share colors, look at how the colors are arranged before guessing.',
+    flagCollection: true,
+  },
+  'kids-country-flag-quiz': {
+    title: 'Kids Country Flag Quiz – World Flags for Beginners',
+    description: 'A country flag quiz for kids who are learning to recognize national flags. Try naming the country from one symbol or color pattern at a time.',
+    steps: [
+      'Study the flag on screen and identify one detail that stands out.',
+      'Choose the country you think it represents.',
+      'Say the correct country name aloud and describe the clue you will remember.',
+    ],
+    tip: 'Play with a partner. One person describes the flag and the other guesses the country.',
+    flagCollection: true,
+  },
+  'guess-flag-game': {
+    title: 'Guess Flag Game – Name the Country From Its Flag',
+    description: 'Guess the country from a flag picture. Focus on distinctive features such as a maple leaf, a sun, or the order of colored bands.',
+    steps: [
+      'Look at the flag before choosing a country.',
+      'Use the answer buttons to submit the country name.',
+      'For a flag you missed, remember the country together with one detail that distinguishes it.',
+    ],
+    tip: 'If you recognize the colors but are unsure of the country, check for an emblem or an off-center symbol.',
+    flagCollection: true,
+  },
+  '195-country-flag-quiz': {
+    title: '195 Country Flag Quiz – World Flag Practice',
+    description: 'Test how many national flags you recognize with a quiz about 195 countries. Use a world map afterward to place unfamiliar countries.',
+    steps: [
+      'Identify each flag from its pattern, colors, or emblem.',
+      'Choose the matching country and note the flags you did not recognize.',
+      'Find two missed countries on a world map before starting another practice round.',
+    ],
+    tip: 'Keep a short review list. Revisit unfamiliar countries instead of trying to memorize the whole set in one sitting.',
+    flagCollection: true,
+  },
+  'find-the-flag-world-cup-2022': {
+    title: 'Find the Flag – 2022 World Cup Countries',
+    description: 'Recognize flags of countries that took part in the 2022 football World Cup. Choose competitive mode for a score challenge or fun mode for practice.',
+    steps: [
+      'Choose fun mode to practice freely or competitive mode to aim for a higher score.',
+      'Find the flag that matches the World Cup country named in the prompt.',
+      'Connect unfamiliar flags with the teams you saw and retry the ones you missed.',
+    ],
+    tip: 'Try grouping the participating countries by continent after a round.',
+    flagCollection: true,
+  },
+  'world-cup-flag-match': {
+    title: 'World Cup Flag Match – Match Three Flags',
+    description: 'Match three identical national flags in a row to score points. To practice geography, name the flags as you match them.',
+    steps: [
+      'Scan the board for three matching flags you can line up.',
+      'Make the match and look at the new arrangement for your next move.',
+      'Pause between moves to name a country whose flag you recognize.',
+    ],
+    tip: 'Look at the symbol as well as the colors. Flags with similar colors can represent different countries.',
+    flagCollection: true,
+  },
+  'kobadoo-flags': {
+    title: 'Kobadoo Flags – Remember the Flag Sequence',
+    description: 'Memorize a sequence of world flags and select them in the order shown. Practice flag recognition and recall in the same round.',
+    steps: [
+      'Watch the flags appear and remember their order.',
+      'Select the flags in the same sequence.',
+      'On another attempt, try remembering the sequence as a short list of country names.',
+    ],
+    tip: 'Group a long sequence into shorter chunks, then recall each chunk in order.',
+    flagCollection: true,
+  },
+  'guess-capitals': {
+    title: 'Guess the Capitals – Country and Capital City Quiz',
+    description: 'Practice matching capital cities and countries. Use the difficulty levels to start with familiar pairs and then review harder ones.',
+    steps: [
+      'Select a difficulty and read each capital or country prompt.',
+      'Choose the matching place.',
+      'Repeat the missed pairs in both directions, from country to capital and back.',
+    ],
+    tip: 'Check the location on a map when the largest city and capital turn out to be different.',
+    flagCollection: true,
+  },
+  'github-multiplication-game': {
+    title: 'Multiplication Game – Practice Times Tables',
+    description: 'Practice multiplication facts by solving short problems and checking your score. Use each round to spot the times tables you want to review.',
+    steps: [
+      'Read the two factors and work out their product.',
+      'Submit your answer and check the feedback.',
+      'Remember which facts you hesitated on and practice those before trying another round.',
+    ],
+    tip: 'If 7 × 8 is hard to recall, work from 5 × 8 plus 2 × 8 and check that you get the same product.',
+  },
+  'mathtrainer': {
+    title: 'Math Trainer – Free Arithmetic Practice for Kids',
+    description: 'Practice addition, subtraction, multiplication, or division in a browser. Pick a number range that matches what you are learning.',
+    steps: [
+      'Choose an operation and a number range.',
+      'Solve the prompt and check whether your answer is correct.',
+      'Repeat the same setting until the exercises feel comfortable, then try a larger range.',
+    ],
+    tip: 'Check subtraction with addition, and check division with multiplication.',
+  },
+};

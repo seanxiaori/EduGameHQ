@@ -2,6 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import type { Game } from '../types/game';
+import { FLAG_QUIZ_PATH } from '../data/game-editorial';
 
 export function generateSitemapForLanguage(languageCode: string) {
   // 读取游戏数据
@@ -51,6 +52,9 @@ export function generateSitemapForLanguage(languageCode: string) {
 
   // 合并所有URL
   const allPages = [...localizedStaticPages, ...localizedGamePages];
+  if (languageCode === 'en') {
+    allPages.push({ url: FLAG_QUIZ_PATH, priority: '0.8', changefreq: 'monthly' });
+  }
 
   // 所有支持的语言
   const allLanguages = ['en', 'zh', 'es', 'fr', 'de', 'ja', 'ru', 'hi', 'ko', 'ar', 'he'];
@@ -89,10 +93,10 @@ ${allPages.map(page => {
 
   return `  <url>
     <loc>${baseUrl}${page.url}</loc>
-    <lastmod>${page.lastmod || new Date().toISOString().split('T')[0]}</lastmod>
+${page.lastmod ? `    <lastmod>${page.lastmod}</lastmod>` : ''}
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
-${generateHreflang(purePath)}
+${purePath === FLAG_QUIZ_PATH ? '' : generateHreflang(purePath)}
   </url>`;
 }).join('\n')}
 </urlset>`;

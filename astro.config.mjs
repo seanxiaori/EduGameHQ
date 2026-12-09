@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
+import { isExcludedFromSearch } from './src/utils/search-indexing.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -15,7 +16,7 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     sitemap({
-      filter: (page) => !page.includes('/redesign-preview/'),
+      filter: (page) => !isExcludedFromSearch(new URL(page).pathname),
       i18n: {
         defaultLocale: 'en',
         locales: {

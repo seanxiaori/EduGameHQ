@@ -430,6 +430,22 @@
   display: block;
 }
 
+.preview-home-intro {
+  margin-block: 0 0.8rem;
+}
+
+.preview-home-intro h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.7vw, 2.3rem);
+  line-height: 1.15;
+}
+
+.preview-home-intro p {
+  margin: 0.35rem 0 0;
+  color: var(--preview-muted);
+  line-height: 1.45;
+}
+
 .preview-feed {
   min-width: 0;
 }
@@ -1329,7 +1345,8 @@
   line-height: 1.65;
 }
 
-.preview-info-block ul {
+.preview-info-block ul,
+.preview-info-block ol {
   margin: 0;
   padding-left: 1.2rem;
 }

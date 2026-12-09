@@ -1,0 +1,69 @@
+---
+import PreviewLayout from '../layouts/PreviewLayout.astro';
+import PreviewLogo from '../components/redesign/PreviewLogo.astro';
+import PreviewSearchForm from '../components/redesign/PreviewSearchForm.astro';
+import PreviewSidebar from '../components/redesign/PreviewSidebar.astro';
+import PreviewGameTile from '../components/redesign/PreviewGameTile.astro';
+import { FLAG_QUIZ_PATH, flagQuizGameSlugs } from '../data/game-editorial';
+import rawGames from '../data/games.json';
+import type { Game } from '../types/game';
+import '../styles/redesign-preview.css';
+
+const games = new Map((rawGames as Game[]).map((game) => [game.slug, game]));
+const picks = flagQuizGameSlugs.flatMap((slug) => {
+  const game = games.get(slug);
+  return game?.iframeUrl && game.verified && game.iframeCompatible ? [game] : [];
+});
+const canonical = new URL(FLAG_QUIZ_PATH, Astro.site).href;
+---
+
+<PreviewLayout
+  title="Flag Quiz Games – Learn World Flags | EduGameHQ"
+  description="Guess countries from their flags in free browser games. Start with a kids’ flag quiz, then try 195 countries or a World Cup flag challenge."
+  canonical={canonical}
+  robots="index, follow"
+>
+  <main class="redesign-preview">
+    <header class="preview-topbar">
+      <PreviewLogo href="/" />
+      <PreviewSearchForm />
+      <div class="preview-actions">
+        <a class="preview-chip" href="/geography-games/">Geography Games</a>
+      </div>
+    </header>
+
+    <div class="preview-shell">
+      <PreviewSidebar activeHref="/geography-games/" />
+      <div class="preview-main preview-category-page">
+        <header class="preview-panel preview-info-block">
+          <nav aria-label="Breadcrumb">
+            <a href="/">Home</a> / <a href="/geography-games/">Geography Games</a>
+          </nav>
+          <h1>Flag Quiz Games</h1>
+          <p>Can you name a country from its flag? Start with a short quiz, then see how many flags you recognize in a set of 195 countries. All games open in your browser.</p>
+        </header>
+
+        <section aria-labelledby="flag-game-list">
+          <div class="preview-section-head">
+            <h2 id="flag-game-list">Play a flag quiz or challenge</h2>
+          </div>
+          <div class="preview-grid">
+            {picks.map((game) => <PreviewGameTile game={game} />)}
+          </div>
+        </section>
+
+        <section class="preview-panel preview-info-block" aria-labelledby="flag-practice">
+          <h2 id="flag-practice">Choose a game for what you want to practice</h2>
+          <ul>
+            <li>Start with <a href="/games/kids-country-flag-quiz/">Kids Country Flag Quiz</a> to practice connecting a flag to its country name.</li>
+            <li>Try <a href="/games/195-country-flag-quiz/">195 Country Flag Quiz</a> to review a larger set of flags.</li>
+            <li>Prefer a different challenge? <a href="/games/world-cup-flag-match/">World Cup Flag Match</a> uses a match-three board. Name each flag before making a match.</li>
+          </ul>
+          <h3>Practice with a partner or class</h3>
+          <p>After a round, pick three flags you missed. Describe a symbol or stripe pattern on each, then find those countries on a map. Ask a partner to show the same flags in a different order.</p>
+          <p>For a related challenge, <a href="/games/guess-capitals/">match capital cities and countries</a> or explore more <a href="/geography-games/">geography games</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</PreviewLayout>

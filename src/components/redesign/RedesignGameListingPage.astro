@@ -8,6 +8,7 @@ import PreviewLanguageMenu from './PreviewLanguageMenu.astro';
 import PreviewAdSlot from './PreviewAdSlot.astro';
 import PreviewSidebar from './PreviewSidebar.astro';
 import games from '../../data/games.json';
+import { FLAG_QUIZ_PATH } from '../../data/game-editorial';
 import '../../styles/redesign-preview.css';
 
 type IconName =
@@ -435,6 +436,7 @@ const shareLinks = [
             <section class="preview-panel preview-info-block">
               <h2>{config.sidebarTitle}</h2>
               <p>{config.sidebarCopy}</p>
+              {kind === 'geography' && <p>Practice identifying countries by their flags in our <a href={FLAG_QUIZ_PATH}>flag quiz games</a>.</p>}
               <h3>Related Shelves</h3>
               <ul>
                 {categoryLinks.filter((link) => link.href !== config.href).slice(0, 5).map((link) => (
