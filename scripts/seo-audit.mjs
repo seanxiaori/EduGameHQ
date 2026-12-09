@@ -49,20 +49,24 @@ function getTagAttribute(tag, attrName) {
   return tag.match(pattern)?.[2]?.trim() || '';
 }
 
+function getOpeningTags(html, name) {
+  return html.match(new RegExp(`<${name}\\b(?:[^<>"']|"[^"]*"|'[^']*')*>`, 'gi')) || [];
+}
+
 function getMetaContent(html, name) {
-  const tags = html.match(/<meta\s+[^>]*>/gi) || [];
+  const tags = getOpeningTags(html, 'meta');
   const match = tags.find(tag => getTagAttribute(tag, 'name').toLowerCase() === name.toLowerCase());
   return match ? getTagAttribute(match, 'content') : '';
 }
 
 function getLinkHref(html, rel) {
-  const tags = html.match(/<link\s+[^>]*>/gi) || [];
+  const tags = getOpeningTags(html, 'link');
   const match = tags.find(tag => getTagAttribute(tag, 'rel').toLowerCase() === rel.toLowerCase());
   return match ? getTagAttribute(match, 'href') : '';
 }
 
 function getHreflangs(html) {
-  const tags = html.match(/<link\s+[^>]*>/gi) || [];
+  const tags = getOpeningTags(html, 'link');
   return tags
     .filter(tag => getTagAttribute(tag, 'rel').toLowerCase() === 'alternate')
     .map(tag => getTagAttribute(tag, 'hreflang'))
@@ -85,9 +89,10 @@ function shouldAuditHtmlFile(filePath) {
 }
 
 function auditBuildOutput() {
+  const noIndexPaths = new Set();
   if (!fs.existsSync(siteDir)) {
     addIssue('error', 'build', `Build directory does not exist. Run "npm run build" first, or pass a build directory.`, siteDir);
-    return { htmlPages: 0, indexablePages: 0 };
+    return { htmlPages: 0, indexablePages: 0, noIndexPaths };
   }
 
   const htmlFiles = walkFiles(siteDir, file => file.endsWith('.html') && shouldAuditHtmlFile(file));
@@ -104,7 +109,9 @@ function auditBuildOutput() {
     const jsonLdCount = getMatches(html, /<script\s+type=["']application\/ld\+json["'][^>]*>/gi).length;
     const h1Count = getMatches(html, /<h1[\s>]/gi).length;
 
-    if (!robots.toLowerCase().includes('noindex')) indexablePages += 1;
+    const isNoIndex = robots.toLowerCase().includes('noindex');
+    if (isNoIndex) noIndexPaths.add(urlPath);
+    else indexablePages += 1;
 
     if (!title) addIssue('error', 'on-page', 'Missing title tag.', urlPath);
     if (title && (title.length < 30 || title.length > 65)) {
@@ -116,7 +123,7 @@ function auditBuildOutput() {
       addIssue('warning', 'on-page', `Meta description length is ${description.length}; aim for roughly 120-160 characters.`, urlPath);
     }
 
-    if (!canonical) addIssue('error', 'indexation', 'Missing canonical URL.', urlPath);
+    if (!canonical && !isNoIndex) addIssue('error', 'indexation', 'Missing canonical URL.', urlPath);
     if (canonical && !canonical.startsWith('https://www.edugamehq.com/')) {
       addIssue('warning', 'indexation', `Canonical is not on https://www.edugamehq.com: ${canonical}`, urlPath);
     }
@@ -131,10 +138,10 @@ function auditBuildOutput() {
     }
   }
 
-  return { htmlPages: htmlFiles.length, indexablePages };
+  return { htmlPages: htmlFiles.length, indexablePages, noIndexPaths };
 }
 
-function auditRobotsAndSitemaps() {
+function auditRobotsAndSitemaps(noIndexPaths) {
   const robotsPath = path.join(siteDir, 'robots.txt');
   const sitemapIndexPath = path.join(siteDir, 'sitemap-index.xml');
   const sitemapPath = path.join(siteDir, 'sitemap.xml');
@@ -153,6 +160,23 @@ function auditRobotsAndSitemaps() {
 
   if (!fs.existsSync(sitemapIndexPath)) {
     addIssue('error', 'crawlability', 'sitemap-index.xml is missing from the build output.', '/sitemap-index.xml');
+  } else {
+    const sitemapUrls = getMatches(fs.readFileSync(sitemapIndexPath, 'utf8'), /<loc>([^<]+)<\/loc>/g);
+    for (const sitemapUrl of sitemapUrls) {
+      const sitemapName = path.basename(new URL(sitemapUrl).pathname);
+      const childPath = path.join(siteDir, sitemapName);
+      if (!fs.existsSync(childPath)) {
+        addIssue('error', 'crawlability', 'Sitemap index points to a missing file.', sitemapUrl);
+        continue;
+      }
+      const pageUrls = getMatches(fs.readFileSync(childPath, 'utf8'), /<loc>([^<]+)<\/loc>/g);
+      for (const pageUrl of pageUrls) {
+        const { pathname } = new URL(pageUrl);
+        if (noIndexPaths.has(pathname)) {
+          addIssue('error', 'indexation', 'Sitemap contains a page marked noindex.', pageUrl);
+        }
+      }
+    }
   }
 
   if (!fs.existsSync(sitemapPath)) {
@@ -217,8 +241,8 @@ function auditGameCatalog() {
   };
 }
 
-const buildSummary = auditBuildOutput();
-auditRobotsAndSitemaps();
+const { noIndexPaths, ...buildSummary } = auditBuildOutput();
+auditRobotsAndSitemaps(noIndexPaths);
 const catalogSummary = auditGameCatalog();
 
 const summary = {

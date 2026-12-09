@@ -8,6 +8,7 @@ import PreviewLanguageMenu from './PreviewLanguageMenu.astro';
 import PreviewAdSlot from './PreviewAdSlot.astro';
 import PreviewSidebar from './PreviewSidebar.astro';
 import games from '../../data/games.json';
+import { FLAG_QUIZ_PATH } from '../../data/game-editorial';
 import '../../styles/redesign-preview.css';
 
 type IconName =
@@ -243,15 +244,15 @@ const configs: Record<ListingKind, ListingConfig> = {
   memory: {
     title: 'Memory Games',
     eyebrow: 'Recall and focus',
-    description: 'Matching, concentration, pattern memory, sequencing, and attention-training games.',
+    description: 'Flip cards to find matching pairs, remember a sequence, or spot a pattern. Choose a browser game based on what you want to practice.',
     href: '/memory-games/',
     icon: 'favorites',
     category: 'memory',
     tags: ['Matching', 'Recall', 'Focus', 'Patterns'],
-    sidebarTitle: 'About Memory Games',
-    sidebarCopy: 'Memory games train attention, recall, visual scanning, and pattern recognition.',
-    seoTitle: 'Free Memory Games for Kids - EduGameHQ',
-    seoDescription: 'Play memory games for matching, recall, focus, and concentration.',
+    sidebarTitle: 'How to choose a memory game',
+    sidebarCopy: 'Start with familiar pictures when learning card position. Switch to a sequence game if you prefer to practice remembering order.',
+    seoTitle: 'Free Memory Games for Kids – Match Cards Online',
+    seoDescription: 'Play free memory games in your browser. Flip animal cards, find matching pictures, or remember a sequence of flags.',
   },
   arcade: {
     title: 'Arcade Games',
@@ -435,6 +436,14 @@ const shareLinks = [
             <section class="preview-panel preview-info-block">
               <h2>{config.sidebarTitle}</h2>
               <p>{config.sidebarCopy}</p>
+              {kind === 'geography' && <p>Practice identifying countries by their flags in our <a href={FLAG_QUIZ_PATH}>flag quiz games</a>.</p>}
+              {kind === 'memory' && (
+                <ul>
+                  <li><a href="/games/animal-matching/">Animal Memory Match</a> uses familiar animals to practice finding pairs.</li>
+                  <li><a href="/games/memory-match-game/">Memory Match</a> challenges you to remember which illustrated card is in each position.</li>
+                  <li><a href="/games/kobadoo-flags/">Kobadoo Flags</a> asks you to remember the order of a sequence.</li>
+                </ul>
+              )}
               <h3>Related Shelves</h3>
               <ul>
                 {categoryLinks.filter((link) => link.href !== config.href).slice(0, 5).map((link) => (

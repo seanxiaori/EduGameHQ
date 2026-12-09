@@ -68,16 +68,16 @@ const categoryDefinitions = [
   ['football', 'Football Games', footballHref, 'football', 'World Cup soccer, penalties, free kicks, and quick football matches.'],
   ['math', 'Math Games', '/math-games/', 'math', 'Numbers, logic, arithmetic, and pattern practice through play.'],
   ['puzzle', 'Puzzle Games', '/puzzle-games/', 'puzzle', 'Spatial reasoning, matching, sorting, and problem solving.'],
-  ['strategy', 'Strategy Games', '/best-games/?category=strategy', 'popular', 'Planning, tradeoffs, and decision-making challenges.'],
+  ['strategy', 'Strategy Games', '/strategy-games/', 'popular', 'Planning, tradeoffs, and decision-making challenges.'],
   ['science', 'Science Games', '/science-games/', 'science', 'Explore systems, experiments, nature, and scientific thinking.'],
   ['coding', 'Coding Games', '/coding-games/', 'popular', 'Algorithms, debugging, CSS, logic, and programming concepts.'],
-  ['arcade', 'Arcade Games', '/best-games/?category=arcade', 'new', 'Fast browser games with pattern recognition and timing.'],
+  ['arcade', 'Arcade Games', '/arcade-games/', 'new', 'Fast browser games with pattern recognition and timing.'],
   ['language', 'Word Games', '/language-games/', 'word', 'Vocabulary, spelling, reading, and word discovery games.'],
-  ['adventure', 'Adventure Games', '/best-games/?category=adventure', 'home', 'Exploration, quests, and lightweight story-based play.'],
+  ['adventure', 'Adventure Games', '/adventure-games/', 'home', 'Exploration, quests, and lightweight story-based play.'],
   ['memory', 'Memory Games', '/memory-games/', 'favorites', 'Recall, matching, concentration, and visual memory training.'],
-  ['creative', 'Creative Games', '/best-games/?category=creative', 'science', 'Drawing, music, building, and open-ended creative play.'],
+  ['creative', 'Creative Games', '/creative-games/', 'science', 'Drawing, music, building, and open-ended creative play.'],
   ['geography', 'Geography Games', '/geography-games/', 'sports', 'Maps, flags, countries, capitals, and world knowledge.'],
-  ['art', 'Art Games', '/best-games/?category=art', 'word', 'Color, composition, design, and visual creativity.'],
+  ['art', 'Art Games', '/art-games/', 'word', 'Color, composition, design, and visual creativity.'],
 ] as const;
 const categorySections = categoryDefinitions
   .map(([id, title, href, icon, description]) => ({
@@ -145,6 +145,10 @@ const quietLinks = [
       <div class="preview-main">
         <div class="preview-content-layout">
           <div class="preview-feed">
+            <header class="preview-home-intro">
+              <h1>Free Educational Games for Kids</h1>
+              <p>Play browser games for math practice, word skills, science, geography, and problem solving.</p>
+            </header>
             <div class="preview-panel preview-feature-board expanded">
               <div class="preview-hero-carousel" aria-label="Featured game carousel">
                 {heroGames.map((game, index) => (

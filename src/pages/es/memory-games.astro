@@ -32,13 +32,18 @@ const easyGames = memoryGames.filter(game => game.difficulty === 'Easy');
 const mediumGames = memoryGames.filter(game => game.difficulty === 'Medium');
 const hardGames = memoryGames.filter(game => game.difficulty === 'Hard');
 
+const pageTitle = 'Juegos de memoria gratis en línea | EduGameHQ';
+const pageDescription = 'Juega gratis a encontrar parejas, memorizar secuencias y recordar patrones. Elige un juego de memoria y empieza en el navegador.';
+const canonical = new URL('/es/memory-games/', Astro.site).href;
+
 // 🔧 GEO优化：生成CollectionPage结构化数据（帮助AI理解分类页面和游戏集合）
 const collectionPageData = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Memory Games Collection - EduGameHQ",
-  "description": "Boost your memory and cognitive skills through play! Our collection of memory games helps improve concentration, recall, and mental agility for all ages.",
-  "url": "https://www.edugamehq.com/memory-games",
+  "name": pageTitle,
+  "description": pageDescription,
+  "url": canonical,
+  "inLanguage": "es",
   "mainEntity": {
     "@type": "ItemList",
     "numberOfItems": memoryGames.length,
@@ -47,9 +52,9 @@ const collectionPageData = {
       "position": index + 1,
       "item": {
         "@type": "Game",
-        "name": game.title,
-        "description": game.description,
-        "url": `https://www.edugamehq.com/games/${game.slug}`,
+        "name": game.localized?.es?.title || game.title,
+        "description": game.localized?.es?.description || game.description,
+        "url": new URL(`/es/games/${game.slug}/`, Astro.site).href,
         "image": game.thumbnailUrl || "/images/logo.svg",
         "genre": "Educational Memory Game",
         "educationalLevel": game.ageRange,
@@ -69,7 +74,7 @@ const collectionPageData = {
 };
 ---
 
-<BaseLayout additionalStructuredData={collectionPageData}>
+<BaseLayout title={pageTitle} description={pageDescription} additionalStructuredData={collectionPageData}>
   <main class="main-content">
     <div class="content-wrapper">
 
@@ -82,10 +87,9 @@ const collectionPageData = {
             </div>
           </div>
           <div class="header-text">
-            <h1 class="page-title">{t(translations, 'category_pages.memory_games.title', 'Memory Games')}</h1>
-            <p class="page-description">
-              {t(translations, 'category_pages.memory_games.description', 'Boost your memory and cognitive skills through play! Our collection of memory games helps improve concentration, recall, and mental agility for all ages. From simple matching games to complex pattern recognition, discover the joy of training your brain through engaging gameplay.')}
-            </p>
+            <h1 class="page-title">Juegos de memoria en línea</h1>
+            <p class="page-description">Voltea cartas para encontrar parejas, recuerda el orden de una secuencia o identifica un patrón. Si estás empezando, elige un tablero sencillo con imágenes conocidas.</p>
+            <p class="page-description"><a href="/es/games/animal-matching/">Parejas de animales</a> es un buen punto de partida: recuerda dónde está cada animal y busca su pareja.</p>
           </div>
         </div>
       </section>
