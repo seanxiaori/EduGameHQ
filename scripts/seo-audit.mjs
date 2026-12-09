@@ -49,20 +49,24 @@ function getTagAttribute(tag, attrName) {
   return tag.match(pattern)?.[2]?.trim() || '';
 }
 
+function getOpeningTags(html, name) {
+  return html.match(new RegExp(`<${name}\\b(?:[^<>"']|"[^"]*"|'[^']*')*>`, 'gi')) || [];
+}
+
 function getMetaContent(html, name) {
-  const tags = html.match(/<meta\s+[^>]*>/gi) || [];
+  const tags = getOpeningTags(html, 'meta');
   const match = tags.find(tag => getTagAttribute(tag, 'name').toLowerCase() === name.toLowerCase());
   return match ? getTagAttribute(match, 'content') : '';
 }
 
 function getLinkHref(html, rel) {
-  const tags = html.match(/<link\s+[^>]*>/gi) || [];
+  const tags = getOpeningTags(html, 'link');
   const match = tags.find(tag => getTagAttribute(tag, 'rel').toLowerCase() === rel.toLowerCase());
   return match ? getTagAttribute(match, 'href') : '';
 }
 
 function getHreflangs(html) {
-  const tags = html.match(/<link\s+[^>]*>/gi) || [];
+  const tags = getOpeningTags(html, 'link');
   return tags
     .filter(tag => getTagAttribute(tag, 'rel').toLowerCase() === 'alternate')
     .map(tag => getTagAttribute(tag, 'hreflang'))
@@ -105,7 +109,8 @@ function auditBuildOutput() {
     const jsonLdCount = getMatches(html, /<script\s+type=["']application\/ld\+json["'][^>]*>/gi).length;
     const h1Count = getMatches(html, /<h1[\s>]/gi).length;
 
-    if (robots.toLowerCase().includes('noindex')) noIndexPaths.add(urlPath);
+    const isNoIndex = robots.toLowerCase().includes('noindex');
+    if (isNoIndex) noIndexPaths.add(urlPath);
     else indexablePages += 1;
 
     if (!title) addIssue('error', 'on-page', 'Missing title tag.', urlPath);
@@ -118,7 +123,7 @@ function auditBuildOutput() {
       addIssue('warning', 'on-page', `Meta description length is ${description.length}; aim for roughly 120-160 characters.`, urlPath);
     }
 
-    if (!canonical) addIssue('error', 'indexation', 'Missing canonical URL.', urlPath);
+    if (!canonical && !isNoIndex) addIssue('error', 'indexation', 'Missing canonical URL.', urlPath);
     if (canonical && !canonical.startsWith('https://www.edugamehq.com/')) {
       addIssue('warning', 'indexation', `Canonical is not on https://www.edugamehq.com: ${canonical}`, urlPath);
     }
