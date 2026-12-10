@@ -182032,5 +182032,123 @@
         "seoDescription": "Ninja Boy Adventure is an HTML5 action platformer game, monsters attack the city, it's time for action, defeat enemies with slashes or throwing kunai, get "
       }
     }
+  },
+  {
+    "slug": "13-steps-to-escape",
+    "title": "13 Steps to Escape",
+    "category": "puzzle",
+    "categoryName": "Puzzle",
+    "iframeUrl": "https://games.edugamehq.com/games/13-steps-to-escape/",
+    "description": "Reach the flag in at most 13 actions in Jonathan Vallet's keyboard puzzle. Push crates, collect keys, and plan each move across a series of pixel-art rooms.",
+    "gameGuide": {
+      "howToPlay": [
+        "Click inside the player to focus it, then select New Game with Enter.",
+        "Confirm the character options with Enter to reach the first room.",
+        "Plan a route to the flag using at most 13 actions before you respawn."
+      ],
+      "controls": {
+        "keyboard": "Use the arrow keys or WASD to move, Enter or Space to select, E to undo, and R to restart."
+      },
+      "tips": [
+        "Use E to undo a move and preserve a promising route.",
+        "Look for the flag, keys, and obstacles before spending a move."
+      ]
+    },
+    "thumbnailUrl": "/images/games/desktop-puzzles/13-steps-to-escape.webp",
+    "image": "/images/games/desktop-puzzles/13-steps-to-escape.webp",
+    "difficulty": "Medium",
+    "ageRange": "10+",
+    "minAge": 10,
+    "maxAge": 99,
+    "tags": [
+      "puzzle",
+      "desktop",
+      "keyboard",
+      "logic"
+    ],
+    "source": "GitHub Open Source",
+    "iframeCompatible": true,
+    "verified": true,
+    "technology": "HTML5 Canvas",
+    "mobileSupport": false,
+    "responsive": true,
+    "language": "en",
+    "sourceUrl": "https://github.com/js13kGames/13-steps-to-escape",
+    "developer": "Jonathan Vallet (Satanimax)",
+    "license": "MIT",
+    "uiLanguages": [
+      "en"
+    ],
+    "languageSupportLevel": "english-only",
+    "textHeavy": false,
+    "learningObjectives": [
+      "Practice planning a route under an action limit",
+      "Reason about the order of keys, switches, and obstacles"
+    ],
+    "gameFeatures": [
+      "Keyboard controls",
+      "Multiple rooms",
+      "Undo and restart"
+    ]
+  },
+  {
+    "slug": "gravity-forge",
+    "title": "Gravity Forge",
+    "category": "puzzle",
+    "categoryName": "Puzzle",
+    "iframeUrl": "https://games.edugamehq.com/games/gravity-forge/",
+    "description": "Guide a tiny robot through 22 platform-puzzle levels. Rotate gravity to walk on walls and ceilings, reach switches, and find a route to the exit.",
+    "gameGuide": {
+      "howToPlay": [
+        "Choose Continue to start the first level.",
+        "Move and jump across the gap in the floor.",
+        "Use Z or X in later rooms to change which direction the robot falls."
+      ],
+      "controls": {
+        "keyboard": "Use Left and Right or A and D to move, Space to jump, and Z or X to rotate gravity.",
+        "mouse": "Use the mouse to choose Continue, a level, or settings.",
+        "touch": "Drag the left half to move and use the on-screen buttons to jump or rotate gravity."
+      },
+      "tips": [
+        "Choose a safe landing surface before rotating gravity.",
+        "Use R to restart the current room and try a different route."
+      ]
+    },
+    "thumbnailUrl": "/images/games/desktop-puzzles/gravity-forge.webp",
+    "image": "/images/games/desktop-puzzles/gravity-forge.webp",
+    "difficulty": "Medium",
+    "ageRange": "10+",
+    "minAge": 10,
+    "maxAge": 99,
+    "tags": [
+      "puzzle",
+      "desktop",
+      "keyboard",
+      "physics"
+    ],
+    "source": "GitHub Open Source",
+    "iframeCompatible": true,
+    "verified": true,
+    "technology": "HTML5 Canvas",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "sourceUrl": "https://github.com/Mohammed-Farzan-Javeed/gravity-forge",
+    "developer": "Mohammed Farzan Javeed",
+    "license": "MIT",
+    "uiLanguages": [
+      "en"
+    ],
+    "languageSupportLevel": "english-only",
+    "textHeavy": false,
+    "learningObjectives": [
+      "Predict movement when gravity changes",
+      "Plan safe routes and practice spatial reasoning"
+    ],
+    "gameFeatures": [
+      "22 levels",
+      "Keyboard and touch controls",
+      "Saved progress and best times"
+    ]
   }
 ]
