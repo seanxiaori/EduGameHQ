@@ -15,7 +15,7 @@ const games = getDesktopPuzzleGames(rawGames as Game[]);
 
 <PreviewLayout
   title="Desktop Puzzle Games – Play with Your Keyboard | EduGameHQ"
-  description="Play free English puzzle games in a desktop browser. Plan your moves in 13 Steps to Escape or rotate gravity to guide a robot through Gravity Forge."
+  description="Play free English puzzle games with your keyboard. Plan moves in 13 Steps to Escape, rotate gravity in Gravity Forge, or switch platforms in ONOFF."
   canonical={new URL(DESKTOP_PUZZLES_PATH, Astro.site).href}
   robots="index, follow"
 >
@@ -35,7 +35,7 @@ const games = getDesktopPuzzleGames(rawGames as Game[]);
             <a href="/">Home</a> / <a href="/puzzle-games/">Puzzle Games</a> / Desktop Puzzle Games
           </nav>
           <h1>Desktop Puzzle Games</h1>
-          <p>Play free keyboard puzzles in a wide browser window. Plan a route to the flag or change the direction of gravity to reach the next room.</p>
+          <p>Play free keyboard puzzles in a wide browser window. Plan a route to the flag, rotate gravity, or switch platforms on and off to reach the next room.</p>
           <PreviewDesktopResume games={games} source="desktop_puzzles" />
         </header>
         <section class="preview-section" aria-label="Play desktop puzzles">
@@ -48,6 +48,7 @@ const games = getDesktopPuzzleGames(rawGames as Game[]);
           <ul>
             <li><a href="/games/13-steps-to-escape/">13 Steps to Escape</a> is a turn-based puzzle about reaching a flag in 13 actions. Use the arrow keys to examine one route at a time, and press E to undo.</li>
             <li><a href="/games/gravity-forge/">Gravity Forge</a> is a platform puzzle. Use the keyboard to move and jump, then rotate gravity to explore walls and ceilings in later rooms.</li>
+            <li><a href="/games/onoff/">ONOFF</a> is a 25-level platform puzzle. Time your jumps and press Space to switch between two sets of platforms and hazards.</li>
           </ul>
           <p>Click the game once to focus your keyboard. Find your last game in <a href="/recently-played/">Recently Played</a>.</p>
         </section>

@@ -17,6 +17,16 @@ interface GameEditorial {
 }
 
 export const gameEditorial: Partial<Record<string, GameEditorial>> = {
+  onoff: {
+    title: 'ONOFF – Play the Free Switch Platformer',
+    description: 'Run, jump, and switch between two sets of platforms in ONOFF, a free 25-level keyboard puzzle platformer. The next level saves in your desktop browser.',
+    steps: [
+      'Click Start Game or click inside the game and press Enter.',
+      'Move with A and D or the Left and Right arrows. Jump with W or Up.',
+      'Press Space to switch which platforms and spikes are solid. Reach the square portal to advance.',
+    ],
+    tip: 'For the first gap, hold Right and jump from the edge. In later rooms, switch layers while in midair to land on a platform that was inactive.',
+  },
   'animal-matching': {
     title: 'Animal Memory Match – Flip Cards and Find Pairs',
     description: 'Flip animal cards and find two of the same animal. Remember where each animal was hiding and match every pair to clear the board.',

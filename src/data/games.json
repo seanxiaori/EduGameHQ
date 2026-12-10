@@ -182150,5 +182150,64 @@
       "Keyboard and touch controls",
       "Saved progress and best times"
     ]
+  },
+  {
+    "slug": "onoff",
+    "title": "ONOFF",
+    "category": "puzzle",
+    "categoryName": "Puzzle",
+    "iframeUrl": "https://games.edugamehq.com/games/onoff/",
+    "description": "Time your jumps and flip between two sets of platforms to reach the portal in 25 keyboard puzzle levels. Your next level is saved automatically.",
+    "gameGuide": {
+      "howToPlay": [
+        "Click Start Game or press Enter.",
+        "Run and jump across the first gap.",
+        "Press Space to switch which platforms and hazards are solid."
+      ],
+      "controls": {
+        "keyboard": "Use A and D or the Left and Right arrows to move, W or Up to jump, and Space to switch layers.",
+        "mouse": "Click Start Game to focus and start the game."
+      },
+      "tips": [
+        "Hold Right and jump near the edge of the first platform.",
+        "Switch layers in midair to land on a platform that was inactive."
+      ]
+    },
+    "thumbnailUrl": "/images/games/desktop-puzzles/onoff.webp",
+    "image": "/images/games/desktop-puzzles/onoff.webp",
+    "difficulty": "Medium",
+    "ageRange": "10+",
+    "minAge": 10,
+    "maxAge": 99,
+    "tags": [
+      "puzzle",
+      "desktop",
+      "keyboard",
+      "platformer"
+    ],
+    "source": "GitHub Open Source",
+    "iframeCompatible": true,
+    "verified": true,
+    "technology": "HTML5 SVG",
+    "mobileSupport": false,
+    "responsive": true,
+    "language": "en",
+    "sourceUrl": "https://github.com/starzonmyarmz/js13k-2018",
+    "developer": "Daniel Marino and Brad Dunbar",
+    "license": "MIT",
+    "uiLanguages": [
+      "en"
+    ],
+    "languageSupportLevel": "english-only",
+    "textHeavy": false,
+    "learningObjectives": [
+      "Predict which surfaces are safe after a switch",
+      "Plan the order of jumps and layer changes"
+    ],
+    "gameFeatures": [
+      "25 levels",
+      "Desktop keyboard controls",
+      "Automatic checkpoint saves"
+    ]
   }
 ]
