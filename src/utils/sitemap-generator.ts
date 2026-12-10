@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import type { Game } from '../types/game';
 import { FLAG_QUIZ_PATH } from '../data/game-editorial';
+import { isEnglishOnlyGamePage, isExcludedFromSearch } from './search-indexing.mjs';
 
 export function generateSitemapForLanguage(languageCode: string) {
   // 读取游戏数据
@@ -51,7 +52,8 @@ export function generateSitemapForLanguage(languageCode: string) {
   }));
 
   // 合并所有URL
-  const allPages = [...localizedStaticPages, ...localizedGamePages];
+  const allPages = [...localizedStaticPages, ...localizedGamePages]
+    .filter((page) => !isExcludedFromSearch(page.url));
   if (languageCode === 'en') {
     allPages.push({ url: FLAG_QUIZ_PATH, priority: '0.8', changefreq: 'monthly' });
   }
@@ -96,7 +98,7 @@ ${allPages.map(page => {
 ${page.lastmod ? `    <lastmod>${page.lastmod}</lastmod>` : ''}
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
-${purePath === FLAG_QUIZ_PATH ? '' : generateHreflang(purePath)}
+${purePath === FLAG_QUIZ_PATH || isEnglishOnlyGamePage(purePath) ? '' : generateHreflang(purePath)}
   </url>`;
 }).join('\n')}
 </urlset>`;

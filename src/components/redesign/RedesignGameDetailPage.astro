@@ -7,7 +7,7 @@ import PreviewSearchForm from './PreviewSearchForm.astro';
 import PreviewAdSlot from './PreviewAdSlot.astro';
 import PreviewSidebar from './PreviewSidebar.astro';
 import type { Game } from '../../types/game';
-import { DESKTOP_PUZZLES_PATH, desktopPuzzleSlugs, isDesktopPuzzle } from '../../data/desktop-puzzles';
+import { DESKTOP_PUZZLES_PATH, getDesktopPuzzleGames, isDesktopPuzzle } from '../../data/desktop-puzzles';
 import { FLAG_QUIZ_PATH, gameEditorial } from '../../data/game-editorial';
 import '../../styles/redesign-preview.css';
 
@@ -25,8 +25,10 @@ const image = game.image || game.thumbnailUrl || '/images/logo.svg';
 const categoryName = game.categoryName || game.category;
 const related = allGames.filter((item) => item.slug !== game.slug && item.category === game.category).slice(0, 14);
 const desktopPuzzle = isDesktopPuzzle(game.slug);
-const otherDesktopPuzzle = desktopPuzzle
-  ? allGames.find((item) => desktopPuzzleSlugs.some((slug) => slug === item.slug && slug !== game.slug))
+const desktopGames = desktopPuzzle ? getDesktopPuzzleGames(allGames) : [];
+const desktopIndex = desktopGames.findIndex((item) => item.slug === game.slug);
+const otherDesktopPuzzle = desktopIndex >= 0 && desktopGames.length > 1
+  ? desktopGames[(desktopIndex + 1) % desktopGames.length]
   : undefined;
 const playableRelated = related.filter((item) => item.verified && item.mobileSupport);
 const nextGame = otherDesktopPuzzle ?? playableRelated.find((item) => item.tags.some((tag) => tag !== game.category && game.tags.includes(tag)))
@@ -95,7 +97,7 @@ const canonical = `https://www.edugamehq.com/games/${game.slug}/`;
                 <div>
                   <h1>{title}</h1>
                   <span>{categoryName} · Ages {age}</span>
-                  {desktopPuzzle && <p class="desktop-controls-note">Click the game to use your keyboard.</p>}
+                  {desktopPuzzle && <p class="desktop-controls-note">{game.mobileSupport ? 'Click the game to use your keyboard.' : 'A keyboard is required. Click the game to focus it.'}</p>}
                 </div>
                 <div class="preview-actions">
                   <button class="preview-icon-button detail-favorite-button" type="button" data-game-slug={game.slug} aria-label="Favorite"><PreviewNavIcon name="favorites" tone="action" /></button>
