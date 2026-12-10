@@ -7,8 +7,9 @@ import PreviewSearchForm from '../../components/redesign/PreviewSearchForm.astro
 import PreviewLanguageMenu from '../../components/redesign/PreviewLanguageMenu.astro';
 import PreviewAdSlot from '../../components/redesign/PreviewAdSlot.astro';
 import PreviewSidebar from '../../components/redesign/PreviewSidebar.astro';
+import PreviewDesktopResume from '../../components/redesign/PreviewDesktopResume.astro';
 import { compareHomePriority, isFootballGame } from '../../utils/footballGames';
-import { DESKTOP_PUZZLES_PATH } from '../../data/desktop-puzzles';
+import { getDesktopPuzzleGames } from '../../data/desktop-puzzles';
 import games from '../../data/games.json';
 import '../../styles/redesign-preview.css';
 
@@ -18,6 +19,7 @@ interface Props {
 
 const { isProductionHome = false } = Astro.props;
 const allGames = games as any[];
+const desktopPuzzles = isProductionHome ? getDesktopPuzzleGames(allGames) : [];
 const buildDate = new Date();
 const daySeed = Math.floor(Date.UTC(buildDate.getUTCFullYear(), buildDate.getUTCMonth(), buildDate.getUTCDate()) / 86400000);
 const isWorldCupWindow = buildDate.getUTCFullYear() === 2026 && (buildDate.getUTCMonth() === 5 || buildDate.getUTCMonth() === 6);
@@ -149,6 +151,7 @@ const quietLinks = [
             <header class="preview-home-intro">
               <h1>Free Educational Games for Kids</h1>
               <p>Play browser games for math practice, word skills, science, geography, and problem solving.</p>
+              {isProductionHome && <PreviewDesktopResume games={desktopPuzzles} source="home" />}
             </header>
             <div class="preview-panel preview-feature-board expanded">
               <div class="preview-hero-carousel" aria-label="Featured game carousel">
@@ -182,7 +185,6 @@ const quietLinks = [
             </div>
 
             <div class="preview-quick-strip">
-              {isProductionHome && <a href={DESKTOP_PUZZLES_PATH}>Desktop Puzzle Games</a>}
               {quickLinks.map(([label, href]) => <a href={href}>{label}</a>)}
             </div>
 

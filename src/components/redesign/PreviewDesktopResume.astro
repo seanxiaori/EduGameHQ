@@ -1,0 +1,87 @@
+---
+import { DESKTOP_PUZZLES_PATH } from '../../data/desktop-puzzles';
+import type { Game } from '../../types/game';
+
+interface Props {
+  games: Game[];
+  source: 'home' | 'desktop_puzzles';
+}
+
+const { games, source } = Astro.props;
+const entries = games.map(({ slug, title }) => ({ slug, title }));
+const showDiscovery = source === 'home';
+---
+
+<div class="desktop-puzzle-resume" data-desktop-resume={source} data-resume-games={JSON.stringify(entries)} hidden={!showDiscovery}>
+  {showDiscovery && (
+    <a class="preview-primary-button" href={DESKTOP_PUZZLES_PATH} data-resume-discovery>Play desktop puzzles</a>
+  )}
+  <a class="preview-primary-button" data-resume-link hidden>
+    <span>Continue playing</span>
+    <strong data-resume-title></strong>
+  </a>
+</div>
+
+<script>
+  import { recentGameSlugs } from '../../utils/recent-games';
+
+  const root = document.querySelector('[data-desktop-resume]');
+  const link = root?.querySelector('[data-resume-link]');
+  const title = link?.querySelector('[data-resume-title]');
+  const discovery = root?.querySelector('[data-resume-discovery]');
+
+  if (root instanceof HTMLElement && link instanceof HTMLAnchorElement && title) {
+    const games: { slug: string; title: string }[] = JSON.parse(root.dataset.resumeGames ?? '[]');
+    const gamesBySlug = new Map(games.map((game) => [game.slug, game]));
+
+    const updateResume = () => {
+      const slug = recentGameSlugs().find((entry) => gamesBySlug.has(entry));
+      const game = slug ? gamesBySlug.get(slug) : undefined;
+      root.hidden = !game && !discovery;
+      link.hidden = !game;
+      if (discovery instanceof HTMLElement) discovery.hidden = Boolean(game);
+      if (!game) {
+        link.removeAttribute('href');
+        delete link.dataset.resumeGame;
+        title.textContent = '';
+        return;
+      }
+
+      link.href = `/games/${game.slug}/`;
+      link.dataset.resumeGame = game.slug;
+      title.textContent = game.title;
+    };
+
+    updateResume();
+    window.addEventListener('pageshow', updateResume);
+    window.addEventListener('storage', updateResume);
+    link.addEventListener('click', () => {
+      const slug = link.dataset.resumeGame;
+      if (!slug) return;
+      window.gtag?.('event', 'game_resume_click', {
+        game_slug: slug,
+        resume_source: root.dataset.desktopResume,
+      });
+    });
+  }
+</script>
+
+<style>
+  .desktop-puzzle-resume {
+    margin-top: 0.8rem;
+  }
+
+  .desktop-puzzle-resume a {
+    gap: 0.25rem 0.65rem;
+    flex-wrap: wrap;
+    padding-block: 0.4rem;
+  }
+
+  .desktop-puzzle-resume a[hidden] {
+    display: none;
+  }
+
+  .desktop-puzzle-resume span {
+    font-weight: 600;
+  }
+</style>

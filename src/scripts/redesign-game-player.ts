@@ -4,6 +4,7 @@ const card = document.querySelector('[data-game-player]');
 const frame = card?.querySelector('iframe') as HTMLIFrameElement | null;
 const touchOverlay = card?.querySelector('[data-touch-play-overlay]') as HTMLElement | null;
 const gameSlug = card?.getAttribute('data-game-slug');
+const tracksProgress = card?.hasAttribute('data-game-progress');
 const gameContext = {
   game_slug: gameSlug,
   game_category: card?.getAttribute('data-game-category'),
@@ -16,7 +17,7 @@ if (gameSlug) window.gtag?.('event', 'game_page_view', gameContext);
 function recordPlayIntent(method: 'touch_play' | 'frame_focus' | 'fullscreen') {
   if (!gameSlug || !frame || playIntentRecorded) return;
   playIntentRecorded = true;
-  rememberGame(gameSlug);
+  if (!tracksProgress) rememberGame(gameSlug);
   window.gtag?.('event', 'game_play_intent', {
     ...gameContext,
     play_method: method,
@@ -47,9 +48,10 @@ if (frame) {
   });
 }
 
-if (frame && gameSlug && card?.hasAttribute('data-game-progress')) {
+if (frame && gameSlug && tracksProgress) {
   const gameOrigin = new URL(frame.src).origin;
   const reported = new Set<string>();
+  let startRecorded = false;
   window.addEventListener('message', (event) => {
     if (event.origin !== gameOrigin || event.source !== frame.contentWindow) return;
     const data = event.data;
@@ -61,8 +63,8 @@ if (frame && gameSlug && card?.hasAttribute('data-game-progress')) {
     if (reported.has(key)) return;
     reported.add(key);
 
-    if (data.type === 'level_start' && !playIntentRecorded) {
-      playIntentRecorded = true;
+    if (data.type === 'level_start' && !startRecorded) {
+      startRecorded = true;
       rememberGame(gameSlug);
     }
     window.gtag?.('event', data.type === 'level_start' ? 'game_level_start' : 'game_level_complete', {

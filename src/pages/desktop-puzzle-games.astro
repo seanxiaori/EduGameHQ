@@ -4,16 +4,13 @@ import PreviewLogo from '../components/redesign/PreviewLogo.astro';
 import PreviewSearchForm from '../components/redesign/PreviewSearchForm.astro';
 import PreviewSidebar from '../components/redesign/PreviewSidebar.astro';
 import PreviewGameTile from '../components/redesign/PreviewGameTile.astro';
-import { DESKTOP_PUZZLES_PATH, desktopPuzzleSlugs } from '../data/desktop-puzzles';
+import PreviewDesktopResume from '../components/redesign/PreviewDesktopResume.astro';
+import { DESKTOP_PUZZLES_PATH, getDesktopPuzzleGames } from '../data/desktop-puzzles';
 import rawGames from '../data/games.json';
 import type { Game } from '../types/game';
 import '../styles/redesign-preview.css';
 
-const bySlug = new Map((rawGames as Game[]).map((game) => [game.slug, game]));
-const games = desktopPuzzleSlugs.flatMap((slug) => {
-  const game = bySlug.get(slug);
-  return game && game.verified && game.iframeCompatible ? [game] : [];
-});
+const games = getDesktopPuzzleGames(rawGames as Game[]);
 ---
 
 <PreviewLayout
@@ -39,6 +36,7 @@ const games = desktopPuzzleSlugs.flatMap((slug) => {
           </nav>
           <h1>Desktop Puzzle Games</h1>
           <p>Play free keyboard puzzles in a wide browser window. Plan a route to the flag or change the direction of gravity to reach the next room.</p>
+          <PreviewDesktopResume games={games} source="desktop_puzzles" />
         </header>
         <section class="preview-section" aria-label="Play desktop puzzles">
           <div class="preview-grid desktop-puzzle-grid">
