@@ -7,6 +7,7 @@ import PreviewSearchForm from './PreviewSearchForm.astro';
 import PreviewLanguageMenu from './PreviewLanguageMenu.astro';
 import PreviewAdSlot from './PreviewAdSlot.astro';
 import PreviewSidebar from './PreviewSidebar.astro';
+import { DESKTOP_PUZZLES_PATH } from '../../data/desktop-puzzles';
 import games from '../../data/games.json';
 import { FLAG_QUIZ_PATH } from '../../data/game-editorial';
 import '../../styles/redesign-preview.css';
@@ -382,6 +383,9 @@ const shareLinks = [
               <div>
                 <p class="redesign-eyebrow">{config.eyebrow}</p>
                 <h1>{config.title}</h1>
+                {config.href === '/puzzle-games/' && Astro.url.pathname === config.href && (
+                  <p><a href={DESKTOP_PUZZLES_PATH}>Play desktop puzzle games with your keyboard</a></p>
+                )}
                 <p>{config.description}</p>
               </div>
             </div>

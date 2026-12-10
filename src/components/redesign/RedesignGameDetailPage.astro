@@ -7,6 +7,7 @@ import PreviewSearchForm from './PreviewSearchForm.astro';
 import PreviewAdSlot from './PreviewAdSlot.astro';
 import PreviewSidebar from './PreviewSidebar.astro';
 import type { Game } from '../../types/game';
+import { DESKTOP_PUZZLES_PATH, desktopPuzzleSlugs, isDesktopPuzzle } from '../../data/desktop-puzzles';
 import { FLAG_QUIZ_PATH, gameEditorial } from '../../data/game-editorial';
 import '../../styles/redesign-preview.css';
 
@@ -23,8 +24,12 @@ const iframeUrl = game.iframeUrl || game.embedUrl || '';
 const image = game.image || game.thumbnailUrl || '/images/logo.svg';
 const categoryName = game.categoryName || game.category;
 const related = allGames.filter((item) => item.slug !== game.slug && item.category === game.category).slice(0, 14);
+const desktopPuzzle = isDesktopPuzzle(game.slug);
+const otherDesktopPuzzle = desktopPuzzle
+  ? allGames.find((item) => desktopPuzzleSlugs.some((slug) => slug === item.slug && slug !== game.slug))
+  : undefined;
 const playableRelated = related.filter((item) => item.verified && item.mobileSupport);
-const nextGame = playableRelated.find((item) => item.tags.some((tag) => tag !== game.category && game.tags.includes(tag)))
+const nextGame = otherDesktopPuzzle ?? playableRelated.find((item) => item.tags.some((tag) => tag !== game.category && game.tags.includes(tag)))
   ?? playableRelated[0]
   ?? related[0];
 const embedHost = iframeUrl ? new URL(iframeUrl, 'https://www.edugamehq.com').hostname : undefined;
@@ -51,15 +56,18 @@ const canonical = `https://www.edugamehq.com/games/${game.slug}/`;
       <PreviewSidebar activeHref={`/${game.category}-games/`} />
 
       <div class="preview-main preview-game-page">
-        <section class="preview-game-layout">
-          <aside class="preview-list preview-left-queue" aria-label="Quick game queue">
-            {related.slice(0, 5).map((item, index) => <PreviewGameTile game={item} size="mini" rank={index + 1} />)}
-          </aside>
+        <section class:list={['preview-game-layout', { 'desktop-puzzle-layout': desktopPuzzle }]}>
+          {!desktopPuzzle && (
+            <aside class="preview-list preview-left-queue" aria-label="Quick game queue">
+              {related.slice(0, 5).map((item, index) => <PreviewGameTile game={item} size="mini" rank={index + 1} />)}
+            </aside>
+          )}
 
           <div class="preview-game-main-column">
             <section
               class="preview-player-card"
               data-game-player
+              data-game-progress={desktopPuzzle || undefined}
               data-game-slug={game.slug}
               data-game-category={game.category}
               data-embed-host={embedHost}
@@ -87,6 +95,7 @@ const canonical = `https://www.edugamehq.com/games/${game.slug}/`;
                 <div>
                   <h1>{title}</h1>
                   <span>{categoryName} · Ages {age}</span>
+                  {desktopPuzzle && <p class="desktop-controls-note">Click the game to use your keyboard.</p>}
                 </div>
                 <div class="preview-actions">
                   <button class="preview-icon-button detail-favorite-button" type="button" data-game-slug={game.slug} aria-label="Favorite"><PreviewNavIcon name="favorites" tone="action" /></button>
@@ -109,6 +118,9 @@ const canonical = `https://www.edugamehq.com/games/${game.slug}/`;
               <article class="preview-panel preview-info-block">
                 <h2>About {title}</h2>
                 <p>{description}</p>
+                {desktopPuzzle && (
+                  <p>Created by {game.developer}. <a href={game.sourceUrl}>Source and license</a> · <a href={DESKTOP_PUZZLES_PATH}>Desktop puzzle games</a></p>
+                )}
                 {!!steps?.length && (
                   <>
                     <h3>How to Play</h3>
@@ -141,11 +153,13 @@ const canonical = `https://www.edugamehq.com/games/${game.slug}/`;
             </section>
           </div>
 
-          <aside class="preview-side-stack preview-game-right-rail">
-            <div class="preview-panel preview-list">
-              {featured.slice(0, 5).map((item) => <PreviewGameTile game={item} size="mini" />)}
-            </div>
-          </aside>
+          {!desktopPuzzle && (
+            <aside class="preview-side-stack preview-game-right-rail">
+              <div class="preview-panel preview-list">
+                {featured.slice(0, 5).map((item) => <PreviewGameTile game={item} size="mini" />)}
+              </div>
+            </aside>
+          )}
         </section>
 
         <footer class="preview-footer-dark">
@@ -174,6 +188,21 @@ const canonical = `https://www.edugamehq.com/games/${game.slug}/`;
 </PreviewLayout>
 
 <style>
+  .desktop-puzzle-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desktop-puzzle-layout .preview-player {
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .desktop-controls-note {
+    margin: 4px 0 0;
+    color: #bdcbe0;
+  }
+
+
   .touch-play-overlay {
     position: absolute;
     inset: 0;

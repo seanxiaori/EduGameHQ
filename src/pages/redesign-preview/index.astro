@@ -8,6 +8,7 @@ import PreviewLanguageMenu from '../../components/redesign/PreviewLanguageMenu.a
 import PreviewAdSlot from '../../components/redesign/PreviewAdSlot.astro';
 import PreviewSidebar from '../../components/redesign/PreviewSidebar.astro';
 import { compareHomePriority, isFootballGame } from '../../utils/footballGames';
+import { DESKTOP_PUZZLES_PATH } from '../../data/desktop-puzzles';
 import games from '../../data/games.json';
 import '../../styles/redesign-preview.css';
 
@@ -181,6 +182,7 @@ const quietLinks = [
             </div>
 
             <div class="preview-quick-strip">
+              {isProductionHome && <a href={DESKTOP_PUZZLES_PATH}>Desktop Puzzle Games</a>}
               {quickLinks.map(([label, href]) => <a href={href}>{label}</a>)}
             </div>
 

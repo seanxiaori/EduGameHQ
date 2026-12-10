@@ -47,6 +47,31 @@ if (frame) {
   });
 }
 
+if (frame && gameSlug && card?.hasAttribute('data-game-progress')) {
+  const gameOrigin = new URL(frame.src).origin;
+  const reported = new Set<string>();
+  window.addEventListener('message', (event) => {
+    if (event.origin !== gameOrigin || event.source !== frame.contentWindow) return;
+    const data = event.data;
+    if (data?.source !== 'edugamehq-progress' || data.gameSlug !== gameSlug) return;
+    if (data.type !== 'level_start' && data.type !== 'level_complete') return;
+    if (!Number.isInteger(data.level) || data.level < 1 || data.level > 100) return;
+
+    const key = `${data.type}:${data.level}`;
+    if (reported.has(key)) return;
+    reported.add(key);
+
+    if (data.type === 'level_start' && !playIntentRecorded) {
+      playIntentRecorded = true;
+      rememberGame(gameSlug);
+    }
+    window.gtag?.('event', data.type === 'level_start' ? 'game_level_start' : 'game_level_complete', {
+      ...gameContext,
+      level_number: data.level,
+    });
+  });
+}
+
 function revealPlayer() {
   if (touchOverlay) touchOverlay.hidden = true;
   if (frame) frame.inert = false;

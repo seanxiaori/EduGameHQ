@@ -1,0 +1,65 @@
+---
+import PreviewLayout from '../layouts/PreviewLayout.astro';
+import PreviewLogo from '../components/redesign/PreviewLogo.astro';
+import PreviewSearchForm from '../components/redesign/PreviewSearchForm.astro';
+import PreviewSidebar from '../components/redesign/PreviewSidebar.astro';
+import PreviewGameTile from '../components/redesign/PreviewGameTile.astro';
+import { DESKTOP_PUZZLES_PATH, desktopPuzzleSlugs } from '../data/desktop-puzzles';
+import rawGames from '../data/games.json';
+import type { Game } from '../types/game';
+import '../styles/redesign-preview.css';
+
+const bySlug = new Map((rawGames as Game[]).map((game) => [game.slug, game]));
+const games = desktopPuzzleSlugs.flatMap((slug) => {
+  const game = bySlug.get(slug);
+  return game && game.verified && game.iframeCompatible ? [game] : [];
+});
+---
+
+<PreviewLayout
+  title="Desktop Puzzle Games – Play with Your Keyboard | EduGameHQ"
+  description="Play free English puzzle games in a desktop browser. Plan your moves in 13 Steps to Escape or rotate gravity to guide a robot through Gravity Forge."
+  canonical={new URL(DESKTOP_PUZZLES_PATH, Astro.site).href}
+  robots="index, follow"
+>
+  <main class="redesign-preview">
+    <header class="preview-topbar">
+      <PreviewLogo href="/" />
+      <PreviewSearchForm />
+      <div class="preview-actions">
+        <a class="preview-chip" href="/puzzle-games/">All Puzzle Games</a>
+      </div>
+    </header>
+    <div class="preview-shell">
+      <PreviewSidebar activeHref="/puzzle-games/" />
+      <div class="preview-main preview-category-page">
+        <header class="preview-panel preview-info-block">
+          <nav aria-label="Breadcrumb">
+            <a href="/">Home</a> / <a href="/puzzle-games/">Puzzle Games</a> / Desktop Puzzle Games
+          </nav>
+          <h1>Desktop Puzzle Games</h1>
+          <p>Play free keyboard puzzles in a wide browser window. Plan a route to the flag or change the direction of gravity to reach the next room.</p>
+        </header>
+        <section class="preview-section" aria-label="Play desktop puzzles">
+          <div class="preview-grid desktop-puzzle-grid">
+            {games.map((game) => <PreviewGameTile game={game} />)}
+          </div>
+        </section>
+        <section class="preview-panel preview-info-block">
+          <h2>Choose your first puzzle</h2>
+          <ul>
+            <li><a href="/games/13-steps-to-escape/">13 Steps to Escape</a> is a turn-based puzzle about reaching a flag in 13 actions. Use the arrow keys to examine one route at a time, and press E to undo.</li>
+            <li><a href="/games/gravity-forge/">Gravity Forge</a> is a platform puzzle. Use the keyboard to move and jump, then rotate gravity to explore walls and ceilings in later rooms.</li>
+          </ul>
+          <p>Click the game once to focus your keyboard. Find your last game in <a href="/recently-played/">Recently Played</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</PreviewLayout>
+
+<style>
+  .desktop-puzzle-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 340px));
+  }
+</style>
