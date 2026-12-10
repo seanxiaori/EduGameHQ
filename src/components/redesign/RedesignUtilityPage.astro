@@ -21,11 +21,9 @@ const recommended = allGames.filter((game) => game.featured || game.trending || 
 const compactGames = allGames.map((game) => ({
   slug: game.slug,
   title: game.title,
-  description: game.description,
   category: game.category,
   categoryName: game.categoryName,
   image: game.image || game.thumbnailUrl || '/images/logo.svg',
-  thumbnailUrl: game.thumbnailUrl || game.image || '/images/logo.svg',
   tags: (game.tags || []).slice(0, 3),
   isNew: game.isNew,
   trending: game.trending,
@@ -37,7 +35,7 @@ const title = isFavorites ? 'Your Favorites' : 'Recently Played';
 const eyebrow = isFavorites ? 'Saved games' : 'Continue playing';
 const description = isFavorites
   ? 'Your saved educational games stay on this device for fast return play.'
-  : 'Pick up where you left off and keep your learning streak moving.';
+  : 'Find the games you recently played on this device.';
 const canonicalPath = isFavorites ? '/favorites/' : '/recently-played/';
 const emptyTitle = isFavorites ? 'No favorite games yet' : 'No recently played games yet';
 const emptyCopy = isFavorites
@@ -89,10 +87,10 @@ const primaryLabel = isFavorites ? 'Browse games' : 'Find a game';
 
         <PreviewAdSlot className="preview-ad-wide" format="horizontal" slot="3312192068" />
 
-        <section class="preview-panel redesign-stats-row" aria-label={`${title} stats`}>
+        <section class:list={['preview-panel redesign-stats-row', { 'recent-stats-row': !isFavorites }]} aria-label={`${title} stats`}>
           <span><strong data-stat="count">0</strong>{isFavorites ? 'Saved games' : 'Recent games'}</span>
           <span><strong data-stat="categories">0</strong>Categories</span>
-          <span><strong data-stat="time">0h</strong>Estimated time</span>
+          {isFavorites && <span><strong data-stat="time">0h</strong>Estimated time</span>}
         </section>
 
         <section class="preview-two-column">
@@ -100,7 +98,7 @@ const primaryLabel = isFavorites ? 'Browse games' : 'Find a game';
             <div class="preview-section-head">
               <div>
                 <h2>{isFavorites ? 'Favorite Games' : 'Recent Games'}</h2>
-                <p>{isFavorites ? 'Games marked with the heart button appear here.' : 'Your latest played games appear here after a session.'}</p>
+                <p>{isFavorites ? 'Games marked with the heart button appear here.' : 'Your latest played games appear here after you use the player.'}</p>
               </div>
             </div>
             <div class="preview-grid utility-games-grid" data-utility-grid></div>
@@ -146,72 +144,15 @@ const primaryLabel = isFavorites ? 'Browse games' : 'Find a game';
     </div>
   </main>
 
-  <script define:vars={{ compactGames, kind }} is:inline>
-    const games = compactGames;
-    const bySlug = new Map(games.map((game) => [game.slug, game]));
-    const grid = document.querySelector('[data-utility-grid]');
-    const emptyState = document.querySelector('[data-empty-state]');
-    const statCount = document.querySelector('[data-stat="count"]');
-    const statCategories = document.querySelector('[data-stat="categories"]');
-    const statTime = document.querySelector('[data-stat="time"]');
-    const clearButton = document.querySelector('[data-clear-kind]');
-
-    function readFavoriteSlugs() {
-      try {
-        return JSON.parse(localStorage.getItem('favoriteGames') || '[]');
-      } catch {
-        return [];
-      }
-    }
-
-    function readRecentSlugs() {
-      if (window.gameStatsManager?.getRecentGames) {
-        return window.gameStatsManager.getRecentGames(24).map((item) => item.slug);
-      }
-      try {
-        const raw = JSON.parse(localStorage.getItem('gameHistory') || '{}');
-        if (Array.isArray(raw)) return raw.map((item) => item.slug || item).filter(Boolean);
-        return Object.entries(raw)
-          .sort((a, b) => Number(b[1]?.lastPlayed || b[1]?.timestamp || 0) - Number(a[1]?.lastPlayed || a[1]?.timestamp || 0))
-          .map(([slug]) => slug);
-      } catch {
-        return [];
-      }
-    }
-
-    function tile(game) {
-      const tags = (game.tags || []).slice(0, 2).join(' · ') || game.categoryName || game.category;
-      const badge = game.isNew ? '<span class="tile-badge">New</span>' : game.trending ? '<span class="tile-badge">Hot</span>' : game.featured ? '<span class="tile-badge">Pick</span>' : '';
-      return `<a class="preview-game-tile standard" href="/games/${game.slug}/">
-        <span class="tile-art"><img src="${game.image}" alt="${game.title} game cover" loading="lazy" />${badge}</span>
-        <span class="tile-copy"><strong>${game.title}</strong><small>${tags}</small></span>
-      </a>`;
-    }
-
-    function render() {
-      const slugs = kind === 'favorites' ? readFavoriteSlugs() : readRecentSlugs();
-      const uniqueSlugs = [...new Set(slugs)].filter((slug) => bySlug.has(slug));
-      const selected = uniqueSlugs.map((slug) => bySlug.get(slug));
-      grid.innerHTML = selected.map(tile).join('');
-      emptyState.hidden = selected.length > 0;
-      statCount.textContent = selected.length;
-      statCategories.textContent = new Set(selected.map((game) => game.category)).size;
-      statTime.textContent = `${Math.max(0, Math.round(selected.length * 0.5))}h`;
-    }
-
-    clearButton?.addEventListener('click', () => {
-      if (kind === 'favorites') {
-        localStorage.setItem('favoriteGames', '[]');
-        window.dispatchEvent(new CustomEvent('favoritesChanged'));
-      } else {
-        localStorage.removeItem('gameHistory');
-        localStorage.removeItem('gamePlayHistory');
-      }
-      render();
-    });
-
-    window.addEventListener('favoritesChanged', render);
-    document.addEventListener('DOMContentLoaded', render);
-    render();
+  <script is:inline type="application/json" id="utility-games" data-kind={kind}
+    set:html={JSON.stringify(compactGames).replaceAll('<', '\\u003c')} />
+  <script>
+    import '../../scripts/redesign-utility-games';
   </script>
 </PreviewLayout>
+
+<style>
+  .recent-stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+</style>

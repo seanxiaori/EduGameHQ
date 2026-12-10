@@ -17,6 +17,7 @@ import '../styles/page-header.css';
 
 // 导入全新的Logo组件
 import Logo from '../components/ui/Logo.astro';
+import GoogleAnalytics from '../components/analytics/GoogleAnalytics.astro';
 
 // 获取所有语言的首页路径
 const homePaths = Object.keys(languages).map(lang => getLocalizedPath('/', lang as LanguageCode));
@@ -580,25 +581,8 @@ const breadcrumbListData = breadcrumbs.length > 0 ? {
   <meta name="google-adsense-account" content="ca-pub-6509438403900392">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6509438403900392" crossorigin="anonymous" is:inline></script>
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RR1NHJ49F5" is:inline></script>
-  <script is:inline>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-RR1NHJ49F5', {
-      page_title: document.title,
-      page_location: window.location.href,
-      content_group1: 'Educational Games',
-      anonymize_ip: true,  // IP匿名化（COPPA儿童隐私保护）
-      allow_ad_personalization_signals: false,  // 禁用广告个性化
-      custom_map: {
-        'dimension1': 'page_category',
-        'dimension2': 'user_type'
-      }
-    });
-  </script>
-  
+  <GoogleAnalytics />
+
   <!-- Microsoft Clarity - 用户行为分析（热图、会话录制） -->
   <script type="text/javascript" is:inline>
     (function(c,l,a,r,i,t,y){

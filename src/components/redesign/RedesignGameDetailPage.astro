@@ -23,6 +23,11 @@ const iframeUrl = game.iframeUrl || game.embedUrl || '';
 const image = game.image || game.thumbnailUrl || '/images/logo.svg';
 const categoryName = game.categoryName || game.category;
 const related = allGames.filter((item) => item.slug !== game.slug && item.category === game.category).slice(0, 14);
+const playableRelated = related.filter((item) => item.verified && item.mobileSupport);
+const nextGame = playableRelated.find((item) => item.tags.some((tag) => tag !== game.category && game.tags.includes(tag)))
+  ?? playableRelated[0]
+  ?? related[0];
+const embedHost = iframeUrl ? new URL(iframeUrl, 'https://www.edugamehq.com').hostname : undefined;
 const featured = allGames.filter((item) => item.slug !== game.slug && (item.featured || item.trending || item.isNew)).slice(0, 10);
 const guide = game.localized?.en?.gameGuide || game.gameGuide;
 const steps = editorial?.steps ?? guide?.howToPlay?.slice(0, 4);
@@ -52,7 +57,13 @@ const canonical = `https://www.edugamehq.com/games/${game.slug}/`;
           </aside>
 
           <div class="preview-game-main-column">
-            <section class="preview-player-card">
+            <section
+              class="preview-player-card"
+              data-game-player
+              data-game-slug={game.slug}
+              data-game-category={game.category}
+              data-embed-host={embedHost}
+            >
               <div class="preview-player">
                 {iframeUrl ? (
                   <iframe
@@ -64,6 +75,12 @@ const canonical = `https://www.edugamehq.com/games/${game.slug}/`;
                   ></iframe>
                 ) : (
                   <img src={image} alt={`${title} preview`} />
+                )}
+                {iframeUrl && (
+                  <div class="touch-play-overlay" data-touch-play-overlay hidden>
+                    <img src={image} alt="" loading="lazy" />
+                    <button type="button" class="preview-primary-button" data-touch-play>Play game</button>
+                  </div>
                 )}
               </div>
               <div class="preview-player-meta">
@@ -77,6 +94,15 @@ const canonical = `https://www.edugamehq.com/games/${game.slug}/`;
                   <a class="preview-icon-button" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(canonical)}`} target="_blank" rel="noopener noreferrer" aria-label="Share"><PreviewNavIcon name="share" tone="action" /></a>
                 </div>
               </div>
+              <nav class="game-continuation" aria-label="Continue playing">
+                {nextGame && (
+                  <a href={`/games/${nextGame.slug}/`} data-next-game={nextGame.slug}>
+                    <strong>Play next</strong>
+                    <span>{nextGame.localized?.en?.title || nextGame.title}</span>
+                  </a>
+                )}
+                <a href="/recently-played/">Recently Played</a>
+              </nav>
             </section>
 
             <section class="preview-game-below">
@@ -142,21 +168,59 @@ const canonical = `https://www.edugamehq.com/games/${game.slug}/`;
     </div>
   </main>
 
-  <script is:inline>
-    document.querySelector('[data-fullscreen-player]')?.addEventListener('click', () => {
-      const player = document.querySelector('.preview-player');
-      if (player?.requestFullscreen) player.requestFullscreen();
-    });
-
-    document.querySelector('.detail-favorite-button')?.addEventListener('click', (event) => {
-      const slug = event.currentTarget?.getAttribute('data-game-slug');
-      if (!slug) return;
-      const favorites = JSON.parse(localStorage.getItem('favoriteGames') || '[]');
-      const index = favorites.indexOf(slug);
-      if (index >= 0) favorites.splice(index, 1);
-      else favorites.push(slug);
-      localStorage.setItem('favoriteGames', JSON.stringify(favorites));
-      window.dispatchEvent(new CustomEvent('favoritesChanged'));
-    });
+  <script>
+    import '../../scripts/redesign-game-player';
   </script>
 </PreviewLayout>
+
+<style>
+  .touch-play-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    background: #0b1724;
+  }
+
+  .touch-play-overlay[hidden] {
+    display: none;
+  }
+
+  .touch-play-overlay img {
+    position: absolute;
+    inset: 0;
+    opacity: 0.38;
+    z-index: -1;
+  }
+
+  .touch-play-overlay button {
+    min-height: 48px;
+    padding-inline: 24px;
+  }
+
+  .game-continuation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 6px 14px 12px;
+  }
+
+  .game-continuation a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    color: #fff;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .game-continuation strong {
+    color: #a9d3ff;
+  }
+</style>
