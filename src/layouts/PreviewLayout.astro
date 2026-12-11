@@ -6,9 +6,10 @@ interface Props {
   description: string;
   robots?: string;
   canonical?: string;
+  showAds?: boolean;
 }
 
-const { title, description, robots = 'noindex, nofollow', canonical } = Astro.props;
+const { title, description, robots = 'noindex, nofollow', canonical, showAds = true } = Astro.props;
 const metaDescription = description.replace(/\s+/g, ' ').trim();
 const safeDescription = metaDescription.length > 155
   ? `${metaDescription.slice(0, 154).trimEnd()}…`
@@ -27,8 +28,12 @@ const safeDescription = metaDescription.length > 155
     <link rel="apple-touch-icon" href="/images/brand/edugamehq-icon-transparent.png?v=7.0" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0b63ce" />
-    <meta name="google-adsense-account" content="ca-pub-6509438403900392" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6509438403900392" crossorigin="anonymous" is:inline></script>
+    {showAds && (
+      <>
+        <meta name="google-adsense-account" content="ca-pub-6509438403900392" />
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6509438403900392" crossorigin="anonymous" is:inline></script>
+      </>
+    )}
     {canonical && <GoogleAnalytics />}
     {canonical && <link rel="canonical" href={canonical} />}
   </head>

@@ -81,6 +81,13 @@ export function t(translations: TranslationData, key: string, fallback?: string)
   return typeof current === 'string' ? current : (fallback || key);
 }
 
+const englishOnlyCategoryPaths = new Set([
+  '/arcade-games/',
+  '/coding-games/',
+  '/geography-games/',
+  '/strategy-games/',
+]);
+
 /**
  * 获取本地化的URL路径
  * @param path - 原始路径
@@ -91,8 +98,8 @@ export function getLocalizedPath(path: string, lang: LanguageCode): string {
   // 移除现有的语言前缀
   const cleanPath = removeLanguagePrefix(path);
   
-  // 英语使用根路径，其他语言添加语言前缀
-  if (lang === 'en') {
+  // English pages and categories without translated routes use the root path.
+  if (lang === 'en' || englishOnlyCategoryPaths.has(cleanPath)) {
     if (cleanPath === '/') return '/';
     return cleanPath.endsWith('/') ? cleanPath : cleanPath + '/';
   }
