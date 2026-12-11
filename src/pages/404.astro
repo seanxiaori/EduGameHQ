@@ -1,0 +1,49 @@
+---
+import PreviewLayout from '../layouts/PreviewLayout.astro';
+import PreviewLogo from '../components/redesign/PreviewLogo.astro';
+import PreviewSearchForm from '../components/redesign/PreviewSearchForm.astro';
+import { DESKTOP_PUZZLES_PATH } from '../data/desktop-puzzles';
+import '../styles/redesign-preview.css';
+---
+
+<PreviewLayout
+  title="Page not found | EduGameHQ"
+  description="Search EduGameHQ or browse games to find something to play."
+  robots="noindex, follow"
+  showAds={false}
+>
+  <main class="redesign-preview not-found">
+    <div class="preview-panel not-found-panel">
+      <PreviewLogo href="/" />
+      <h1>Page not found</h1>
+      <p>Search for a game or browse the desktop puzzle collection.</p>
+      <PreviewSearchForm />
+      <a class="preview-chip" href={DESKTOP_PUZZLES_PATH}>Browse desktop puzzles</a>
+    </div>
+  </main>
+</PreviewLayout>
+
+<style>
+  .not-found {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+
+  .not-found-panel {
+    width: min(100%, 520px);
+    display: grid;
+    gap: 16px;
+    padding: clamp(20px, 5vw, 36px);
+  }
+
+  .not-found-panel h1,
+  .not-found-panel p {
+    margin: 0;
+  }
+
+  .not-found-panel .preview-chip {
+    justify-self: start;
+  }
+</style>

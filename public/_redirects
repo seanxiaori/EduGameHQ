@@ -37,6 +37,16 @@ http://www.edugamehq.com/* https://www.edugamehq.com/:splat 301!
 /recently-played /recently-played/ 301
 /favorites /favorites/ 301
 
+# Categories currently available only in English
+/:lang/arcade-games/ /arcade-games/ 301
+/:lang/arcade-games /arcade-games/ 301
+/:lang/coding-games/ /coding-games/ 301
+/:lang/coding-games /coding-games/ 301
+/:lang/geography-games/ /geography-games/ 301
+/:lang/geography-games /geography-games/ 301
+/:lang/strategy-games/ /strategy-games/ 301
+/:lang/strategy-games /strategy-games/ 301
+
 # Yandex verification file - direct access without redirect
 /yandex_60fb28260cdeec35.html /yandex_60fb28260cdeec35 200
 
