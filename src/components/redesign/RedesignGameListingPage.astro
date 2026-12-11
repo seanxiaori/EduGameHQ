@@ -386,6 +386,9 @@ const shareLinks = [
                 {config.href === '/puzzle-games/' && Astro.url.pathname === config.href && (
                   <p><a href={DESKTOP_PUZZLES_PATH}>Play desktop puzzle games with your keyboard</a></p>
                 )}
+                {kind === 'science' && Astro.url.pathname === config.href && (
+                  <p>Bend light through prisms in <a href="/games/spectral-horn/">Spectral Horn</a>.</p>
+                )}
                 <p>{config.description}</p>
               </div>
             </div>

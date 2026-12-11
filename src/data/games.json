@@ -182209,5 +182209,66 @@
       "Desktop keyboard controls",
       "Automatic checkpoint saves"
     ]
+  },
+  {
+    "slug": "spectral-horn",
+    "title": "Spectral Horn",
+    "category": "science",
+    "categoryName": "Science",
+    "iframeUrl": "https://games.edugamehq.com/games/spectral-horn/",
+    "description": "Move prisms and mirrors to send beams of the right color into sensors. Discover refraction, reflection, and color mixing across 17 playable experiments.",
+    "gameGuide": {
+      "howToPlay": [
+        "Choose Play and move a prism into the beam.",
+        "Rotate the prism to direct a matching color into each sensor.",
+        "Hold the beam steady until the sensors charge and the next experiment opens."
+      ],
+      "controls": {
+        "keyboard": "Use the arrow keys to move, Q or E to rotate, and 1–9 to select a movable piece.",
+        "mouse": "Drag a piece to move it. Drag the outer ring to rotate it.",
+        "touch": "Drag a piece or its outer ring to move or rotate it."
+      },
+      "tips": [
+        "Move the first horn upward until it intersects the beam, then rotate it clockwise.",
+        "Use Shift with the arrow keys or Q and E to make finer adjustments."
+      ]
+    },
+    "thumbnailUrl": "/images/games/desktop-puzzles/spectral-horn.webp",
+    "image": "/images/games/desktop-puzzles/spectral-horn.webp",
+    "difficulty": "Medium",
+    "ageRange": "10+",
+    "minAge": 10,
+    "maxAge": 99,
+    "tags": [
+      "science",
+      "puzzle",
+      "physics",
+      "optics",
+      "keyboard"
+    ],
+    "source": "GitHub Open Source",
+    "iframeCompatible": true,
+    "verified": true,
+    "technology": "HTML5 Canvas",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "sourceUrl": "https://github.com/ingSlonik/spectral-horn",
+    "developer": "Filip Paulů",
+    "license": "MIT",
+    "uiLanguages": [
+      "en"
+    ],
+    "languageSupportLevel": "english-only",
+    "textHeavy": false,
+    "learningObjectives": [
+      "Observe how light changes direction through a prism or after reflecting off a mirror",
+      "Experiment with splitting white light and combining colored beams"
+    ],
+    "gameFeatures": [
+      "17 optics experiments",
+      "Mouse and keyboard controls",
+      "Automatic resume at the first unfinished experiment"
+    ]
   }
 ]

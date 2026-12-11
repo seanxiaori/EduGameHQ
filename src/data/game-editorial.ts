@@ -17,6 +17,16 @@ interface GameEditorial {
 }
 
 export const gameEditorial: Partial<Record<string, GameEditorial>> = {
+  'spectral-horn': {
+    title: 'Spectral Horn – Play the Light Refraction Game',
+    description: 'Bend light through prisms and mirrors in Spectral Horn. Play 17 interactive optics puzzles about refraction, reflection, and mixing light.',
+    steps: [
+      'Choose Play to open the first experiment, or resume from your first unfinished one.',
+      'Drag the prism to move it and drag its outer ring to rotate it. On a keyboard, use the arrow keys to move and Q or E to rotate.',
+      'Aim the right color of light into each sensor and hold it there until all sensors charge.',
+    ],
+    tip: 'In the first experiment, move the horn up into the beam. Rotate its tip clockwise in small steps until the green sensor charges.',
+  },
   onoff: {
     title: 'ONOFF – Play the Free Switch Platformer',
     description: 'Run, jump, and switch between two sets of platforms in ONOFF, a free 25-level keyboard puzzle platformer. The next level saves in your desktop browser.',
