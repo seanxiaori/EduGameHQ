@@ -182270,5 +182270,68 @@
       "Mouse and keyboard controls",
       "Automatic resume at the first unfinished experiment"
     ]
+  },
+  {
+    "slug": "tidal-trace",
+    "title": "Tidal Trace",
+    "category": "memory",
+    "categoryName": "Memory",
+    "iframeUrl": "https://games.edugamehq.com/games/tidal-trace/",
+    "description": "Study the buoy positions on a 4×4 chart, then mark them from memory. On later charts, follow the tide to move every buoy one square in the same direction.",
+    "gameGuide": {
+      "howToPlay": [
+        "Choose Study chart and remember the buoy positions. Choose Hide chart when you’re ready or let the study timer run.",
+        "Mark the same squares in calm water. When the current flows, shift each buoy one square in the indicated direction.",
+        "Choose Check chart to verify the positions and unlock the next chart. Your browser saves the next unfinished chart."
+      ],
+      "controls": {
+        "keyboard": "Use the arrow keys to move across the grid, Space to mark or unmark a buoy, and Enter to check the chart.",
+        "mouse": "Click a square to mark it or remove a mark.",
+        "touch": "Tap a square to mark it or remove a mark."
+      },
+      "tips": [
+        "Remember a group of nearby buoys as one shape, such as a corner or a straight line.",
+        "When a current is shown, keep the same shape and shift it one square in that direction."
+      ]
+    },
+    "thumbnailUrl": "/images/games/desktop-puzzles/tidal-trace.webp",
+    "image": "/images/games/desktop-puzzles/tidal-trace.webp",
+    "difficulty": "Medium",
+    "ageRange": "8+",
+    "minAge": 8,
+    "maxAge": 99,
+    "tags": [
+      "memory",
+      "spatial memory",
+      "grid puzzle",
+      "keyboard"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": true,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "sourceUrl": "https://github.com/seanxiaori/EduGameHQ-Games/tree/main/games/tidal-trace",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en"
+    ],
+    "languageSupportLevel": "english-only",
+    "textHeavy": false,
+    "isNew": true,
+    "lastUpdated": "2026-12-11",
+    "learningObjectives": [
+      "Recall several positions on a grid after the marks disappear",
+      "Translate a group of positions one square in a given direction"
+    ],
+    "gameFeatures": [
+      "Eight charts with rising difficulty",
+      "Keyboard, mouse, and touch controls",
+      "Optional untimed study",
+      "Automatic checkpoint saves",
+      "Rotated or mirrored charts on repeat surveys"
+    ]
   }
 ]

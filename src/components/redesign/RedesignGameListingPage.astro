@@ -245,7 +245,7 @@ const configs: Record<ListingKind, ListingConfig> = {
   memory: {
     title: 'Memory Games',
     eyebrow: 'Recall and focus',
-    description: 'Flip cards to find matching pairs, remember a sequence, or spot a pattern. Choose a browser game based on what you want to practice.',
+    description: 'Find matching pairs, remember a sequence, or reconstruct a pattern on a grid in Tidal Trace.',
     href: '/memory-games/',
     icon: 'favorites',
     category: 'memory',
@@ -253,7 +253,7 @@ const configs: Record<ListingKind, ListingConfig> = {
     sidebarTitle: 'How to choose a memory game',
     sidebarCopy: 'Start with familiar pictures when learning card position. Switch to a sequence game if you prefer to practice remembering order.',
     seoTitle: 'Free Memory Games for Kids – Match Cards Online',
-    seoDescription: 'Play free memory games in your browser. Flip animal cards, find matching pictures, or remember a sequence of flags.',
+    seoDescription: 'Play free memory games in your browser. Match pairs of animals, remember a sequence of flags, or recall buoy positions in a 4×4 grid.',
   },
   arcade: {
     title: 'Arcade Games',
@@ -316,6 +316,9 @@ if (kind === 'football') {
   }).sort((a, b) => score(b) - score(a));
 } else if (config.category) {
   listingGames = allGames.filter((game) => game.category === config.category);
+  if (kind === 'memory') {
+    listingGames.sort((a, b) => Number(b.slug === 'tidal-trace') - Number(a.slug === 'tidal-trace'));
+  }
 } else if (kind === 'new') {
   listingGames = allGames.filter((game) => game.isNew || game.featured).sort((a, b) => {
     if (a.isNew && !b.isNew) return -1;

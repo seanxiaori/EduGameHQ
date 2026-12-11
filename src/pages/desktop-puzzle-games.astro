@@ -15,7 +15,7 @@ const games = getDesktopPuzzleGames(rawGames as Game[]);
 
 <PreviewLayout
   title="Desktop Puzzle Games – Play with Your Keyboard | EduGameHQ"
-  description="Play free desktop puzzle games with your keyboard. Plan an escape, rotate gravity, switch platforms, or bend light through prisms."
+  description="Play free desktop puzzle games with your keyboard. Plan an escape, rotate gravity, switch platforms, bend light through prisms, or recall a pattern on a grid."
   canonical={new URL(DESKTOP_PUZZLES_PATH, Astro.site).href}
   robots="index, follow"
 >
@@ -35,7 +35,7 @@ const games = getDesktopPuzzleGames(rawGames as Game[]);
             <a href="/">Home</a> / <a href="/puzzle-games/">Puzzle Games</a> / Desktop Puzzle Games
           </nav>
           <h1>Desktop Puzzle Games</h1>
-          <p>Play free keyboard puzzles in a wide browser window. Plan a route to the flag, rotate gravity, switch platforms, or guide a beam of light through prisms.</p>
+          <p>Play free keyboard puzzles in a wide browser window. Plan a route to the flag, rotate gravity, switch platforms, guide a beam of light through prisms, or reconstruct a pattern from memory.</p>
           <PreviewDesktopResume games={games} source="desktop_puzzles" />
         </header>
         <section class="preview-section" aria-label="Play desktop puzzles">
@@ -50,6 +50,7 @@ const games = getDesktopPuzzleGames(rawGames as Game[]);
             <li><a href="/games/gravity-forge/">Gravity Forge</a> is a platform puzzle. Use the keyboard to move and jump, then rotate gravity to explore walls and ceilings in later rooms.</li>
             <li><a href="/games/onoff/">ONOFF</a> is a 25-level platform puzzle. Time your jumps and press Space to switch between two sets of platforms and hazards.</li>
             <li><a href="/games/spectral-horn/">Spectral Horn</a> is a light refraction game. Move and rotate prisms to split a beam into colors and charge matching sensors in 17 experiments.</li>
+            <li><a href="/games/tidal-trace/">Tidal Trace</a> is an EduGameHQ original. Memorize buoy positions, then shift the pattern when the current changes.</li>
           </ul>
           <p>Click the game once to focus your keyboard. Find your last game in <a href="/recently-played/">Recently Played</a>.</p>
         </section>
@@ -63,9 +64,15 @@ const games = getDesktopPuzzleGames(rawGames as Game[]);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @media (min-width: 1200px) {
+  @media (min-width: 900px) {
     .desktop-puzzle-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1250px) {
+    .desktop-puzzle-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 
