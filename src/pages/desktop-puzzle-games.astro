@@ -15,7 +15,7 @@ const games = getDesktopPuzzleGames(rawGames as Game[]);
 
 <PreviewLayout
   title="Desktop Puzzle Games – Play with Your Keyboard | EduGameHQ"
-  description="Play free English puzzle games with your keyboard. Plan moves in 13 Steps to Escape, rotate gravity in Gravity Forge, or switch platforms in ONOFF."
+  description="Play free desktop puzzle games with your keyboard. Plan an escape, rotate gravity, switch platforms, or bend light through prisms."
   canonical={new URL(DESKTOP_PUZZLES_PATH, Astro.site).href}
   robots="index, follow"
 >
@@ -35,7 +35,7 @@ const games = getDesktopPuzzleGames(rawGames as Game[]);
             <a href="/">Home</a> / <a href="/puzzle-games/">Puzzle Games</a> / Desktop Puzzle Games
           </nav>
           <h1>Desktop Puzzle Games</h1>
-          <p>Play free keyboard puzzles in a wide browser window. Plan a route to the flag, rotate gravity, or switch platforms on and off to reach the next room.</p>
+          <p>Play free keyboard puzzles in a wide browser window. Plan a route to the flag, rotate gravity, switch platforms, or guide a beam of light through prisms.</p>
           <PreviewDesktopResume games={games} source="desktop_puzzles" />
         </header>
         <section class="preview-section" aria-label="Play desktop puzzles">
@@ -49,6 +49,7 @@ const games = getDesktopPuzzleGames(rawGames as Game[]);
             <li><a href="/games/13-steps-to-escape/">13 Steps to Escape</a> is a turn-based puzzle about reaching a flag in 13 actions. Use the arrow keys to examine one route at a time, and press E to undo.</li>
             <li><a href="/games/gravity-forge/">Gravity Forge</a> is a platform puzzle. Use the keyboard to move and jump, then rotate gravity to explore walls and ceilings in later rooms.</li>
             <li><a href="/games/onoff/">ONOFF</a> is a 25-level platform puzzle. Time your jumps and press Space to switch between two sets of platforms and hazards.</li>
+            <li><a href="/games/spectral-horn/">Spectral Horn</a> is a light refraction game. Move and rotate prisms to split a beam into colors and charge matching sensors in 17 experiments.</li>
           </ul>
           <p>Click the game once to focus your keyboard. Find your last game in <a href="/recently-played/">Recently Played</a>.</p>
         </section>
@@ -59,6 +60,18 @@ const games = getDesktopPuzzleGames(rawGames as Game[]);
 
 <style>
   .desktop-puzzle-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 340px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1200px) {
+    .desktop-puzzle-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 540px) {
+    .desktop-puzzle-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

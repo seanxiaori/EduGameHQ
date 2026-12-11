@@ -1,7 +1,7 @@
 const privatePageNames = new Set(['search', 'favorites', 'recently-played', '404', '404.html']);
 
 export function isEnglishOnlyGamePage(pathname) {
-  return /^\/(?:[a-z]{2}\/)?games\/onoff\/?$/.test(pathname);
+  return /^\/(?:[a-z]{2}\/)?games\/(?:onoff|spectral-horn)\/?$/.test(pathname);
 }
 
 export function isExcludedFromSearch(pathname) {
