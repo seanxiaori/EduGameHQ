@@ -121,7 +121,7 @@ const canonical = `https://www.edugamehq.com/games/${game.slug}/`;
                 <h2>About {title}</h2>
                 <p>{description}</p>
                 {desktopPuzzle && (
-                  <p>Created by {game.developer}. <a href={game.sourceUrl}>Source and license</a> · <a href={DESKTOP_PUZZLES_PATH}>Desktop puzzle games</a></p>
+                  <p>Created by {game.developer}. <a href={game.sourceUrl}>{game.license ? 'Source and license' : 'Source code'}</a> · <a href={DESKTOP_PUZZLES_PATH}>Desktop puzzle games</a></p>
                 )}
                 {!!steps?.length && (
                   <>

@@ -55,6 +55,8 @@ http://www.edugamehq.com/* https://www.edugamehq.com/:splat 301!
 /:lang/games/onoff /games/onoff/ 301
 /:lang/games/spectral-horn/ /games/spectral-horn/ 301
 /:lang/games/spectral-horn /games/spectral-horn/ 301
+/:lang/games/tidal-trace/ /games/tidal-trace/ 301
+/:lang/games/tidal-trace /games/tidal-trace/ 301
 /games/gd-arrow-sorting/ /games/arrow-sorting/ 301
 /games/gd-belote-3in1/ /games/belote-3in1/ 301
 /games/gd-bloxorz-block-puzzle-3d/ /games/bloxorz-block-puzzle-3d/ 301

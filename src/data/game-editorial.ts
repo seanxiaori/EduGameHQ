@@ -17,6 +17,16 @@ interface GameEditorial {
 }
 
 export const gameEditorial: Partial<Record<string, GameEditorial>> = {
+  'tidal-trace': {
+    title: 'Tidal Trace – Play the Spatial Memory Grid Game',
+    description: 'Find the buoys from memory in Tidal Trace, a free 4×4 memory grid game. Recall their positions and follow the tide across eight keyboard or mouse puzzles.',
+    steps: [
+      'Pick Study chart. Remember the marked buoy positions until the chart hides, or choose Untimed study to take as long as you need.',
+      'Click squares to mark them, or move with the arrow keys and press Space. When a current is shown, shift the whole pattern one square in its direction.',
+      'Choose Check chart or press Enter to verify your answer. Your browser saves the next unfinished chart.',
+    ],
+    tip: 'Picture nearby buoys as a single shape. When the current changes, move the whole shape without changing the spaces between buoys.',
+  },
   'spectral-horn': {
     title: 'Spectral Horn – Play the Light Refraction Game',
     description: 'Bend light through prisms and mirrors in Spectral Horn. Play 17 interactive optics puzzles about refraction, reflection, and mixing light.',
