@@ -55,7 +55,7 @@ for(const [i,[slug,rev,hash]] of builds.entries()){
     assert.equal(await p.locator('link[hreflang]').count(),13);
     assert.equal(await p.locator('#player iframe[src]').count(),0);
     assert.equal(await p.locator('.more a').count(),2);
-    assert.equal(await p.locator('textarea').count(),i?0:1);
+    assert.equal(await p.locator('#embed textarea[readonly]').count(),1);
     assert.ok(await p.locator('#intro').isVisible());
     await p.locator('.cover img').evaluate(el=>el.decode());
     assert(!requests.some(s=>s.startsWith(url)));
@@ -72,7 +72,9 @@ for(const [i,[slug,rev,hash]] of builds.entries()){
   const payload=remote?body.replace(/<script type="module" src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js\/[a-z0-9]+" [^<>]*><\/script>\n?(?=<\/body>)/,''):body;
   const digest=crypto.createHash('sha256').update(payload).digest('hex');
   assert.equal(digest,hash);
-  const f=p.frames().find(x=>x.url().startsWith(url+rev+'.html'));
+  const child=x=>x.url().startsWith(url+rev+'.html') ||
+    (x.url()==='about:srcdoc' && x.parentFrame()?.url().startsWith(url));
+  const f=p.frames().find(child) || await p.waitForEvent('framenavigated',child);
   assert(f);
   await f.waitForFunction(lang=>document.documentElement.lang===lang&&document.getElementById('boot')?.hidden, target);
   const [w,sw]=await size(f);

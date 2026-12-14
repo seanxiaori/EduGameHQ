@@ -13,7 +13,10 @@
     "full": "Fullscreen",
     "external": "Open game in a new tab",
     "details": "Show details",
-    "puzzle": "Puzzle games"
+    "puzzle": "Puzzle games",
+    "embedHint": "Paste this code into your page’s HTML.",
+    "englishFallback": "The game opens in English. It also supports Japanese and Simplified Chinese.",
+    "manual": "Code selected. Use your device’s Copy command."
   },
   "ja": {
     "name": "日本語",
@@ -29,7 +32,10 @@
     "full": "全画面",
     "external": "新しいタブで遊ぶ",
     "details": "ゲームの説明",
-    "puzzle": "パズルゲーム"
+    "puzzle": "パズルゲーム",
+    "embedHint": "このコードをページの HTML に貼り付けてください。",
+    "englishFallback": "ゲームは英語で開きます。日本語と簡体字中国語にも対応しています。",
+    "manual": "コードを選択しました。端末のコピー機能を使ってください。"
   },
   "zh": {
     "name": "简体中文",
@@ -45,7 +51,10 @@
     "full": "全屏",
     "external": "在新标签页打开游戏",
     "details": "查看游戏详情",
-    "puzzle": "益智游戏"
+    "puzzle": "益智游戏",
+    "embedHint": "把这段代码粘贴到网页的 HTML 中。",
+    "englishFallback": "游戏以英文打开，也支持日语和简体中文。",
+    "manual": "代码已选中，请使用设备的复制功能。"
   },
   "es": {
     "name": "Español",
@@ -61,7 +70,10 @@
     "full": "Pantalla completa",
     "external": "Abrir en otra pestaña",
     "details": "Ver detalles",
-    "puzzle": "Juegos de lógica"
+    "puzzle": "Juegos de lógica",
+    "embedHint": "Pega este código en el HTML de tu página.",
+    "englishFallback": "El juego se abre en inglés. También admite japonés y chino simplificado.",
+    "manual": "Código seleccionado. Usa la opción Copiar de tu dispositivo."
   },
   "pt-BR": {
     "name": "Português (BR)",
@@ -77,7 +89,10 @@
     "full": "Tela cheia",
     "external": "Abrir em outra aba",
     "details": "Ver detalhes",
-    "puzzle": "Jogos de lógica"
+    "puzzle": "Jogos de lógica",
+    "embedHint": "Cole este código no HTML da sua página.",
+    "englishFallback": "O jogo abre em inglês. Também está disponível em japonês e chinês simplificado.",
+    "manual": "Código selecionado. Use a opção Copiar do seu dispositivo."
   },
   "fr": {
     "name": "Français",
@@ -93,7 +108,10 @@
     "full": "Plein écran",
     "external": "Ouvrir dans un autre onglet",
     "details": "Voir les détails",
-    "puzzle": "Jeux de logique"
+    "puzzle": "Jeux de logique",
+    "embedHint": "Collez ce code dans le HTML de votre page.",
+    "englishFallback": "Le jeu s’ouvre en anglais. Il existe aussi en japonais et en chinois simplifié.",
+    "manual": "Code sélectionné. Utilisez la commande Copier de votre appareil."
   },
   "de": {
     "name": "Deutsch",
@@ -109,7 +127,10 @@
     "full": "Vollbild",
     "external": "In neuem Tab öffnen",
     "details": "Details anzeigen",
-    "puzzle": "Denkspiele"
+    "puzzle": "Denkspiele",
+    "embedHint": "Füge den Code in den HTML-Quelltext deiner Seite ein.",
+    "englishFallback": "Das Spiel startet auf Englisch. Es ist auch auf Japanisch und in vereinfachtem Chinesisch verfügbar.",
+    "manual": "Code ausgewählt. Nutze die Kopierfunktion deines Geräts."
   },
   "ko": {
     "name": "한국어",
@@ -125,7 +146,10 @@
     "full": "전체 화면",
     "external": "새 탭에서 열기",
     "details": "게임 설명",
-    "puzzle": "퍼즐 게임"
+    "puzzle": "퍼즐 게임",
+    "embedHint": "페이지의 HTML에 이 코드를 붙여 넣으세요.",
+    "englishFallback": "게임은 영어로 열립니다. 일본어와 중국어 간체도 지원합니다.",
+    "manual": "코드를 선택했습니다. 기기의 복사 기능을 사용하세요."
   },
   "ru": {
     "name": "Русский",
@@ -141,7 +165,10 @@
     "full": "Во весь экран",
     "external": "Открыть в новой вкладке",
     "details": "Об игре",
-    "puzzle": "Головоломки"
+    "puzzle": "Головоломки",
+    "embedHint": "Вставьте этот код в HTML вашей страницы.",
+    "englishFallback": "Игра откроется на английском. Также доступны японский и упрощённый китайский.",
+    "manual": "Код выделен. Используйте команду «Копировать» на устройстве."
   },
   "hi": {
     "name": "हिन्दी",
@@ -157,7 +184,10 @@
     "full": "पूरी स्क्रीन",
     "external": "नए टैब में खोलें",
     "details": "खेल की जानकारी",
-    "puzzle": "पहेली के खेल"
+    "puzzle": "पहेली के खेल",
+    "embedHint": "यह कोड अपने पेज के HTML में चिपकाएँ।",
+    "englishFallback": "खेल अंग्रेज़ी में खुलेगा। यह जापानी और सरलीकृत चीनी में भी उपलब्ध है।",
+    "manual": "कोड चुन लिया गया है। अपने डिवाइस पर कॉपी का विकल्प चुनें।"
   },
   "ar": {
     "name": "العربية",
@@ -173,7 +203,10 @@
     "full": "ملء الشاشة",
     "external": "افتح في علامة تبويب جديدة",
     "details": "تفاصيل اللعبة",
-    "puzzle": "ألعاب الألغاز"
+    "puzzle": "ألعاب الألغاز",
+    "embedHint": "ألصق هذا الرمز في شفرة HTML لصفحتك.",
+    "englishFallback": "تفتح اللعبة بالإنجليزية. وهي متاحة أيضًا باليابانية والصينية المبسّطة.",
+    "manual": "تم تحديد الرمز. استخدم أمر النسخ على جهازك."
   },
   "he": {
     "name": "עברית",
@@ -189,6 +222,9 @@
     "full": "מסך מלא",
     "external": "פתיחה בכרטיסייה חדשה",
     "details": "פרטי המשחק",
-    "puzzle": "משחקי חשיבה"
+    "puzzle": "משחקי חשיבה",
+    "embedHint": "הדביקו את הקוד ב־HTML של הדף שלכם.",
+    "englishFallback": "המשחק נפתח באנגלית. הוא זמין גם ביפנית ובסינית מפושטת.",
+    "manual": "הקוד נבחר. השתמשו בפקודת ההעתקה במכשיר."
   }
 }
