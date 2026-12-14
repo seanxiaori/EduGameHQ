@@ -73,8 +73,8 @@ interface Props {
 }
 
 const { kind, page = 1, lang = 'en' } = Astro.props;
-// 巴葡目前只有具备独立翻译详情的科学、数学、记忆和逻辑游戏，不生成未翻译的分类和分页。
-const ptListing = (kind === 'science' || kind === 'math' || kind === 'memory' || kind === 'puzzle') && lang === 'pt-BR';
+// 巴葡目前只有具备独立翻译详情的科学、数学、记忆、逻辑和艺术游戏，不生成未翻译的分类和分页。
+const ptListing = (kind === 'science' || kind === 'math' || kind === 'memory' || kind === 'puzzle' || kind === 'art') && lang === 'pt-BR';
 const allGames = games as any[];
 const gamesPerPage = 48;
 
@@ -299,7 +299,16 @@ const configs: Record<ListingKind, ListingConfig> = {
   },
 };
 
-const config = ptListing && kind === 'puzzle' ? {
+const config = ptListing && kind === 'art' ? {
+  ...configs.art,
+  title: 'Jogos de arte',
+  eyebrow: 'Arte',
+  description: 'Pinte flores, misture cores e compare o resultado.',
+  tags: ['Flores', 'Cores'],
+  href: '/pt-br/art-games/',
+  seoTitle: 'Jogos de arte para crianças | EduGameHQ',
+  seoDescription: 'Desenhe flores e experimente novas cores.',
+} : ptListing && kind === 'puzzle' ? {
   ...configs.puzzle,
   title: 'Jogos de lógica',
   eyebrow: 'Pistas e dedução',
@@ -371,7 +380,7 @@ if (kind === 'football') {
 }
 
 if (ptListing) {
-  listingGames = listingGames.filter(game => game.slug === (kind === 'puzzle' ? 'lost-and-found-desk' : kind === 'memory' ? 'squirrel-winter-stash' : kind === 'math' ? 'star-shell-abacus' : 'seed-voyage')).map(game => {
+  listingGames = listingGames.filter(game => game.slug === (kind === 'art' ? 'color-garden' : kind === 'puzzle' ? 'lost-and-found-desk' : kind === 'memory' ? 'squirrel-winter-stash' : kind === 'math' ? 'star-shell-abacus' : 'seed-voyage')).map(game => {
     const copy = game.localized[lang];
     return { ...game, image: copy.coverPath ?? game.image, title: copy.title, tags: [copy.topic, copy.count], isNew: false };
   });

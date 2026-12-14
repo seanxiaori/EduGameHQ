@@ -2034,6 +2034,415 @@
     }
   },
   {
+    "slug": "color-garden",
+    "title": "Color Garden",
+    "category": "art",
+    "categoryName": "Art",
+    "iframeUrl": "https://games.edugamehq.com/games/color-garden/",
+    "description": "Can you change one flower trail and keep the other orange?",
+    "gameGuide": {
+      "howToPlay": [
+        "Tap or drag twice. Add magenta to yellow to make orange. Select one group and clip it before adding white. Select again in the same spot to reach flowers underneath."
+      ],
+      "tips": [
+        "All unclipped groups share one dish. Unclip a group and it takes the current color immediately. Undo restores the clip and its color. Try both papers. Keep different groups as you paint. These colors are just for this game."
+      ],
+      "controls": {
+        "keyboard": "Use arrows to move. Press Space to start and finish a stroke or select a group. Esc cancels.",
+        "touch": "Use arrows to move. Press Space to start and finish a stroke or select a group. Esc cancels.",
+        "mouse": "Use arrows to move. Press Space to start and finish a stroke or select a group. Esc cancels."
+      }
+    },
+    "thumbnailUrl": "/images/games/color-garden/en-before.png",
+    "image": "/images/games/color-garden/en-before.png",
+    "difficulty": "Easy",
+    "ageRange": "6–8",
+    "minAge": 6,
+    "maxAge": 8,
+    "tags": [
+      "Art",
+      "Color mixing",
+      "Drawing"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-15",
+    "localized": {
+      "en": {
+        "title": "Color Garden",
+        "description": "Can you change one flower trail and keep the other orange?",
+        "gameGuide": {
+          "howToPlay": [
+            "Tap or drag twice. Add magenta to yellow to make orange. Select one group and clip it before adding white. Select again in the same spot to reach flowers underneath."
+          ],
+          "tips": [
+            "All unclipped groups share one dish. Unclip a group and it takes the current color immediately. Undo restores the clip and its color. Try both papers. Keep different groups as you paint. These colors are just for this game."
+          ]
+        },
+        "topic": "Arts & creativity · Painting",
+        "category": "Arts & creativity",
+        "count": "Free drawing",
+        "ageLabel": "Ages 6–8 · Early primary",
+        "outcome": "All unclipped groups share one dish. Unclip a group and it takes the current color immediately. Undo restores the clip and its color.",
+        "play": "Start painting",
+        "resume": "With storage on, return in this browser to continue.",
+        "languages": "Game languages",
+        "language": "Language",
+        "coverAlt": "Two orange flower trails on cream paper. Group 1 is clipped.",
+        "afterAlt": "Same drawing after adding white. Group 1 stays orange. Only group 2 turns light orange.",
+        "flags": "Use arrows to move. Press Space to start and finish a stroke or select a group. Esc cancels.",
+        "memoryHint": "Temporary drawing. Refreshing or leaving clears it.",
+        "beforeCaption": "Before adding white",
+        "afterCaption": "After adding white",
+        "secondImage": "/images/games/color-garden/en-after.png",
+        "coverPath": "/images/games/color-garden/en-before.png"
+      },
+      "ja": {
+        "title": "いろの花ばたけ",
+        "description": "片方の花の色をかえて、もう片方はオレンジのままにできるかな？",
+        "gameGuide": {
+          "howToPlay": [
+            "2回タップするか、2回指をすべらせてかこう。黄色にマゼンタを足すと、オレンジになるよ。白を足す前に、花のまとまりを1つえらんでクリップをつけよう。 同じところをもう一度えらぶと、下にかくれた花をえらべるよ。"
+          ],
+          "tips": [
+            "クリップのない花は、みんな同じお皿の色を使うよ。クリップを外すと、すぐ今のお皿の色に変わるよ。「もどす」でクリップと前の色がもどるよ。 2しゅるいの紙をためそう。かきながら、いろいろな花のまとまりの色をのこしてみよう。この色はゲームの中だけのものだよ。"
+          ]
+        },
+        "topic": "アート・創作｜絵をかく",
+        "category": "アート・創作｜絵をかく",
+        "count": "じゆうにおえかき",
+        "ageLabel": "6〜8歳・小学校低学年",
+        "outcome": "クリップのない花は、みんな同じお皿の色を使うよ。クリップを外すと、すぐ今のお皿の色に変わるよ。「もどす」でクリップと前の色がもどるよ。",
+        "play": "かきはじめる",
+        "resume": "保存が有効な場合は、同じブラウザで続きを遊べます。",
+        "languages": "ゲームの言語",
+        "language": "言語",
+        "coverAlt": "クリーム色の紙に、オレンジの花の列が2つ。1つ目にクリップがついている。",
+        "afterAlt": "白を足したあとの同じ絵。1つ目はオレンジのまま。2つ目だけが明るいオレンジになった。",
+        "flags": "矢印キーで動こう。スペースキーで線をかき始めたり、かき終わったり、花のまとまりをえらんだりできるよ。Escキーで取り消せるよ。",
+        "memoryHint": "この絵は一時的なものだよ。ページを読みこみ直したり、はなれたりすると消えるよ。",
+        "beforeCaption": "白を足す前",
+        "afterCaption": "白を足した後",
+        "secondImage": "/images/games/color-garden/ja-after.png",
+        "coverPath": "/images/games/color-garden/ja-before.png"
+      },
+      "zh": {
+        "title": "色彩花圃",
+        "description": "你能让一丛花变色，另一丛还是橙色吗？",
+        "gameGuide": {
+          "howToPlay": [
+            "点按或拖画两次。往黄色里加洋红，调出橙色。加白色前，选一丛花夹住。 在同一处再选一次，就能选到下面的花。"
+          ],
+          "tips": [
+            "没夹住的花丛共用同一个调色碟。解开夹子，那丛花立刻换成碟里的当前颜色。撤销可以恢复夹子和原来保留的颜色。 两种纸都试试。画的时候，试着保留不同花丛的颜色。这些颜色只用于这个游戏。"
+          ]
+        },
+        "topic": "艺术与创造 · 美术绘画",
+        "category": "艺术与创造",
+        "count": "自由绘画",
+        "ageLabel": "6–8岁 · 小学低年级",
+        "outcome": "没夹住的花丛共用同一个调色碟。解开夹子，那丛花立刻换成碟里的当前颜色。撤销可以恢复夹子和原来保留的颜色。",
+        "play": "开始画花",
+        "resume": "允许保存时，用同一浏览器回来就能接着玩。",
+        "languages": "游戏语言",
+        "language": "语言",
+        "coverAlt": "奶油色纸上有两丛橙花，第 1 丛夹着夹子。",
+        "afterAlt": "加白色后，还是同一幅画。第 1 丛还是橙色，只有第 2 丛变成浅橙色。",
+        "flags": "用方向键移动。按空格键开始或结束一笔，也可以选中一丛花。按 Esc 取消。",
+        "memoryHint": "这是临时画作。刷新或离开页面会清空。",
+        "beforeCaption": "加白前",
+        "afterCaption": "加白后",
+        "secondImage": "/images/games/color-garden/zh-after.png",
+        "coverPath": "/images/games/color-garden/zh-before.png"
+      },
+      "es": {
+        "title": "Jardín de colores",
+        "description": "¿Puedes cambiar el color de una hilera de flores y dejar la otra naranja?",
+        "gameGuide": {
+          "howToPlay": [
+            "Pinta dos veces: toca o arrastra. Añade magenta al amarillo para hacer naranja. Elige un grupo y ponle una pinza antes de añadir blanco. Vuelve a seleccionar en el mismo sitio para elegir las flores que hay debajo."
+          ],
+          "tips": [
+            "Todos los grupos sin pinza comparten el mismo plato. Si quitas una pinza, ese grupo toma al instante el color actual del plato. Deshacer recupera la pinza y su color. Prueba los dos papeles. Conserva el color de distintos grupos mientras pintas. Estos colores son solo para el juego."
+          ]
+        },
+        "topic": "Arte y creatividad · Pintura",
+        "category": "Arte y creatividad",
+        "count": "Dibujo libre",
+        "ageLabel": "De 6 a 8 años · Primeros cursos de primaria",
+        "outcome": "Todos los grupos sin pinza comparten el mismo plato. Si quitas una pinza, ese grupo toma al instante el color actual del plato. Deshacer recupera la pinza y su color.",
+        "play": "Empezar a pintar",
+        "resume": "Si permites guardar datos, vuelve en este navegador para continuar.",
+        "languages": "Idiomas del juego",
+        "language": "Idioma",
+        "coverAlt": "Dos hileras de flores naranjas sobre papel crema. El grupo 1 tiene una pinza.",
+        "afterAlt": "El mismo dibujo tras añadir blanco. El grupo 1 sigue naranja. Solo el grupo 2 cambia a naranja claro.",
+        "flags": "Usa las flechas para moverte. Pulsa Espacio para empezar y terminar un trazo o para elegir un grupo. Esc cancela.",
+        "memoryHint": "El dibujo es temporal. Si recargas la página o sales, se borra.",
+        "beforeCaption": "Antes de añadir blanco",
+        "afterCaption": "Después de añadir blanco",
+        "secondImage": "/images/games/color-garden/es-after.png",
+        "coverPath": "/images/games/color-garden/es-before.png"
+      },
+      "pt-BR": {
+        "title": "Jardim de cores",
+        "description": "Você consegue mudar a cor de uma fileira de flores e manter a outra laranja?",
+        "gameGuide": {
+          "howToPlay": [
+            "Toque ou arraste duas vezes. Misture magenta com amarelo para fazer laranja. Escolha um grupo e prenda-o antes de adicionar branco. Selecione de novo no mesmo lugar para escolher as flores de baixo."
+          ],
+          "tips": [
+            "Todos os grupos sem prendedor usam o mesmo pratinho. Ao soltar um grupo, ele pega na hora a cor que está no pratinho. Desfazer traz de volta o prendedor e a cor que ele guardava. Experimente os dois papéis. Mantenha a cor de grupos diferentes enquanto pinta. Estas cores são só para o jogo."
+          ]
+        },
+        "topic": "Arte e criatividade · Pintura",
+        "category": "Arte e criatividade",
+        "count": "Desenho livre",
+        "ageLabel": "De 6 a 8 anos · Início do ensino fundamental",
+        "outcome": "Todos os grupos sem prendedor usam o mesmo pratinho. Ao soltar um grupo, ele pega na hora a cor que está no pratinho. Desfazer traz de volta o prendedor e a cor que ele guardava.",
+        "play": "Começar a pintar",
+        "resume": "Se permitir o armazenamento, volte neste navegador para continuar.",
+        "languages": "Idiomas do jogo",
+        "language": "Idioma",
+        "coverAlt": "Duas fileiras de flores laranjas no papel creme. O grupo 1 está preso com um prendedor.",
+        "afterAlt": "O mesmo desenho depois de acrescentar branco. O grupo 1 continua laranja. Só o grupo 2 fica laranja-claro.",
+        "flags": "Use as setas para se mover. Pressione Espaço para começar e terminar um traço ou para selecionar um grupo. Esc cancela.",
+        "memoryHint": "O desenho é temporário. Se recarregar a página ou sair, ele será apagado.",
+        "beforeCaption": "Antes de adicionar branco",
+        "afterCaption": "Depois de adicionar branco",
+        "secondImage": "/images/games/color-garden/pt-BR-after.png",
+        "coverPath": "/images/games/color-garden/pt-BR-before.png"
+      },
+      "fr": {
+        "title": "Le jardin des couleurs",
+        "description": "Peux-tu changer la couleur d’une rangée de fleurs et garder l’autre orange ?",
+        "gameGuide": {
+          "howToPlay": [
+            "Touche ou fais glisser deux fois. Ajoute du magenta au jaune pour obtenir de l’orange. Choisis un groupe et mets-lui une pince avant d’ajouter du blanc. Sélectionne de nouveau au même endroit pour choisir les fleurs du dessous."
+          ],
+          "tips": [
+            "Tous les groupes sans pince partagent le même godet. Retire la pince d’un groupe : il prend aussitôt la couleur du godet. Annule pour retrouver la pince et sa couleur. Essaie les deux papiers. Garde la couleur de différents groupes en peignant. Ces couleurs sont propres à ce jeu."
+          ]
+        },
+        "topic": "Arts et créativité · Peinture",
+        "category": "Arts et créativité",
+        "count": "Dessin libre",
+        "ageLabel": "6 à 8 ans · Début du primaire",
+        "outcome": "Tous les groupes sans pince partagent le même godet. Retire la pince d’un groupe : il prend aussitôt la couleur du godet. Annule pour retrouver la pince et sa couleur.",
+        "play": "Commencer à peindre",
+        "resume": "Si le stockage est autorisé, reprends ta partie dans ce navigateur.",
+        "languages": "Langues du jeu",
+        "language": "Langue",
+        "coverAlt": "Deux rangées de fleurs orange sur du papier crème. Le groupe 1 a une pince.",
+        "afterAlt": "Le même dessin après l’ajout de blanc. Le groupe 1 reste orange. Seul le groupe 2 devient orange clair.",
+        "flags": "Déplace-toi avec les flèches. Appuie sur Espace pour commencer et terminer un trait ou pour choisir un groupe. Appuie sur Échap pour annuler.",
+        "memoryHint": "Ton dessin est temporaire. Il s’efface si tu recharges la page ou si tu la quittes.",
+        "beforeCaption": "Avant d’ajouter du blanc",
+        "afterCaption": "Après avoir ajouté du blanc",
+        "secondImage": "/images/games/color-garden/fr-after.png",
+        "coverPath": "/images/games/color-garden/fr-before.png"
+      },
+      "de": {
+        "title": "Farbgarten",
+        "description": "Kannst du die Farbe einer Blumenspur ändern und die andere orange lassen?",
+        "gameGuide": {
+          "howToPlay": [
+            "Tippe oder ziehe zweimal. Gib Magenta zu Gelb, damit Orange entsteht. Wähle eine Gruppe und setz eine Klammer daran, bevor du Weiß dazugibst. Wähle dieselbe Stelle noch mal aus, um die Blumen darunter zu erreichen."
+          ],
+          "tips": [
+            "Alle Gruppen ohne Klammer teilen sich eine Farbschale. Löse die Klammer, und die Gruppe nimmt sofort die Farbe an, die gerade in der Schale ist. Rückgängig bringt die Klammer und ihre Farbe zurück. Probier beide Papiere aus. Halte beim Malen die Farben verschiedener Gruppen fest. Diese Farben gelten nur in diesem Spiel."
+          ]
+        },
+        "topic": "Kunst und Kreativität · Malen",
+        "category": "Kunst und Kreativität",
+        "count": "Freies Zeichnen",
+        "ageLabel": "6–8 Jahre · Frühe Grundschule",
+        "outcome": "Alle Gruppen ohne Klammer teilen sich eine Farbschale. Löse die Klammer, und die Gruppe nimmt sofort die Farbe an, die gerade in der Schale ist. Rückgängig bringt die Klammer und ihre Farbe zurück.",
+        "play": "Mit dem Malen anfangen",
+        "resume": "Wenn Speichern erlaubt ist, kannst du in diesem Browser weiterspielen.",
+        "languages": "Spielsprachen",
+        "language": "Sprache",
+        "coverAlt": "Zwei Spuren aus orangefarbenen Blumen auf cremefarbenem Papier. Gruppe 1 hat eine Klammer.",
+        "afterAlt": "Dasselbe Bild, nachdem Weiß dazukam. Gruppe 1 bleibt orange. Nur Gruppe 2 wird hellorange.",
+        "flags": "Bewege dich mit den Pfeiltasten. Starte und beende einen Strich mit der Leertaste oder wähle damit eine Gruppe aus. Mit Esc brichst du ab.",
+        "memoryHint": "Dein Bild ist nur vorübergehend da. Wenn du die Seite neu lädst oder verlässt, wird es gelöscht.",
+        "beforeCaption": "Vor dem Zugeben von Weiß",
+        "afterCaption": "Nach dem Zugeben von Weiß",
+        "secondImage": "/images/games/color-garden/de-after.png",
+        "coverPath": "/images/games/color-garden/de-before.png"
+      },
+      "ko": {
+        "title": "색깔 꽃밭",
+        "description": "한 꽃길의 색을 바꾸면서 다른 꽃길은 주황색으로 남길 수 있나요?",
+        "gameGuide": {
+          "howToPlay": [
+            "두 번 누르거나 두 번 끌어서 그려요. 노랑에 마젠타를 더해 주황을 만들어요. 흰색을 더하기 전에 꽃무리 하나를 골라 집게를 꽂아요. 같은 곳을 다시 선택하면 아래에 가려진 꽃을 고를 수 있어요."
+          ],
+          "tips": [
+            "집게가 없는 꽃무리는 같은 물감 접시를 써요. 집게를 빼면 꽃무리가 바로 지금 접시 색으로 바뀌어요. 되돌리면 집게와 원래 지키던 색이 돌아와요. 종이 두 가지를 다 써 봐요. 그림을 그리면서 여러 꽃무리의 색을 지켜 봐요. 이 색은 이 게임에서만 쓰는 색이에요."
+          ]
+        },
+        "topic": "예술과 창의력 · 그림 그리기",
+        "category": "예술과 창의력",
+        "count": "자유롭게 그리기",
+        "ageLabel": "6~8세 · 초등 저학년",
+        "outcome": "집게가 없는 꽃무리는 같은 물감 접시를 써요. 집게를 빼면 꽃무리가 바로 지금 접시 색으로 바뀌어요. 되돌리면 집게와 원래 지키던 색이 돌아와요.",
+        "play": "그리기 시작",
+        "resume": "저장을 허용하면 같은 브라우저에서 이어서 할 수 있어요.",
+        "languages": "게임 언어",
+        "language": "언어",
+        "coverAlt": "크림색 종이에 주황색 꽃길이 두 줄 있어요. 첫 번째 꽃무리에는 집게가 꽂혀 있어요.",
+        "afterAlt": "흰색을 더한 뒤의 같은 그림이에요. 첫 번째 꽃무리는 주황색 그대로예요. 두 번째 꽃무리만 밝은 주황색으로 바뀌어요.",
+        "flags": "방향키로 움직여요. 스페이스바로 선을 그리기 시작하거나 끝내고, 꽃무리도 고를 수 있어요. Esc로 취소해요.",
+        "memoryHint": "이 그림은 잠깐만 남아요. 페이지를 새로고침하거나 나가면 지워져요.",
+        "beforeCaption": "흰색을 더하기 전",
+        "afterCaption": "흰색을 더한 뒤",
+        "secondImage": "/images/games/color-garden/ko-after.png",
+        "coverPath": "/images/games/color-garden/ko-before.png"
+      },
+      "ru": {
+        "title": "Сад красок",
+        "description": "Сможешь изменить цвет одной дорожки, а другую оставить оранжевой?",
+        "gameGuide": {
+          "howToPlay": [
+            "Дважды нажми или проведи по бумаге. Добавь мадженту к жёлтому, чтобы получить оранжевый. Прежде чем добавить белый, выбери одну группу и поставь на неё зажим. Выбери то же место ещё раз, чтобы добраться до цветов под верхними."
+          ],
+          "tips": [
+            "Все группы без зажима берут краску из одной мисочки. Сними зажим, и группа сразу станет того цвета, который сейчас в мисочке. Отмена вернёт зажим и его цвет. Попробуй оба вида бумаги. Пока рисуешь, сохраняй цвета разных групп. Эти цвета только для этой игры."
+          ]
+        },
+        "topic": "Искусство и творчество · Рисование красками",
+        "category": "Искусство и творчество",
+        "count": "Свободное рисование",
+        "ageLabel": "6–8 лет · Первые классы школы",
+        "outcome": "Все группы без зажима берут краску из одной мисочки. Сними зажим, и группа сразу станет того цвета, который сейчас в мисочке. Отмена вернёт зажим и его цвет.",
+        "play": "Начать рисовать",
+        "resume": "Если хранение данных разрешено, продолжай в этом же браузере.",
+        "languages": "Языки игры",
+        "language": "Язык",
+        "coverAlt": "Две дорожки из оранжевых цветов на кремовой бумаге. На первой группе стоит зажим.",
+        "afterAlt": "Тот же рисунок после добавления белого. Группа 1 остаётся оранжевой. Только группа 2 становится светло-оранжевой.",
+        "flags": "Перемещайся стрелками. Нажимай пробел, чтобы начать и закончить мазок или выбрать группу. Esc отменяет действие.",
+        "memoryHint": "Рисунок временный. Он исчезнет, если обновить страницу или уйти с неё.",
+        "beforeCaption": "До добавления белого",
+        "afterCaption": "После добавления белого",
+        "secondImage": "/images/games/color-garden/ru-after.png",
+        "coverPath": "/images/games/color-garden/ru-before.png"
+      },
+      "hi": {
+        "title": "रंगों की बगिया",
+        "description": "क्या तुम फूलों की एक लड़ी का रंग बदलकर दूसरी को नारंगी रख सकते हो?",
+        "gameGuide": {
+          "howToPlay": [
+            "दो बार टैप करो या खींचो। नारंगी बनाने के लिए पीले में मैजेंटा मिलाओ। सफ़ेद मिलाने से पहले एक समूह चुनो और उस पर क्लिप लगाओ। नीचे छिपे फूलों को चुनने के लिए उसी जगह पर फिर से चुनो।"
+          ],
+          "tips": [
+            "बिना क्लिप वाले सभी समूह एक ही कटोरी का रंग लेते हैं। क्लिप हटाते ही समूह कटोरी का अभी वाला रंग ले लेता है। वापस लेने पर क्लिप और उसका पुराना रंग लौट आते हैं। दोनों कागज़ आज़माओ। चित्र बनाते हुए अलग-अलग समूहों के रंग बनाए रखो। ये रंग इसी खेल के लिए हैं।"
+          ]
+        },
+        "topic": "कला और रचनात्मकता · चित्रकारी",
+        "category": "कला और रचनात्मकता",
+        "count": "मनचाहा चित्र",
+        "ageLabel": "6–8 साल · शुरुआती प्राथमिक कक्षाएँ",
+        "outcome": "बिना क्लिप वाले सभी समूह एक ही कटोरी का रंग लेते हैं। क्लिप हटाते ही समूह कटोरी का अभी वाला रंग ले लेता है। वापस लेने पर क्लिप और उसका पुराना रंग लौट आते हैं।",
+        "play": "रंग भरना शुरू करो",
+        "resume": "अगर सेव करने की अनुमति है, तो इसी ब्राउज़र में फिर से खेल जारी रखें।",
+        "languages": "खेल की भाषाएँ",
+        "language": "भाषा",
+        "coverAlt": "क्रीम रंग के कागज़ पर नारंगी फूलों की दो लड़ियाँ हैं। समूह 1 पर क्लिप लगी है।",
+        "afterAlt": "सफ़ेद मिलाने के बाद वही चित्र। समूह 1 नारंगी ही रहता है। सिर्फ़ समूह 2 हल्का नारंगी हो जाता है।",
+        "flags": "चलने के लिए तीर वाली कुंजियाँ दबाओ। रेखा शुरू या पूरी करने, या समूह चुनने के लिए Space दबाओ। रद्द करने के लिए Esc दबाओ।",
+        "memoryHint": "यह चित्र थोड़ी देर के लिए है। पेज फिर से लोड करने या छोड़ने पर यह मिट जाएगा।",
+        "beforeCaption": "सफ़ेद मिलाने से पहले",
+        "afterCaption": "सफ़ेद मिलाने के बाद",
+        "secondImage": "/images/games/color-garden/hi-after.png",
+        "coverPath": "/images/games/color-garden/hi-before.png"
+      },
+      "ar": {
+        "title": "حديقة الألوان",
+        "description": "هل يمكنك تغيير لون صفّ من الزهور وترك الصفّ الآخر برتقاليًّا؟",
+        "gameGuide": {
+          "howToPlay": [
+            "اضغط أو اسحب مرّتين. أضف الأرجواني الوردي إلى الأصفر ليصبح برتقاليًّا. اختر مجموعة وضع عليها مشبكًا قبل إضافة الأبيض. اختر الموضع نفسه من جديد لتصل إلى الزهور الموجودة تحته."
+          ],
+          "tips": [
+            "كلّ المجموعات بلا مشبك تشترك في صحن واحد. أزل مشبك مجموعة فتأخذ فورًا لون الصحن الحاليّ. يعيد التراجع المشبك ولونه. جرّب نوعَي الورق. وأنت ترسم، احتفظ بألوان مجموعات مختلفة. هذه الألوان خاصّة بهذه اللعبة."
+          ]
+        },
+        "topic": "الفنون والإبداع · الرسم بالألوان",
+        "category": "الفنون والإبداع",
+        "count": "رسم حرّ",
+        "ageLabel": "للأعمار من ٦ إلى ٨ سنوات · بداية المرحلة الابتدائية",
+        "outcome": "كلّ المجموعات بلا مشبك تشترك في صحن واحد. أزل مشبك مجموعة فتأخذ فورًا لون الصحن الحاليّ. يعيد التراجع المشبك ولونه.",
+        "play": "ابدأ الرسم",
+        "resume": "إذا سمحت بحفظ البيانات، يمكنك متابعة اللعب في المتصفح نفسه.",
+        "languages": "لغات اللعبة",
+        "language": "اللغة",
+        "coverAlt": "صفّان من الزهور البرتقالية على ورق كريميّ اللون. على المجموعة ١ مشبك.",
+        "afterAlt": "الرسم نفسه بعد إضافة الأبيض. تبقى المجموعة ١ برتقالية، وتتحوّل المجموعة ٢ وحدها إلى برتقالي فاتح.",
+        "flags": "تحرّك بمفاتيح الأسهم. اضغط مفتاح المسافة لتبدأ خطًّا وتنهيه أو لتختار مجموعة. اضغط Esc للإلغاء.",
+        "memoryHint": "هذا الرسم مؤقّت. إذا أعدت تحميل الصفحة أو غادرتها، فسيُمحى.",
+        "beforeCaption": "قبل إضافة الأبيض",
+        "afterCaption": "بعد إضافة الأبيض",
+        "secondImage": "/images/games/color-garden/ar-after.png",
+        "coverPath": "/images/games/color-garden/ar-before.png"
+      },
+      "he": {
+        "title": "גן הצבעים",
+        "description": "אפשר לשנות את הצבע של שורת פרחים אחת ולהשאיר את השנייה כתומה?",
+        "gameGuide": {
+          "howToPlay": [
+            "נוגעים או גוררים פעמיים. מוסיפים מג'נטה לצהוב כדי ליצור כתום. בוחרים קבוצה אחת ומצמידים לה אטב לפני שמוסיפים לבן. בוחרים שוב באותו מקום כדי להגיע לפרחים שמתחת."
+          ],
+          "tips": [
+            "כל הקבוצות בלי אטב חולקות צלוחית אחת. כשמסירים אטב, הקבוצה מקבלת מיד את הצבע שבצלוחית. ביטול מחזיר את האטב ואת הצבע שהוא שמר. מנסים את שני סוגי הנייר. תוך כדי ציור שומרים על הצבעים של קבוצות שונות. הצבעים האלה מיוחדים למשחק הזה."
+          ]
+        },
+        "topic": "אמנות ויצירתיות · ציור בצבע",
+        "category": "אמנות ויצירתיות",
+        "count": "ציור חופשי",
+        "ageLabel": "גילאי 6–8 · תחילת בית הספר היסודי",
+        "outcome": "כל הקבוצות בלי אטב חולקות צלוחית אחת. כשמסירים אטב, הקבוצה מקבלת מיד את הצבע שבצלוחית. ביטול מחזיר את האטב ואת הצבע שהוא שמר.",
+        "play": "להתחיל לצייר",
+        "resume": "אם שמירת הנתונים מותרת, אפשר להמשיך לשחק באותו דפדפן.",
+        "languages": "שפות המשחק",
+        "language": "שפה",
+        "coverAlt": "שתי שורות של פרחים כתומים על נייר בצבע שמנת. לקבוצה 1 מוצמד אטב.",
+        "afterAlt": "אותו הציור אחרי הוספת לבן. קבוצה 1 נשארת כתומה. רק קבוצה 2 הופכת לכתום בהיר.",
+        "flags": "זזים עם מקשי החצים. מקש הרווח מתחיל ומסיים קו או בוחר קבוצה. Esc מבטל.",
+        "memoryHint": "הציור זמני. רענון הדף או יציאה ממנו ימחקו אותו.",
+        "beforeCaption": "לפני הוספת לבן",
+        "afterCaption": "אחרי הוספת לבן",
+        "secondImage": "/images/games/color-garden/he-after.png",
+        "coverPath": "/images/games/color-garden/he-before.png"
+      }
+    }
+  },
+  {
     "slug": "gm-1-on-1-soccer",
     "title": "1 On 1 Soccer",
     "category": "sports",

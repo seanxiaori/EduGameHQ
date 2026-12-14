@@ -110,7 +110,7 @@ const { translations } = Astro.props;
     </a>
 
     <!-- 艺术创意游戏 -->
-    <a href="/art-games" class="category-card art">
+    <a href={getLocalizedPath('/art-games', getLanguageFromPath(Astro.url.pathname))} class="category-card art">
       <div class="category-card-header">
         <div class="category-floating-elements">
           <span class="floating-symbol">🎨</span>
