@@ -1304,6 +1304,403 @@
     }
   },
   {
+    "slug": "valley-mail-bridge",
+    "title": "Valley Mail Bridge",
+    "category": "science",
+    "categoryName": "Science",
+    "iframeUrl": "https://games.edugamehq.com/games/valley-mail-bridge/",
+    "description": "Can you get the mail across? Build a bridge, watch it bend under the truck and move the piers to test your idea.",
+    "gameGuide": {
+      "howToPlay": [
+        "Drag a pier or tap it and a slot. To move it, pick it up again. With a keyboard, press Enter to pick up, use left and right to aim, then Enter to place or Escape to cancel. The truck weighs one unit. Each bag adds one. Read the dots from left to right. Bags change between spaces."
+      ],
+      "tips": [
+        "Watch where the road dips. A bend of 4 is fine. Any deeper and the truck stops. The dashed curve shows your last drive at this spot with the same load. This is a toy model. Try changing the distance between supports."
+      ],
+      "controls": {
+        "keyboard": "Drag a pier or tap it and a slot. To move it, pick it up again. With a keyboard, press Enter to pick up, use left and right to aim, then Enter to place or Escape to cancel.",
+        "touch": "Drag a pier or tap it and a slot. To move it, pick it up again. With a keyboard, press Enter to pick up, use left and right to aim, then Enter to place or Escape to cancel.",
+        "mouse": "Drag a pier or tap it and a slot. To move it, pick it up again. With a keyboard, press Enter to pick up, use left and right to aim, then Enter to place or Escape to cancel."
+      }
+    },
+    "thumbnailUrl": "/images/games/valley-mail-bridge/before.png",
+    "image": "/images/games/valley-mail-bridge/before.png",
+    "difficulty": "Easy",
+    "ageRange": "6–8",
+    "minAge": 6,
+    "maxAge": 8,
+    "tags": [
+      "Science",
+      "Engineering",
+      "Bridges"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-15",
+    "localized": {
+      "en": {
+        "title": "Valley Mail Bridge",
+        "description": "Can you get the mail across? Build a bridge, watch it bend under the truck and move the piers to test your idea.",
+        "gameGuide": {
+          "howToPlay": [
+            "Drag a pier or tap it and a slot. To move it, pick it up again. With a keyboard, press Enter to pick up, use left and right to aim, then Enter to place or Escape to cancel. The truck weighs one unit. Each bag adds one. Read the dots from left to right. Bags change between spaces."
+          ],
+          "tips": [
+            "Watch where the road dips. A bend of 4 is fine. Any deeper and the truck stops. The dashed curve shows your last drive at this spot with the same load. This is a toy model. Try changing the distance between supports."
+          ]
+        },
+        "topic": "Engineering simulation",
+        "category": "Science",
+        "count": "Two trips",
+        "ageLabel": "Ages 6–8",
+        "outcome": "Deliver both loads. At the end of trip 2, try to occupy as few new pier slots as possible compared with the end of trip 1.",
+        "play": "Play",
+        "resume": "With storage on, return in this browser to continue.",
+        "languages": "Game languages",
+        "language": "Language",
+        "coverAlt": "Space 1 with two bags. The pier is at 3. The bridge bends 6, past the line.",
+        "afterAlt": "Same load at space 1. With the pier at 2 the bend is 3. The dashed curve shows the old bend of 6.",
+        "flags": "Drag a pier or tap it and a slot. To move it, pick it up again. With a keyboard, press Enter to pick up, use left and right to aim, then Enter to place or Escape to cancel.",
+        "memoryHint": "Temporary play. Progress clears on reload.",
+        "secondImage": "/images/games/valley-mail-bridge/after.png",
+        "beforeCaption": "First test drive",
+        "afterCaption": "Testing again after moving the pier"
+      },
+      "ja": {
+        "title": "谷のゆうびん橋",
+        "description": "ゆうびんを向こう岸にとどけられるかな？ 橋をつくって、車が通るとどこがしずむか見よう。柱を動かして、考えたことをためしてね。",
+        "gameGuide": {
+          "howToPlay": [
+            "柱をドラッグするか、柱をタップしてから置き場所をタップしよう。動かすときは、もう一度柱を取るよ。キーボードではEnterで取って、左右の矢印キーで場所をえらぶよ。Enterで置く、Escで取り消し。 車の重さは1。ゆうびんぶくろが1つのると、重さが1ふえるよ。点は左から右に読もう。ふくろをのせたりおろしたりするのはマスとマスの間だよ。"
+          ],
+          "tips": [
+            "道がどこでしずむか見よう。しずみが4なら進めるよ。それより深くしずむと車が止まるよ。点線のカーブは、同じ荷物で前に走ったときの、この場所のしずみを表しているよ。 これはおもちゃの模型だよ。支えと支えの間をかえてみよう。"
+          ]
+        },
+        "topic": "ものづくりのシミュレーション",
+        "category": "科学",
+        "count": "2回の配達",
+        "ageLabel": "6〜8歳",
+        "outcome": "2回とも荷物を届けよう。2回目が終わったとき、1回目の終わりに空いていた橋脚の差し込み口をなるべく使っていないようにしよう。",
+        "play": "あそぶ",
+        "resume": "保存が有効な場合は、同じブラウザで続きを遊べます。",
+        "languages": "ゲームの言語",
+        "language": "言語",
+        "coverAlt": "1マス目、ゆうびんぶくろは2つ。柱は3番。橋のしずみは6で、線をこえている。",
+        "afterAlt": "1マス目で同じ荷物。柱を2番にすると、しずみは3。点線のカーブは、前のしずみ6を表している。",
+        "flags": "柱をドラッグするか、柱をタップしてから置き場所をタップしよう。動かすときは、もう一度柱を取るよ。キーボードではEnterで取って、左右の矢印キーで場所をえらぶよ。Enterで置く、Escで取り消し。",
+        "memoryHint": "このプレイは一時的だよ。ページを読みこみ直すと、はじめからになるよ。",
+        "secondImage": "/images/games/valley-mail-bridge/after.png",
+        "beforeCaption": "最初の試走",
+        "afterCaption": "橋げたを支える柱を動かして再試走"
+      },
+      "zh": {
+        "title": "山谷邮桥",
+        "description": "你能把邮件送到对岸吗？搭好桥，看看邮车把桥面压弯了多少，再挪桥墩试试你的想法。",
+        "gameGuide": {
+          "howToPlay": [
+            "拖动桥墩，或先点桥墩再点槽位。要挪动它，就再把它拿起来。用键盘时，按 Enter 拿起，按左右方向键选槽位，再按 Enter 放下，或按 Esc 取消。 邮车重 1 份，每袋再加 1 份。圆点从左到右读。邮袋在两格之间装卸。"
+          ],
+          "tips": [
+            "看看桥面在哪儿往下弯。下弯 4 还能过，再深一点邮车就停。虚线弯影是上次用同样重量经过这一格时的样子。 这是玩具模型。试着改变两个支点之间的距离。"
+          ]
+        },
+        "topic": "工程模拟",
+        "category": "科学",
+        "count": "两趟送信",
+        "ageLabel": "6–8岁",
+        "outcome": "把两趟邮件都送到。第二趟结束时，尽量少占用第一趟结束时空着的桥墩槽位。",
+        "play": "开始游戏",
+        "resume": "允许保存时，用同一浏览器回来就能接着玩。",
+        "languages": "游戏语言",
+        "language": "语言",
+        "coverAlt": "第 1 格，车上有两袋邮件。桥墩在槽位 3，桥面下弯 6，超过刻线。",
+        "afterAlt": "同样的重量，还是第 1 格。桥墩移到槽位 2 后，下弯变成 3。虚线弯影表示上次下弯了 6。",
+        "flags": "拖动桥墩，或先点桥墩再点槽位。要挪动它，就再把它拿起来。用键盘时，按 Enter 拿起，按左右方向键选槽位，再按 Enter 放下，或按 Esc 取消。",
+        "memoryHint": "临时游玩，刷新页面会清空进度。",
+        "secondImage": "/images/games/valley-mail-bridge/after.png",
+        "beforeCaption": "第一次试跑",
+        "afterCaption": "移动桥墩后再试跑"
+      },
+      "es": {
+        "title": "El puente postal del valle",
+        "description": "¿Puedes llevar el correo al otro lado? Monta el puente, mira cómo se hunde con el camión y mueve los pilares para probar tu idea.",
+        "gameGuide": {
+          "howToPlay": [
+            "Arrastra un pilar o tócalo y luego toca un hueco. Para moverlo, vuelve a cogerlo. Con el teclado, pulsa Intro para cogerlo, usa las flechas izquierda y derecha para apuntar y pulsa Intro para colocarlo o Esc para cancelar. El camión pesa una unidad. Cada saco suma una más. Lee los puntos de izquierda a derecha. Los sacos se cargan o descargan entre casillas."
+          ],
+          "tips": [
+            "Mira dónde se hunde el puente. Si se hunde 4, puede seguir. Si se hunde más, el camión se para. La curva de rayas muestra cómo se hundió en este punto la última vez con la misma carga. Es un modelo de juguete. Prueba a cambiar la distancia entre los apoyos."
+          ]
+        },
+        "topic": "Simulación de ingeniería",
+        "category": "Ciencias",
+        "count": "Dos viajes",
+        "ageLabel": "De 6 a 8 años",
+        "outcome": "Entrega las dos cargas. Al final del viaje 2, intenta usar la menor cantidad posible de ranuras para pilares que estaban vacías al final del viaje 1.",
+        "play": "Jugar",
+        "resume": "Si permites guardar datos, vuelve en este navegador para continuar.",
+        "languages": "Idiomas del juego",
+        "language": "Idioma",
+        "coverAlt": "Casilla 1 con dos sacos. El pilar está en el hueco 3. El puente se hunde 6 y pasa la línea.",
+        "afterAlt": "La misma carga en la casilla 1. Con el pilar en el hueco 2, el puente se hunde 3. La curva de rayas muestra el hundimiento anterior de 6.",
+        "flags": "Arrastra un pilar o tócalo y luego toca un hueco. Para moverlo, vuelve a cogerlo. Con el teclado, pulsa Intro para cogerlo, usa las flechas izquierda y derecha para apuntar y pulsa Intro para colocarlo o Esc para cancelar.",
+        "memoryHint": "Partida temporal. Si recargas la página, se borra el progreso.",
+        "secondImage": "/images/games/valley-mail-bridge/after.png",
+        "beforeCaption": "Primera prueba",
+        "afterCaption": "Nueva prueba tras mover el pilar"
+      },
+      "pt-BR": {
+        "title": "Ponte do Correio no Vale",
+        "description": "Você consegue levar as cartas até o outro lado? Monte a ponte, veja como ela se curva com o caminhão e mova os pilares para testar sua ideia.",
+        "gameGuide": {
+          "howToPlay": [
+            "Arraste um pilar ou toque nele e depois num encaixe. Para mover o pilar, pegue-o de novo. No teclado, aperte Enter para pegar, use as setas esquerda e direita para escolher o lugar e aperte Enter para colocar ou Esc para cancelar. O caminhão pesa uma unidade. Cada saco acrescenta mais uma. Leia os pontos da esquerda para a direita. Os sacos entram e saem entre as casas."
+          ],
+          "tips": [
+            "Veja onde a pista desce. Se a ponte ceder 4, o caminhão pode passar. Se ceder mais, ele para. A curva tracejada mostra como a ponte cedeu nesse ponto na última travessia com a mesma carga. Este é um modelo de brinquedo. Experimente mudar a distância entre os apoios."
+          ]
+        },
+        "topic": "Simulação de engenharia",
+        "category": "Ciências",
+        "count": "Duas viagens",
+        "ageLabel": "De 6 a 8 anos",
+        "outcome": "Entregue as duas cargas. No fim da viagem 2, tente ocupar o mínimo de encaixes para pilares que estavam vazios no fim da viagem 1.",
+        "play": "Jogar",
+        "resume": "Se permitir o armazenamento, volte neste navegador para continuar.",
+        "languages": "Idiomas do jogo",
+        "language": "Idioma",
+        "coverAlt": "Casa 1 com dois sacos. O pilar está no encaixe 3. A ponte cede 6 e passa da linha.",
+        "afterAlt": "A mesma carga na casa 1. Com o pilar no encaixe 2, a ponte cede 3. A curva tracejada mostra a curvatura anterior de 6.",
+        "flags": "Arraste um pilar ou toque nele e depois num encaixe. Para mover o pilar, pegue-o de novo. No teclado, aperte Enter para pegar, use as setas esquerda e direita para escolher o lugar e aperte Enter para colocar ou Esc para cancelar.",
+        "memoryHint": "Partida temporária. Ao recarregar a página, você perde o progresso.",
+        "secondImage": "/images/games/valley-mail-bridge/after.png",
+        "beforeCaption": "Primeiro teste",
+        "afterCaption": "Novo teste após mover o pilar"
+      },
+      "fr": {
+        "title": "Le pont du courrier dans la vallée",
+        "description": "Peux-tu faire passer le courrier ? Monte le pont, regarde-le se creuser sous le camion et déplace les piles pour tester ton idée.",
+        "gameGuide": {
+          "howToPlay": [
+            "Fais glisser une pile, ou touche-la puis touche un emplacement. Pour la déplacer, reprends-la. Au clavier, appuie sur Entrée pour la prendre, utilise les flèches gauche et droite pour choisir la place, puis appuie sur Entrée pour la poser ou sur Échap pour annuler. Le camion pèse une unité. Chaque sac ajoute une unité. Lis les points de gauche à droite. Les sacs sont chargés ou déchargés entre deux cases."
+          ],
+          "tips": [
+            "Observe où la route s’abaisse. Un creux de 4 laisse passer le camion. S’il est plus profond, le camion s’arrête. La courbe en pointillés montre le creux au même endroit au dernier passage, avec la même charge. C’est une maquette pour jouer. Essaie de changer la distance entre les appuis."
+          ]
+        },
+        "topic": "Simulation d’ingénierie",
+        "category": "Sciences",
+        "count": "Deux trajets",
+        "ageLabel": "6 à 8 ans",
+        "outcome": "Livre les deux chargements. À la fin du trajet 2, essaie d’occuper le moins possible d’emplacements de piliers qui étaient libres à la fin du trajet 1.",
+        "play": "Jouer",
+        "resume": "Si le stockage est autorisé, reprends ta partie dans ce navigateur.",
+        "languages": "Langues du jeu",
+        "language": "Langue",
+        "coverAlt": "Case 1 avec deux sacs. La pile est à l’emplacement 3. Le pont se creuse de 6 et dépasse la ligne.",
+        "afterAlt": "Même charge sur la case 1. Avec la pile à l’emplacement 2, le creux est de 3. La courbe en pointillés montre l’ancien creux de 6.",
+        "flags": "Fais glisser une pile, ou touche-la puis touche un emplacement. Pour la déplacer, reprends-la. Au clavier, appuie sur Entrée pour la prendre, utilise les flèches gauche et droite pour choisir la place, puis appuie sur Entrée pour la poser ou sur Échap pour annuler.",
+        "memoryHint": "Partie temporaire. Si tu recharges la page, tu recommences.",
+        "secondImage": "/images/games/valley-mail-bridge/after.png",
+        "beforeCaption": "Premier essai",
+        "afterCaption": "Nouvel essai après avoir déplacé le pilier"
+      },
+      "de": {
+        "title": "Die Postbrücke im Tal",
+        "description": "Kannst du die Post ans andere Ufer bringen? Baue eine Brücke, schau, wie sie sich unter dem Postwagen durchbiegt, und verschiebe die Pfeiler, um deine Idee zu testen.",
+        "gameGuide": {
+          "howToPlay": [
+            "Zieh einen Pfeiler an seinen Platz oder tippe zuerst auf den Pfeiler und dann auf den Platz. Nimm ihn wieder auf, um ihn zu verschieben. Drücke Enter zum Aufnehmen, wähle mit der linken und rechten Pfeiltaste einen Platz und drücke Enter zum Absetzen oder Esc zum Abbrechen. Der Postwagen wiegt eine Einheit. Jeder Postsack zählt eine Einheit dazu. Lies die Punkte von links nach rechts. Die Säcke werden zwischen den Feldern auf- oder abgeladen."
+          ],
+          "tips": [
+            "Schau, wo sich die Fahrbahn durchbiegt. Bei einer Durchbiegung von 4 kann der Wagen weiterfahren. Biegt sie sich stärker durch, hält er an. Die gestrichelte Kurve zeigt die Durchbiegung an dieser Stelle bei der letzten Fahrt mit derselben Ladung. Das ist ein Spielzeugmodell. Probier, den Abstand zwischen den Stützen zu ändern."
+          ]
+        },
+        "topic": "Technik-Simulation",
+        "category": "Naturwissenschaften",
+        "count": "Zwei Fahrten",
+        "ageLabel": "6–8 Jahre",
+        "outcome": "Liefere beide Ladungen ab. Belege am Ende von Fahrt 2 möglichst wenige Pfeilerplätze, die am Ende von Fahrt 1 frei waren.",
+        "play": "Spielen",
+        "resume": "Wenn Speichern erlaubt ist, kannst du in diesem Browser weiterspielen.",
+        "languages": "Spielsprachen",
+        "language": "Sprache",
+        "coverAlt": "Feld 1 mit zwei Postsäcken. Der Pfeiler steht auf Platz 3. Die Brücke biegt sich um 6 durch und überschreitet die Linie.",
+        "afterAlt": "Dieselbe Ladung auf Feld 1. Mit dem Pfeiler auf Platz 2 biegt sich die Brücke um 3 durch. Die gestrichelte Kurve zeigt die frühere Durchbiegung von 6.",
+        "flags": "Zieh einen Pfeiler an seinen Platz oder tippe zuerst auf den Pfeiler und dann auf den Platz. Nimm ihn wieder auf, um ihn zu verschieben. Drücke Enter zum Aufnehmen, wähle mit der linken und rechten Pfeiltaste einen Platz und drücke Enter zum Absetzen oder Esc zum Abbrechen.",
+        "memoryHint": "Dieses Spiel ist vorübergehend. Wenn du die Seite neu lädst, geht dein Fortschritt verloren.",
+        "secondImage": "/images/games/valley-mail-bridge/after.png",
+        "beforeCaption": "Erste Testfahrt",
+        "afterCaption": "Testfahrt mit versetztem Brückenpfeiler"
+      },
+      "ko": {
+        "title": "골짜기 우편 다리",
+        "description": "우편을 건너편까지 배달할 수 있나요? 다리를 만들고 우편차 아래에서 얼마나 휘는지 봐요. 기둥을 옮겨서 생각한 방법을 시험해요.",
+        "gameGuide": {
+          "howToPlay": [
+            "기둥을 끌거나 기둥을 누른 다음 칸을 눌러요. 옮기려면 기둥을 다시 들어요. 키보드에서는 Enter로 들고 왼쪽과 오른쪽 화살표로 칸을 골라요. Enter로 놓거나 Esc로 취소해요. 우편차의 무게는 1이에요. 자루 하나마다 무게가 1 늘어요. 점은 왼쪽에서 오른쪽으로 읽어요. 자루는 칸과 칸 사이에서 싣거나 내려요."
+          ],
+          "tips": [
+            "길이 어디에서 아래로 휘는지 봐요. 처짐이 4이면 지나갈 수 있어요. 더 많이 처지면 우편차가 멈춰요. 점선은 같은 짐을 실었던 지난번 주행에서 이곳이 얼마나 처졌는지 보여 줘요. 이건 장난감 모형이에요. 받침 사이의 거리를 바꿔 봐요."
+          ]
+        },
+        "topic": "공학 시뮬레이션",
+        "category": "과학",
+        "count": "두 번 배달하기",
+        "ageLabel": "6~8세",
+        "outcome": "두 번 다 짐을 배달해요. 두 번째 배달이 끝났을 때, 첫 번째 배달이 끝났을 때 비어 있던 다리 기둥 홈을 되도록 적게 써요.",
+        "play": "시작하기",
+        "resume": "저장을 허용하면 같은 브라우저에서 이어서 할 수 있어요.",
+        "languages": "게임 언어",
+        "language": "언어",
+        "coverAlt": "1번 칸에 우편 자루 두 개. 기둥은 3번 칸에 있어요. 다리가 6만큼 처져 선을 넘어요.",
+        "afterAlt": "1번 칸에 같은 짐을 실었어요. 기둥을 2번 칸에 놓으니 3만큼 처져요. 점선은 이전에 6만큼 처졌던 모습을 보여 줘요.",
+        "flags": "기둥을 끌거나 기둥을 누른 다음 칸을 눌러요. 옮기려면 기둥을 다시 들어요. 키보드에서는 Enter로 들고 왼쪽과 오른쪽 화살표로 칸을 골라요. Enter로 놓거나 Esc로 취소해요.",
+        "memoryHint": "임시 게임이에요. 페이지를 새로고침하면 진행 내용이 사라져요.",
+        "secondImage": "/images/games/valley-mail-bridge/after.png",
+        "beforeCaption": "첫 시험 운행",
+        "afterCaption": "다리 기둥을 옮겨 다시 시험"
+      },
+      "ru": {
+        "title": "Почтовый мост в долине",
+        "description": "Сможешь доставить почту на другой берег? Построй мост, посмотри, как он прогибается под машиной, и передвинь опоры, чтобы проверить свою идею.",
+        "gameGuide": {
+          "howToPlay": [
+            "Перетащи опору или нажми на неё, а потом на место для неё. Чтобы передвинуть опору, подними её снова. На клавиатуре нажми Enter, чтобы поднять опору, стрелками влево и вправо выбери место, затем нажми Enter, чтобы поставить её, или Esc, чтобы отменить. Машина весит одну единицу. Каждый мешок добавляет ещё одну. Смотри на точки слева направо. Мешки загружают и выгружают между клетками."
+          ],
+          "tips": [
+            "Посмотри, где дорога прогибается. При прогибе 4 машина может ехать дальше. Если прогиб больше, она остановится. Пунктир показывает, как мост прогнулся в этом месте в прошлую поездку с тем же грузом. Это игрушечная модель. Попробуй изменить расстояние между опорами."
+          ]
+        },
+        "topic": "Инженерная симуляция",
+        "category": "Наука",
+        "count": "Две поездки",
+        "ageLabel": "6–8 лет",
+        "outcome": "Доставь оба груза. Постарайся, чтобы к концу второй поездки опоры заняли как можно меньше гнёзд, которые были пусты в конце первой.",
+        "play": "Играть",
+        "resume": "Если хранение данных разрешено, продолжай в этом же браузере.",
+        "languages": "Языки игры",
+        "language": "Язык",
+        "coverAlt": "Клетка 1, в машине два мешка. Опора в месте 3. Прогиб моста равен 6 и выходит за черту.",
+        "afterAlt": "Тот же груз на клетке 1. С опорой в месте 2 прогиб равен 3. Пунктир показывает прежний прогиб, равный 6.",
+        "flags": "Перетащи опору или нажми на неё, а потом на место для неё. Чтобы передвинуть опору, подними её снова. На клавиатуре нажми Enter, чтобы поднять опору, стрелками влево и вправо выбери место, затем нажми Enter, чтобы поставить её, или Esc, чтобы отменить.",
+        "memoryHint": "Временная игра. Если обновить страницу, прогресс пропадёт.",
+        "secondImage": "/images/games/valley-mail-bridge/after.png",
+        "beforeCaption": "Первый пробный проезд",
+        "afterCaption": "Новый проезд после переноса опоры"
+      },
+      "hi": {
+        "title": "घाटी का डाक पुल",
+        "description": "क्या तुम डाक उस पार पहुँचा सकते हो? पुल बनाओ, देखो गाड़ी के नीचे वह कैसे झुकता है, और अपना तरीका आज़माने के लिए खंभे खिसकाओ।",
+        "gameGuide": {
+          "howToPlay": [
+            "खंभा खींचो, या पहले खंभे और फिर उसकी जगह को छुओ। खंभा खिसकाने के लिए उसे फिर उठाओ। कीबोर्ड पर Enter से उठाओ, बाएँ और दाएँ तीर से जगह चुनो, फिर Enter से रखो या Esc से रद्द करो। गाड़ी का वज़न एक इकाई है। हर बोरी से एक इकाई जुड़ती है। बिंदु बाएँ से दाएँ पढ़ो। बोरियाँ दो खानों के बीच चढ़ती या उतरती हैं।"
+          ],
+          "tips": [
+            "देखो सड़क कहाँ नीचे झुकती है। झुकाव 4 हो, तो गाड़ी आगे जा सकती है। इससे ज़्यादा झुकने पर गाड़ी रुक जाती है। टूटी हुई रेखा दिखाती है कि इसी सामान के साथ पिछली बार यहाँ पुल कितना झुका था। यह एक खिलौना मॉडल है। सहारों के बीच की दूरी बदलकर देखो।"
+          ]
+        },
+        "topic": "इंजीनियरिंग का सिमुलेशन",
+        "category": "विज्ञान",
+        "count": "दो फेरे",
+        "ageLabel": "6–8 साल",
+        "outcome": "दोनों खेपें पहुँचाओ। कोशिश करो कि दूसरी फेरी के अंत में पुल के खंभे लगाने की ऐसी कम से कम जगहें भरी हों, जो पहली फेरी के अंत में खाली थीं।",
+        "play": "खेलो",
+        "resume": "अगर सेव करने की अनुमति है, तो इसी ब्राउज़र में फिर से खेल जारी रखें।",
+        "languages": "खेल की भाषाएँ",
+        "language": "भाषा",
+        "coverAlt": "खाना 1, गाड़ी में दो बोरियाँ। खंभा जगह 3 पर है। पुल 6 तक झुककर रेखा पार कर जाता है।",
+        "afterAlt": "खाना 1 में वही सामान है। खंभा जगह 2 पर है, तो झुकाव 3 है। टूटी हुई रेखा पिछला झुकाव 6 दिखाती है।",
+        "flags": "खंभा खींचो, या पहले खंभे और फिर उसकी जगह को छुओ। खंभा खिसकाने के लिए उसे फिर उठाओ। कीबोर्ड पर Enter से उठाओ, बाएँ और दाएँ तीर से जगह चुनो, फिर Enter से रखो या Esc से रद्द करो।",
+        "memoryHint": "यह खेल अस्थायी है। पेज फिर से लोड करने पर प्रगति मिट जाएगी।",
+        "secondImage": "/images/games/valley-mail-bridge/after.png",
+        "beforeCaption": "पहली जाँच की सवारी",
+        "afterCaption": "पुल का खंभा खिसकाकर दोबारा जाँच"
+      },
+      "ar": {
+        "title": "جسر بريد الوادي",
+        "description": "هل يمكنك إيصال البريد إلى الضفّة الأخرى؟ ابنِ جسرًا، وراقب انحناءه تحت الشاحنة، ثم انقل الدعامات لتختبر فكرتك.",
+        "gameGuide": {
+          "howToPlay": [
+            "اسحب دعامة أو اضغط عليها ثم اضغط على مكان. لنقلها، ارفعها من جديد. بلوحة المفاتيح، اضغط Enter لرفعها، واختر المكان بالسهمين الأيسر والأيمن، ثم اضغط Enter لوضعها أو Esc للإلغاء. وزن الشاحنة وحدة واحدة. ويضيف كلّ كيس وحدة أخرى. اقرأ النقاط من اليسار إلى اليمين. تُحمّل الأكياس أو تُفرّغ بين الخانات."
+          ],
+          "tips": [
+            "راقب أين ينخفض سطح الجسر. انحناء بمقدار ٤ يسمح للشاحنة بالمرور. إذا انحنى أكثر، توقّفت الشاحنة. يُظهر المنحنى المتقطّع مقدار الانحناء في هذا الموضع في الرحلة السابقة بالحمولة نفسها. هذا نموذج للّعب. جرّب تغيير المسافة بين نقطتَي الارتكاز."
+          ]
+        },
+        "topic": "محاكاة هندسيّة",
+        "category": "العلوم",
+        "count": "رحلتان",
+        "ageLabel": "للأعمار من ٦ إلى ٨ سنوات",
+        "outcome": "أوصل الشحنتين. حاول أن تشغل في نهاية الرحلة الثانية أقل عدد ممكن من خانات دعامات الجسر التي كانت فارغة في نهاية الرحلة الأولى.",
+        "play": "العب",
+        "resume": "إذا سمحت بحفظ البيانات، يمكنك متابعة اللعب في المتصفح نفسه.",
+        "languages": "لغات اللعبة",
+        "language": "اللغة",
+        "coverAlt": "الخانة ١ وفي الشاحنة كيسان. الدعامة في المكان ٣. ينحني الجسر بمقدار ٦ ويتجاوز الخطّ.",
+        "afterAlt": "الحمولة نفسها في الخانة ١. مع الدعامة في المكان ٢، ينحني الجسر بمقدار ٣. يُظهر المنحنى المتقطّع الانحناء السابق بمقدار ٦.",
+        "flags": "اسحب دعامة أو اضغط عليها ثم اضغط على مكان. لنقلها، ارفعها من جديد. بلوحة المفاتيح، اضغط Enter لرفعها، واختر المكان بالسهمين الأيسر والأيمن، ثم اضغط Enter لوضعها أو Esc للإلغاء.",
+        "memoryHint": "اللعب مؤقّت. إذا أعدت تحميل الصفحة، فستفقد تقدّمك.",
+        "secondImage": "/images/games/valley-mail-bridge/after.png",
+        "beforeCaption": "أول تجربة عبور",
+        "afterCaption": "تجربة جديدة بعد نقل دعامة الجسر"
+      },
+      "he": {
+        "title": "גשר הדואר בעמק",
+        "description": "אפשר להעביר את הדואר לצד השני? בונים גשר, רואים איך הוא שוקע מתחת למשאית ומזיזים את העמודים כדי לבדוק את הרעיון.",
+        "gameGuide": {
+          "howToPlay": [
+            "גוררים עמוד, או לוחצים עליו ואז על מקום פנוי. כדי להזיז אותו מרימים אותו שוב. במקלדת לוחצים על Enter כדי להרים, מכוונים עם החצים ימינה ושמאלה, ואז לוחצים על Enter כדי להניח או על Esc כדי לבטל. משקל המשאית הוא יחידה אחת. כל שק מוסיף עוד יחידה. קוראים את הנקודות משמאל לימין. מעמיסים או פורקים שקים בין המשבצות."
+          ],
+          "tips": [
+            "שימו לב איפה הכביש שוקע. בשקיעה של 4 המשאית יכולה להמשיך. אם הכביש שוקע יותר, המשאית עוצרת. הקו המקווקו מראה את השקיעה במקום הזה בנסיעה הקודמת, עם אותו מטען. זה דגם צעצוע. נסו לשנות את המרחק בין נקודות התמיכה."
+          ]
+        },
+        "topic": "הדמיה הנדסית",
+        "category": "מדעים",
+        "count": "שתי נסיעות",
+        "ageLabel": "גילאי 6–8",
+        "outcome": "צריך למסור את שני המטענים. בסוף הנסיעה השנייה, כדאי שכמה שפחות מהשקעים לעמודי הגשר שהיו פנויים בסוף הנסיעה הראשונה יהיו תפוסים.",
+        "play": "לשחק",
+        "resume": "אם שמירת הנתונים מותרת, אפשר להמשיך לשחק באותו דפדפן.",
+        "languages": "שפות המשחק",
+        "language": "שפה",
+        "coverAlt": "משבצת 1 עם שני שקי דואר. העמוד במקום 3. הגשר שוקע ב־6 ועובר את הקו.",
+        "afterAlt": "אותו מטען במשבצת 1. כשהעמוד במקום 2, הגשר שוקע ב־3. הקו המקווקו מראה את השקיעה הקודמת של 6.",
+        "flags": "גוררים עמוד, או לוחצים עליו ואז על מקום פנוי. כדי להזיז אותו מרימים אותו שוב. במקלדת לוחצים על Enter כדי להרים, מכוונים עם החצים ימינה ושמאלה, ואז לוחצים על Enter כדי להניח או על Esc כדי לבטל.",
+        "memoryHint": "המשחק זמני. רענון הדף ימחק את ההתקדמות.",
+        "secondImage": "/images/games/valley-mail-bridge/after.png",
+        "beforeCaption": "נסיעת מבחן ראשונה",
+        "afterCaption": "נסיעת מבחן חוזרת אחרי הזזת עמוד התמיכה"
+      }
+    }
+  },
+  {
     "slug": "squirrel-winter-stash",
     "title": "Squirrel’s Winter Stash",
     "category": "memory",
