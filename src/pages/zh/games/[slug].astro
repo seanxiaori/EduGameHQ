@@ -17,7 +17,7 @@ export async function getStaticPaths() {
   const gamesPath = path.join(process.cwd(), 'src', 'data', 'games.json');
   const gamesData: Game[] = JSON.parse(fs.readFileSync(gamesPath, 'utf-8'));
   
-  return gamesData.filter(game => game.slug !== 'tideport-locks').map((game: Game) => ({
+  return gamesData.filter(game => !['tideport-locks', 'mirror-harbor', 'cloud-jam'].includes(game.slug)).map((game: Game) => ({
     params: { slug: game.slug },
     props: { game }
   }));

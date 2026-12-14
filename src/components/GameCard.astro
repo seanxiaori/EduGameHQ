@@ -31,12 +31,12 @@ const {
   showDeveloper = false
 } = Astro.props;
 const currentLang = getLanguageFromPath(Astro.url.pathname);
-const original = game.slug === 'tideport-locks' ? tideportUI[currentLang] : null;
+const original = ['tideport-locks','mirror-harbor','cloud-jam'].includes(game.slug) ? tideportUI[currentLang] : null;
 const translations = suppliedTranslations ?? (original ? await getTranslations(currentLang) : undefined);
 
 // 翻译游戏数据的函数
 function getTranslatedGameData(game: Game, translations?: Record<string, any>) {
-  if (game.slug === 'tideport-locks') {
+  if (['tideport-locks','mirror-harbor','cloud-jam'].includes(game.slug)) {
     const copy = (game as any).localized?.[getLanguageFromPath(Astro.url.pathname)];
     if (copy) return copy;
   }
@@ -161,7 +161,7 @@ const gameUrl = getLocalizedPath(`/games/${safeGame.slug}`, currentLang);
       {safeGame.featured && <span class="feature-tag featured">{t(translations, 'game.badges.featured', 'FEATURED')}</span>}
       {safeGame.trending && <span class="feature-tag hot">{t(translations, 'game.badges.hot', 'HOT')}</span>}
       {!original && safeGame.isNew && <span class="feature-tag new">{t(translations, 'game.badges.new', 'NEW')}</span>}
-      <span class={`difficulty-tag ${safeGame.difficulty.toLowerCase()}`}>{original?.topic || getTranslatedDifficulty(safeGame.difficulty, translations)}</span>
+      <span class={`difficulty-tag ${safeGame.difficulty.toLowerCase()}`}>{(game as any).localized?.[currentLang]?.topic || getTranslatedDifficulty(safeGame.difficulty, translations)}</span>
     </div>
     
       <div class="game-stats">

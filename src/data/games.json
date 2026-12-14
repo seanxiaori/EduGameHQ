@@ -5,21 +5,21 @@
     "category": "math",
     "categoryName": "Math",
     "iframeUrl": "https://games.edugamehq.com/games/tideport-locks/",
-    "description": "Pour water to lift a tugboat through three locks. Can you reach three quarters in two different ways?",
+    "description": "One set of jugs for the entire fleet. Can you bring the last boat through the lock?",
     "gameGuide": {
       "howToPlay": [
-        "Tap a jug or drag it to the water. Each jug can be used once. Match the gold line exactly to open the gate."
+        "Tap or drag a jug or press its number key. Reach the waterline within the jug limit. Use each jug once and undo across boats."
       ],
       "tips": [
-        "Two quarters reach the same height as one half. How can you use that to reach three quarters?"
+        "Boat one needs 1/2, boat two needs 1/4. What happens if you use both quarters first?"
       ]
     },
     "thumbnailUrl": "/images/games/tideport-locks.jpg",
     "image": "/images/games/tideport-locks.jpg",
     "difficulty": "Easy",
-    "ageRange": "8+",
-    "minAge": 8,
-    "maxAge": 99,
+    "ageRange": "7–11",
+    "minAge": 7,
+    "maxAge": 11,
     "tags": [
       "fractions",
       "equivalent fractions",
@@ -56,43 +56,52 @@
     "localized": {
       "en": {
         "title": "Tideport Locks",
-        "description": "Pour water to lift a tugboat through three locks. Can you reach three quarters in two different ways?",
+        "description": "One set of jugs for the entire fleet. Can you bring the last boat through the lock?",
         "gameGuide": {
           "howToPlay": [
-            "Tap a jug or drag it to the water. Each jug can be used once. Match the gold line exactly to open the gate."
+            "Tap or drag a jug or press its number key. Reach the waterline within the jug limit. Use each jug once and undo across boats."
           ],
           "tips": [
-            "Two quarters reach the same height as one half. How can you use that to reach three quarters?"
+            "Boat one needs 1/2, boat two needs 1/4. What happens if you use both quarters first?"
           ]
-        }
+        },
+        "topic": "Fractions",
+        "count": "24 routes",
+        "outcome": "Compare equivalent fractions and plan ahead. From route 19, half the water carries over."
       },
       "ja": {
         "title": "港の水門",
-        "description": "水差しから水を注いで3つの水門で船を進め、最後は水位を4分の3にする2通りの組み合わせを見つけよう。",
+        "description": "水差しは船団で共有。最後の一隻まで水門を通そう。",
         "gameGuide": {
           "howToPlay": [
-            "水差しをタップするか、水面までドラッグしよう。使えるのはそれぞれ1回だけ。水位が金色の線にぴったり合うと、水門が開くよ。"
+            "水差しをタップ、ドラッグ、または数字キーで選び、目印まで水を入れよう。船ごとの上限に注意。前の船にも戻れるよ。"
           ],
           "tips": [
-            "4分の1が2つで2分の1と同じ高さになるね。これを使って4分の3にできるかな？"
+            "最初に 1/2、次に 1/4 が必要。先に 1/4 を二つ使うとどうなる？"
           ]
-        }
+        },
+        "topic": "分数と計画",
+        "count": "24 航路",
+        "outcome": "大きさの等しい分数を比べて水を配分。航路19からは水の半分が次の船に残るよ。"
       },
       "zh": {
         "title": "潮汐船闸",
-        "description": "倒水托起小拖船，闯过三道船闸。最后一关，你能用两种办法让水位达到四分之三吗？",
+        "description": "一排水罐，一支船队。让每艘船都越过水闸，别让最后一艘困在港口。",
         "gameGuide": {
           "howToPlay": [
-            "点一下水罐，或把它拖到水面上。每罐只能用一次，水位刚好对准金线，闸门就会打开。"
+            "点选或拖动水罐，让水位碰到目标线。每罐只能用一次，船标下的数字是用罐上限。按数字键也能倒水，撤销可以退回上一艘。"
           ],
           "tips": [
-            "两份四分之一和一份二分之一能让水位升到同一高度。利用这一点，怎样凑出四分之三？"
+            "第一艘需要 1/2，第二艘需要 1/4。先倒两罐 1/4，下一艘还能过吗？"
           ]
-        }
+        },
+        "topic": "分数与规划",
+        "count": "24 条航线",
+        "outcome": "比较相等的分数，规划共用水量。第 19 条航线起，下一艘船还会继承一半的水。"
       },
       "es": {
         "title": "Esclusas del puerto",
-        "description": "Eleva el remolcador por tres esclusas. ¿Puedes llegar a tres cuartos de dos formas distintas?",
+        "description": "Toda la flota comparte las jarras. Alcanza la marca de cada barco y guarda agua para el siguiente.",
         "gameGuide": {
           "howToPlay": [
             "Toca una jarra o arrástrala al agua. Usa cada una solo una vez. La compuerta se abre justo en la línea dorada."
@@ -100,11 +109,14 @@
           "tips": [
             "Dos cuartos llegan a la misma altura que un medio. ¿Cómo te ayuda esto a formar tres cuartos?"
           ]
-        }
+        },
+        "topic": "Fracciones equivalentes",
+        "count": "24 rutas",
+        "outcome": "Alcanza el mismo nivel de agua con fracciones distintas."
       },
       "pt-BR": {
         "title": "Eclusas do porto",
-        "description": "Faça o rebocador subir por três eclusas. Você consegue chegar a três quartos de duas maneiras?",
+        "description": "A frota compartilha os jarros. Alcance a marca de cada barco e guarde água para o próximo.",
         "gameGuide": {
           "howToPlay": [
             "Toque em uma jarra ou arraste-a até a água. Cada uma só pode ser usada uma vez. A comporta abre quando a água alcança exatamente a linha dourada."
@@ -112,11 +124,14 @@
           "tips": [
             "Dois quartos chegam à mesma altura que um meio. Como isso ajuda a formar três quartos?"
           ]
-        }
+        },
+        "topic": "Frações equivalentes",
+        "count": "24 rotas",
+        "outcome": "Chegue ao mesmo nível de água com frações diferentes."
       },
       "fr": {
         "title": "Les écluses du port",
-        "description": "Fais monter le remorqueur dans trois écluses. Peux-tu atteindre les trois quarts de deux façons différentes ?",
+        "description": "Les bateaux partagent les cruches. Atteins chaque repère en gardant de l’eau pour le bateau suivant.",
         "gameGuide": {
           "howToPlay": [
             "Touche un pichet ou fais-le glisser vers l’eau. Utilise chacun une seule fois. La porte s’ouvre quand l’eau atteint exactement la ligne dorée."
@@ -124,11 +139,14 @@
           "tips": [
             "Deux quarts font monter l’eau aussi haut qu’un demi. Comment atteindre les trois quarts ?"
           ]
-        }
+        },
+        "topic": "Fractions équivalentes",
+        "count": "24 parcours",
+        "outcome": "Atteins le même niveau d’eau avec des fractions différentes."
       },
       "de": {
         "title": "Die Hafenschleusen",
-        "description": "Hebe den Schlepper durch drei Schleusen. Schaffst du es auf zwei Wegen bis zur Dreiviertelmarke?",
+        "description": "Alle Boote teilen sich die Krüge. Erreiche jede Markierung und spare Wasser für das nächste Boot.",
         "gameGuide": {
           "howToPlay": [
             "Tippe auf einen Krug oder ziehe ihn zum Wasser. Nutze jeden nur einmal. Das Tor öffnet sich genau an der goldenen Linie."
@@ -136,11 +154,14 @@
           "tips": [
             "Zwei Viertel reichen so hoch wie eine Hälfte. Wie hilft dir das, drei Viertel zu erreichen?"
           ]
-        }
+        },
+        "topic": "Gleichwertige Brüche",
+        "count": "24 Routen",
+        "outcome": "Erreiche mit verschiedenen Brüchen denselben Wasserstand."
       },
       "ko": {
         "title": "항구의 수문",
-        "description": "물을 부어 예인선이 세 수문을 통과하게 해 보세요. 두 가지 방법으로 물을 4분의 3까지 채울 수 있나요?",
+        "description": "배들이 물병을 나눠 써요. 목표 수위에 맞추고 다음 배를 위해 물을 남겨요.",
         "gameGuide": {
           "howToPlay": [
             "물병을 누르거나 물 위로 끌어 보세요. 각 물병은 한 번만 쓸 수 있어요. 수위가 금색 선과 정확히 맞으면 문이 열려요."
@@ -148,11 +169,14 @@
           "tips": [
             "4분의 1을 두 번 부으면 2분의 1과 높이가 같아요. 이것을 이용해 4분의 3을 만들어 볼까요?"
           ]
-        }
+        },
+        "topic": "크기가 같은 분수",
+        "count": "항로 24개",
+        "outcome": "서로 다른 분수로 같은 높이까지 물을 채워 보세요."
       },
       "ru": {
         "title": "Портовые шлюзы",
-        "description": "Проведи буксир через три шлюза. Сможешь набрать три четверти двумя способами?",
+        "description": "У всех судов общие кувшины. Доведи воду до отметки и оставь запас для следующего судна.",
         "gameGuide": {
           "howToPlay": [
             "Нажми на кувшин или перетащи его к воде. Каждый можно использовать один раз. Ворота откроются точно на золотой отметке."
@@ -160,11 +184,14 @@
           "tips": [
             "Две четверти дают тот же уровень, что и половина. Как это поможет набрать три четверти?"
           ]
-        }
+        },
+        "topic": "Равные дроби",
+        "count": "24 маршрута",
+        "outcome": "Достигни одного уровня воды с помощью разных дробей."
       },
       "hi": {
         "title": "बंदरगाह के जलद्वार",
-        "description": "पानी डालकर नाव को तीन फाटकों से पार कराओ। क्या तुम दो तरीकों से तीन चौथाई तक पानी भर सकते हो?",
+        "description": "सभी नावों के लिए घड़े साझा हैं। निशान तक पानी भरो और अगली नाव के लिए पानी बचाओ।",
         "gameGuide": {
           "howToPlay": [
             "जग पर टैप करो या उसे पानी तक खींचो। हर जग एक बार इस्तेमाल कर सकते हो। पानी ठीक सुनहरी रेखा तक आते ही फाटक खुलेगा।"
@@ -172,11 +199,14 @@
           "tips": [
             "दो चौथाई और आधे से पानी बराबर ऊपर उठता है। इससे तीन चौथाई कैसे बनाओगे?"
           ]
-        }
+        },
+        "topic": "समतुल्य भिन्न",
+        "count": "24 रास्ते",
+        "outcome": "अलग-अलग भिन्नों से पानी को एक ही स्तर तक पहुँचाओ।"
       },
       "ar": {
         "title": "بوابات الميناء",
-        "description": "ارفع القارب بالماء ليمر عبر ثلاث بوابات. هل يمكنك الوصول إلى ثلاثة أرباع بطريقتين؟",
+        "description": "تتشارك السفن الأباريق. أوصل الماء إلى العلامة واترك ما يكفي للسفينة التالية.",
         "gameGuide": {
           "howToPlay": [
             "اضغط على الإبريق أو اسحبه إلى الماء. استخدم كل إبريق مرة واحدة. تفتح البوابة عندما يصل الماء إلى الخط الذهبي بالضبط."
@@ -184,11 +214,14 @@
           "tips": [
             "ربعان يرفعان الماء إلى مستوى النصف نفسه. كيف يساعدك ذلك على الوصول إلى ثلاثة أرباع؟"
           ]
-        }
+        },
+        "topic": "الكسور المتكافئة",
+        "count": "٢٤ مسارًا",
+        "outcome": "استخدم كسورًا مختلفة للوصول إلى مستوى الماء نفسه."
       },
       "he": {
         "title": "שערי הנמל",
-        "description": "מזגו מים כדי להעביר את הסירה בשלושה שערים. האם תצליחו להגיע לשלושה רבעים בשתי דרכים?",
+        "description": "כל הסירות חולקות כדים. הביאו את המים לסימון והשאירו מים לסירה הבאה.",
         "gameGuide": {
           "howToPlay": [
             "לחצו על כד או גררו אותו למים. אפשר להשתמש בכל כד פעם אחת. השער נפתח כשהמים מגיעים בדיוק לקו הזהוב."
@@ -196,7 +229,431 @@
           "tips": [
             "שני רבעים מעלים את המים לאותו גובה כמו חצי. איך זה עוזר להגיע לשלושה רבעים?"
           ]
-        }
+        },
+        "topic": "שברים שווים",
+        "count": "24 מסלולים",
+        "outcome": "נסו להגיע לאותו גובה מים בעזרת שברים שונים."
+      }
+    }
+  },
+  {
+    "slug": "mirror-harbor",
+    "title": "Mirror Harbor",
+    "category": "puzzle",
+    "categoryName": "Puzzle",
+    "iframeUrl": "https://games.edugamehq.com/games/mirror-harbor/",
+    "description": "Night falls over the harbor. Rotate mirrors and light every beacon with a single beam.",
+    "gameGuide": {
+      "howToPlay": [
+        "Tap mirrors or use arrows and Enter. Lit towers stay on. Hints reveal the beam end, a search area and finally a mirror."
+      ],
+      "tips": [
+        "After lighting a tower, what if you turn the same mirror back?"
+      ]
+    },
+    "thumbnailUrl": "/images/games/mirror-harbor.jpg",
+    "image": "/images/games/mirror-harbor.jpg",
+    "difficulty": "Easy",
+    "ageRange": "7–12",
+    "minAge": 7,
+    "maxAge": 12,
+    "tags": [
+      "mirrors",
+      "reflection",
+      "spatial reasoning"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": true,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "sourceUrl": "https://github.com/seanxiaori/EduGameHQ-Games/tree/main/games/mirror-harbor",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "zh",
+      "ja"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-14",
+    "localized": {
+      "en": {
+        "title": "Mirror Harbor",
+        "description": "Night falls over the harbor. Rotate mirrors and light every beacon with a single beam.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tap mirrors or use arrows and Enter. Lit towers stay on. Hints reveal the beam end, a search area and finally a mirror."
+          ],
+          "tips": [
+            "After lighting a tower, what if you turn the same mirror back?"
+          ]
+        },
+        "topic": "Spatial reasoning",
+        "count": "32 charts",
+        "outcome": "Predict reflections and save turns. The last eight charts use imaginary teleport gates and numbered towers."
+      },
+      "ja": {
+        "title": "かがみの港",
+        "description": "夜の港で鏡を回し、一筋の光ですべての灯台を照らそう。",
+        "gameGuide": {
+          "howToPlay": [
+            "鏡をタップするか、矢印キーで選んで Enter。灯りは消えないよ。ヒントは光の先、場所、鏡の順に出るよ。"
+          ],
+          "tips": [
+            "灯台が一つ点いた後に、同じ鏡を元に戻すとどうなる？"
+          ]
+        },
+        "topic": "空間推理",
+        "count": "32 枚の海図",
+        "outcome": "反射の向きを予測して少ない手数を目指そう。最後の8枚では紫のワープゲートを使い、番号順に点灯。"
+      },
+      "zh": {
+        "title": "镜光港",
+        "description": "夜色降临，灯塔还没亮。转动海面上的镜子，用一道光照亮整座港湾。",
+        "gameGuide": {
+          "howToPlay": [
+            "点镜子改变光路，或用方向键选择、回车转动。亮过的灯塔会保持点亮。遇到困难时，提示会从光束终点逐步引导到镜子。"
+          ],
+          "tips": [
+            "一座灯塔亮了之后，把刚转过的镜子转回来，会发生什么？"
+          ]
+        },
+        "topic": "空间推理",
+        "count": "32 张海图",
+        "outcome": "预测反射方向，规划最少转动次数。后八张海图的紫门是传送机关，需要按编号点灯。"
+      },
+      "es": {
+        "title": "Mirror Harbor",
+        "description": "Gira los espejos para iluminar los faros en 32 mapas.",
+        "gameGuide": {
+          "howToPlay": [
+            "Toca un espejo para desviar el rayo. Los faros encendidos no se apagan."
+          ],
+          "tips": []
+        },
+        "topic": "Reflexión",
+        "count": "English · 日本語 · 中文",
+        "outcome": "Predice el recorrido de la luz y prueba a usar menos giros."
+      },
+      "pt-BR": {
+        "title": "Mirror Harbor",
+        "description": "Gire espelhos para acender faróis em 32 mapas.",
+        "gameGuide": {
+          "howToPlay": [
+            "Toque num espelho para desviar a luz. Os faróis continuam acesos."
+          ],
+          "tips": []
+        },
+        "topic": "Reflexão",
+        "count": "English · 日本語 · 中文",
+        "outcome": "Preveja o caminho da luz com menos giros."
+      },
+      "fr": {
+        "title": "Mirror Harbor",
+        "description": "Tourne les miroirs pour allumer les phares sur 32 cartes.",
+        "gameGuide": {
+          "howToPlay": [
+            "Touche un miroir pour dévier le rayon. Les phares restent allumés."
+          ],
+          "tips": []
+        },
+        "topic": "Réflexion",
+        "count": "English · 日本語 · 中文",
+        "outcome": "Prévois le trajet de la lumière en faisant moins de rotations."
+      },
+      "de": {
+        "title": "Mirror Harbor",
+        "description": "Drehe Spiegel und entzünde auf 32 Karten die Leuchtfeuer.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tippe auf einen Spiegel, um das Licht umzulenken. Die Leuchtfeuer bleiben an."
+          ],
+          "tips": []
+        },
+        "topic": "Spiegelung",
+        "count": "English · 日本語 · 中文",
+        "outcome": "Sage den Lichtweg voraus und versuche, weniger zu drehen."
+      },
+      "ko": {
+        "title": "Mirror Harbor",
+        "description": "32개 지도에서 거울을 돌려 등대를 켜요.",
+        "gameGuide": {
+          "howToPlay": [
+            "거울을 눌러 빛의 방향을 바꿔요. 켜진 등대는 꺼지지 않아요."
+          ],
+          "tips": []
+        },
+        "topic": "빛의 반사",
+        "count": "English · 日本語 · 中文",
+        "outcome": "빛의 경로를 예측하고 거울을 덜 돌려 보세요."
+      },
+      "ru": {
+        "title": "Mirror Harbor",
+        "description": "Поворачивай зеркала и зажигай маяки на 32 картах.",
+        "gameGuide": {
+          "howToPlay": [
+            "Нажми на зеркало, чтобы направить луч. Зажжённые маяки не гаснут."
+          ],
+          "tips": []
+        },
+        "topic": "Отражение",
+        "count": "English · 日本語 · 中文",
+        "outcome": "Предскажи путь луча и попробуй сделать меньше поворотов."
+      },
+      "hi": {
+        "title": "Mirror Harbor",
+        "description": "32 नक्शों पर दर्पण घुमाकर प्रकाशस्तंभ जलाओ।",
+        "gameGuide": {
+          "howToPlay": [
+            "किरण मोड़ने के लिए दर्पण छुओ। जले हुए प्रकाशस्तंभ जलते रहेंगे।"
+          ],
+          "tips": []
+        },
+        "topic": "परावर्तन",
+        "count": "English · 日本語 · 中文",
+        "outcome": "प्रकाश का रास्ता सोचो और कम बार दर्पण घुमाओ।"
+      },
+      "ar": {
+        "title": "Mirror Harbor",
+        "description": "أدر المرايا لإضاءة المنارات في ٣٢ خريطة.",
+        "gameGuide": {
+          "howToPlay": [
+            "المس المرآة لتغيير مسار الضوء. تبقى المنارات مضيئة."
+          ],
+          "tips": []
+        },
+        "topic": "الانعكاس",
+        "count": "English · 日本語 · 中文",
+        "outcome": "توقّع مسار الشعاع وحاول تقليل عدد الدورانات."
+      },
+      "he": {
+        "title": "Mirror Harbor",
+        "description": "סובבו מראות כדי להדליק מגדלורים ב־32 מפות.",
+        "gameGuide": {
+          "howToPlay": [
+            "לחצו על מראה כדי להטות את הקרן. המגדלורים נשארים דולקים."
+          ],
+          "tips": []
+        },
+        "topic": "החזרה",
+        "count": "English · 日本語 · 中文",
+        "outcome": "חזו את מסלול האור ונסו לסובב פחות."
+      }
+    }
+  },
+  {
+    "slug": "cloud-jam",
+    "title": "Cloud Jam",
+    "category": "math",
+    "categoryName": "Math",
+    "iframeUrl": "https://games.edugamehq.com/games/cloud-jam/",
+    "description": "Open your mountaintop jam shop. Match three fruits and decide which jar to make first.",
+    "gameGuide": {
+      "howToPlay": [
+        "Swipe or tap neighboring fruits. Or use arrows, Space and Enter. Preview stock before confirming an order."
+      ],
+      "tips": [
+        "With 7 lemons and orders for 4 and 7, which would you fill first? How many more will you need?"
+      ]
+    },
+    "thumbnailUrl": "/images/games/cloud-jam.jpg",
+    "image": "/images/games/cloud-jam.jpg",
+    "difficulty": "Easy",
+    "ageRange": "8–12",
+    "minAge": 8,
+    "maxAge": 12,
+    "tags": [
+      "fruit",
+      "match three",
+      "subtraction",
+      "planning"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": true,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "sourceUrl": "https://github.com/seanxiaori/EduGameHQ-Games/tree/main/games/cloud-jam",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "zh",
+      "ja"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-14",
+    "localized": {
+      "en": {
+        "title": "Cloud Jam",
+        "description": "Open your mountaintop jam shop. Match three fruits and decide which jar to make first.",
+        "gameGuide": {
+          "howToPlay": [
+            "Swipe or tap neighboring fruits. Or use arrows, Space and Enter. Preview stock before confirming an order."
+          ],
+          "tips": [
+            "With 7 lemons and orders for 4 and 7, which would you fill first? How many more will you need?"
+          ]
+        },
+        "topic": "Managing resources",
+        "count": "Free play · Daily",
+        "outcome": "Subtract ingredients from a shared basket. Balance a reward now against what the next jar will need."
+      },
+      "ja": {
+        "title": "空のジャム屋",
+        "description": "山の上のジャム屋さん。果物を3個そろえて、どの注文から作るか決めよう。",
+        "gameGuide": {
+          "howToPlay": [
+            "隣同士をスワイプかタップで交換。矢印キー、スペース、Enter でも操作できるよ。材料を確認してから瓶に詰めよう。"
+          ],
+          "tips": [
+            "レモンが7個。注文は4個と7個。どちらを先に作る？あと何個必要？"
+          ]
+        },
+        "topic": "お店と計画",
+        "count": "自由 · 日替り",
+        "outcome": "二つの注文が一つのかごを共有。引き算で残りと不足を比べ、次の注文にも備えよう。"
+      },
+      "zh": {
+        "title": "云端果酱坊",
+        "description": "山顶的果酱小店开门啦。把三颗相同的水果排成一线，看看今天先做哪一罐。",
+        "gameGuide": {
+          "howToPlay": [
+            "轻扫或点选相邻水果交换。也可用方向键移动、空格选中、回车交换。攒够水果点装罐，先比较余量，确认后才会扣除。"
+          ],
+          "tips": [
+            "手里有 7 个柠檬，今天的两单分别要 4 个和 7 个。先做哪单？还得补几个？"
+          ]
+        },
+        "topic": "经营与取舍",
+        "count": "自由经营 · 每日挑战",
+        "outcome": "两单共用一个果篮。通过减法比较库存和缺口，权衡眼前的奖励与下一单的用料。"
+      },
+      "es": {
+        "title": "Cloud Jam",
+        "description": "Combina frutas y prepara mermeladas para dos pedidos.",
+        "gameGuide": {
+          "howToPlay": [
+            "Intercambia frutas vecinas para alinear tres iguales. Revisa la cesta antes de llenar el tarro."
+          ],
+          "tips": []
+        },
+        "topic": "Cálculo",
+        "count": "English · 日本語 · 中文",
+        "outcome": "Resta los ingredientes y calcula cuánto falta para el próximo pedido."
+      },
+      "pt-BR": {
+        "title": "Cloud Jam",
+        "description": "Combine frutas e faça geleia para dois pedidos.",
+        "gameGuide": {
+          "howToPlay": [
+            "Troque frutas vizinhas para alinhar três iguais. Confira a cesta antes de encher o pote."
+          ],
+          "tips": []
+        },
+        "topic": "Cálculo",
+        "count": "English · 日本語 · 中文",
+        "outcome": "Subtraia os ingredientes e calcule o que falta para o próximo pedido."
+      },
+      "fr": {
+        "title": "Cloud Jam",
+        "description": "Aligne les fruits et prépare de la confiture pour deux commandes.",
+        "gameGuide": {
+          "howToPlay": [
+            "Échange deux fruits voisins pour en aligner trois identiques. Vérifie le panier avant de remplir un pot."
+          ],
+          "tips": []
+        },
+        "topic": "Calcul",
+        "count": "English · 日本語 · 中文",
+        "outcome": "Soustrais les fruits utilisés pour savoir ce qui manque à la commande suivante."
+      },
+      "de": {
+        "title": "Cloud Jam",
+        "description": "Kombiniere Früchte und koche Marmelade für zwei Bestellungen.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tausche benachbarte Früchte für eine Dreierreihe. Prüfe den Korb vor dem Abfüllen."
+          ],
+          "tips": []
+        },
+        "topic": "Rechnen",
+        "count": "English · 日本語 · 中文",
+        "outcome": "Ziehe die Zutaten ab und berechne, was für die nächste Bestellung fehlt."
+      },
+      "ko": {
+        "title": "Cloud Jam",
+        "description": "과일을 모아 주문 두 건에 필요한 잼을 만들어요.",
+        "gameGuide": {
+          "howToPlay": [
+            "이웃한 과일을 바꿔 같은 과일 세 개를 이으세요. 병을 채우기 전에 바구니를 확인해요."
+          ],
+          "tips": []
+        },
+        "topic": "계산",
+        "count": "English · 日本語 · 中文",
+        "outcome": "사용한 과일을 빼고 다음 주문에 얼마나 더 필요한지 계산해요."
+      },
+      "ru": {
+        "title": "Cloud Jam",
+        "description": "Собери фрукты и приготовь варенье для двух заказов.",
+        "gameGuide": {
+          "howToPlay": [
+            "Меняй соседние фрукты местами, чтобы собрать три в ряд. Проверь корзину перед наполнением банки."
+          ],
+          "tips": []
+        },
+        "topic": "Счёт",
+        "count": "English · 日本語 · 中文",
+        "outcome": "Вычти использованные фрукты и посчитай, сколько не хватает для следующего заказа."
+      },
+      "hi": {
+        "title": "Cloud Jam",
+        "description": "फल मिलाकर दो ऑर्डर के लिए जैम बनाओ।",
+        "gameGuide": {
+          "howToPlay": [
+            "पास के फल बदलकर तीन एक जैसे फल कतार में लगाओ। जार भरने से पहले टोकरी देखो।"
+          ],
+          "tips": []
+        },
+        "topic": "गिनती",
+        "count": "English · 日本語 · 中文",
+        "outcome": "इस्तेमाल हुए फल घटाकर गिनो कि अगले ऑर्डर के लिए कितने और चाहिए।"
+      },
+      "ar": {
+        "title": "Cloud Jam",
+        "description": "اجمع الفاكهة وحضّر المربّى لطلبين.",
+        "gameGuide": {
+          "howToPlay": [
+            "بدّل ثمرتين متجاورتين لترتيب ثلاث ثمرات متماثلة. راجع السلة قبل ملء المرطبان."
+          ],
+          "tips": []
+        },
+        "topic": "الحساب",
+        "count": "English · 日本語 · 中文",
+        "outcome": "اطرح الثمار المستخدمة واحسب ما تحتاج إليه للطلب التالي."
+      },
+      "he": {
+        "title": "Cloud Jam",
+        "description": "התאימו פירות והכינו ריבה לשתי הזמנות.",
+        "gameGuide": {
+          "howToPlay": [
+            "החליפו פירות סמוכים כדי לסדר שלושה זהים בשורה. בדקו את הסל לפני מילוי הצנצנת."
+          ],
+          "tips": []
+        },
+        "topic": "חשבון",
+        "count": "English · 日本語 · 中文",
+        "outcome": "החסירו את הפירות שנוצלו וחשבו כמה חסרים להזמנה הבאה."
       }
     }
   },

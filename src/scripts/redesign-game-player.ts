@@ -49,7 +49,7 @@ if (frame) {
 }
 
 if (frame && gameSlug && tracksProgress) {
-  const gameOrigin = new URL(frame.src).origin;
+  const gameOrigin = new URL(frame.dataset.src || frame.src, location.href).origin;
   const reported = new Set<string>();
   let startRecorded = false;
   window.addEventListener('message', (event) => {

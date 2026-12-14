@@ -63,10 +63,8 @@ const newGames = orderDaily(newGamesPool, 'home-new', true).slice(0, 60);
 const mathGames = orderDaily(allGames.filter((game) => game.category === 'math'), 'home-math').slice(0, 12);
 const puzzleGames = orderDaily(allGames.filter((game) => game.category === 'puzzle'), 'home-puzzle').slice(0, 12);
 const heroPool = orderDaily([...football.slice(0, 24), ...featured], 'home-hero', true);
-const original = allGames.find(game => game.slug === 'tideport-locks');
-const heroGames = isProductionHome && original
-  ? [original, ...heroPool.filter(game => game.slug !== original.slug).slice(0, 2)]
-  : heroPool.slice(0, 3);
+const originals = allGames.filter(game => ['tideport-locks','mirror-harbor','cloud-jam'].includes(game.slug));
+const heroGames = isProductionHome && originals.length === 3 ? originals : heroPool.slice(0, 3);
 const heroSideGames = orderDaily(featured, 'home-hero-side', true).slice(0, 6);
 const randomGame = orderDaily(featuredPool.length ? featuredPool : allGames, 'home-random', true)[0] || allGames[0];
 const footballHref = '/football-games/';
