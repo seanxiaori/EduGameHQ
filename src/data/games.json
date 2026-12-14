@@ -1,5 +1,206 @@
 [
   {
+    "slug": "tideport-locks",
+    "title": "Tideport Locks",
+    "category": "math",
+    "categoryName": "Math",
+    "iframeUrl": "https://games.edugamehq.com/games/tideport-locks/",
+    "description": "Pour water to lift a tugboat through three locks. Can you reach three quarters in two different ways?",
+    "gameGuide": {
+      "howToPlay": [
+        "Tap a jug or drag it to the water. Each jug can be used once. Match the gold line exactly to open the gate."
+      ],
+      "tips": [
+        "Two quarters reach the same height as one half. How can you use that to reach three quarters?"
+      ]
+    },
+    "thumbnailUrl": "/images/games/tideport-locks.jpg",
+    "image": "/images/games/tideport-locks.jpg",
+    "difficulty": "Easy",
+    "ageRange": "8+",
+    "minAge": 8,
+    "maxAge": 99,
+    "tags": [
+      "fractions",
+      "equivalent fractions",
+      "math puzzle"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": true,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "sourceUrl": "https://github.com/seanxiaori/EduGameHQ-Games/tree/main/games/tideport-locks",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-14",
+    "localized": {
+      "en": {
+        "title": "Tideport Locks",
+        "description": "Pour water to lift a tugboat through three locks. Can you reach three quarters in two different ways?",
+        "gameGuide": {
+          "howToPlay": [
+            "Tap a jug or drag it to the water. Each jug can be used once. Match the gold line exactly to open the gate."
+          ],
+          "tips": [
+            "Two quarters reach the same height as one half. How can you use that to reach three quarters?"
+          ]
+        }
+      },
+      "ja": {
+        "title": "港の水門",
+        "description": "水差しから水を注いで3つの水門で船を進め、最後は水位を4分の3にする2通りの組み合わせを見つけよう。",
+        "gameGuide": {
+          "howToPlay": [
+            "水差しをタップするか、水面までドラッグしよう。使えるのはそれぞれ1回だけ。水位が金色の線にぴったり合うと、水門が開くよ。"
+          ],
+          "tips": [
+            "4分の1が2つで2分の1と同じ高さになるね。これを使って4分の3にできるかな？"
+          ]
+        }
+      },
+      "zh": {
+        "title": "潮汐船闸",
+        "description": "倒水托起小拖船，闯过三道船闸。最后一关，你能用两种办法让水位达到四分之三吗？",
+        "gameGuide": {
+          "howToPlay": [
+            "点一下水罐，或把它拖到水面上。每罐只能用一次，水位刚好对准金线，闸门就会打开。"
+          ],
+          "tips": [
+            "两份四分之一和一份二分之一能让水位升到同一高度。利用这一点，怎样凑出四分之三？"
+          ]
+        }
+      },
+      "es": {
+        "title": "Esclusas del puerto",
+        "description": "Eleva el remolcador por tres esclusas. ¿Puedes llegar a tres cuartos de dos formas distintas?",
+        "gameGuide": {
+          "howToPlay": [
+            "Toca una jarra o arrástrala al agua. Usa cada una solo una vez. La compuerta se abre justo en la línea dorada."
+          ],
+          "tips": [
+            "Dos cuartos llegan a la misma altura que un medio. ¿Cómo te ayuda esto a formar tres cuartos?"
+          ]
+        }
+      },
+      "pt-BR": {
+        "title": "Eclusas do porto",
+        "description": "Faça o rebocador subir por três eclusas. Você consegue chegar a três quartos de duas maneiras?",
+        "gameGuide": {
+          "howToPlay": [
+            "Toque em uma jarra ou arraste-a até a água. Cada uma só pode ser usada uma vez. A comporta abre quando a água alcança exatamente a linha dourada."
+          ],
+          "tips": [
+            "Dois quartos chegam à mesma altura que um meio. Como isso ajuda a formar três quartos?"
+          ]
+        }
+      },
+      "fr": {
+        "title": "Les écluses du port",
+        "description": "Fais monter le remorqueur dans trois écluses. Peux-tu atteindre les trois quarts de deux façons différentes ?",
+        "gameGuide": {
+          "howToPlay": [
+            "Touche un pichet ou fais-le glisser vers l’eau. Utilise chacun une seule fois. La porte s’ouvre quand l’eau atteint exactement la ligne dorée."
+          ],
+          "tips": [
+            "Deux quarts font monter l’eau aussi haut qu’un demi. Comment atteindre les trois quarts ?"
+          ]
+        }
+      },
+      "de": {
+        "title": "Die Hafenschleusen",
+        "description": "Hebe den Schlepper durch drei Schleusen. Schaffst du es auf zwei Wegen bis zur Dreiviertelmarke?",
+        "gameGuide": {
+          "howToPlay": [
+            "Tippe auf einen Krug oder ziehe ihn zum Wasser. Nutze jeden nur einmal. Das Tor öffnet sich genau an der goldenen Linie."
+          ],
+          "tips": [
+            "Zwei Viertel reichen so hoch wie eine Hälfte. Wie hilft dir das, drei Viertel zu erreichen?"
+          ]
+        }
+      },
+      "ko": {
+        "title": "항구의 수문",
+        "description": "물을 부어 예인선이 세 수문을 통과하게 해 보세요. 두 가지 방법으로 물을 4분의 3까지 채울 수 있나요?",
+        "gameGuide": {
+          "howToPlay": [
+            "물병을 누르거나 물 위로 끌어 보세요. 각 물병은 한 번만 쓸 수 있어요. 수위가 금색 선과 정확히 맞으면 문이 열려요."
+          ],
+          "tips": [
+            "4분의 1을 두 번 부으면 2분의 1과 높이가 같아요. 이것을 이용해 4분의 3을 만들어 볼까요?"
+          ]
+        }
+      },
+      "ru": {
+        "title": "Портовые шлюзы",
+        "description": "Проведи буксир через три шлюза. Сможешь набрать три четверти двумя способами?",
+        "gameGuide": {
+          "howToPlay": [
+            "Нажми на кувшин или перетащи его к воде. Каждый можно использовать один раз. Ворота откроются точно на золотой отметке."
+          ],
+          "tips": [
+            "Две четверти дают тот же уровень, что и половина. Как это поможет набрать три четверти?"
+          ]
+        }
+      },
+      "hi": {
+        "title": "बंदरगाह के जलद्वार",
+        "description": "पानी डालकर नाव को तीन फाटकों से पार कराओ। क्या तुम दो तरीकों से तीन चौथाई तक पानी भर सकते हो?",
+        "gameGuide": {
+          "howToPlay": [
+            "जग पर टैप करो या उसे पानी तक खींचो। हर जग एक बार इस्तेमाल कर सकते हो। पानी ठीक सुनहरी रेखा तक आते ही फाटक खुलेगा।"
+          ],
+          "tips": [
+            "दो चौथाई और आधे से पानी बराबर ऊपर उठता है। इससे तीन चौथाई कैसे बनाओगे?"
+          ]
+        }
+      },
+      "ar": {
+        "title": "بوابات الميناء",
+        "description": "ارفع القارب بالماء ليمر عبر ثلاث بوابات. هل يمكنك الوصول إلى ثلاثة أرباع بطريقتين؟",
+        "gameGuide": {
+          "howToPlay": [
+            "اضغط على الإبريق أو اسحبه إلى الماء. استخدم كل إبريق مرة واحدة. تفتح البوابة عندما يصل الماء إلى الخط الذهبي بالضبط."
+          ],
+          "tips": [
+            "ربعان يرفعان الماء إلى مستوى النصف نفسه. كيف يساعدك ذلك على الوصول إلى ثلاثة أرباع؟"
+          ]
+        }
+      },
+      "he": {
+        "title": "שערי הנמל",
+        "description": "מזגו מים כדי להעביר את הסירה בשלושה שערים. האם תצליחו להגיע לשלושה רבעים בשתי דרכים?",
+        "gameGuide": {
+          "howToPlay": [
+            "לחצו על כד או גררו אותו למים. אפשר להשתמש בכל כד פעם אחת. השער נפתח כשהמים מגיעים בדיוק לקו הזהוב."
+          ],
+          "tips": [
+            "שני רבעים מעלים את המים לאותו גובה כמו חצי. איך זה עוזר להגיע לשלושה רבעים?"
+          ]
+        }
+      }
+    }
+  },
+  {
     "slug": "gm-1-on-1-soccer",
     "title": "1 On 1 Soccer",
     "category": "sports",

@@ -1,0 +1,110 @@
+{
+  "en": {
+    "name": "English",
+    "topic": "Equivalent fractions",
+    "embed": "Embed this game on your site",
+    "copyLabel": "Copy HTML",
+    "copied": "Copied",
+    "play": "Play",
+    "language": "Language"
+  },
+  "ja": {
+    "name": "日本語",
+    "topic": "大きさの等しい分数",
+    "embed": "サイトにゲームを埋め込む",
+    "copyLabel": "HTML をコピー",
+    "copied": "コピーしました",
+    "play": "遊ぶ",
+    "language": "言語"
+  },
+  "zh": {
+    "name": "简体中文",
+    "topic": "等值分数",
+    "embed": "在你的网站嵌入这款游戏",
+    "copyLabel": "复制 HTML",
+    "copied": "已复制",
+    "play": "开始游戏",
+    "language": "语言"
+  },
+  "es": {
+    "name": "Español",
+    "topic": "Fracciones equivalentes",
+    "embed": "Insertar el juego en tu sitio",
+    "copyLabel": "Copiar HTML",
+    "copied": "Copiado",
+    "play": "Jugar",
+    "language": "Idioma"
+  },
+  "pt-BR": {
+    "name": "Português (BR)",
+    "topic": "Frações equivalentes",
+    "embed": "Incorporar o jogo ao seu site",
+    "copyLabel": "Copiar HTML",
+    "copied": "Copiado",
+    "play": "Jogar",
+    "language": "Idioma"
+  },
+  "fr": {
+    "name": "Français",
+    "topic": "Fractions équivalentes",
+    "embed": "Intégrer le jeu à votre site",
+    "copyLabel": "Copier le HTML",
+    "copied": "Copié",
+    "play": "Jouer",
+    "language": "Langue"
+  },
+  "de": {
+    "name": "Deutsch",
+    "topic": "Gleichwertige Brüche",
+    "embed": "Spiel auf deiner Website einbetten",
+    "copyLabel": "HTML kopieren",
+    "copied": "Kopiert",
+    "play": "Spielen",
+    "language": "Sprache"
+  },
+  "ko": {
+    "name": "한국어",
+    "topic": "크기가 같은 분수",
+    "embed": "사이트에 게임 삽입",
+    "copyLabel": "HTML 복사",
+    "copied": "복사 완료",
+    "play": "게임 시작",
+    "language": "언어"
+  },
+  "ru": {
+    "name": "Русский",
+    "topic": "Равные дроби",
+    "embed": "Встроить игру на сайт",
+    "copyLabel": "Скопировать HTML",
+    "copied": "Скопировано",
+    "play": "Играть",
+    "language": "Язык"
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "topic": "समतुल्य भिन्न",
+    "embed": "अपनी साइट पर गेम जोड़ें",
+    "copyLabel": "HTML कॉपी करें",
+    "copied": "कॉपी हो गया",
+    "play": "खेलें",
+    "language": "भाषा"
+  },
+  "ar": {
+    "name": "العربية",
+    "topic": "الكسور المتكافئة",
+    "embed": "تضمين اللعبة في موقعك",
+    "copyLabel": "نسخ HTML",
+    "copied": "تم النسخ",
+    "play": "العب",
+    "language": "اللغة"
+  },
+  "he": {
+    "name": "עברית",
+    "topic": "שברים שווים",
+    "embed": "הטמעת המשחק באתר שלכם",
+    "copyLabel": "העתקת HTML",
+    "copied": "הועתק",
+    "play": "למשחק",
+    "language": "שפה"
+  }
+}

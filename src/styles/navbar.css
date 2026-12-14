@@ -806,6 +806,11 @@
 }
 
 @media (max-width: 768px) {
+  /* Both desktop controls are hidden here. Drop their 400px wrapper too. */
+  .nav-center-group {
+    display: none;
+  }
+
   .nav-container {
     height: 3.5rem;
     padding: 0 1rem;
@@ -977,4 +982,4 @@
   .navbar {
     display: none;
   }
-} 
+}

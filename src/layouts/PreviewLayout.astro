@@ -1,4 +1,5 @@
 ---
+import SiteLocale from '../components/SiteLocale.astro';
 import GoogleAnalytics from '../components/analytics/GoogleAnalytics.astro';
 
 interface Props {
@@ -7,9 +8,10 @@ interface Props {
   robots?: string;
   canonical?: string;
   showAds?: boolean;
+  lang?: string;
 }
 
-const { title, description, robots = 'noindex, nofollow', canonical, showAds = true } = Astro.props;
+const { title, description, robots = 'noindex, nofollow', canonical, lang = "en", showAds = true } = Astro.props;
 const metaDescription = description.replace(/\s+/g, ' ').trim();
 const safeDescription = metaDescription.length > 155
   ? `${metaDescription.slice(0, 154).trimEnd()}…`
@@ -17,9 +19,10 @@ const safeDescription = metaDescription.length > 155
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} dir={['ar','he'].includes(lang) ? 'rtl' : 'ltr'}>
   <head>
     <meta charset="UTF-8" />
+    <SiteLocale />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content={robots} />
     <title>{title}</title>
@@ -36,6 +39,7 @@ const safeDescription = metaDescription.length > 155
     )}
     {canonical && <GoogleAnalytics />}
     {canonical && <link rel="canonical" href={canonical} />}
+    <slot name="head" />
   </head>
   <body>
     <slot />
