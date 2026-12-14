@@ -69,9 +69,12 @@ interface ListingConfig {
 interface Props {
   kind: ListingKind;
   page?: number;
+  lang?: 'en' | 'pt-BR';
 }
 
-const { kind, page = 1 } = Astro.props;
+const { kind, page = 1, lang = 'en' } = Astro.props;
+// 巴葡目前只有具备独立翻译详情的科学游戏，不生成未翻译的分类和分页。
+const ptScience = kind === 'science' && lang === 'pt-BR';
 const allGames = games as any[];
 const gamesPerPage = 48;
 
@@ -296,7 +299,16 @@ const configs: Record<ListingKind, ListingConfig> = {
   },
 };
 
-const config = configs[kind];
+const config = ptScience ? {
+  ...configs.science,
+  title: 'Jogos de ciências',
+  eyebrow: 'Ciências da natureza',
+  description: 'Como o vento espalha as sementes? Observe as bandeiras e compare os caminhos de duas sementes na mesma brisa.',
+  tags: ['Biologia', 'Vento', 'Observação'],
+  href: '/pt-br/science-games/',
+  seoTitle: 'Jogos de ciências para crianças | EduGameHQ',
+  seoDescription: 'Explore a dispersão de sementes pelo vento. Faça uma previsão, teste e compare os resultados.',
+} : configs[kind];
 const categoryLinks = (['math', 'puzzle', 'language', 'science', 'sports', 'football', 'coding', 'arcade', 'memory', 'strategy', 'geography', 'art', 'creative', 'adventure'] as ListingKind[]).map((id) => configs[id]);
 
 function byDate(a: any, b: any) {
@@ -331,6 +343,12 @@ if (kind === 'football') {
   listingGames = [...allGames].filter((game) => game.featured || game.trending || (game.popularity || 0) > 500).sort((a, b) => score(b) - score(a));
 }
 
+if (ptScience) {
+  listingGames = listingGames.filter(game => game.slug === 'seed-voyage').map(game => {
+    const copy = game.localized[lang];
+    return { ...game, title: copy.title, tags: [copy.topic, copy.count], isNew: false };
+  });
+}
 const heroGames = listingGames.slice(0, 6);
 const totalPages = Math.max(1, Math.ceil(listingGames.length / gamesPerPage));
 const currentPage = Math.min(Math.max(1, Number(page) || 1), totalPages);
@@ -357,10 +375,11 @@ const shareLinks = [
 ];
 ---
 
-<PreviewLayout title={pageTitle} description={pageDescription} robots="index, follow" canonical={canonical}>
+<PreviewLayout lang={lang} title={pageTitle} description={pageDescription} robots="index, follow" canonical={canonical}>
   <main id="top" class="redesign-preview">
     <header class="preview-topbar">
-      <PreviewLogo href="/" />
+      <PreviewLogo href={ptScience ? '/pt-br/' : '/'} />
+      {ptScience ? <a href="/pt-br/">Início</a> : <>
       <PreviewSearchForm />
       <div class="preview-actions">
         <PreviewLanguageMenu />
@@ -369,10 +388,11 @@ const shareLinks = [
           <PreviewNavIcon name="random" tone="action" />
         </a>
       </div>
+      </>}
     </header>
 
-    <div class="preview-shell">
-      <PreviewSidebar activeHref={config.href} activePlay={kind === 'new' ? '/new-games/' : kind === 'popular' ? '/best-games/' : kind === 'trending' ? '/trending/' : ''} />
+    <div class={ptScience ? 'pt-science' : 'preview-shell'}>
+      {!ptScience && <PreviewSidebar activeHref={config.href} activePlay={kind === 'new' ? '/new-games/' : kind === 'popular' ? '/best-games/' : kind === 'trending' ? '/trending/' : ''} />}
 
       <div class="preview-main preview-category-page">
         <section class="preview-panel preview-category-header redesign-listing-hero">
@@ -389,7 +409,7 @@ const shareLinks = [
                 {config.href === '/puzzle-games/' && Astro.url.pathname === config.href && (
                   <p><a href={DESKTOP_PUZZLES_PATH}>Play desktop puzzle games with your keyboard</a></p>
                 )}
-                {kind === 'science' && Astro.url.pathname === config.href && (
+                {!ptScience && kind === 'science' && Astro.url.pathname === config.href && (
                   <p>Bend light through prisms in <a href="/games/spectral-horn/">Spectral Horn</a>.</p>
                 )}
                 <p>{config.description}</p>
@@ -400,12 +420,13 @@ const shareLinks = [
             </div>
           </div>
           <div class="redesign-recommendation-grid">
-            {heroGames.map((game) => <PreviewGameTile game={game} />)}
+            {heroGames.map((game) => <PreviewGameTile game={game} prefix={ptScience ? "/pt-br" : ""} />)}
           </div>
         </section>
 
-        <PreviewAdSlot className="preview-ad-wide" format="horizontal" slot="3312192068" />
+        <PreviewAdSlot className="preview-ad-wide" format="horizontal" slot="3312192068" {...(ptScience ? { label: "Publicidade" } : {})} />
 
+        {!ptScience && <>
         <section class="preview-two-column">
           <div>
             <div class="preview-section-head">
@@ -510,7 +531,12 @@ const shareLinks = [
             </div>
           </div>
         </footer>
+        </>}
       </div>
     </div>
   </main>
 </PreviewLayout>
+<style>
+  .pt-science{max-width:1100px;margin:auto}
+  .pt-science .redesign-recommendation-grid{grid-template-columns:1fr}
+</style>

@@ -1,6 +1,6 @@
 ---
 // src/components/sections/GameCategories.astro
-import { t } from '../../i18n/utils';
+import { getLanguageFromPath, getLocalizedPath, t } from '../../i18n/utils';
 
 export interface Props {
   translations: Record<string, any>;
@@ -39,7 +39,7 @@ const { translations } = Astro.props;
     </a>
 
     <!-- 科学游戏 -->
-    <a href="/science-games" class="category-card science">
+    <a href={getLocalizedPath('/science-games', getLanguageFromPath(Astro.url.pathname))} class="category-card science">
       <div class="category-card-header">
         <div class="category-floating-elements">
           <span class="floating-symbol">🔬</span>

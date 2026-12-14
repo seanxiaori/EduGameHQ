@@ -1,13 +1,14 @@
+import { originalSlugs } from './original-slugs';
 import games from './games.json';
 import ui from './tideport-ui.json';
 
 export type Locale = keyof typeof ui;
 export const locales = Object.keys(ui) as Locale[];
-export const originals = ['tideport-locks','mirror-harbor','cloud-jam'].map(slug =>
+export const originals = originalSlugs.map(slug =>
   games.find(entry => entry.slug === slug)!);
 
 const embedHeights = new Map([
-  ['tideport-locks', 820], ['mirror-harbor', 830], ['cloud-jam', 830],
+  ['tideport-locks', 820], ['mirror-harbor', 830], ['cloud-jam', 830], ['seed-voyage', 760],
 ]);
 
 function embedCode(slug: string, lang: Locale, title: string) {
@@ -19,29 +20,33 @@ function embedCode(slug: string, lang: Locale, title: string) {
 }
 
 export function details(game: typeof originals[number]) {
+  const direct = game.slug === 'seed-voyage';
   return Object.fromEntries(locales.map(lang => {
     const home = lang === 'en' ? '/' : '/' + lang.toLowerCase() + '/';
     const path = home + 'games/' + game.slug + '/';
     const entry = (game.localized as any)[lang];
+    // 顶层入口始终传页面语言。已验证的游戏语言单独来自目录，不能由入口推断。
     const supported = game.uiLanguages?.includes(lang);
-    const gameLocale = supported ? lang : 'en';
+    const gameLocale = direct || supported ? lang : 'en';
     const url = game.iframeUrl + '?lang=' + gameLocale;
     const pageTitle = entry.title + ' – ' + entry.topic + ' | EduGameHQ';
-    const cover = (g:typeof game) => '/images/games/' + g.slug +
+    const cover = (g:typeof game) => g.slug === 'seed-voyage' ? g.image : '/images/games/' + g.slug +
       (lang==='zh'||lang==='ja' ? '-'+lang : '')+'.jpg';
-    const related = originals.filter(g => g.slug !== game.slug).map(g => ({
+    const related = originals.filter(g => g.slug !== game.slug).slice(0, 2).map(g => ({
       path: home + 'games/' + g.slug + '/', title:(g.localized as any)[lang].title, image:cover(g)
     }));
     return [lang, {
       ...ui[lang], title: entry.title, description: entry.description,
       count:entry.count, topic:entry.topic, outcome:entry.outcome, age:game.ageRange,
-      category:game.category==='math' ? ui[lang].math : ui[lang].puzzle,
+      category:entry.category ?? (game.category==='math' ? ui[lang].math : ui[lang].puzzle),
+      language:entry.language ?? ui[lang].language, coverAlt:entry.coverAlt ?? entry.title, flags:entry.flags,
+      play:entry.play ?? ui[lang].play, resume:entry.resume, languages:entry.languages,
       instructions: entry.gameGuide.howToPlay[0], question: entry.gameGuide.tips[0] || '',
-      home, path, url, pageTitle, lang, gameLang:gameLocale, catalog: lang === 'pt-BR' ? '/' : home,
+      home, path, url, pageTitle, lang, gameLang:gameLocale, catalog: !direct && lang === 'pt-BR' ? '/' : home,
       dir: ['ar','he'].includes(lang) ? 'rtl' : 'ltr', image:cover(game), related,
       canonical: 'https://www.edugamehq.com' + path,
       fallback: supported ? '' : ui[lang].englishFallback,
-      embedWarning: supported ? '' : ui[lang].englishFallback,
+      embedWarning: direct ? ui[lang].memoryNotice : supported ? '' : ui[lang].englishFallback,
       snippet: embedCode(game.slug, gameLocale, pageTitle)
     }];
   }));

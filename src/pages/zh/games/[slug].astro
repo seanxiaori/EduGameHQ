@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import GameCard from '../../../components/GameCard.astro';
 import ShareModal from '../../../components/ShareModal.astro';
 import AdSlot from '../../../components/AdSlot.astro';
+import { originalSlugs } from '../../../data/original-slugs';
 import type { Game } from '../../../types/game';
 import { getTranslations, t } from '../../../i18n/utils';
 import fs from 'fs';
@@ -17,7 +18,7 @@ export async function getStaticPaths() {
   const gamesPath = path.join(process.cwd(), 'src', 'data', 'games.json');
   const gamesData: Game[] = JSON.parse(fs.readFileSync(gamesPath, 'utf-8'));
   
-  return gamesData.filter(game => !['tideport-locks', 'mirror-harbor', 'cloud-jam'].includes(game.slug)).map((game: Game) => ({
+  return gamesData.filter(game => !originalSlugs.includes(game.slug)).map((game: Game) => ({
     params: { slug: game.slug },
     props: { game }
   }));

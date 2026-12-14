@@ -31,6 +31,7 @@ export default defineConfig({
           ko: 'ko',
           ar: 'ar',
           he: 'he',
+          'pt-br': 'pt-BR',
         },
       },
     }),

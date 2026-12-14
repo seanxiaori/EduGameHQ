@@ -658,6 +658,332 @@
     }
   },
   {
+    "slug": "seed-voyage",
+    "title": "Seed Voyage",
+    "category": "science",
+    "categoryName": "Science",
+    "iframeUrl": "https://games.edugamehq.com/games/seed-voyage/",
+    "sourceUrl": "https://github.com/seanxiaori/EduGameHQ-Games/tree/main/games/seed-voyage",
+    "description": "Which seed will reach the ring? Read the flags in order of dots.",
+    "gameGuide": {
+      "howToPlay": [
+        "Tap a seed on the plant or a button below. Use 1 for Round or 2 for Tuft. In Two rings and Two seeds, reach both rings within four beats. Only these challenges let you wait one beat with the hourglass or 3. Two seeds gives you two throws. Waiting costs no seeds."
+      ],
+      "controls": {
+        "keyboard": "Press 1 for the round seed or 2 for the tuft.",
+        "touch": "Tap a seed on the plant or a button below.",
+        "mouse": "Click either seed or its button."
+      },
+      "tips": [
+        "In this game Round flies for one beat and Tuft for two. With two one-space winds to the right, Round lands one space right and Tuft two. What if only the second wind changes and blows one space to the left?"
+      ]
+    },
+    "thumbnailUrl": "/images/games/seed-voyage.png",
+    "image": "/images/games/seed-voyage.png",
+    "difficulty": "Easy",
+    "ageRange": "6–10",
+    "minAge": 6,
+    "maxAge": 10,
+    "tags": [
+      "Seed dispersal",
+      "Predict the landing",
+      "Wind"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-14",
+    "localized": {
+      "en": {
+        "title": "Seed Voyage",
+        "description": "Which seed will reach the ring? Read the flags in order of dots.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tap a seed on the plant or a button below. Use 1 for Round or 2 for Tuft. In Two rings and Two seeds, reach both rings within four beats. Only these challenges let you wait one beat with the hourglass or 3. Two seeds gives you two throws. Waiting costs no seeds."
+          ],
+          "tips": [
+            "In this game Round flies for one beat and Tuft for two. With two one-space winds to the right, Round lands one space right and Tuft two. What if only the second wind changes and blows one space to the left?"
+          ]
+        },
+        "topic": "Wind dispersal",
+        "count": "Predict the landing",
+        "outcome": "These two samples start at the same height and point. Other factors affect real flight. Landing does not guarantee germination.",
+        "category": "Natural science",
+        "play": "Play or continue",
+        "resume": "Select EduGameHQ ↗ in the game to open this page in a new tab. Continue in the same browser with storage enabled.",
+        "languages": "Game languages",
+        "language": "Language",
+        "coverAlt": "Both winds blow right. Round lands one space to the right and Tuft two spaces to the right.",
+        "flags": "One arrowhead moves you one space. Aim for the ring on first contact."
+      },
+      "ja": {
+        "title": "たねの旅",
+        "description": "どちらのたねが輪に入るかな？ 点の少ない旗から見よう。",
+        "gameGuide": {
+          "howToPlay": [
+            "枝のたねか下のボタンをタップ。キーの1で丸いたね、2でわた毛。「ふたつの輪」と「たね2つ」では4拍以内に両方の輪に入れよう。この2つの遊びだけ、砂時計か3で1拍待てるよ。「たね2つ」で使えるたねは2つ。待っても減らないよ。"
+          ],
+          "tips": [
+            "このゲームでは丸いたねは1拍、わた毛は2拍飛ぶよ。右へ1マスの風が2回吹くと、丸いたねは右へ1マス、わた毛は右へ2マス。2拍目の風だけ左へ1マスに変わったら、どうなるかな？"
+          ]
+        },
+        "topic": "風で運ばれるたね",
+        "count": "落ちる場所を予想",
+        "outcome": "ふたつのたねの出発点と高さは同じだよ。実際の飛び方は形以外でも変わるよ。地面に落ちても芽が出るとは限らないよ。",
+        "category": "自然科学",
+        "play": "遊ぶ・続ける",
+        "resume": "ゲーム内の「EduGameHQ ↗」を押すと、新しいタブでこのページが開きます。保存を許可した同じブラウザで続きを遊べます。",
+        "languages": "ゲームの言語",
+        "language": "言語",
+        "coverAlt": "右向きの風が2回。丸いたねは右へ1マス、わた毛は右へ2マス。",
+        "flags": "矢印の先ひとつで1マス進むよ。最初に地面に触れる場所をねらおう。"
+      },
+      "zh": {
+        "title": "种子的旅行",
+        "description": "哪颗种子能落进圈里？ 按圆点从少到多看风旗。",
+        "gameGuide": {
+          "howToPlay": [
+            "轻点枝头的种子或下方按钮，也可按 1 选圆粒、按 2 选绒伞。「双靶」和「两颗种子」都要在四拍以内落进两个圈。只有这两项挑战能点沙漏或按 3 等一拍。「两颗种子」只有两颗可用，等待不耗种子。"
+          ],
+          "tips": [
+            "在本游戏中，圆粒飞一拍，绒伞飞两拍。连续两拍风，每拍向右一格，圆粒落在右一格，绒伞落在右两格。如果只把第二拍改成向左吹一格，会怎样？"
+          ]
+        },
+        "topic": "风力传播",
+        "count": "预测落点",
+        "outcome": "这两个样本从同一位置、同一高度出发。真实飞行还受其他因素影响，落地也不一定发芽。",
+        "category": "自然科学",
+        "play": "开始或继续",
+        "resume": "在游戏中点「EduGameHQ ↗」，可在新标签页打开本页。允许保存数据后，用同一浏览器就能接着玩。",
+        "languages": "游戏语言",
+        "language": "语言",
+        "coverAlt": "两拍右风下，圆粒落在右一格，绒伞落在右两格。",
+        "flags": "每个箭头尖代表一格。瞄准金色的圈，只看第一次触地的位置。"
+      },
+      "es": {
+        "title": "Viaje de una semilla",
+        "description": "¿Qué semilla llegará al aro? Lee las banderas siguiendo el orden de los puntos.",
+        "gameGuide": {
+          "howToPlay": [
+            "Toca una semilla de la planta o un botón de abajo. Pulsa 1 para la redonda o 2 para la peluda. En «Dos aros» y «Dos semillas», llega a ambos aros en cuatro turnos o menos. Solo en estos retos puedes esperar un turno con el reloj de arena o la tecla 3. En «Dos semillas» puedes lanzar dos veces. Esperar no gasta semillas."
+          ],
+          "tips": [
+            "En este juego, la semilla redonda vuela un turno y la peluda, dos. Con dos vientos de una casilla hacia la derecha, la redonda cae una casilla a la derecha y la peluda, dos. ¿Qué pasa si solo el segundo viento cambia y sopla una casilla a la izquierda?"
+          ]
+        },
+        "topic": "Semillas que viajan con el viento",
+        "count": "Predice dónde caerá",
+        "outcome": "Las dos semillas de este ejemplo salen del mismo lugar y a la misma altura. En la naturaleza, también influyen otros factores. Caer al suelo no garantiza que broten.",
+        "category": "Ciencias naturales",
+        "play": "Jugar o continuar",
+        "resume": "Pulsa «EduGameHQ ↗» en el juego para abrir esta página en una pestaña nueva. Continúa en el mismo navegador con el almacenamiento activado.",
+        "languages": "Idiomas del juego",
+        "language": "Idioma",
+        "coverAlt": "Ambos vientos soplan a la derecha. La semilla redonda cae una casilla a la derecha y la peluda cae dos casillas a la derecha.",
+        "flags": "Cada punta de flecha equivale a una casilla. Busca que la semilla toque el suelo por primera vez dentro del aro."
+      },
+      "pt-BR": {
+        "title": "Viagem da Semente",
+        "description": "Que semente vai chegar ao aro? Leia as bandeiras na ordem dos pontos.",
+        "gameGuide": {
+          "howToPlay": [
+            "Toque em uma semente da planta ou em um botão abaixo. Aperte 1 para a redonda ou 2 para a felpuda. Em «Dois aros» e «Duas sementes», alcance os dois aros em até quatro turnos. Só nesses desafios você pode esperar um turno usando a ampulheta ou a tecla 3. Em «Duas sementes», você pode lançar duas vezes. Esperar não gasta semente."
+          ],
+          "tips": [
+            "Neste jogo, a semente redonda voa por um turno e a felpuda, por dois. Com dois ventos de uma casa para a direita, a redonda cai uma casa à direita e a felpuda, duas. O que acontece se só o segundo vento mudar e soprar uma casa para a esquerda?"
+          ]
+        },
+        "topic": "Sementes que viajam com o vento",
+        "count": "Preveja onde vai cair",
+        "outcome": "As duas sementes deste exemplo saem do mesmo lugar e da mesma altura. Na natureza, outros fatores também influenciam o voo. Cair no chão não garante que a semente vá brotar.",
+        "category": "Ciências naturais",
+        "play": "Jogar ou continuar",
+        "resume": "Toque em “EduGameHQ ↗” no jogo para abrir esta página em uma nova aba. Continue no mesmo navegador com o armazenamento ativado.",
+        "languages": "Idiomas do jogo",
+        "language": "Idioma",
+        "coverAlt": "Os dois ventos sopram para a direita. A redonda cai uma casa à direita e a felpuda cai duas casas à direita.",
+        "flags": "Cada ponta de seta vale uma casa. Tente fazer a semente tocar o chão primeiro dentro do aro."
+      },
+      "fr": {
+        "title": "Le voyage d’une graine",
+        "description": "Quelle graine atteindra l’anneau ? Lis les drapeaux dans l’ordre des points.",
+        "gameGuide": {
+          "howToPlay": [
+            "Touche une graine sur la plante ou un bouton en bas. Appuie sur 1 pour la ronde ou sur 2 pour la duveteuse. Dans « Deux anneaux » et « Deux graines », atteins les deux anneaux en quatre temps au plus. Dans ces deux défis seulement, le sablier ou la touche 3 permet d’attendre un temps. Dans « Deux graines », tu as deux lancers. Attendre ne coûte aucune graine."
+          ],
+          "tips": [
+            "Dans ce jeu, la graine ronde vole un temps et la duveteuse, deux. Avec deux vents d’une case vers la droite, la ronde tombe une case à droite et la duveteuse, deux. Et si seul le deuxième vent soufflait d’une case vers la gauche ?"
+          ]
+        },
+        "topic": "Graines emportées par le vent",
+        "count": "Prévois la chute",
+        "outcome": "Ces deux graines partent du même endroit et de la même hauteur. Dans la nature, d’autres facteurs modifient aussi leur vol. Une graine qui tombe au sol ne germe pas forcément.",
+        "category": "Sciences naturelles",
+        "play": "Jouer ou continuer",
+        "resume": "Dans le jeu, touche « EduGameHQ ↗ » pour ouvrir cette page dans un nouvel onglet. Pour continuer, utilise le même navigateur avec le stockage activé.",
+        "languages": "Langues du jeu",
+        "language": "Langue",
+        "coverAlt": "Les deux vents soufflent vers la droite. La graine ronde tombe une case à droite, la duveteuse deux cases à droite.",
+        "flags": "Chaque pointe de flèche vaut une case. Essaie de faire toucher le sol à la graine pour la première fois dans l’anneau."
+      },
+      "de": {
+        "title": "Die Reise eines Samens",
+        "description": "Welcher Samen erreicht den Ring? Lies die Fahnen in der Reihenfolge der Punkte.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tippe auf einen Samen an der Pflanze oder auf eine Taste unten. Drücke 1 für den runden oder 2 für den flaumigen Samen. Erreiche bei „Zwei Ringe“ und „Zwei Samen“ beide Ringe in höchstens vier Takten. Nur dort kannst du mit der Sanduhr oder der Taste 3 einen Takt warten. Bei „Zwei Samen“ hast du zwei Würfe. Warten verbraucht keinen Samen."
+          ],
+          "tips": [
+            "In diesem Spiel fliegt der runde Samen einen Takt, der flaumige zwei. Weht der Wind in beiden Takten je ein Feld nach rechts, landet der runde Samen ein Feld weiter rechts, der flaumige zwei. Was passiert, wenn nur der zweite Wind ein Feld nach links weht?"
+          ]
+        },
+        "topic": "Samen reisen mit dem Wind",
+        "count": "Landeort vorhersagen",
+        "outcome": "Diese beiden Samen starten am selben Ort und in derselben Höhe. In der Natur beeinflussen auch andere Dinge ihren Flug. Ein Samen keimt nicht unbedingt, wenn er auf dem Boden landet.",
+        "category": "Naturwissenschaften",
+        "play": "Spielen oder fortsetzen",
+        "resume": "Mit „EduGameHQ ↗“ öffnest du diese Seite in einem neuen Tab. Spiele im selben Browser weiter und erlaube das Speichern von Daten.",
+        "languages": "Spielsprachen",
+        "language": "Sprache",
+        "coverAlt": "Beide Winde wehen nach rechts. Der runde Samen landet ein Feld weiter rechts, der flaumige zwei Felder weiter rechts.",
+        "flags": "Jede Pfeilspitze steht für ein Feld. Der Samen soll den Boden zum ersten Mal im Ring berühren."
+      },
+      "ko": {
+        "title": "씨앗의 여행",
+        "description": "어느 씨앗이 고리에 닿을까요? 점이 적은 깃발부터 차례로 봐요.",
+        "gameGuide": {
+          "howToPlay": [
+            "식물에 달린 씨앗이나 아래 버튼을 눌러요. 동글씨는 1 키, 솜털씨는 2 키로 고를 수 있어요. ‘고리 두 개’와 ‘씨앗 두 개’에서는 네 박자 안에 두 고리에 넣어요. 이 두 도전에서만 모래시계나 3 키로 한 박자 기다릴 수 있어요. ‘씨앗 두 개’에서는 두 번 날릴 수 있어요. 기다릴 때는 씨앗을 쓰지 않아요."
+          ],
+          "tips": [
+            "이 게임에서 동글씨는 한 박자, 솜털씨는 두 박자 동안 날아요. 오른쪽으로 한 칸씩 두 번 바람이 불면 동글씨는 오른쪽 한 칸, 솜털씨는 오른쪽 두 칸에 떨어져요. 두 번째 바람만 왼쪽으로 한 칸 분다면 어떻게 될까요?"
+          ]
+        },
+        "topic": "바람을 타고 퍼지는 씨앗",
+        "count": "착지점 예측",
+        "outcome": "두 씨앗은 같은 곳, 같은 높이에서 출발해요. 실제로는 다른 요인도 날아가는 모습에 영향을 줘요. 땅에 떨어져도 꼭 싹이 나는 건 아니에요.",
+        "category": "자연 과학",
+        "play": "시작 또는 이어하기",
+        "resume": "게임에서 ‘EduGameHQ ↗’를 누르면 새 탭에서 이 페이지가 열려요. 데이터 저장을 허용한 같은 브라우저에서 이어 하세요.",
+        "languages": "게임 언어",
+        "language": "언어",
+        "coverAlt": "두 바람이 모두 오른쪽으로 불어요. 동글씨는 오른쪽 한 칸, 솜털씨는 오른쪽 두 칸에 떨어져요.",
+        "flags": "화살촉 하나는 한 칸이에요. 씨앗이 고리 안에서 처음 땅에 닿도록 해요."
+      },
+      "ru": {
+        "title": "Путешествие семечка",
+        "description": "Какое семечко попадёт в кольцо? Смотри на флажки по порядку точек.",
+        "gameGuide": {
+          "howToPlay": [
+            "Нажми на семечко на растении или на кнопку внизу. Нажми 1 для круглого семечка или 2 для пушистого. В режимах «Два кольца» и «Два семечка» попади в оба кольца не более чем за четыре такта. Только в этих режимах можно подождать один такт с помощью песочных часов или клавиши 3. В режиме «Два семечка» у тебя два броска. Ожидание не расходует семечки."
+          ],
+          "tips": [
+            "В этой игре круглое семечко летит один такт, а пушистое — два. Если оба ветра дуют на одну клетку вправо, круглое семечко падает на одну клетку правее, а пушистое — на две. Что будет, если только второй ветер подует на одну клетку влево?"
+          ]
+        },
+        "topic": "Как ветер разносит семена",
+        "count": "Предскажи место посадки",
+        "outcome": "Оба семечка начинают полёт из одной точки на одной высоте. В природе на полёт влияют и другие условия. Если семечко упало на землю, это ещё не значит, что оно прорастёт.",
+        "category": "Естественные науки",
+        "play": "Играть или продолжить",
+        "resume": "Нажми «EduGameHQ ↗» в игре, чтобы открыть эту страницу в новой вкладке. Продолжай в том же браузере, разрешив сохранение данных.",
+        "languages": "Языки игры",
+        "language": "Язык",
+        "coverAlt": "Оба ветра дуют вправо. Круглое семечко падает на одну клетку правее, а пушистое — на две клетки правее.",
+        "flags": "Каждый наконечник стрелки — одна клетка. Постарайся, чтобы семечко впервые коснулось земли внутри кольца."
+      },
+      "hi": {
+        "title": "बीज की यात्रा",
+        "description": "कौन-सा बीज घेरे तक पहुँचेगा? बिंदुओं के क्रम में झंडे देखें।",
+        "gameGuide": {
+          "howToPlay": [
+            "पौधे पर बीज या नीचे का बटन छुएँ। गोल बीज के लिए 1 और रोएँदार बीज के लिए 2 दबाएँ। ‘दो घेरे’ और ‘दो बीज’ में चार चालों के अंदर दोनों घेरों तक पहुँचें। सिर्फ इन दो चुनौतियों में रेतघड़ी छूकर या 3 दबाकर एक चाल रुक सकते हैं। ‘दो बीज’ में आप दो बार बीज उड़ा सकते हैं। रुकने पर बीज खर्च नहीं होता।"
+          ],
+          "tips": [
+            "इस खेल में गोल बीज एक चाल तक और रोएँदार बीज दो चालों तक उड़ता है। लगातार दो चालों में हवा हर बार एक खाना दाईं ओर ले जाए, तो गोल बीज एक खाना दाईं ओर और रोएँदार बीज दो खाने दाईं ओर गिरता है। अगर सिर्फ दूसरी चाल में हवा एक खाना बाईं ओर ले जाए, तो क्या होगा?"
+          ]
+        },
+        "topic": "हवा से फैलते बीज",
+        "count": "गिरने की जगह का अनुमान",
+        "outcome": "ये दोनों बीज एक ही जगह और एक ही ऊँचाई से उड़ते हैं। असल दुनिया में उड़ान पर और भी चीज़ों का असर पड़ता है। ज़मीन पर गिरने से यह तय नहीं होता कि बीज अंकुरित होगा।",
+        "category": "प्राकृतिक विज्ञान",
+        "play": "खेलो या जारी रखो",
+        "resume": "इस पेज को नए टैब में खोलने के लिए खेल में “EduGameHQ ↗” दबाएँ। उसी ब्राउज़र में डेटा सहेजने की अनुमति देकर खेल जारी रखें।",
+        "languages": "खेल की भाषाएँ",
+        "language": "भाषा",
+        "coverAlt": "दोनों बार हवा दाईं ओर चलती है। गोल बीज एक खाना दाईं ओर और रोएँदार बीज दो खाने दाईं ओर गिरता है।",
+        "flags": "तीर की हर नोक एक खाना बताती है। कोशिश करें कि बीज पहली बार घेरे के अंदर ज़मीन छुए।"
+      },
+      "ar": {
+        "title": "رحلة البذرة",
+        "description": "أي بذرة ستصل إلى الحلقة؟ اقرأ الأعلام حسب ترتيب النقاط.",
+        "gameGuide": {
+          "howToPlay": [
+            "اضغط على بذرة على النبتة أو على زر في الأسفل. استخدم 1 للمستديرة و2 للزغبية. في «حلقتان» و«بذرتان»، أوصل البذور إلى الحلقتين في أربع نبضات على الأكثر. في هذين التحديين فقط يمكنك الانتظار نبضة بالساعة الرملية أو بزر 3. في «بذرتان» لديك رميتان. الانتظار لا يستهلك البذور."
+          ],
+          "tips": [
+            "في هذه اللعبة تطير البذرة المستديرة نبضة واحدة والزغبية نبضتين. إذا دفعت الرياح البذور خانة نحو اليمين في كل من نبضتين، تسقط المستديرة على بعد خانة يمينًا والزغبية على بعد خانتين يمينًا. ماذا يحدث إذا دفعت الرياح البذرة، في النبضة الثانية فقط، خانة نحو اليسار؟"
+          ]
+        },
+        "topic": "انتشار البذور بالرياح",
+        "count": "توقّع مكان الهبوط",
+        "outcome": "تنطلق البذرتان في هذا المثال من المكان والارتفاع نفسيهما. في الطبيعة تؤثر عوامل أخرى في الطيران أيضًا. وصول البذرة إلى الأرض لا يضمن أن تنبت.",
+        "category": "العلوم الطبيعية",
+        "play": "العب أو تابع",
+        "resume": "اضغط على «EduGameHQ ↗» في اللعبة لفتح هذه الصفحة في علامة تبويب جديدة. تابع في المتصفح نفسه مع السماح بحفظ البيانات.",
+        "languages": "لغات اللعبة",
+        "language": "اللغة",
+        "coverAlt": "تهب الرياح في النبضتين نحو اليمين. تسقط البذرة المستديرة على بعد خانة يمينًا، والزغبية على بعد خانتين يمينًا.",
+        "flags": "كل رأس سهم يساوي خانة واحدة. حاول أن تلامس البذرة الأرض أول مرة داخل الحلقة."
+      },
+      "he": {
+        "title": "מסע הזרע",
+        "description": "איזה זרע יגיע לטבעת? קראו את הדגלים לפי סדר הנקודות.",
+        "gameGuide": {
+          "howToPlay": [
+            "לחצו על זרע שעל הצמח או על כפתור למטה. לחצו על 1 לזרע העגול או על 2 לזרע הפלומתי. ב״שתי טבעות״ וב״שני זרעים״ הגיעו לשתי הטבעות בתוך ארבע פעימות לכל היותר. רק בשני האתגרים האלה אפשר להמתין פעימה בעזרת שעון החול או מקש 3. ב״שני זרעים״ אפשר לשגר פעמיים. המתנה לא צורכת זרע."
+          ],
+          "tips": [
+            "במשחק הזה הזרע העגול עף פעימה אחת והזרע הפלומתי עף שתיים. אם הרוח מזיזה ימינה משבצת אחת בכל אחת משתי פעימות, העגול נוחת משבצת אחת ימינה והפלומתי שתיים. מה יקרה אם רק בפעימה השנייה הרוח תזיז את הזרע משבצת אחת שמאלה?"
+          ]
+        },
+        "topic": "הפצת זרעים ברוח",
+        "count": "חיזוי מקום הנחיתה",
+        "outcome": "שני הזרעים בדוגמה יוצאים מאותו מקום ומאותו גובה. בטבע יש עוד גורמים שמשפיעים על המעוף. כשהזרע נוחת באדמה הוא לא בהכרח נובט.",
+        "category": "מדעי הטבע",
+        "play": "לשחק או להמשיך",
+        "resume": "לחצו על ״EduGameHQ ↗״ במשחק כדי לפתוח את הדף הזה בכרטיסייה חדשה. כדי להמשיך לשחק, השתמשו באותו דפדפן ואפשרו שמירת נתונים.",
+        "languages": "שפות המשחק",
+        "language": "שפה",
+        "coverAlt": "בשתי הפעימות הרוח נושבת ימינה. הזרע העגול נוחת משבצת אחת ימינה והפלומתי נוחת שתי משבצות ימינה.",
+        "flags": "כל ראש חץ שווה משבצת אחת. נסו לגרום לזרע לגעת באדמה בפעם הראשונה בתוך הטבעת."
+      }
+    }
+  },
+  {
     "slug": "gm-1-on-1-soccer",
     "title": "1 On 1 Soccer",
     "category": "sports",

@@ -65,7 +65,11 @@ const puzzleGames = orderDaily(allGames.filter((game) => game.category === 'puzz
 const heroPool = orderDaily([...football.slice(0, 24), ...featured], 'home-hero', true);
 const originals = allGames.filter(game => ['tideport-locks','mirror-harbor','cloud-jam'].includes(game.slug));
 const heroGames = isProductionHome && originals.length === 3 ? originals : heroPool.slice(0, 3);
-const heroSideGames = orderDaily(featured, 'home-hero-side', true).slice(0, 6);
+const sidePool = orderDaily(featured, 'home-hero-side', true);
+const seedVoyage = allGames.find(game => game.slug === 'seed-voyage');
+const heroSideGames = isProductionHome && seedVoyage
+  ? [seedVoyage, ...sidePool.filter(game => game !== seedVoyage).slice(0, 5)]
+  : sidePool.slice(0, 6);
 const randomGame = orderDaily(featuredPool.length ? featuredPool : allGames, 'home-random', true)[0] || allGames[0];
 const footballHref = '/football-games/';
 const categoryDefinitions = [
@@ -105,6 +109,7 @@ const shareLinks = [
 ];
 const homeHref = isProductionHome ? '/' : '/redesign-preview/';
 const quickLinks = [
+  ...(isProductionHome && seedVoyage ? [[seedVoyage.title, `/games/${seedVoyage.slug}/`]] : []),
   ['All Games', '/best-games/'],
   ['Math', '/math-games/'],
   ['Puzzle', '/puzzle-games/'],

@@ -64,14 +64,16 @@ export function generateSitemapForLanguage(languageCode: string) {
   // 生成hreflang链接
   const generateHreflang = (purePath: string) => {
     // purePath is the language-neutral path like "/" or "/games/tetris/" or "/math-games/"
-    return allLanguages.map(lang => {
+    const languages = ['/games/seed-voyage/', '/science-games/'].includes(purePath)
+      ? [...allLanguages, 'pt-BR'] : allLanguages;
+    return languages.map(lang => {
       let hreflangUrl;
       if (lang === 'en') {
         hreflangUrl = `${baseUrl}${purePath}`;
       } else {
         hreflangUrl = purePath === '/'
           ? `${baseUrl}/${lang}/`
-          : `${baseUrl}/${lang}${purePath}`;
+          : `${baseUrl}/${lang.toLowerCase()}${purePath}`;
       }
       return `    <xhtml:link rel="alternate" hreflang="${lang}" href="${hreflangUrl}"/>`;
     }).join('\n');

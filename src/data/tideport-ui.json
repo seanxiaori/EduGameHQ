@@ -16,7 +16,8 @@
     "puzzle": "Puzzle games",
     "embedHint": "Paste this code into your page’s HTML.",
     "englishFallback": "The game opens in English. It also supports Japanese and Simplified Chinese.",
-    "manual": "Code selected. Use your device’s Copy command."
+    "manual": "Code selected. Use your device’s Copy command.",
+    "memoryNotice": "Progress in an embedded game is lost when the page closes or reloads."
   },
   "ja": {
     "name": "日本語",
@@ -35,7 +36,8 @@
     "puzzle": "パズルゲーム",
     "embedHint": "このコードをページの HTML に貼り付けてください。",
     "englishFallback": "ゲームは英語で開きます。日本語と簡体字中国語にも対応しています。",
-    "manual": "コードを選択しました。端末のコピー機能を使ってください。"
+    "manual": "コードを選択しました。端末のコピー機能を使ってください。",
+    "memoryNotice": "埋め込み版ではページを閉じたり再読み込みしたりすると進み具合が消えます。"
   },
   "zh": {
     "name": "简体中文",
@@ -54,7 +56,8 @@
     "puzzle": "益智游戏",
     "embedHint": "把这段代码粘贴到网页的 HTML 中。",
     "englishFallback": "游戏以英文打开，也支持日语和简体中文。",
-    "manual": "代码已选中，请使用设备的复制功能。"
+    "manual": "代码已选中，请使用设备的复制功能。",
+    "memoryNotice": "嵌入版在关闭或刷新页面后会清空进度。"
   },
   "es": {
     "name": "Español",
@@ -73,7 +76,8 @@
     "puzzle": "Juegos de lógica",
     "embedHint": "Pega este código en el HTML de tu página.",
     "englishFallback": "El juego se abre en inglés. También admite japonés y chino simplificado.",
-    "manual": "Código seleccionado. Usa la opción Copiar de tu dispositivo."
+    "manual": "Código seleccionado. Usa la opción Copiar de tu dispositivo.",
+    "memoryNotice": "Al cerrar o recargar la página se pierde el progreso de la partida insertada."
   },
   "pt-BR": {
     "name": "Português (BR)",
@@ -92,7 +96,8 @@
     "puzzle": "Jogos de lógica",
     "embedHint": "Cole este código no HTML da sua página.",
     "englishFallback": "O jogo abre em inglês. Também está disponível em japonês e chinês simplificado.",
-    "manual": "Código selecionado. Use a opção Copiar do seu dispositivo."
+    "manual": "Código selecionado. Use a opção Copiar do seu dispositivo.",
+    "memoryNotice": "Na versão incorporada, fechar ou recarregar a página apaga o progresso."
   },
   "fr": {
     "name": "Français",
@@ -111,7 +116,8 @@
     "puzzle": "Jeux de logique",
     "embedHint": "Collez ce code dans le HTML de votre page.",
     "englishFallback": "Le jeu s’ouvre en anglais. Il existe aussi en japonais et en chinois simplifié.",
-    "manual": "Code sélectionné. Utilisez la commande Copier de votre appareil."
+    "manual": "Code sélectionné. Utilisez la commande Copier de votre appareil.",
+    "memoryNotice": "Fermer ou recharger la page efface la progression du jeu intégré."
   },
   "de": {
     "name": "Deutsch",
@@ -130,7 +136,8 @@
     "puzzle": "Denkspiele",
     "embedHint": "Füge den Code in den HTML-Quelltext deiner Seite ein.",
     "englishFallback": "Das Spiel startet auf Englisch. Es ist auch auf Japanisch und in vereinfachtem Chinesisch verfügbar.",
-    "manual": "Code ausgewählt. Nutze die Kopierfunktion deines Geräts."
+    "manual": "Code ausgewählt. Nutze die Kopierfunktion deines Geräts.",
+    "memoryNotice": "Beim Schließen oder Neuladen der Seite geht der Spielstand im eingebetteten Spiel verloren."
   },
   "ko": {
     "name": "한국어",
@@ -149,7 +156,8 @@
     "puzzle": "퍼즐 게임",
     "embedHint": "페이지의 HTML에 이 코드를 붙여 넣으세요.",
     "englishFallback": "게임은 영어로 열립니다. 일본어와 중국어 간체도 지원합니다.",
-    "manual": "코드를 선택했습니다. 기기의 복사 기능을 사용하세요."
+    "manual": "코드를 선택했습니다. 기기의 복사 기능을 사용하세요.",
+    "memoryNotice": "삽입한 게임은 페이지를 닫거나 새로 고치면 진행 상황이 사라집니다."
   },
   "ru": {
     "name": "Русский",
@@ -168,7 +176,8 @@
     "puzzle": "Головоломки",
     "embedHint": "Вставьте этот код в HTML вашей страницы.",
     "englishFallback": "Игра откроется на английском. Также доступны японский и упрощённый китайский.",
-    "manual": "Код выделен. Используйте команду «Копировать» на устройстве."
+    "manual": "Код выделен. Используйте команду «Копировать» на устройстве.",
+    "memoryNotice": "Если закрыть или обновить страницу, прогресс во встроенной игре исчезнет."
   },
   "hi": {
     "name": "हिन्दी",
@@ -187,7 +196,8 @@
     "puzzle": "पहेली के खेल",
     "embedHint": "यह कोड अपने पेज के HTML में चिपकाएँ।",
     "englishFallback": "खेल अंग्रेज़ी में खुलेगा। यह जापानी और सरलीकृत चीनी में भी उपलब्ध है।",
-    "manual": "कोड चुन लिया गया है। अपने डिवाइस पर कॉपी का विकल्प चुनें।"
+    "manual": "कोड चुन लिया गया है। अपने डिवाइस पर कॉपी का विकल्प चुनें।",
+    "memoryNotice": "पेज बंद करने या फिर से लोड करने पर एम्बेड किए गए खेल की प्रगति मिट जाएगी।"
   },
   "ar": {
     "name": "العربية",
@@ -206,7 +216,8 @@
     "puzzle": "ألعاب الألغاز",
     "embedHint": "ألصق هذا الرمز في شفرة HTML لصفحتك.",
     "englishFallback": "تفتح اللعبة بالإنجليزية. وهي متاحة أيضًا باليابانية والصينية المبسّطة.",
-    "manual": "تم تحديد الرمز. استخدم أمر النسخ على جهازك."
+    "manual": "تم تحديد الرمز. استخدم أمر النسخ على جهازك.",
+    "memoryNotice": "يُفقد التقدّم في اللعبة المضمّنة عند إغلاق الصفحة أو إعادة تحميلها."
   },
   "he": {
     "name": "עברית",
@@ -225,6 +236,7 @@
     "puzzle": "משחקי חשיבה",
     "embedHint": "הדביקו את הקוד ב־HTML של הדף שלכם.",
     "englishFallback": "המשחק נפתח באנגלית. הוא זמין גם ביפנית ובסינית מפושטת.",
-    "manual": "הקוד נבחר. השתמשו בפקודת ההעתקה במכשיר."
+    "manual": "הקוד נבחר. השתמשו בפקודת ההעתקה במכשיר.",
+    "memoryNotice": "סגירת הדף או טעינתו מחדש מוחקת את ההתקדמות במשחק המוטמע."
   }
 }
