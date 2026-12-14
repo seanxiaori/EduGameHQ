@@ -4,7 +4,8 @@ import PreviewLayout from '../layouts/PreviewLayout.astro';
 import { originals, details, locales, type Locale } from '../data/tideport';
 const game = originals.find(g => g.slug === Astro.props.slug)!;
 const abacus = game.slug === 'star-shell-abacus';
-const direct = game.slug === 'seed-voyage' || abacus;
+const stash = game.slug === 'squirrel-winter-stash';
+const direct = stash || game.slug === 'seed-voyage' || abacus;
 const tide = game.slug === 'tideport-locks';
 const content = details(game) as Record<Locale, ReturnType<typeof details>[string]>;
 const t = content[Astro.props.lang as Locale];
@@ -22,7 +23,7 @@ const categoryPath = game.category+'-games/';
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       '@context':'https://schema.org','@type':'VideoGame',name:t.title,url:t.canonical,
       description:t.description,image:new URL(t.image, Astro.site).href,gamePlatform:'Web browser',
-      inLanguage:game.uiLanguages,typicalAgeRange:abacus ? '5-8' : direct ? '6-10' : undefined,playMode:'SinglePlayer',isAccessibleForFree:true,
+      inLanguage:game.uiLanguages,typicalAgeRange:stash ? '6-7' : abacus ? '5-8' : direct ? '6-10' : undefined,playMode:'SinglePlayer',isAccessibleForFree:true,
       author:{'@type':'Organization',name:'EduGameHQ'}
     })} />
   <main data-slug={game.slug}>
@@ -35,10 +36,13 @@ const categoryPath = game.category+'-games/';
     </header>
     <section class="launch" id="intro">
       <div class="cover">
-        <img alt={t.coverAlt} src={t.image} width={abacus ? 960 : direct ? 1280 : 1120} height={abacus ? 936 : direct ? 720 : 840} fetchpriority="high" />
+        {stash ? <>
+          <figure><img alt={t.coverAlt} src={t.image} width="692" height="564" fetchpriority="high" /><figcaption>{t.coverAlt}</figcaption></figure>
+          <figure><img alt={t.afterAlt} src={t.afterImage} width="692" height="564" /><figcaption>{t.afterAlt}</figcaption></figure>
+        </> : <img alt={t.coverAlt} src={t.image} width={abacus ? 960 : direct ? 1280 : 1120} height={abacus ? 936 : direct ? 720 : 840} fetchpriority="high" />}
       </div>
       <div class="copy">
-        <div class="meta"><span data-label="topic">{t.topic}</span><span data-label="age" dir={direct ? "ltr" : undefined}>{t.age}</span><span data-label="count">{t.count}</span></div>
+        <div class="meta"><span data-label="topic">{t.topic}</span><span data-label="age" dir={direct && !stash ? "ltr" : undefined}>{t.ageLabel ?? t.age}</span><span data-label="count">{t.count}</span></div>
         <h1 data-label="title">{t.title}</h1>
         <p data-label="description">{t.description}</p>
         {direct && <details class="game-languages">
@@ -68,6 +72,7 @@ const categoryPath = game.category+'-games/';
         <p data-label="instructions">{direct && t.dir === 'rtl'
           ? t.instructions.split(abacus ? /([0-9]+)/ : /([123])/).map((part: string, i: number) => i % 2 ? <bdi dir="ltr">{part}</bdi> : part)
           : t.instructions}</p>
+        {t.pair && <p>{t.pair}</p>}
         <OriginalEmbed entry={t} />
       </section>
       <section class="lesson">
@@ -261,11 +266,16 @@ const categoryPath = game.category+'-games/';
   main[data-slug="cloud-jam"]{--sea:#8b275d;--foam:#f8c7dc}
   .cover{aspect-ratio:4/3;align-self:center;min-height:0}
   .cover img{inset:0}
-  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"]){--sea:#165b50;--foam:#c5e5bb;--buoy:#ffce62}
+  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"],[data-slug="squirrel-winter-stash"]){--sea:#165b50;--foam:#c5e5bb;--buoy:#ffce62}
+  main[data-slug="squirrel-winter-stash"] .cover{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px;border-radius:18px}
+  .cover figure{margin:0;min-width:0;display:grid;grid-template-rows:auto 1fr;background:white;border-radius:12px;overflow:hidden}
+  .cover figure img{position:static;width:100%;height:auto}
+  figcaption{padding:8px 4px;text-align:center;font-size:14px;font-weight:750;align-self:center}
+  @media(min-width:801px){main[data-slug="squirrel-winter-stash"] .launch{grid-template-columns:1fr 1fr}}
   main[data-slug="seed-voyage"] .cover{aspect-ratio:16/9}
   main[data-slug="star-shell-abacus"] .cover{aspect-ratio:960/936}
-  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"]) .meta span{max-width:100%}
-  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"]) .copy{min-width:0}
+  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"],[data-slug="squirrel-winter-stash"]) .meta span{max-width:100%}
+  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"],[data-slug="squirrel-winter-stash"]) .copy{min-width:0}
   .game-languages,.resume{font-size:15px}
   .game-languages{margin-top:16px;padding:0;border:0;color:var(--sea)}
   .game-languages bdi{display:inline-block;margin-inline-start:10px}

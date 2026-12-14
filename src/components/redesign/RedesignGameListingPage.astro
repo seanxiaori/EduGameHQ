@@ -73,8 +73,8 @@ interface Props {
 }
 
 const { kind, page = 1, lang = 'en' } = Astro.props;
-// 巴葡目前只有具备独立翻译详情的科学和数学游戏，不生成未翻译的分类和分页。
-const ptListing = (kind === 'science' || kind === 'math') && lang === 'pt-BR';
+// 巴葡目前只有具备独立翻译详情的科学、数学和记忆游戏，不生成未翻译的分类和分页。
+const ptListing = (kind === 'science' || kind === 'math' || kind === 'memory') && lang === 'pt-BR';
 const allGames = games as any[];
 const gamesPerPage = 48;
 
@@ -299,7 +299,16 @@ const configs: Record<ListingKind, ListingConfig> = {
   },
 };
 
-const config = ptListing && kind === 'math' ? {
+const config = ptListing && kind === 'memory' ? {
+  ...configs.memory,
+  title: 'Jogos de memória',
+  eyebrow: 'Memória',
+  description: 'Esconda a bolota perto do pinheiro. Seu amigo põe as frutinhas perto do toco. Quando nevar e você vir as frutinhas, cave perto do toco.',
+  tags: ['Memória', 'Atenção', 'Natureza'],
+  href: '/pt-br/memory-games/',
+  seoTitle: 'Jogos de memória para crianças | EduGameHQ',
+  seoDescription: 'Experimente quatro lugares e uma castanha a mais. Você consegue lembrar onde seu amigo escondeu os dois tipos de comida?',
+} : ptListing && kind === 'math' ? {
   ...configs.math,
   title: 'Jogos de matemática',
   eyebrow: 'Matemática',
@@ -353,7 +362,7 @@ if (kind === 'football') {
 }
 
 if (ptListing) {
-  listingGames = listingGames.filter(game => game.slug === (kind === 'math' ? 'star-shell-abacus' : 'seed-voyage')).map(game => {
+  listingGames = listingGames.filter(game => game.slug === (kind === 'memory' ? 'squirrel-winter-stash' : kind === 'math' ? 'star-shell-abacus' : 'seed-voyage')).map(game => {
     const copy = game.localized[lang];
     return { ...game, title: copy.title, tags: [copy.topic, copy.count], isNew: false };
   });

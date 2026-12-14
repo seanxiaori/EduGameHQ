@@ -8,7 +8,7 @@ export const originals = originalSlugs.map(slug =>
   games.find(entry => entry.slug === slug)!);
 
 const embedHeights = new Map([
-  ['tideport-locks', 820], ['mirror-harbor', 830], ['cloud-jam', 830], ['seed-voyage', 760], ['star-shell-abacus', 760],
+  ['tideport-locks', 820], ['mirror-harbor', 830], ['cloud-jam', 830], ['seed-voyage', 760], ['star-shell-abacus', 760], ['squirrel-winter-stash', 720],
 ]);
 
 function embedCode(slug: string, lang: Locale, title: string) {
@@ -20,7 +20,7 @@ function embedCode(slug: string, lang: Locale, title: string) {
 }
 
 export function details(game: typeof originals[number]) {
-  const direct = game.slug === 'seed-voyage' || game.slug === 'star-shell-abacus';
+  const direct = game.slug === 'seed-voyage' || game.slug === 'star-shell-abacus' || game.slug === 'squirrel-winter-stash';
   return Object.fromEntries(locales.map(lang => {
     const home = lang === 'en' ? '/' : '/' + lang.toLowerCase() + '/';
     const path = home + 'games/' + game.slug + '/';
@@ -30,7 +30,7 @@ export function details(game: typeof originals[number]) {
     const gameLocale = direct || supported ? lang : 'en';
     const url = game.iframeUrl + '?lang=' + gameLocale;
     const pageTitle = entry.title + ' – ' + entry.topic + ' | EduGameHQ';
-    const cover = (g:typeof game) => g.slug === 'seed-voyage' ? g.image :
+    const cover = (g:typeof game) => g.slug === 'seed-voyage' || g.slug === 'squirrel-winter-stash' ? g.image :
       g.slug === 'star-shell-abacus' ? '/images/games/' + g.slug + (lang === 'en' ? '' : '-' + lang) + '.png' :
       '/images/games/' + g.slug +
       (lang==='zh'||lang==='ja' ? '-'+lang : '')+'.jpg';
@@ -42,13 +42,14 @@ export function details(game: typeof originals[number]) {
       count:entry.count, topic:entry.topic, outcome:entry.outcome, age:game.ageRange,
       category:entry.category ?? (game.category==='math' ? ui[lang].math : ui[lang].puzzle),
       language:entry.language ?? ui[lang].language, coverAlt:entry.coverAlt ?? entry.title, flags:entry.flags,
+      ageLabel:entry.ageLabel, afterAlt:entry.afterAlt, afterImage:game.secondImage, pair:entry.pair,
       play:entry.play ?? ui[lang].play, resume:entry.resume, languages:entry.languages,
       instructions: entry.gameGuide.howToPlay[0], question: entry.gameGuide.tips[0] || '',
       home, path, url, pageTitle, lang, gameLang:gameLocale, catalog: !direct && lang === 'pt-BR' ? '/' : home,
       dir: ['ar','he'].includes(lang) ? 'rtl' : 'ltr', image:cover(game), related,
       canonical: 'https://www.edugamehq.com' + path,
       fallback: supported ? '' : ui[lang].englishFallback,
-      embedWarning: direct ? ui[lang].memoryNotice : supported ? '' : ui[lang].englishFallback,
+      embedWarning: direct ? (entry.memoryHint ?? ui[lang].memoryNotice) : supported ? '' : ui[lang].englishFallback,
       snippet: embedCode(game.slug, gameLocale, pageTitle)
     }];
   }));

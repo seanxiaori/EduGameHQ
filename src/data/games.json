@@ -1304,6 +1304,375 @@
     }
   },
   {
+    "slug": "squirrel-winter-stash",
+    "title": "Squirrel’s Winter Stash",
+    "category": "memory",
+    "categoryName": "Memory",
+    "iframeUrl": "https://games.edugamehq.com/games/squirrel-winter-stash/",
+    "description": "With four spots, you can also uncover two spots together. Pick one basket for any order, or two baskets to follow the pictures. Mark two spots. Tap a mark again to change it. Dig both together, then find your acorn.",
+    "thumbnailUrl": "/images/games/squirrel-winter-stash/before.png",
+    "image": "/images/games/squirrel-winter-stash/before.png",
+    "secondImage": "/images/games/squirrel-winter-stash/after.png",
+    "difficulty": "Easy",
+    "ageRange": "6–7",
+    "minAge": 6,
+    "maxAge": 7,
+    "tags": [
+      "Visual memory",
+      "Landmarks",
+      "Food pairs"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-15",
+    "localized": {
+      "en": {
+        "title": "Squirrel’s Winter Stash",
+        "description": "Tap a spot to hide your acorn. Watch your friend hide food. Tap the cloud to make it snow. Find this food.",
+        "coverAlt": "Before the snow",
+        "afterAlt": "Find the berries",
+        "play": "Play",
+        "topic": "Thinking & puzzles · Memory and focus",
+        "count": "One basket · Two baskets",
+        "category": "Memory Games",
+        "flags": "Puzzle games · Logic puzzle",
+        "ageLabel": "Ages 6–7 · Early primary",
+        "outcome": "Try four spots for an extra chestnut. Can you remember where both foods your friend hid are?",
+        "gameGuide": {
+          "howToPlay": [
+            "Tap a spot or use the arrow keys and Enter. Tap the cloud when you’re ready. For a snowflake, find each food on the first try without peeking or replaying the same round."
+          ],
+          "tips": [
+            "Hide the acorn by the pine. Your friend puts berries by the stump. When the snow falls and you see berries, dig by the stump."
+          ]
+        },
+        "resume": "Select “Open on EduGameHQ” in the game to return here in this tab. Play again in the same browser with storage allowed to continue.",
+        "languages": "Game languages",
+        "language": "Language",
+        "pair": "With four spots, you can also uncover two spots together. Pick one basket for any order, or two baskets to follow the pictures. Mark two spots. Tap a mark again to change it. Dig both together, then find your acorn.",
+        "memoryHint": "Progress stays in this tab only. If you refresh or leave the page, you’ll lose your progress in this round."
+      },
+      "ja": {
+        "title": "リスのふゆじたく",
+        "description": "場所をタップして、どんぐりをかくそう。ともだちが食べものをどこにかくすか見よう。雲をタップして雪をふらせよう。この食べものを見つけよう。",
+        "coverAlt": "雪がふる前",
+        "afterAlt": "ベリーを見つけよう",
+        "play": "遊ぶ",
+        "topic": "考える・ひらめく · 記憶と集中",
+        "count": "かご1つ · かご2つ",
+        "category": "記憶ゲーム",
+        "flags": "パズルゲーム · 論理パズル",
+        "ageLabel": "6〜7歳向け · 小学校低学年",
+        "outcome": "4か所にすると、くりも入るよ。ともだちがかくした2つの食べものの場所を、どちらも覚えていられるかな？",
+        "gameGuide": {
+          "howToPlay": [
+            "場所をタップするか、矢印キーで選んでEnterキーを押そう。じゅんびができたら雲をタップ。どの食べものも、のぞいたり同じ回をやり直したりせずに一度で見つけると、雪の結晶がもらえるよ。"
+          ],
+          "tips": [
+            "マツの木のそばにどんぐりをかくそう。ともだちは切りかぶのそばにベリーをかくすよ。雪がふってベリーの絵が出たら、切りかぶのそばをほろう。"
+          ]
+        },
+        "resume": "ゲーム内の「EduGameHQで開く」を押すと同じタブでここに戻ります。保存を許可した同じブラウザで続きを遊べます。",
+        "languages": "ゲームの言語",
+        "language": "言語",
+        "pair": "4か所モードでは、2か所をいっしょにほることもできるよ。順番を気にせず選ぶなら「かご1つ」、絵の順番に選ぶなら「かご2つ」。2か所にしるしをつけよう。しるしをもう一度タップすると変えられるよ。2か所をいっしょにほってから、自分のどんぐりをさがそう。",
+        "memoryHint": "遊んだところは、このタブの中だけに残るよ。 ページを更新したり、このページを離れたりすると、この回の進み具合は消えるよ。"
+      },
+      "zh": {
+        "title": "松鼠藏冬",
+        "description": "点一个地方，藏好你的橡果。看看伙伴把食物藏在哪里。点雪云，让雪下起来。找找这种食物。",
+        "coverAlt": "下雪前",
+        "afterAlt": "找浆果",
+        "play": "开始游戏",
+        "topic": "思维与益智 · 记忆专注",
+        "count": "共篮 · 分篮",
+        "category": "记忆游戏",
+        "flags": "解谜棋牌 · 解谜",
+        "ageLabel": "6–7 岁 · 小学低年级",
+        "outcome": "选四处藏点，还会多一颗栗子。你能记住伙伴藏的两种食物各在哪里吗？",
+        "gameGuide": {
+          "howToPlay": [
+            "可以点一个地方，或用方向键选中后按回车。准备好就点雪云。想拿到雪花印，每种食物都要一次找对，期间不能回看或重玩同一局。"
+          ],
+          "tips": [
+            "把橡果藏在松树旁。伙伴把浆果放在树桩旁。下雪后看到浆果图标，就到树桩旁挖。"
+          ]
+        },
+        "resume": "点游戏里的“在 EduGameHQ 打开”，就能在当前标签页回来。允许保存数据后，用同一浏览器再打开游戏就能接着玩。",
+        "languages": "游戏语言",
+        "language": "语言",
+        "pair": "选四处藏点时，也可以同时挖开两处。共篮不分先后，分篮按图片顺序。先标记两处，再点一下标记就能改。两处一起挖，然后找回你的橡果。",
+        "memoryHint": "进度只保留在当前标签页。 刷新或离开会清空本局进度。"
+      },
+      "es": {
+        "title": "La despensa de invierno de la ardilla",
+        "description": "Toca un lugar para esconder tu bellota. Fíjate dónde esconde su comida tu amigo. Toca la nube para que nieve. Encuentra esta comida.",
+        "coverAlt": "Antes de que nieve",
+        "afterAlt": "Encuentra las bayas",
+        "play": "Jugar",
+        "topic": "Pensamiento y acertijos · Memoria y atención",
+        "count": "Una cesta · Dos cestas",
+        "category": "Juegos de Memoria",
+        "flags": "Juegos de ingenio · Acertijo de lógica",
+        "ageLabel": "De 6 a 7 años · Primeros cursos de primaria",
+        "outcome": "Prueba con cuatro lugares y una castaña más. ¿Recuerdas dónde escondió tu amigo sus dos alimentos?",
+        "gameGuide": {
+          "howToPlay": [
+            "Toca un lugar o usa las flechas y después Intro. Cuando ya quieras que nieve, toca la nube. Para ganar un copo, busca cada alimento a la primera, sin mirar las pistas ni repetir esa misma ronda."
+          ],
+          "tips": [
+            "Esconde la bellota junto al pino. Tu amigo deja las bayas junto al tocón. Cuando nieve y veas las bayas, cava junto al tocón."
+          ]
+        },
+        "resume": "Pulsa «Abrir en EduGameHQ» en el juego para volver aquí en la misma pestaña. Para continuar, juega en el mismo navegador con el almacenamiento activado.",
+        "languages": "Idiomas del juego",
+        "language": "Idioma",
+        "pair": "Con cuatro lugares también puedes destapar dos a la vez. Elige una cesta para jugar en cualquier orden, o dos cestas para seguir las imágenes. Marca dos lugares. Toca una marca otra vez para cambiarla. Cava en los dos a la vez y luego busca tu bellota.",
+        "memoryHint": "Tu progreso se queda solo en esta pestaña. Si recargas la página o sales de ella, perderás el progreso de esta ronda."
+      },
+      "pt-BR": {
+        "title": "A despensa de inverno do esquilo",
+        "description": "Toque em um lugar para esconder sua bolota. Veja onde seu amigo esconde a comida. Toque na nuvem para fazer nevar. Encontre essa comida.",
+        "coverAlt": "Antes da neve",
+        "afterAlt": "Encontre as frutinhas",
+        "play": "Jogar",
+        "topic": "Raciocínio e desafios · Memória e atenção",
+        "count": "Uma cesta · Duas cestas",
+        "category": "Jogos de memória",
+        "flags": "Jogos de raciocínio · Desafio de lógica",
+        "ageLabel": "De 6 a 7 anos · Primeiros anos do ensino fundamental",
+        "outcome": "Experimente quatro lugares e uma castanha a mais. Você consegue lembrar onde seu amigo escondeu os dois tipos de comida?",
+        "gameGuide": {
+          "howToPlay": [
+            "Toque em um lugar ou use as setas e depois Enter. Toque na nuvem quando estiver pronto. Para ganhar um floco de neve, encontre cada comida na primeira tentativa, sem espiar nem repetir a rodada."
+          ],
+          "tips": [
+            "Esconda a bolota perto do pinheiro. Seu amigo põe as frutinhas perto do toco. Quando nevar e você vir as frutinhas, cave perto do toco."
+          ]
+        },
+        "resume": "Toque em “Abrir no EduGameHQ” no jogo para voltar aqui na mesma aba. Continue no mesmo navegador com o armazenamento ativado.",
+        "languages": "Idiomas do jogo",
+        "language": "Idioma",
+        "pair": "Com quatro lugares, você também pode descobrir dois de uma vez. Escolha uma cesta para jogar em qualquer ordem ou duas cestas para seguir a ordem das figuras. Marque dois lugares. Toque de novo em uma marca para mudá-la. Cave nos dois lugares de uma vez e depois encontre sua bolota.",
+        "memoryHint": "Seu progresso fica só nesta aba. Recarregar a página ou sair apaga o progresso desta rodada."
+      },
+      "fr": {
+        "title": "Les réserves d’hiver de l’écureuil",
+        "description": "Touche un endroit pour cacher ton gland. Regarde où ton ami cache sa nourriture. Touche le nuage pour faire tomber la neige. Trouve cette nourriture.",
+        "coverAlt": "Avant la neige",
+        "afterAlt": "Trouve les baies",
+        "play": "Jouer",
+        "topic": "Réflexion et énigmes · Mémoire et attention",
+        "count": "Un panier · Deux paniers",
+        "category": "Jeux de mémoire",
+        "flags": "Jeux d’énigmes · Casse-tête logique",
+        "ageLabel": "De 6 à 7 ans · Début du primaire",
+        "outcome": "Essaie avec quatre cachettes et une châtaigne en plus. Te souviens-tu des deux endroits où ton ami a caché sa nourriture ?",
+        "gameGuide": {
+          "howToPlay": [
+            "Touche un endroit ou utilise les flèches, puis appuie sur Entrée. Touche le nuage quand tu es prêt. Pour gagner un flocon, trouve chaque aliment du premier coup, sans regarder les cachettes ni rejouer la même manche."
+          ],
+          "tips": [
+            "Cache le gland près du pin. Ton ami met les baies près de la souche. Quand la neige tombe et que les baies sont demandées, creuse près de la souche."
+          ]
+        },
+        "resume": "Dans le jeu, choisis « Ouvrir dans EduGameHQ » pour revenir ici dans le même onglet. Pour continuer, joue dans le même navigateur avec le stockage activé.",
+        "languages": "Langues du jeu",
+        "language": "Langue",
+        "pair": "Avec quatre endroits, tu peux aussi en découvrir deux à la fois. Choisis un panier pour jouer dans l’ordre que tu veux ou deux paniers pour suivre l’ordre des images. Marque deux endroits. Touche de nouveau un repère pour le changer. Creuse aux deux endroits à la fois, puis retrouve ton gland.",
+        "memoryHint": "Ta progression reste dans cet onglet uniquement. Si tu recharges la page ou si tu la quittes, tu perdras ta progression dans cette manche."
+      },
+      "de": {
+        "title": "Der Wintervorrat des Eichhörnchens",
+        "description": "Tippe auf einen Platz, um deine Eichel zu verstecken. Schau zu, wo dein Freund sein Futter versteckt. Tippe auf die Wolke, damit es schneit. Finde dieses Futter.",
+        "coverAlt": "Vor dem Schneefall",
+        "afterAlt": "Finde die Beeren",
+        "play": "Spielen",
+        "topic": "Denken und Rätseln · Gedächtnis und Konzentration",
+        "count": "Ein Korb · Zwei Körbe",
+        "category": "Gedächtnis-Spiele",
+        "flags": "Rätselspiele · Logikrätsel",
+        "ageLabel": "6–7 Jahre · Erste Grundschuljahre",
+        "outcome": "Probiere vier Verstecke mit einer zusätzlichen Kastanie aus. Weißt du noch, wo dein Freund seine beiden Vorräte versteckt hat?",
+        "gameGuide": {
+          "howToPlay": [
+            "Tippe auf einen Platz oder wähle ihn mit den Pfeiltasten und Enter. Wenn du bereit bist, tippe auf die Wolke. Für eine Schneeflocke musst du jedes Futter gleich beim ersten Versuch finden, ohne nachzusehen oder dieselbe Runde zu wiederholen."
+          ],
+          "tips": [
+            "Verstecke die Eichel bei der Kiefer. Dein Freund legt die Beeren an den Baumstumpf. Wenn es geschneit hat und du Beeren siehst, grabe beim Baumstumpf."
+          ]
+        },
+        "resume": "Wähle im Spiel „Auf EduGameHQ öffnen“, um im selben Tab hierher zurückzukehren. Spiele im selben Browser weiter und erlaube das Speichern von Daten.",
+        "languages": "Spielsprachen",
+        "language": "Sprache",
+        "pair": "Bei vier Stellen kannst du auch zwei gleichzeitig aufdecken. Wähle einen Korb für eine beliebige Reihenfolge oder zwei Körbe für die Reihenfolge der Bilder. Markiere zwei Stellen. Tippe erneut auf eine Markierung, um sie zu ändern. Grab beide Stellen gleichzeitig auf und such dann deine Eichel.",
+        "memoryHint": "Dein Spielfortschritt bleibt nur in diesem Tab. Wenn du die Seite neu lädst oder verlässt, geht dein Fortschritt in dieser Runde verloren."
+      },
+      "ko": {
+        "title": "다람쥐의 겨울 준비",
+        "description": "도토리를 숨길 곳을 눌러요. 친구가 먹이를 어디에 숨기는지 봐요. 구름을 눌러 눈을 내리게 해요. 이 먹이를 찾아요.",
+        "coverAlt": "눈이 오기 전",
+        "afterAlt": "산열매를 찾아요",
+        "play": "시작하기",
+        "topic": "사고력과 퍼즐 · 기억과 집중",
+        "count": "바구니 하나 · 바구니 두 개",
+        "category": "기억력 게임",
+        "flags": "퍼즐 게임 · 논리 퍼즐",
+        "ageLabel": "6~7세 · 초등학교 저학년",
+        "outcome": "네 곳에 도전하면 밤도 나와요. 친구가 숨긴 두 가지 먹이의 위치를 모두 기억할 수 있나요?",
+        "gameGuide": {
+          "howToPlay": [
+            "원하는 곳을 누르거나 방향키로 고른 뒤 Enter 키를 눌러요. 준비되면 구름을 눌러요. 몰래 보기나 같은 판 다시 하기 없이 먹이를 모두 한 번에 하나씩 맞히면 눈송이를 얻어요."
+          ],
+          "tips": [
+            "소나무 옆에 도토리를 숨겨요. 친구는 나무 그루터기 옆에 산열매를 둬요. 눈이 내리고 산열매 그림이 뜨면 그루터기 옆을 파 봐요."
+          ]
+        },
+        "resume": "게임에서 ‘EduGameHQ에서 열기’를 누르면 같은 탭에서 여기로 돌아와요. 데이터 저장을 허용한 같은 브라우저에서 이어 하세요.",
+        "languages": "게임 언어",
+        "language": "언어",
+        "pair": "네 곳 모드에서는 두 곳을 한꺼번에 열어 볼 수도 있어요. 순서 없이 고르려면 바구니 하나, 그림 순서대로 고르려면 바구니 두 개를 골라요. 두 곳에 표시해요. 표시를 한 번 더 누르면 바꿀 수 있어요. 두 곳을 한꺼번에 파고 나서 도토리를 찾아요.",
+        "memoryHint": "진행 내용은 이 탭에만 남아요. 페이지를 새로고침하거나 나가면 이번 판의 진행 내용이 사라져요."
+      },
+      "ru": {
+        "title": "Зимние запасы белки",
+        "description": "Нажми на место, где хочешь спрятать жёлудь. Посмотри, куда твой друг прячет еду. Нажми на облако, чтобы пошёл снег. Найди эту еду.",
+        "coverAlt": "До снегопада",
+        "afterAlt": "Найди ягоды",
+        "play": "Играть",
+        "topic": "Мышление и головоломки · Память и внимание",
+        "count": "Одна корзинка · Две корзинки",
+        "category": "Игры на память",
+        "flags": "Игры-головоломки · Логическая головоломка",
+        "ageLabel": "6–7 лет · Первые классы начальной школы",
+        "outcome": "Попробуй сыграть с четырьмя местами и дополнительным каштаном. Запомнишь, где друг спрятал оба своих запаса?",
+        "gameGuide": {
+          "howToPlay": [
+            "Нажми на место или выбери его стрелками и нажми Enter. Когда будешь готов, нажми на облако. Чтобы получить снежинку, найди всю еду с первой попытки для каждого вида, не подглядывая и не переигрывая тот же раунд."
+          ],
+          "tips": [
+            "Спрячь жёлудь у сосны. Твой друг положит ягоды у пня. Когда выпадет снег и появится картинка с ягодами, копай у пня."
+          ]
+        },
+        "resume": "Нажми «Открыть на EduGameHQ» в игре, чтобы вернуться сюда в той же вкладке. Чтобы продолжить, открой игру в том же браузере и разреши сохранение данных.",
+        "languages": "Языки игры",
+        "language": "Язык",
+        "pair": "Если мест четыре, можно открыть сразу два. Выбери одну корзинку, чтобы играть в любом порядке, или две, чтобы следовать порядку картинок. Отметь два места. Нажми на метку ещё раз, чтобы поменять её. Раскопай оба места сразу, а потом найди свой жёлудь.",
+        "memoryHint": "Прогресс сохраняется только в этой вкладке. Если обновить страницу или уйти с неё, прогресс в этом раунде исчезнет."
+      },
+      "hi": {
+        "title": "गिलहरी का सर्दियों का भंडार",
+        "description": "अपना बलूत छिपाने के लिए कोई जगह छुएँ। देखें कि आपका दोस्त खाना कहाँ छिपाता है। बर्फ़ गिराने के लिए बादल छुएँ। यह खाना ढूँढ़ें।",
+        "coverAlt": "बर्फ़ गिरने से पहले",
+        "afterAlt": "बेरियाँ ढूँढ़ें",
+        "play": "खेलें",
+        "topic": "सोच और पहेलियाँ · याददाश्त और ध्यान",
+        "count": "एक टोकरी · दो टोकरियाँ",
+        "category": "याददाश्त खेल",
+        "flags": "पहेली के खेल · तर्क पहेली",
+        "ageLabel": "6–7 साल · प्राथमिक स्कूल की शुरुआती कक्षाएँ",
+        "outcome": "चार जगहों वाला दौर खेलें, उसमें एक चेस्टनट भी होगा। क्या आपको याद है कि दोस्त ने दोनों तरह का खाना कहाँ छिपाया?",
+        "gameGuide": {
+          "howToPlay": [
+            "किसी जगह को छुएँ, या तीर वाली कुंजियों से चुनकर Enter दबाएँ। तैयार हों तो बादल छुएँ। हिमकण पाने के लिए हर खाना पहली कोशिश में ढूँढ़ें। न झाँकें, न यही दौर दोबारा खेलें।"
+          ],
+          "tips": [
+            "चीड़ के पेड़ के पास बलूत छिपाएँ। आपका दोस्त ठूँठ के पास बेरियाँ रखता है। जब बर्फ़ गिरे और बेरियों की तस्वीर दिखे, तो ठूँठ के पास खोदें।"
+          ]
+        },
+        "resume": "इसी टैब में यहाँ लौटने के लिए खेल में “EduGameHQ पर खोलें” दबाएँ। उसी ब्राउज़र में डेटा सहेजने की अनुमति देकर खेल जारी रखें।",
+        "languages": "खेल की भाषाएँ",
+        "language": "भाषा",
+        "pair": "चार जगहों वाले खेल में दो जगहें एक साथ खोल सकते हैं। किसी भी क्रम में चुनने के लिए एक टोकरी चुनें, या चित्रों के क्रम के लिए दो टोकरियाँ चुनें। दो जगहों पर निशान लगाएँ। निशान बदलने के लिए उसे फिर छुएँ। दोनों जगहें एक साथ खोदें, फिर अपना बलूत ढूँढ़ें।",
+        "memoryHint": "आपकी प्रगति सिर्फ़ इसी टैब में रहती है। पेज को रीफ़्रेश करने या छोड़ने पर इस दौर की प्रगति मिट जाएगी।"
+      },
+      "ar": {
+        "title": "مؤونة السنجاب للشتاء",
+        "description": "اضغط على مكان لتخبّئ ثمرة البلوط. راقب أين يخبّئ صديقك الطعام. اضغط على الغيمة ليتساقط الثلج. اعثر على هذا الطعام.",
+        "coverAlt": "قبل تساقط الثلج",
+        "afterAlt": "اعثر على ثمار التوت",
+        "play": "العب",
+        "topic": "التفكير والألغاز · الذاكرة والتركيز",
+        "count": "سلة واحدة · سلتان",
+        "category": "ألعاب الذاكرة",
+        "flags": "ألعاب الألغاز · لغز منطقي",
+        "ageLabel": "من 6 إلى 7 سنوات · الصفوف الأولى من الابتدائية",
+        "outcome": "جرّب أربعة أماكن لتحصل على حبة كستناء إضافية. هل تتذكّر أين خبّأ صديقك نوعي الطعام؟",
+        "gameGuide": {
+          "howToPlay": [
+            "اضغط على مكان أو اختره بمفاتيح الأسهم ثم اضغط Enter. عندما تكون مستعدًا، اضغط على الغيمة. لتربح ندفة ثلج، اعثر على كل نوع من الطعام من أول محاولة، من دون إلقاء نظرة أو إعادة الجولة نفسها."
+          ],
+          "tips": [
+            "خبّئ ثمرة البلوط قرب شجرة الصنوبر. يضع صديقك ثمار التوت قرب جذع الشجرة المقطوع. عندما يتساقط الثلج وتظهر لك ثمار التوت، احفر قرب الجذع المقطوع."
+          ]
+        },
+        "resume": "اضغط على «افتح على EduGameHQ» في اللعبة للعودة إلى هنا في علامة التبويب نفسها. تابع اللعب في المتصفح نفسه مع السماح بحفظ البيانات.",
+        "languages": "لغات اللعبة",
+        "language": "اللغة",
+        "pair": "عندما تلعب بأربعة أماكن، يمكنك أيضًا الكشف عن مكانين معًا. اختر سلة واحدة لأي ترتيب، أو سلتين لتتبع ترتيب الصور. ضع علامتين على مكانين. اضغط على العلامة مرة أخرى لتغييرها. احفر في المكانين معًا ثم اعثر على ثمرة البلوط.",
+        "memoryHint": "يبقى تقدّمك في علامة التبويب هذه فقط. إذا أعدت تحميل الصفحة أو غادرتها، فسيُمحى تقدّمك في هذه الجولة."
+      },
+      "he": {
+        "title": "מלאי החורף של הסנאי",
+        "description": "לחצו על מקום כדי להחביא את הבלוט שלכם. שימו לב איפה החבר שלכם מחביא אוכל. לחצו על הענן כדי שירד שלג. מצאו את האוכל הזה.",
+        "coverAlt": "לפני השלג",
+        "afterAlt": "מצאו את פירות היער",
+        "play": "לשחק",
+        "topic": "חשיבה וחידות · זיכרון וריכוז",
+        "count": "סל אחד · שני סלים",
+        "category": "משחקי זיכרון",
+        "flags": "משחקי חידות · חידת היגיון",
+        "ageLabel": "גילאי 6–7 · כיתות היסוד הראשונות",
+        "outcome": "נסו ארבעה מקומות ותקבלו גם ערמון. תוכלו לזכור איפה החבר שלכם החביא את שני סוגי האוכל?",
+        "gameGuide": {
+          "howToPlay": [
+            "לחצו על מקום או בחרו בעזרת מקשי החצים ולחצו Enter. כשתהיו מוכנים, לחצו על הענן. כדי לזכות בפתית שלג מצאו כל סוג אוכל בניסיון הראשון, בלי להציץ ובלי לשחק שוב באותו סיבוב."
+          ],
+          "tips": [
+            "החביאו את הבלוט ליד האורן. החבר שלכם יניח פירות יער ליד הגדם. כשהשלג יורד ומופיעה תמונה של פירות יער, חפרו ליד הגדם."
+          ]
+        },
+        "resume": "לחצו על «פתיחה ב־EduGameHQ» במשחק כדי לחזור לכאן באותה לשונית. כדי להמשיך לשחק, השתמשו באותו דפדפן ואפשרו שמירת נתונים.",
+        "languages": "שפות המשחק",
+        "language": "שפה",
+        "pair": "כשיש ארבעה מקומות, אפשר גם לחשוף שניים יחד. בחרו סל אחד כדי לבחור בכל סדר, או שני סלים כדי לעקוב אחרי סדר התמונות. סמנו שני מקומות. לחצו שוב על סימון כדי לשנות אותו. חפרו בשני המקומות יחד, ואז מצאו את הבלוט שלכם.",
+        "memoryHint": "ההתקדמות נשמרת בלשונית הזאת בלבד. רענון הדף או יציאה ממנו ימחקו את ההתקדמות בסיבוב הזה."
+      }
+    },
+    "gameGuide": {
+      "howToPlay": [
+        "Tap a spot or use the arrow keys and Enter. Tap the cloud when you’re ready. For a snowflake, find each food on the first try without peeking or replaying the same round."
+      ],
+      "tips": [
+        "Hide the acorn by the pine. Your friend puts berries by the stump. When the snow falls and you see berries, dig by the stump."
+      ]
+    }
+  },
+  {
     "slug": "gm-1-on-1-soccer",
     "title": "1 On 1 Soccer",
     "category": "sports",

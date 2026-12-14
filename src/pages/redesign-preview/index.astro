@@ -68,8 +68,9 @@ const heroGames = isProductionHome && originals.length === 3 ? originals : heroP
 const sidePool = orderDaily(featured, 'home-hero-side', true);
 const seedVoyage = allGames.find(game => game.slug === 'seed-voyage');
 const starShell = allGames.find(game => game.slug === 'star-shell-abacus');
-const heroSideGames = isProductionHome && seedVoyage && starShell
-  ? [seedVoyage, starShell, ...sidePool.filter(game => game !== seedVoyage && game !== starShell).slice(0, 4)]
+const squirrel = allGames.find(game => game.slug === 'squirrel-winter-stash');
+const heroSideGames = isProductionHome && squirrel && seedVoyage && starShell
+  ? [seedVoyage, starShell, squirrel, ...sidePool.filter(game => game !== squirrel && game !== seedVoyage && game !== starShell).slice(0, 3)]
   : sidePool.slice(0, 6);
 const randomGame = orderDaily(featuredPool.length ? featuredPool : allGames, 'home-random', true)[0] || allGames[0];
 const footballHref = '/football-games/';
@@ -110,6 +111,7 @@ const shareLinks = [
 ];
 const homeHref = isProductionHome ? '/' : '/redesign-preview/';
 const quickLinks = [
+  ...(isProductionHome && squirrel ? [[squirrel.title, `/games/${squirrel.slug}/`]] : []),
   ...(isProductionHome && starShell ? [[starShell.title, `/games/${starShell.slug}/`]] : []),
   ...(isProductionHome && seedVoyage ? [[seedVoyage.title, `/games/${seedVoyage.slug}/`]] : []),
   ['All Games', '/best-games/'],
