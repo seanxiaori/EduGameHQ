@@ -13,6 +13,9 @@ build/
 .netlify/
 
 # Environment variables
+.dev.vars
+.dev.vars.*
+.wrangler/
 .env
 .env.local
 .env.development.local
