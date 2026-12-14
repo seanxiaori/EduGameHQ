@@ -203,6 +203,23 @@ const locales = ['en', 'ja', 'zh', 'es', 'pt-BR', 'fr', 'de', 'ko', 'ru', 'hi', 
     await slide[mobile ? 'tap' : 'click']();
     await p.waitForURL(site + '/' + path);
     console.log('OK home, play, switch, events, restore and English carousel link');
+    for (const lang of ['en', 'ja']) {
+      const root = lang === 'en' ? '/' : '/ja/';
+      await go(site + root + 'math-games/');
+      if (lang === 'ja') {
+        const card = p.locator('[data-game-id="tideport-locks"]');
+        assert.match(await card.textContent(), /港の水門/);
+        assert.doesNotMatch(await card.textContent(), /1\.2K|Play Now|EASY/);
+      }
+      const tile = p
+        .locator('a:is(.preview-game-tile,.game-title a)[href="' + root + path + '"]:visible')
+        .first();
+      await tile[mobile ? 'tap' : 'click']();
+      await p.waitForURL(site + root + path);
+      f = await frame();
+      await locale(lang);
+    }
+    console.log('OK English and Japanese math category links');
     for (let lang of locales) {
       let root = lang === 'en' ? '/' : '/' + lang.toLowerCase() + '/';
       if (!live) {
