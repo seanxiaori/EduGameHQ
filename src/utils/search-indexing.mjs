@@ -7,7 +7,7 @@ export function isEnglishOnlyGamePage(pathname) {
 export function isExcludedFromSearch(pathname) {
   const parts = pathname.split('/').filter(Boolean);
   if (parts.length === 0) return false;
-  if (parts[0] === 'redesign-preview' || parts[0] === 'access') return true;
+  if (parts[0] === 'redesign-preview' || parts[0] === 'access' || parts.at(-1) === 'family') return true;
   if (parts.length === 3 && isEnglishOnlyGamePage(pathname)) return true;
 
   return privatePageNames.has(parts[0]) ||
