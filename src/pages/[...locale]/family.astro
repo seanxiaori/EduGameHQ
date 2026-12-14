@@ -1,0 +1,102 @@
+---
+import {languages,copyFor} from '../../data/family';
+import games from '../../data/games.json';
+import privacy from '../../data/familyPrivacy.json';
+import '../../styles/family.css';
+export function getStaticPaths(){
+  return languages.filter(lang=>lang==='zh').map(lang=>({params:{locale:lang==='en'?undefined:lang},props:{lang}}));
+}
+const {lang}=Astro.props;
+const t=copyFor(lang);
+const home=lang==='en'?'/':'/'+lang+'/';
+const catalog=(games as any[]).map(g=>[g.slug,g.localized?.[lang==='pt-br'?'pt-BR':lang]?.title||g.title,
+  /^\/(images|screenshots)\//.test(g.image)?g.image:'']);
+---
+<!doctype html>
+<html lang={lang} dir={['ar','he'].includes(lang)?'rtl':'ltr'}>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <meta name="referrer" content="no-referrer"/>
+  <title>{t.title} · EduGameHQ</title>
+</head>
+<body>
+  <header><a class="brand" href={home}><img src="/images/brand/edugamehq-icon-transparent.png" alt="" width="46" height="46"/>EduGame<b>HQ</b></a>
+  <a class="browse" href={home}>{t.explore} <span aria-hidden="true">{['ar','he'].includes(lang)?'←':'→'}</span></a></header>
+  <main>
+    <h1>{t.title}</h1>
+    <div class="columns">
+      <div class="play">
+        <section class="puzzle">
+          <div class="sky" aria-hidden="true">
+            <svg viewBox="0 0 280 240" fill="none">
+              <circle cx="170" cy="117" r="111" fill="#ffffff" opacity=".055"/>
+              <circle cx="170" cy="117" r="86" fill="#ffffff" opacity=".07"/>
+              <g transform="rotate(-23 170 118)">
+                <ellipse cx="170" cy="120" rx="103" ry="30" stroke="#a69cf9" stroke-width="11"/>
+                <circle cx="170" cy="118" r="63" fill="#ff9867"/>
+                <path d="M113 91a63 63 0 0 1 119 27Q157 138 113 91" fill="#ffd36c"/>
+                <path d="M121 158q61 20 105-12a63 63 0 0 1-105 12" fill="#ec6f58"/>
+                <path d="M67 120a103 30 0 0 0 206 0" stroke="#c4bcff" stroke-width="11"/>
+                <g fill="#342558"><ellipse cx="153" cy="104" rx="5" ry="8"/><ellipse cx="191" cy="104" rx="5" ry="8"/></g>
+                <path d="M165 112Q172 122 179 112" stroke="#342558" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <path fill="#fff5be" d="m61 40 4 15 15 4-15 4-4 15-4-15-15-4 15-4ZM234 17l3 10 10 3-10 3-3 10-3-10-10-3 10-3ZM123 201l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
+            </svg>
+          </div>
+          <div class="task">
+            <h2>{t.daily}</h2>
+            <div id="stars" dir="ltr"></div>
+            <div id="question" dir="ltr" aria-live="polite"></div>
+            <div id="choices" dir="ltr"></div>
+            <div id="feedback" role="status"></div>
+          </div>
+        </section>
+        <section id="learning" hidden>
+          <h2>{t.records}</h2><p>{t.scope}</p>
+          <form id="practice">
+            <div id="topics"></div>
+            <label><input type="checkbox" id="numbers"/>{t.daily} · <output id="total"></output></label>
+            <p id="summary" aria-live="polite"></p>
+            <button type="submit" id="sync" disabled>{t.upload}</button>
+          </form>
+          <ul id="reports"></ul>
+          <p id="notice" role="status"></p>
+        </section>
+        <section id="cloud" hidden><h2>{t.pins}</h2><div class="games" id="pins"></div></section>
+        <section><h2>{t.recent} <small>{t.local}</small></h2><div class="games" id="recent"></div></section>
+        <section><h2>{t.favorites} <small>{t.local}</small></h2><div class="games" id="favorites"></div></section>
+      </div>
+      <aside>
+        <div class="mark" aria-hidden="true"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3Z" stroke-linejoin="round"/><path d="M12 17c-9-5-2-9 0-5 2-4 9 0 0 5" fill="currentColor" stroke="none"/></svg></div>
+        <h2 id="account">{t.account}</h2>
+        <p>{t.scope}</p>
+        <details><summary>{t.account} · {t.records}</summary>
+          <p>{privacy[lang as keyof typeof privacy]}</p>
+        </details>
+        <div id="guest">
+          <fieldset disabled id="access">
+            <label class="adult"><input type="checkbox" id="adult"/>{t.adult}</label>
+            <button id="google" class="outline" disabled>{t.google}</button>
+            <form id="emailForm"><label for="email">{t.email}</label>
+              <input id="email" type="email" autocomplete="email" maxlength="254" required dir="ltr"/>
+              <button id="send" disabled>{t.send}</button>
+            </form>
+            <form id="verifyForm" hidden>
+              <label for="code">{t.code}</label>
+              <input type="text" id="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required/>
+              <button>{t.verify}</button>
+            </form>
+          </fieldset>
+          <p class="note">{t.separate}</p>
+        </div>
+        <div id="member" hidden><button id="logout">{t.logout}</button><button class="plain" id="remove">{t.remove}</button></div>
+        <p role="status" id="message"></p>
+      </aside>
+    </div>
+  </main>
+  <script type="application/json" id="data" is:inline set:html={JSON.stringify({t,catalog,home,lang}).replace(/</g,'\\u003c')}></script>
+  <script>import '../../scripts/family';</script>
+</body>
+</html>
