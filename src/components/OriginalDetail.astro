@@ -1,0 +1,245 @@
+---
+import PreviewLayout from '../layouts/PreviewLayout.astro';
+import { originals, details, locales, type Locale } from '../data/tideport';
+const game = originals.find(g => g.slug === Astro.props.slug)!;
+const tide = game.slug === 'tideport-locks';
+const content = details(game);
+const t = content[Astro.props.lang as Locale];
+const categoryPath = game.category+'-games/';
+---
+<PreviewLayout title={t.pageTitle} description={t.description} lang={t.lang} canonical={t.canonical} robots="index, follow">
+  <Fragment slot="head">
+    {locales.map(code => <link rel="alternate" hreflang={code} href={content[code].canonical} />)}
+    <link rel="alternate" hreflang="x-default" href={content.en.canonical} />
+    <meta property="og:title" content={t.pageTitle} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={t.canonical} />
+    <meta property="og:image" content={new URL(t.image, Astro.site).href} />
+  </Fragment>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      '@context':'https://schema.org','@type':'VideoGame',name:t.title,url:t.canonical,
+      description:t.description,image:new URL(t.image, Astro.site).href,gamePlatform:'Web browser',
+      inLanguage:game.uiLanguages,playMode:'SinglePlayer',isAccessibleForFree:true,
+      author:{'@type':'Organization',name:'EduGameHQ'}
+    })} />
+  <main data-slug={game.slug}>
+    <header>
+      <a id="brand" href={t.home} dir="ltr"><img src="/images/brand/edugamehq-icon-transparent.png" alt="" width="38" height="38" /> EduGameHQ</a>
+      <a class="catalog" data-route={categoryPath} href={t.catalog+categoryPath} data-label="category">{t.category}</a>
+      <select id="site-language" aria-label={t.language}>
+        {locales.map(code => <option lang={code} dir="auto" value={code} selected={code === t.lang}>{content[code].name}</option>)}
+      </select>
+    </header>
+    <section class="launch" id="intro">
+      <div class="cover">
+        <img alt={t.title} src={t.image} width="1120" height="840" fetchpriority="high" />
+      </div>
+      <div class="copy">
+        <div class="meta"><span data-label="topic">{t.topic}</span><span data-label="age">{t.age}</span><span data-label="count">{t.count}</span></div>
+        <h1 data-label="title">{t.title}</h1>
+        <p data-label="description">{t.description}</p>
+        <button id="play" type="button">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.9Q5 1.5 7.2 2.7L21 10.5Q23.3 12 21 13.5L7.2 21.3Q5 22.5 5 20.1Z"/></svg>
+          <span data-label="play">{t.play}</span>
+        </button>
+        <noscript><a href={t.url}>{t.external}</a></noscript>
+      </div>
+    </section>
+    <section hidden id="player" data-game-player data-game-progress={tide ? "" : undefined} data-game-slug={game.slug} data-game-category={game.category} data-embed-host="games.edugamehq.com">
+      <div class="tools">
+        <button type="button" id="show-info" data-label="details">{t.details}</button>
+        <button type="button" data-fullscreen-player data-label="full">{t.full}</button>
+      </div>
+      <iframe data-src={t.url} title={t.title} class="preview-player" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <a id="external" href={t.url} target="_blank" rel="noopener noreferrer" data-label="external">{t.external}</a>
+    </section>
+    <article id="guide">
+      <section>
+        <h2 data-label="how">{t.how}</h2>
+        <p data-label="instructions">{t.instructions}</p>
+        {tide && <details>
+          <summary data-label="embed">{t.embed}</summary>
+          <textarea dir="ltr" readonly aria-label="HTML" rows="5">{t.snippet}</textarea>
+          <button type="button" id="copy" data-label="copyLabel">{t.copyLabel}</button>
+        </details>}
+      </section>
+      <section class="lesson">
+        <h2 data-label="learn">{t.learn}</h2>
+        <p data-label="outcome">{t.outcome}</p>
+        {tide && <div class="rulers" dir="ltr" role="img" aria-label="1/4 + 1/4 = 1/2">
+          <div><b>¼</b><b>¼</b><i></i><i></i></div>
+          <div><b>½</b><i></i></div>
+        </div>}
+        <p data-label="question">{t.question}</p>
+      </section>
+    </article>
+    <section class="more">
+      <h2 data-label="more">{t.more}</h2>
+      <div>
+        {t.related.map(link => (
+          <a href={link.path}>
+            <img loading="lazy" src={link.image} width="112" height="84" alt="" />
+            <strong>{link.title}</strong>
+          </a>
+        ))}
+      </div>
+    </section>
+    <footer><b dir="ltr">EduGameHQ</b><a href={t.catalog+categoryPath} data-route={categoryPath} data-label="category">{t.category}</a></footer>
+  </main>
+  <script>
+    import '../scripts/redesign-game-player';
+  </script>
+  <script is:inline define:vars={{content}}>
+    (() => {
+      const picker = document.getElementById('site-language');
+      const frame = document.querySelector('[data-game-player] iframe');
+      const field = document.querySelector('textarea[readonly]');
+      const copyButton = document.getElementById('copy');
+      const play = document.getElementById('play');
+      const player = document.getElementById('player');
+      const send = () => {
+        if (frame.hasAttribute('src')) frame.contentWindow.postMessage(
+          { type:'edugamehq-locale', lang:content[picker.value].gameLang }, new URL(frame.dataset.src).origin
+        );
+      };
+      play.addEventListener('click', () => {
+        if (frame.hasAttribute('src')) { player.hidden=false; document.getElementById('intro').hidden=true; frame.focus(); return; }
+        player.hidden = false;
+        document.getElementById('intro').hidden = true;
+        frame.src = frame.dataset.src;
+        player.scrollIntoView({block:'start'});
+        frame.focus({preventScroll:true});
+      });
+      document.getElementById('show-info').addEventListener('click', () => {
+        player.hidden = true; document.getElementById('intro').hidden=false; play.focus();
+      });
+      if (!document.fullscreenEnabled) player.querySelector('[data-fullscreen-player]').hidden = true;
+      frame.addEventListener('load', send);
+      function apply(t) {
+        document.documentElement.lang = t.lang;
+        document.documentElement.dir = t.dir;
+        document.title = t.pageTitle;
+        document.querySelector('link[rel=canonical]').href = t.canonical;
+        document.querySelector('meta[name=description]').content = t.description;
+        for (const [key,value] of Object.entries({title:t.pageTitle,description:t.description,url:t.canonical})) {
+          document.querySelector('meta[property="og:'+key+'"]').content = value;
+        }
+        document.getElementById('brand').href = t.home;
+        picker.value = t.lang;
+        picker.setAttribute('aria-label', t.language);
+        document.querySelectorAll('[data-label]').forEach(el => el.textContent = t[el.dataset.label]);
+        if (field) field.value = t.snippet;
+        document.querySelector('.cover img').src = t.image;
+        document.querySelector('meta[property="og:image"]').content = new URL(t.image, location.href).href;
+        document.querySelectorAll('.more a').forEach((a,i) => {
+          const link = t.related[i];
+          a.href = link.path;
+          a.querySelector('strong').textContent = link.title;
+          a.querySelector('img').src = link.image;
+        });
+        frame.title = t.title;
+        frame.dataset.src = t.url;
+        document.querySelector('.cover img').alt = t.title;
+        document.getElementById('external').href = t.url;
+        document.querySelectorAll('[data-route]').forEach(el => el.href = t.catalog + el.dataset.route);
+        try { localStorage.setItem('edugamehq.siteLanguage', t.lang.toLowerCase()); } catch {}
+        send();
+      }
+      picker.addEventListener('change', () => {
+        const t = content[picker.value];
+        history.pushState(null, '', t.path + location.search + location.hash);
+        apply(t);
+      });
+      window.addEventListener('popstate', () => {
+        const t = Object.values(content).find(entry => entry.path === location.pathname);
+        if (t) apply(t);
+      });
+      copyButton?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(field.value);
+          copyButton.textContent = content[picker.value].copied;
+          setTimeout(() => copyButton.textContent = content[picker.value].copyLabel, 1800);
+        } catch { field.focus(); field.select(); }
+      });
+    })();
+  </script>
+</PreviewLayout>
+<style>
+  :global(body){--ink:#113854;--sea:#006862;--foam:#9de2d6;--wash:#f1f9f8;--buoy:#ffcc44;background:var(--wash);color:var(--ink)}
+  main{max-width:1192px;margin:auto;padding:0 28px;font:500 17px/1.58 system-ui,sans-serif;overflow-wrap:anywhere}
+  [hidden]{display:none!important}
+  a{color:var(--sea);text-underline-offset:4px}
+  header,footer,#brand,.meta,.tools,.more a{display:flex;align-items:center;gap:18px}
+  header{padding:18px 0 24px}
+  #brand,h1,h2,button,.more strong{font-family:"Avenir Next",ui-rounded,"Trebuchet MS",system-ui,sans-serif;font-weight:850;line-height:1.12}
+  #brand{gap:7px;font-size:23px;color:var(--ink);text-decoration:none;letter-spacing:-.04em}
+  .catalog{font-size:15px;font-weight:700;margin-inline-start:16px}
+  select,button{border-radius:12px;cursor:pointer;border:1px solid var(--sea);padding:10px 15px;background:white;color:var(--ink);min-height:44px}
+  select{margin-inline-start:auto;font-size:15px;max-width:45%}
+  :focus-visible{outline:3px solid var(--sea);outline-offset:4px}
+  .launch{display:grid;grid-template-columns:56fr 44fr;background:white;border-radius:28px;overflow:hidden;box-shadow:0 6px 0 var(--ink),0 18px 45px #11385413;border:2px solid var(--ink)}
+  .cover{position:relative;min-height:320px;background:var(--foam)}
+  .cover img{position:absolute;width:100%;height:100%;object-fit:cover}
+  .copy{padding:clamp(26px,3.1vw,46px);align-self:center}
+  .meta{font-weight:750;font-size:14px;line-height:1.4;flex-wrap:wrap;gap:6px 14px;color:var(--sea)}
+  .meta span+span{border-inline-start:2px solid var(--foam);padding-inline-start:14px}
+  h1{font-size:clamp(37px,4.15vw,60px);letter-spacing:-.018em;margin:17px 0 14px;text-wrap:balance}
+  h1:lang(ar),h1:lang(hi){letter-spacing:normal}
+  p{margin:10px 0}
+  #play{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--buoy);border:2px solid var(--ink);box-shadow:0 4px var(--ink);border-radius:16px;font-size:21px;min-width:66%;padding:16px 24px;margin:14px 0 5px}
+  #play:hover{transform:translateY(-2px);box-shadow:0 6px var(--ink)}
+  #play:active{transform:translateY(3px);box-shadow:0 1px var(--ink)}
+  article,.more>div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px)}
+  article{margin:52px 0 24px}
+  article section{min-width:0;padding:6px}
+  h2{font-size:clamp(24px,2.1vw,32px);letter-spacing:-.02em;margin:0 0 14px}
+  .keys,summary,#external,footer{font-size:15px}
+  .keys{margin-top:16px}
+  details{border-top:2px solid var(--foam);margin-top:20px;padding-top:14px}
+  summary{cursor:pointer;color:var(--sea);font-weight:750}
+  textarea{width:100%;margin:14px 0 6px;padding:10px;border-radius:10px;color:var(--ink);font:14px/1.55 monospace;resize:vertical}
+  .rulers{display:grid;gap:6px;margin:18px 0}
+  .rulers div{display:flex;border-radius:8px;overflow:hidden;border:2px solid var(--ink);background:white}
+  .rulers b,.rulers i{flex:1;line-height:30px;text-align:center;font-size:21px}
+  .rulers b{background:var(--foam)}
+  .rulers div+div b{background:var(--buoy)}
+  .rulers div>*+*{border-inline-start:2px solid var(--ink)}
+  .more{padding:28px 0 34px;border-top:2px solid var(--foam)}
+  .more a{background:white;overflow:hidden;border:1px solid var(--foam);border-radius:14px;color:var(--ink);text-decoration:none}
+  .more a:hover{border-color:var(--sea)}
+  .more img{object-fit:cover;max-width:32%}
+  .more small{margin-inline-start:auto;padding-inline-end:14px}
+  footer,.tools{justify-content:space-between;padding:16px 0}
+  #player{max-width:1000px;margin:auto;text-align:center}
+  iframe{display:block;border:0;width:100%;height:830px;background:var(--wash);border-radius:18px}
+  #external{display:inline-block;margin-top:10px}
+  @media(max-width:900px){
+    main{max-width:720px;padding:0 18px}
+    .launch,article,.more>div{grid-template-columns:1fr}
+    .cover{min-height:auto;aspect-ratio:16/8}
+    .copy{padding:24px}
+    .more>div{gap:14px}
+    .catalog{display:none}
+    #play{width:100%}
+    article{margin-top:36px}
+  }
+  @media(max-width:550px){
+    main{padding:0 12px;font-size:16px}
+    header{padding:12px 0 18px;gap:6px}
+    #brand{font-size:18px;gap:4px}
+    #brand img{width:28px;height:28px}
+    select,.tools button{padding:8px;font-size:14px}
+    .copy{padding:18px}
+    .meta{font-size:12px;gap:5px 9px}
+    .meta span+span{padding-inline-start:9px}
+    h1{font-size:34px;margin:12px 0 8px}
+    #player{margin:0 -12px}
+    iframe{height:766px}
+    .tools{padding:8px 12px}
+  }
+  main[data-slug="mirror-harbor"]{--sea:#3447a2;--foam:#c5d1ff}
+  main[data-slug="cloud-jam"]{--sea:#8b275d;--foam:#f8c7dc}
+  .cover{aspect-ratio:4/3;align-self:center;min-height:0}
+  .cover img{inset:0}
+  iframe:fullscreen{width:100%;height:100%;border-radius:0}
+</style>
