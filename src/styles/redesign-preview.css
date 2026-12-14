@@ -656,12 +656,20 @@
   color: #fff;
   text-decoration: none;
   opacity: 0;
+  visibility: hidden;
   animation: previewHeroFade 15s infinite;
   animation-delay: calc(var(--slide-index) * 5s);
 }
 
 .preview-hero-slide:first-child {
   opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-hero-slide {
+    animation: none;
+  }
 }
 
 .preview-hero-slide img {
@@ -723,13 +731,16 @@
   0%,
   28% {
     opacity: 1;
+    visibility: visible;
   }
   34%,
   94% {
     opacity: 0;
+    visibility: hidden;
   }
   100% {
     opacity: 1;
+    visibility: visible;
   }
 }
 

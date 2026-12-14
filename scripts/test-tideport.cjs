@@ -199,7 +199,10 @@ const locales = ['en', 'ja', 'zh', 'es', 'pt-BR', 'fr', 'de', 'ko', 'ru', 'hi', 
     await p.click('#brand');
     await p.waitForURL(site + '/');
     await p.waitForSelector('a[href="/games/tideport-locks/"]', { state: 'attached' });
-    console.log('OK home, play, switch, events, restore and English override');
+    const slide = p.locator('a.preview-hero-slide[href="/games/tideport-locks/"]');
+    await slide[mobile ? 'tap' : 'click']();
+    await p.waitForURL(site + '/' + path);
+    console.log('OK home, play, switch, events, restore and English carousel link');
     for (let lang of locales) {
       let root = lang === 'en' ? '/' : '/' + lang.toLowerCase() + '/';
       if (!live) {
