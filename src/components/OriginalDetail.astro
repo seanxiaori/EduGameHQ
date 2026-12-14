@@ -3,7 +3,8 @@ import OriginalEmbed from './OriginalEmbed.astro';
 import PreviewLayout from '../layouts/PreviewLayout.astro';
 import { originals, details, locales, type Locale } from '../data/tideport';
 const game = originals.find(g => g.slug === Astro.props.slug)!;
-const direct = game.slug === 'seed-voyage';
+const abacus = game.slug === 'star-shell-abacus';
+const direct = game.slug === 'seed-voyage' || abacus;
 const tide = game.slug === 'tideport-locks';
 const content = details(game) as Record<Locale, ReturnType<typeof details>[string]>;
 const t = content[Astro.props.lang as Locale];
@@ -21,7 +22,7 @@ const categoryPath = game.category+'-games/';
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       '@context':'https://schema.org','@type':'VideoGame',name:t.title,url:t.canonical,
       description:t.description,image:new URL(t.image, Astro.site).href,gamePlatform:'Web browser',
-      inLanguage:game.uiLanguages,typicalAgeRange:direct ? '6-10' : undefined,playMode:'SinglePlayer',isAccessibleForFree:true,
+      inLanguage:game.uiLanguages,typicalAgeRange:abacus ? '5-8' : direct ? '6-10' : undefined,playMode:'SinglePlayer',isAccessibleForFree:true,
       author:{'@type':'Organization',name:'EduGameHQ'}
     })} />
   <main data-slug={game.slug}>
@@ -34,7 +35,7 @@ const categoryPath = game.category+'-games/';
     </header>
     <section class="launch" id="intro">
       <div class="cover">
-        <img alt={t.coverAlt} src={t.image} width={direct ? 1280 : 1120} height={direct ? 720 : 840} fetchpriority="high" />
+        <img alt={t.coverAlt} src={t.image} width={abacus ? 960 : direct ? 1280 : 1120} height={abacus ? 936 : direct ? 720 : 840} fetchpriority="high" />
       </div>
       <div class="copy">
         <div class="meta"><span data-label="topic">{t.topic}</span><span data-label="age" dir={direct ? "ltr" : undefined}>{t.age}</span><span data-label="count">{t.count}</span></div>
@@ -65,7 +66,7 @@ const categoryPath = game.category+'-games/';
         <h2 data-label="how">{t.how}</h2>
         {t.flags && <p>{t.flags}</p>}
         <p data-label="instructions">{direct && t.dir === 'rtl'
-          ? t.instructions.split(/([123])/).map((part: string, i: number) => i % 2 ? <bdi dir="ltr">{part}</bdi> : part)
+          ? t.instructions.split(abacus ? /([0-9]+)/ : /([123])/).map((part: string, i: number) => i % 2 ? <bdi dir="ltr">{part}</bdi> : part)
           : t.instructions}</p>
         <OriginalEmbed entry={t} />
       </section>
@@ -260,10 +261,11 @@ const categoryPath = game.category+'-games/';
   main[data-slug="cloud-jam"]{--sea:#8b275d;--foam:#f8c7dc}
   .cover{aspect-ratio:4/3;align-self:center;min-height:0}
   .cover img{inset:0}
-  main[data-slug="seed-voyage"]{--sea:#165b50;--foam:#c5e5bb;--buoy:#ffce62}
+  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"]){--sea:#165b50;--foam:#c5e5bb;--buoy:#ffce62}
   main[data-slug="seed-voyage"] .cover{aspect-ratio:16/9}
-  main[data-slug="seed-voyage"] .meta span{max-width:100%}
-  main[data-slug="seed-voyage"] .copy{min-width:0}
+  main[data-slug="star-shell-abacus"] .cover{aspect-ratio:960/936}
+  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"]) .meta span{max-width:100%}
+  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"]) .copy{min-width:0}
   .game-languages,.resume{font-size:15px}
   .game-languages{margin-top:16px;padding:0;border:0;color:var(--sea)}
   .game-languages bdi{display:inline-block;margin-inline-start:10px}

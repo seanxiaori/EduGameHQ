@@ -21,7 +21,7 @@ const { translations } = Astro.props;
   
   <div class="categories-grid">
     <!-- 数学游戏 -->
-    <a href="/math-games" class="category-card math">
+    <a href={getLocalizedPath('/math-games', getLanguageFromPath(Astro.url.pathname))} class="category-card math">
       <div class="category-card-header">
         <div class="category-floating-elements">
           <span class="floating-symbol">+</span>

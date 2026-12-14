@@ -246,10 +246,10 @@ const gameUrl = getLocalizedPath(`/games/${safeGame.slug}`, currentLang);
       opacity: 0.9; 
     }
   }
-  /* 种子主题标签可换行，年龄随内容排版，避免小屏遮挡。 */
-  [data-game-id="seed-voyage"] .game-info{flex:1 0 auto;padding:1rem;overflow-wrap:anywhere}
-  [data-game-id="seed-voyage"] .game-title{display:block;height:auto;margin:0 0 .4rem}
-  [data-game-id="seed-voyage"] .game-description{margin-top:0}
-  [data-game-id="seed-voyage"] .game-stats{position:static;margin-top:auto;padding:.5rem 0 0}
-  [data-game-id="seed-voyage"] .game-tags span{max-width:100%;text-transform:none;letter-spacing:normal}
+  /* 种子和算盘主题标签可换行，年龄随内容排版，避免小屏遮挡。 */
+  :is([data-game-id="seed-voyage"],[data-game-id="star-shell-abacus"]) .game-info{flex:1 0 auto;padding:1rem;overflow-wrap:anywhere}
+  :is([data-game-id="seed-voyage"],[data-game-id="star-shell-abacus"]) .game-title{display:block;height:auto;margin:0 0 .4rem}
+  :is([data-game-id="seed-voyage"],[data-game-id="star-shell-abacus"]) .game-description{margin-top:0}
+  :is([data-game-id="seed-voyage"],[data-game-id="star-shell-abacus"]) .game-stats{position:static;margin-top:auto;padding:.5rem 0 0}
+  :is([data-game-id="seed-voyage"],[data-game-id="star-shell-abacus"]) .game-tags span{max-width:100%;text-transform:none;letter-spacing:normal}
 </style>

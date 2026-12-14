@@ -73,8 +73,8 @@ interface Props {
 }
 
 const { kind, page = 1, lang = 'en' } = Astro.props;
-// 巴葡目前只有具备独立翻译详情的科学游戏，不生成未翻译的分类和分页。
-const ptScience = kind === 'science' && lang === 'pt-BR';
+// 巴葡目前只有具备独立翻译详情的科学和数学游戏，不生成未翻译的分类和分页。
+const ptListing = (kind === 'science' || kind === 'math') && lang === 'pt-BR';
 const allGames = games as any[];
 const gamesPerPage = 48;
 
@@ -299,7 +299,16 @@ const configs: Record<ListingKind, ListingConfig> = {
   },
 };
 
-const config = ptScience ? {
+const config = ptListing && kind === 'math' ? {
+  ...configs.math,
+  title: 'Jogos de matemática',
+  eyebrow: 'Matemática',
+  description: '8 + 2 forma uma estrela. Sobram três contas ao lado das sete.',
+  tags: ['Dezenas', 'Adição', 'Constelações'],
+  href: '/pt-br/math-games/',
+  seoTitle: 'Jogos de matemática para crianças | EduGameHQ',
+  seoDescription: 'Toque em uma conta para selecionar essa conta e todas as que estão à direita dela. Toque na fileira ao lado ou arraste o grupo até lá.',
+} : ptListing ? {
   ...configs.science,
   title: 'Jogos de ciências',
   eyebrow: 'Ciências da natureza',
@@ -343,8 +352,8 @@ if (kind === 'football') {
   listingGames = [...allGames].filter((game) => game.featured || game.trending || (game.popularity || 0) > 500).sort((a, b) => score(b) - score(a));
 }
 
-if (ptScience) {
-  listingGames = listingGames.filter(game => game.slug === 'seed-voyage').map(game => {
+if (ptListing) {
+  listingGames = listingGames.filter(game => game.slug === (kind === 'math' ? 'star-shell-abacus' : 'seed-voyage')).map(game => {
     const copy = game.localized[lang];
     return { ...game, title: copy.title, tags: [copy.topic, copy.count], isNew: false };
   });
@@ -378,8 +387,8 @@ const shareLinks = [
 <PreviewLayout lang={lang} title={pageTitle} description={pageDescription} robots="index, follow" canonical={canonical}>
   <main id="top" class="redesign-preview">
     <header class="preview-topbar">
-      <PreviewLogo href={ptScience ? '/pt-br/' : '/'} />
-      {ptScience ? <a href="/pt-br/">Início</a> : <>
+      <PreviewLogo href={ptListing ? '/pt-br/' : '/'} />
+      {ptListing ? <a href="/pt-br/">Início</a> : <>
       <PreviewSearchForm />
       <div class="preview-actions">
         <PreviewLanguageMenu />
@@ -391,8 +400,8 @@ const shareLinks = [
       </>}
     </header>
 
-    <div class={ptScience ? 'pt-science' : 'preview-shell'}>
-      {!ptScience && <PreviewSidebar activeHref={config.href} activePlay={kind === 'new' ? '/new-games/' : kind === 'popular' ? '/best-games/' : kind === 'trending' ? '/trending/' : ''} />}
+    <div class={ptListing ? 'pt-science' : 'preview-shell'}>
+      {!ptListing && <PreviewSidebar activeHref={config.href} activePlay={kind === 'new' ? '/new-games/' : kind === 'popular' ? '/best-games/' : kind === 'trending' ? '/trending/' : ''} />}
 
       <div class="preview-main preview-category-page">
         <section class="preview-panel preview-category-header redesign-listing-hero">
@@ -409,7 +418,7 @@ const shareLinks = [
                 {config.href === '/puzzle-games/' && Astro.url.pathname === config.href && (
                   <p><a href={DESKTOP_PUZZLES_PATH}>Play desktop puzzle games with your keyboard</a></p>
                 )}
-                {!ptScience && kind === 'science' && Astro.url.pathname === config.href && (
+                {!ptListing && kind === 'science' && Astro.url.pathname === config.href && (
                   <p>Bend light through prisms in <a href="/games/spectral-horn/">Spectral Horn</a>.</p>
                 )}
                 <p>{config.description}</p>
@@ -420,13 +429,13 @@ const shareLinks = [
             </div>
           </div>
           <div class="redesign-recommendation-grid">
-            {heroGames.map((game) => <PreviewGameTile game={game} prefix={ptScience ? "/pt-br" : ""} />)}
+            {heroGames.map((game) => <PreviewGameTile game={game} prefix={ptListing ? "/pt-br" : ""} />)}
           </div>
         </section>
 
-        <PreviewAdSlot className="preview-ad-wide" format="horizontal" slot="3312192068" {...(ptScience ? { label: "Publicidade" } : {})} />
+        <PreviewAdSlot className="preview-ad-wide" format="horizontal" slot="3312192068" {...(ptListing ? { label: "Publicidade" } : {})} />
 
-        {!ptScience && <>
+        {!ptListing && <>
         <section class="preview-two-column">
           <div>
             <div class="preview-section-head">

@@ -984,6 +984,326 @@
     }
   },
   {
+    "slug": "star-shell-abacus",
+    "title": "Star Shell Abacus",
+    "category": "math",
+    "categoryName": "Math",
+    "iframeUrl": "https://games.edugamehq.com/games/star-shell-abacus/",
+    "description": "8 + 2 makes one star. Three beads remain beside seven.",
+    "gameGuide": {
+      "howToPlay": [
+        "Tap a bead to pick it and all the beads to its right. Tap the next row or drag the group there."
+      ],
+      "tips": [
+        "Ten beads make a star. The waiting beads join on the dotted row. You can move a whole string into an empty row, but you can’t jump over it."
+      ]
+    },
+    "thumbnailUrl": "/images/games/star-shell-abacus.png",
+    "image": "/images/games/star-shell-abacus.png",
+    "difficulty": "Easy",
+    "ageRange": "5–8",
+    "minAge": 5,
+    "maxAge": 8,
+    "tags": [
+      "Make ten",
+      "Number sense",
+      "Constellations"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-15",
+    "localized": {
+      "en": {
+        "title": "Star Shell Abacus",
+        "description": "8 + 2 makes one star. Three beads remain beside seven.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tap a bead to pick it and all the beads to its right. Tap the next row or drag the group there."
+          ],
+          "tips": [
+            "Ten beads make a star. The waiting beads join on the dotted row. You can move a whole string into an empty row, but you can’t jump over it."
+          ]
+        },
+        "topic": "Math & logic · Number sense and arithmetic",
+        "count": "Creative sandbox · Build constellations",
+        "outcome": "Move 2 of the 5 beads to the row of 8. The 3 left beside the new 7 can make another ten. What if the 7 comes from the other side?",
+        "category": "Math games",
+        "play": "Play",
+        "resume": "Select EduGameHQ in the game to open this page in a new tab. Continue in the same browser with storage enabled.",
+        "languages": "Game languages",
+        "language": "Language",
+        "coverAlt": "8 + 2 makes one star. Three beads remain beside seven.",
+        "flags": "Ages 5–8 · Kindergarten to early primary"
+      },
+      "ja": {
+        "title": "星の貝がらそろばん",
+        "description": "8 + 2で星が1つできるよ。残ったビーズ3個は、7個のとなりにあるよ。",
+        "gameGuide": {
+          "howToPlay": [
+            "ビーズをタップすると、そのビーズと右にあるビーズをまとめて選べるよ。となりの段をタップするか、そこまでまとめて動かそう。"
+          ],
+          "tips": [
+            "ビーズ10個で星が1つできるよ。待っているビーズは点線の段に入るよ。空の段にはひとまとまり全部を移せるけど、その段を飛びこすことはできないよ。"
+          ]
+        },
+        "topic": "算数と論理 · 数の感覚と計算",
+        "count": "自由に作る · 星座を作ろう",
+        "outcome": "5個のビーズから2個を、8個ある段に移そう。残った3個ととなりに入る7個で、もう一度10を作れるよ。7個が反対側から入ったらどうなるかな？",
+        "category": "算数ゲーム",
+        "play": "遊ぶ",
+        "resume": "ゲーム内の「EduGameHQ」を押すと、新しいタブでこのページが開きます。保存を許可した同じブラウザで続きを遊べます。",
+        "languages": "ゲームの言語",
+        "language": "言語",
+        "coverAlt": "8 + 2で星が1つできるよ。残ったビーズ3個は、7個のとなりにあるよ。",
+        "flags": "5〜8歳向け · 幼児から小学校低学年まで"
+      },
+      "zh": {
+        "title": "星贝算盘",
+        "description": "8 + 2 凑成一颗星。剩下的三颗珠子挨着那七颗。",
+        "gameGuide": {
+          "howToPlay": [
+            "点一颗珠子，选中它和右边的所有珠子。点相邻一排，或把选中的珠子拖过去。"
+          ],
+          "tips": [
+            "十颗珠子变成一颗星。等候的珠串会接入虚线那一排。可以把整串珠子移到空排，但不能跳过空排。"
+          ]
+        },
+        "topic": "数学与逻辑 · 数感计算",
+        "count": "自由创作 · 拼星座",
+        "outcome": "从 5 颗珠子里拨 2 颗到有 8 颗的那一排。剩下的 3 颗挨着新来的 7 颗，还能再凑一个十。如果 7 颗从另一边接入呢？",
+        "category": "数学游戏",
+        "play": "开始游戏",
+        "resume": "在游戏中点「EduGameHQ」，可在新标签页打开本页。允许保存数据后，用同一浏览器就能接着玩。",
+        "languages": "游戏语言",
+        "language": "语言",
+        "coverAlt": "8 + 2 凑成一颗星。剩下的三颗珠子挨着那七颗。",
+        "flags": "5–8 岁 · 学前大班至小学低年级"
+      },
+      "es": {
+        "title": "Ábaco de conchas y estrellas",
+        "description": "8 + 2 forma una estrella. Quedan tres cuentas al lado de las siete.",
+        "gameGuide": {
+          "howToPlay": [
+            "Toca una cuenta para elegirla junto con todas las que están a su derecha. Toca la fila de al lado o arrastra el grupo hasta ella."
+          ],
+          "tips": [
+            "Diez cuentas forman una estrella. Las cuentas que esperan entran por la fila de puntos. Puedes mover una tira entera de cuentas a una fila vacía, pero no saltarla."
+          ]
+        },
+        "topic": "Matemáticas y lógica · Sentido numérico y cálculo",
+        "count": "Creación libre · Dibuja constelaciones",
+        "outcome": "Mueve 2 de las 5 cuentas a la fila que tiene 8. Las 3 que quedan junto a las 7 nuevas pueden formar otro grupo de diez. ¿Y si las 7 llegan por el otro lado?",
+        "category": "Juegos de matemáticas",
+        "play": "Jugar",
+        "resume": "Pulsa «EduGameHQ» en el juego para abrir esta página en una pestaña nueva. Continúa en el mismo navegador con el almacenamiento activado.",
+        "languages": "Idiomas del juego",
+        "language": "Idioma",
+        "coverAlt": "8 + 2 forma una estrella. Quedan tres cuentas al lado de las siete.",
+        "flags": "De 5 a 8 años · De infantil a los primeros cursos de primaria"
+      },
+      "pt-BR": {
+        "title": "Ábaco de Conchas e Estrelas",
+        "description": "8 + 2 forma uma estrela. Sobram três contas ao lado das sete.",
+        "gameGuide": {
+          "howToPlay": [
+            "Toque em uma conta para selecionar essa conta e todas as que estão à direita dela. Toque na fileira ao lado ou arraste o grupo até lá."
+          ],
+          "tips": [
+            "Dez contas formam uma estrela. As contas que estão esperando entram na fileira pontilhada. Você pode levar uma fileira inteira de contas para uma fileira vazia, mas não pode pular essa fileira."
+          ]
+        },
+        "topic": "Matemática e lógica · Noção de números e cálculo",
+        "count": "Criação livre · Monte constelações",
+        "outcome": "Mova 2 das 5 contas para a fileira que tem 8. As 3 que sobram ao lado das 7 novas podem formar outro grupo de dez. E se as 7 chegarem pelo outro lado?",
+        "category": "Jogos de matemática",
+        "play": "Jogar",
+        "resume": "Toque em “EduGameHQ” no jogo para abrir esta página em uma nova aba. Continue no mesmo navegador com o armazenamento ativado.",
+        "languages": "Idiomas do jogo",
+        "language": "Idioma",
+        "coverAlt": "8 + 2 forma uma estrela. Sobram três contas ao lado das sete.",
+        "flags": "De 5 a 8 anos · Da pré-escola aos primeiros anos do ensino fundamental"
+      },
+      "fr": {
+        "title": "Le boulier des coquillages étoilés",
+        "description": "8 + 2 donne une étoile. Il reste trois perles à côté des sept.",
+        "gameGuide": {
+          "howToPlay": [
+            "Touche une perle pour la choisir avec toutes celles à sa droite. Touche la rangée voisine ou fais glisser le groupe jusque-là."
+          ],
+          "tips": [
+            "Dix perles forment une étoile. Les perles en attente arrivent sur la rangée en pointillés. Tu peux déplacer tout un groupe de perles dans une rangée vide, mais tu ne peux pas sauter cette rangée."
+          ]
+        },
+        "topic": "Maths et logique · Sens des nombres et calcul",
+        "count": "Création libre · Dessine des constellations",
+        "outcome": "Déplace 2 des 5 perles vers la rangée qui en a 8. Les 3 perles qui restent à côté des 7 nouvelles peuvent former un autre groupe de dix. Et si les 7 perles arrivent de l’autre côté ?",
+        "category": "Jeux de maths",
+        "play": "Jouer",
+        "resume": "Dans le jeu, touche « EduGameHQ » pour ouvrir cette page dans un nouvel onglet. Pour continuer, utilise le même navigateur avec le stockage activé.",
+        "languages": "Langues du jeu",
+        "language": "Langue",
+        "coverAlt": "8 + 2 donne une étoile. Il reste trois perles à côté des sept.",
+        "flags": "De 5 à 8 ans · De la maternelle au début du primaire"
+      },
+      "de": {
+        "title": "Das Sternmuschel-Rechenbrett",
+        "description": "8 + 2 ergibt einen Stern. Drei Perlen bleiben neben den sieben liegen.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tippe auf eine Perle, um sie und alle Perlen rechts davon auszuwählen. Tippe auf die Nachbarreihe oder ziehe die Gruppe dorthin."
+          ],
+          "tips": [
+            "Zehn Perlen ergeben einen Stern. Die wartenden Perlen kommen in die gepunktete Reihe. Du kannst eine ganze Perlenreihe in eine leere Reihe schieben, aber nicht über die leere Reihe springen."
+          ]
+        },
+        "topic": "Mathe und Logik · Zahlenverständnis und Rechnen",
+        "count": "Freies Gestalten · Sternbilder bauen",
+        "outcome": "Schiebe 2 der 5 Perlen zu den 8 Perlen in der anderen Reihe. Die 3 übrigen Perlen ergeben mit den 7 neuen nebenan noch einmal zehn. Was passiert, wenn die 7 Perlen von der anderen Seite kommen?",
+        "category": "Mathe-Spiele",
+        "play": "Spielen",
+        "resume": "Mit „EduGameHQ“ öffnest du diese Seite in einem neuen Tab. Spiele im selben Browser weiter und erlaube das Speichern von Daten.",
+        "languages": "Spielsprachen",
+        "language": "Sprache",
+        "coverAlt": "8 + 2 ergibt einen Stern. Drei Perlen bleiben neben den sieben liegen.",
+        "flags": "5–8 Jahre · Vom Kindergarten bis zu den ersten Grundschuljahren"
+      },
+      "ko": {
+        "title": "별조개 주판",
+        "description": "8 + 2로 별 하나를 만들어요. 구슬 세 개가 일곱 개 옆에 남아요.",
+        "gameGuide": {
+          "howToPlay": [
+            "구슬 하나를 누르면 그 구슬과 오른쪽 구슬을 모두 고를 수 있어요. 옆 줄을 누르거나, 고른 구슬을 옆 줄로 끌어 놓아요."
+          ],
+          "tips": [
+            "구슬 열 개가 모이면 별이 돼요. 기다리던 구슬은 점선 줄로 들어와요. 구슬 한 줄을 통째로 빈 줄에 옮길 수 있지만, 빈 줄을 건너뛸 수는 없어요."
+          ]
+        },
+        "topic": "수학과 논리 · 수 감각과 계산",
+        "count": "자유 창작 · 별자리 만들기",
+        "outcome": "구슬 5개 중 2개를 8개가 있는 줄로 옮겨요. 남은 3개와 옆에 들어온 7개를 더하면 다시 10개가 돼요. 7개가 반대쪽으로 들어오면 어떻게 될까요?",
+        "category": "수학 게임",
+        "play": "시작하기",
+        "resume": "게임에서 ‘EduGameHQ’를 누르면 새 탭에서 이 페이지가 열려요. 데이터 저장을 허용한 같은 브라우저에서 이어 하세요.",
+        "languages": "게임 언어",
+        "language": "언어",
+        "coverAlt": "8 + 2로 별 하나를 만들어요. 구슬 세 개가 일곱 개 옆에 남아요.",
+        "flags": "5~8세 · 유치원부터 초등학교 저학년까지"
+      },
+      "ru": {
+        "title": "Счёты из ракушек и звёзд",
+        "description": "Из 8 + 2 получается одна звезда. Три бусины остаются рядом с семью.",
+        "gameGuide": {
+          "howToPlay": [
+            "Нажми на бусину, чтобы выбрать её и все бусины справа от неё. Нажми на соседний ряд или перетащи туда выбранные бусины."
+          ],
+          "tips": [
+            "Из десяти бусин получается звезда. Бусины, которые ждут своей очереди, появятся в ряду, отмеченном точками. Можно перенести всю цепочку бусин в пустой ряд, но перескакивать через этот ряд нельзя."
+          ]
+        },
+        "topic": "Математика и логика · Чувство числа и счёт",
+        "count": "Свободное творчество · Создавай созвездия",
+        "outcome": "Перенеси 2 бусины из 5 в ряд, где уже 8 бусин. Из 3 оставшихся и 7 новых рядом снова получится десять. А если 7 бусин появятся с другой стороны?",
+        "category": "Математика",
+        "play": "Играть",
+        "resume": "Нажми «EduGameHQ» в игре, чтобы открыть эту страницу в новой вкладке. Продолжай в том же браузере, разрешив сохранение данных.",
+        "languages": "Языки игры",
+        "language": "Язык",
+        "coverAlt": "Из 8 + 2 получается одна звезда. Три бусины остаются рядом с семью.",
+        "flags": "5–8 лет · От детского сада до младших классов"
+      },
+      "hi": {
+        "title": "तारा-सीपी का अबेकस",
+        "description": "8 + 2 से एक तारा बनता है। सात मनकों के बगल में तीन मनके बचते हैं।",
+        "gameGuide": {
+          "howToPlay": [
+            "किसी मनके को छुएँ। वह मनका और उसके दाईं ओर के सारे मनके चुन लिए जाएँगे। बगल की कतार छुएँ या मनकों के समूह को खींचकर वहाँ छोड़ें।"
+          ],
+          "tips": [
+            "दस मनकों से एक तारा बनता है। इंतज़ार कर रहे मनके बिंदुओं वाली कतार में आएँगे। पूरी लड़ी को खाली कतार में ले जा सकते हैं, पर उसके ऊपर से छलाँग नहीं लगा सकते।"
+          ]
+        },
+        "topic": "गणित और तर्क · संख्याओं की समझ और गणना",
+        "count": "खुली रचनात्मक दुनिया · तारों के समूह बनाएँ",
+        "outcome": "5 में से 2 मनके उस कतार में ले जाएँ जिसमें 8 मनके हैं। बचे हुए 3 मनके बगल में आए नए 7 मनकों के साथ फिर से दस बना सकते हैं। अगर 7 मनके दूसरी ओर से आएँ तो क्या होगा?",
+        "category": "गणित के खेल",
+        "play": "खेलें",
+        "resume": "इस पेज को नए टैब में खोलने के लिए खेल में “EduGameHQ” दबाएँ। उसी ब्राउज़र में डेटा सहेजने की अनुमति देकर खेल जारी रखें।",
+        "languages": "खेल की भाषाएँ",
+        "language": "भाषा",
+        "coverAlt": "8 + 2 से एक तारा बनता है। सात मनकों के बगल में तीन मनके बचते हैं।",
+        "flags": "5–8 साल · किंडरगार्टन से प्राथमिक स्कूल की शुरुआती कक्षाओं तक"
+      },
+      "ar": {
+        "title": "معداد الأصداف والنجوم",
+        "description": "8 + 2 يصنع نجمة واحدة. تبقى ثلاث خرزات بجوار السبع.",
+        "gameGuide": {
+          "howToPlay": [
+            "اضغط على خرزة لتختارها مع كل الخرزات التي على يمينها. اضغط على الصف المجاور أو اسحب المجموعة إليه."
+          ],
+          "tips": [
+            "عشر خرزات تصنع نجمة. تدخل الخرزات المنتظرة في الصف المنقّط. يمكنك نقل سلسلة كاملة من الخرز إلى صف فارغ، لكن لا يمكنك القفز فوقه."
+          ]
+        },
+        "topic": "الرياضيات والمنطق · الحس العددي والحساب",
+        "count": "إبداع حر · كوّن أشكالًا من النجوم",
+        "outcome": "انقل خرزتين من الخرزات الخمس إلى الصف الذي فيه 8 خرزات. يمكن للخرزات الثلاث المتبقية أن تكوّن عشرة أخرى مع الخرزات السبع الجديدة بجانبها. ماذا لو جاءت الخرزات السبع من الجهة الأخرى؟",
+        "category": "ألعاب الرياضيات",
+        "play": "العب",
+        "resume": "اضغط على «EduGameHQ» في اللعبة لفتح هذه الصفحة في علامة تبويب جديدة. تابع في المتصفح نفسه مع السماح بحفظ البيانات.",
+        "languages": "لغات اللعبة",
+        "language": "اللغة",
+        "coverAlt": "8 + 2 يصنع نجمة واحدة. تبقى ثلاث خرزات بجوار السبع.",
+        "flags": "من 5 إلى 8 سنوات · من الروضة إلى الصفوف الأولى من الابتدائية"
+      },
+      "he": {
+        "title": "חשבוניית הצדפים והכוכבים",
+        "description": "8 + 2 יוצרים כוכב אחד. שלושה חרוזים נשארים ליד השבעה.",
+        "gameGuide": {
+          "howToPlay": [
+            "לחצו על חרוז כדי לבחור אותו ואת כל החרוזים שמימינו. לחצו על השורה הסמוכה או גררו אליה את החרוזים שבחרתם."
+          ],
+          "tips": [
+            "עשרה חרוזים יוצרים כוכב. החרוזים שמחכים יצטרפו בשורה המנוקדת. אפשר להעביר שרשרת שלמה לשורה ריקה, אבל אי אפשר לדלג מעל השורה הריקה."
+          ]
+        },
+        "topic": "מתמטיקה והיגיון · הבנת מספרים וחשבון",
+        "count": "יצירה חופשית · בונים קבוצות כוכבים",
+        "outcome": "העבירו 2 מתוך 5 החרוזים לשורה שיש בה 8. שלושת החרוזים שנשארו לצד 7 החרוזים החדשים יכולים ליצור עוד קבוצה של עשרה. מה יקרה אם 7 החרוזים יגיעו מהצד השני?",
+        "category": "משחקי חשבון",
+        "play": "לשחק",
+        "resume": "לחצו על ״EduGameHQ״ במשחק כדי לפתוח את הדף הזה בכרטיסייה חדשה. כדי להמשיך לשחק, השתמשו באותו דפדפן ואפשרו שמירת נתונים.",
+        "languages": "שפות המשחק",
+        "language": "שפה",
+        "coverAlt": "8 + 2 יוצרים כוכב אחד. שלושה חרוזים נשארים ליד השבעה.",
+        "flags": "גילאי 5–8 · מגן הילדים ועד כיתות היסוד הראשונות"
+      }
+    }
+  },
+  {
     "slug": "gm-1-on-1-soccer",
     "title": "1 On 1 Soccer",
     "category": "sports",

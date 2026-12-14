@@ -8,7 +8,7 @@ export const originals = originalSlugs.map(slug =>
   games.find(entry => entry.slug === slug)!);
 
 const embedHeights = new Map([
-  ['tideport-locks', 820], ['mirror-harbor', 830], ['cloud-jam', 830], ['seed-voyage', 760],
+  ['tideport-locks', 820], ['mirror-harbor', 830], ['cloud-jam', 830], ['seed-voyage', 760], ['star-shell-abacus', 760],
 ]);
 
 function embedCode(slug: string, lang: Locale, title: string) {
@@ -20,7 +20,7 @@ function embedCode(slug: string, lang: Locale, title: string) {
 }
 
 export function details(game: typeof originals[number]) {
-  const direct = game.slug === 'seed-voyage';
+  const direct = game.slug === 'seed-voyage' || game.slug === 'star-shell-abacus';
   return Object.fromEntries(locales.map(lang => {
     const home = lang === 'en' ? '/' : '/' + lang.toLowerCase() + '/';
     const path = home + 'games/' + game.slug + '/';
@@ -30,7 +30,9 @@ export function details(game: typeof originals[number]) {
     const gameLocale = direct || supported ? lang : 'en';
     const url = game.iframeUrl + '?lang=' + gameLocale;
     const pageTitle = entry.title + ' – ' + entry.topic + ' | EduGameHQ';
-    const cover = (g:typeof game) => g.slug === 'seed-voyage' ? g.image : '/images/games/' + g.slug +
+    const cover = (g:typeof game) => g.slug === 'seed-voyage' ? g.image :
+      g.slug === 'star-shell-abacus' ? '/images/games/' + g.slug + (lang === 'en' ? '' : '-' + lang) + '.png' :
+      '/images/games/' + g.slug +
       (lang==='zh'||lang==='ja' ? '-'+lang : '')+'.jpg';
     const related = originals.filter(g => g.slug !== game.slug).slice(0, 2).map(g => ({
       path: home + 'games/' + g.slug + '/', title:(g.localized as any)[lang].title, image:cover(g)
