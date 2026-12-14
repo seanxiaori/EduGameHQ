@@ -2,6 +2,7 @@
 // 导入类型定义
 import type { Game } from '../types/game';
 import { getLanguageFromPath, getLocalizedPath, getTranslations, t } from '../i18n/utils';
+import { originalSlugs } from '../data/original-slugs';
 import tideportUI from '../data/tideport-ui.json';
 
 // 组件属性接口
@@ -31,13 +32,13 @@ const {
   showDeveloper = false
 } = Astro.props;
 const currentLang = getLanguageFromPath(Astro.url.pathname);
-const original = ['tideport-locks','mirror-harbor','cloud-jam'].includes(game.slug) ? tideportUI[currentLang] : null;
+const original = originalSlugs.includes(game.slug) ? tideportUI[currentLang] : null;
 const translations = suppliedTranslations ?? (original ? await getTranslations(currentLang) : undefined);
 
 // 翻译游戏数据的函数
 function getTranslatedGameData(game: Game, translations?: Record<string, any>) {
-  if (['tideport-locks','mirror-harbor','cloud-jam'].includes(game.slug)) {
-    const copy = (game as any).localized?.[getLanguageFromPath(Astro.url.pathname)];
+  if (original) {
+    const copy = (game as any).localized?.[currentLang];
     if (copy) return copy;
   }
   if (!translations) {
@@ -100,7 +101,7 @@ function formatPopularity(num: number): string {
 }
 
 // 计算显示的人气值 - 使用games.json中的playCount数据
-const rawPopularity = safeGame.playCount || 1200;
+const rawPopularity = safeGame.playCount || (original ? 0 : 1200);
 const formattedPopularity = formatPopularity(rawPopularity);
 
 // 获取当前语言并生成正确的游戏URL
@@ -173,7 +174,7 @@ const gameUrl = getLocalizedPath(`/games/${safeGame.slug}`, currentLang);
       )}
       <div class="stat">
         <i class="fas fa-child"></i>
-        <span>{t(translations, 'game.ages', 'Ages')} {safeGame.ageRange}</span>
+        <span>{t(translations, 'game.ages', 'Ages')} {original ? <bdi dir="ltr">{safeGame.ageRange}</bdi> : safeGame.ageRange}</span>
       </div>
       {showDeveloper && safeGame.developer && (
         <div class="stat">
@@ -245,4 +246,10 @@ const gameUrl = getLocalizedPath(`/games/${safeGame.slug}`, currentLang);
       opacity: 0.9; 
     }
   }
+  /* 种子主题标签可换行，年龄随内容排版，避免小屏遮挡。 */
+  [data-game-id="seed-voyage"] .game-info{flex:1 0 auto;padding:1rem;overflow-wrap:anywhere}
+  [data-game-id="seed-voyage"] .game-title{display:block;height:auto;margin:0 0 .4rem}
+  [data-game-id="seed-voyage"] .game-description{margin-top:0}
+  [data-game-id="seed-voyage"] .game-stats{position:static;margin-top:auto;padding:.5rem 0 0}
+  [data-game-id="seed-voyage"] .game-tags span{max-width:100%;text-transform:none;letter-spacing:normal}
 </style>

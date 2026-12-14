@@ -12,12 +12,14 @@ const games = originals.map(g => details(g)[lang] || details(g).en);
   </a>)}
 </div>
 <style>
-  .originals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px auto;max-width:1160px}
-  a{display:flex;flex-direction:column;gap:12px;padding:12px;background:#e5f8f4;border-radius:22px;color:#123953;text-decoration:none;font:500 16px/1.45 system-ui}
+  .originals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px auto;max-width:1160px}
+  a{display:flex;flex-direction:column;overflow-wrap:anywhere;gap:12px;padding:12px;background:#e5f8f4;border-radius:22px;color:#123953;text-decoration:none;font:500 16px/1.45 system-ui}
   a:nth-child(2){background:#eef0ff}a:nth-child(3){background:#ffeff7}
   img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
   small,strong{display:block}strong{font-size:1.4em;margin:3px 0}small{color:#165769;font-weight:700}
   b{margin-top:auto;background:#123953;color:white;padding:12px 18px;border-radius:16px}
   a:hover b{background:#067268}
+  a:nth-child(4){background:#eef6d8}
+  @media(max-width:960px){.originals{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:670px){.originals{grid-template-columns:1fr}a{display:grid;grid-template-columns:35% 1fr;font-size:14px}img{grid-row:span 2;align-self:center}b{padding:8px 14px}}
 </style>

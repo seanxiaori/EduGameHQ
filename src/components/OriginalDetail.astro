@@ -3,6 +3,7 @@ import OriginalEmbed from './OriginalEmbed.astro';
 import PreviewLayout from '../layouts/PreviewLayout.astro';
 import { originals, details, locales, type Locale } from '../data/tideport';
 const game = originals.find(g => g.slug === Astro.props.slug)!;
+const direct = game.slug === 'seed-voyage';
 const tide = game.slug === 'tideport-locks';
 const content = details(game) as Record<Locale, ReturnType<typeof details>[string]>;
 const t = content[Astro.props.lang as Locale];
@@ -20,7 +21,7 @@ const categoryPath = game.category+'-games/';
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       '@context':'https://schema.org','@type':'VideoGame',name:t.title,url:t.canonical,
       description:t.description,image:new URL(t.image, Astro.site).href,gamePlatform:'Web browser',
-      inLanguage:game.uiLanguages,playMode:'SinglePlayer',isAccessibleForFree:true,
+      inLanguage:game.uiLanguages,typicalAgeRange:direct ? '6-10' : undefined,playMode:'SinglePlayer',isAccessibleForFree:true,
       author:{'@type':'Organization',name:'EduGameHQ'}
     })} />
   <main data-slug={game.slug}>
@@ -33,42 +34,50 @@ const categoryPath = game.category+'-games/';
     </header>
     <section class="launch" id="intro">
       <div class="cover">
-        <img alt={t.title} src={t.image} width="1120" height="840" fetchpriority="high" />
+        <img alt={t.coverAlt} src={t.image} width={direct ? 1280 : 1120} height={direct ? 720 : 840} fetchpriority="high" />
       </div>
       <div class="copy">
-        <div class="meta"><span data-label="topic">{t.topic}</span><span data-label="age">{t.age}</span><span data-label="count">{t.count}</span></div>
+        <div class="meta"><span data-label="topic">{t.topic}</span><span data-label="age" dir={direct ? "ltr" : undefined}>{t.age}</span><span data-label="count">{t.count}</span></div>
         <h1 data-label="title">{t.title}</h1>
         <p data-label="description">{t.description}</p>
-        <p class="fallback" data-label="fallback">{t.fallback}</p>
-        <button id="play" type="button">
+        {direct && <details class="game-languages">
+          <summary>{t.languages} · <bdi>{t.name}</bdi></summary>
+          {locales.filter(code => game.uiLanguages?.includes(code)).map(code => <bdi lang={code}>{content[code].name}</bdi>)}
+        </details>}
+        {!direct && <p class="fallback" data-label="fallback">{t.fallback}</p>}
+        <button id="play" type="button" data-destination={direct ? t.url : undefined}>
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.9Q5 1.5 7.2 2.7L21 10.5Q23.3 12 21 13.5L7.2 21.3Q5 22.5 5 20.1Z"/></svg>
           <span data-label="play">{t.play}</span>
         </button>
-        <noscript><a href={t.url}>{t.external}</a></noscript>
+        {direct ? <p class="resume">{t.resume}</p> : <noscript><a href={t.url}>{t.external}</a></noscript>}
       </div>
     </section>
-    <section hidden id="player" data-game-player data-game-progress={tide ? "" : undefined} data-game-slug={game.slug} data-game-category={game.category} data-embed-host="games.edugamehq.com">
+    {!direct && <section hidden id="player" data-game-player data-game-progress={tide ? "" : undefined} data-game-slug={game.slug} data-game-category={game.category} data-embed-host="games.edugamehq.com">
       <div class="tools">
         <button type="button" id="show-info" data-label="details">{t.details}</button>
         <button type="button" data-fullscreen-player data-label="full">{t.full}</button>
       </div>
       <iframe data-src={t.url} title={t.title} class="preview-player" allow="autoplay; fullscreen" allowfullscreen></iframe>
       <a id="external" href={t.url} target="_blank" rel="noopener noreferrer" data-label="external">{t.external}</a>
-    </section>
+    </section>}
     <article id="guide">
       <section>
         <h2 data-label="how">{t.how}</h2>
-        <p data-label="instructions">{t.instructions}</p>
+        {t.flags && <p>{t.flags}</p>}
+        <p data-label="instructions">{direct && t.dir === 'rtl'
+          ? t.instructions.split(/([123])/).map((part: string, i: number) => i % 2 ? <bdi dir="ltr">{part}</bdi> : part)
+          : t.instructions}</p>
         <OriginalEmbed entry={t} />
       </section>
       <section class="lesson">
         <h2 data-label="learn">{t.learn}</h2>
+        {direct && <p>{t.question}</p>}
         <p data-label="outcome">{t.outcome}</p>
         {tide && <div class="rulers" dir="ltr" role="img" aria-label="1/4 + 1/4 = 1/2">
           <div><b>¼</b><b>¼</b><i></i><i></i></div>
           <div><b>½</b><i></i></div>
         </div>}
-        <p data-label="question">{t.question}</p>
+        {!direct && <p data-label="question">{t.question}</p>}
       </section>
     </article>
     <section class="more">
@@ -87,7 +96,25 @@ const categoryPath = game.category+'-games/';
   <script>
     import '../scripts/redesign-game-player';
   </script>
-  <script is:inline define:vars={{content}}>
+  {direct ? <script is:inline define:vars={{paths: Object.fromEntries(locales.map(code => [code, content[code].path]))}}>
+    (() => {
+      const picker = document.getElementById('site-language');
+      const play = document.getElementById('play');
+      picker.addEventListener('change', () => {
+        try { localStorage.setItem('edugamehq.siteLanguage', picker.value.toLowerCase()); } catch {}
+        location.assign(paths[picker.value] + (document.getElementById('embed').open ? '#embed' : ''));
+      });
+      play.addEventListener('click', () => {
+        if (play.disabled || window !== window.top) return;
+        play.disabled = true;
+        location.assign(play.dataset.destination);
+      });
+      window.addEventListener('pageshow', () => {
+        play.disabled = false;
+        picker.value = document.documentElement.lang;
+      });
+    })();
+  </script> : <script is:inline define:vars={{content}}>
     (() => {
       const picker = document.getElementById('site-language');
       const frame = document.querySelector('[data-game-player] iframe');
@@ -153,7 +180,7 @@ const categoryPath = game.category+'-games/';
         if (t) apply(t);
       });
     })();
-  </script>
+  </script>}
 </PreviewLayout>
 <style>
   :global(body){--ink:#113854;--sea:#006862;--foam:#9de2d6;--wash:#f1f9f8;--buoy:#ffcc44;background:var(--wash);color:var(--ink)}
@@ -186,6 +213,8 @@ const categoryPath = game.category+'-games/';
   h2{font-size:clamp(24px,2.1vw,32px);letter-spacing:-.02em;margin:0 0 14px}
   .keys,summary,#external,footer{font-size:15px}
   .keys{margin-top:16px}
+  details{border-top:2px solid var(--foam);margin-top:20px;padding-top:14px}
+  summary{cursor:pointer;color:var(--sea);font-weight:750}
   .fallback{color:var(--sea);font-size:15px}
   .fallback:empty{display:none}
   .rulers{display:grid;gap:6px;margin:18px 0}
@@ -231,5 +260,12 @@ const categoryPath = game.category+'-games/';
   main[data-slug="cloud-jam"]{--sea:#8b275d;--foam:#f8c7dc}
   .cover{aspect-ratio:4/3;align-self:center;min-height:0}
   .cover img{inset:0}
+  main[data-slug="seed-voyage"]{--sea:#165b50;--foam:#c5e5bb;--buoy:#ffce62}
+  main[data-slug="seed-voyage"] .cover{aspect-ratio:16/9}
+  main[data-slug="seed-voyage"] .meta span{max-width:100%}
+  main[data-slug="seed-voyage"] .copy{min-width:0}
+  .game-languages,.resume{font-size:15px}
+  .game-languages{margin-top:16px;padding:0;border:0;color:var(--sea)}
+  .game-languages bdi{display:inline-block;margin-inline-start:10px}
   iframe:fullscreen{width:100%;height:100%;border-radius:0}
 </style>
