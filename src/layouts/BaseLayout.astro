@@ -1,4 +1,5 @@
 ---
+import SiteLocale from '../components/SiteLocale.astro';
 import { generateStructuredData, getOGImageUrl } from '../data/seo-config';
 import fs from 'fs';
 import path from 'path';
@@ -471,6 +472,7 @@ const breadcrumbListData = breadcrumbs.length > 0 ? {
 <html lang={currentLang} dir={isRTLLang ? 'rtl' : 'ltr'}>
 <head>
   <meta charset="UTF-8" />
+  <SiteLocale />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
   <!-- 页面标题和描述 -->

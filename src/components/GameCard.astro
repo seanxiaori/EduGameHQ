@@ -32,6 +32,10 @@ const {
 
 // 翻译游戏数据的函数
 function getTranslatedGameData(game: Game, translations?: Record<string, any>) {
+  if (game.slug === 'tideport-locks') {
+    const copy = (game as any).localized?.[getLanguageFromPath(Astro.url.pathname)];
+    if (copy) return copy;
+  }
   if (!translations) {
     return {
       title: game.title,

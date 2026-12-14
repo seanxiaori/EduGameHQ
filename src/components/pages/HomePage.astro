@@ -1,5 +1,6 @@
 ---
 // src/components/pages/HomePage.astro
+import TideportFeature from '../TideportFeature.astro';
 import HeroSection from '../sections/HeroSection.astro';
 import FeaturedGames from '../sections/FeaturedGames.astro';
 import NewGames from '../sections/NewGames.astro';
@@ -22,6 +23,7 @@ const { translations } = Astro.props;
 <div class="main-content">
   <div class="content-wrapper">
     <HeroSection translations={translations} />
+    <TideportFeature />
     <GameCategories translations={translations} />
     <FootballGames translations={translations} />
     <NewGames translations={translations} />

@@ -1,0 +1,20 @@
+<script is:inline>
+  (() => {
+    const key = 'edugamehq.siteLanguage';
+    const supported = ['en','ja','es','fr','de','zh','ko','ru','ar','hi','he','pt-br'];
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest?.('.language-switcher a, .mobile-menu-item.language-item, .preview-language-popover a');
+      if (!link || link.origin !== location.origin) return;
+      const first = link.pathname.split('/')[1];
+      try { localStorage.setItem(key, supported.includes(first) ? first : 'en'); } catch {}
+    }, true);
+    if (location.pathname !== '/') return;
+    let preferred;
+    try { preferred = localStorage.getItem(key); } catch {}
+    const browser = (navigator.language || 'en').toLowerCase().split('-')[0];
+    const lang = preferred || (browser === 'pt' ? 'pt-br' : browser);
+    if (lang !== 'en' && supported.includes(lang)) {
+      location.replace('/' + lang + '/' + location.search + location.hash);
+    }
+  })();
+</script>

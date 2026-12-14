@@ -1,0 +1,18 @@
+---
+import { game, content, type Locale } from '../data/tideport';
+const code = Astro.url.pathname.split('/')[1];
+const t = content[(code === 'pt-br' ? 'pt-BR' : code) as Locale] || content.en;
+---
+<a href={t.path} class="tide-feature" lang={t.lang} dir={t.dir}>
+  <img src={game.image} width="240" height="135" alt="" />
+  <span><small>EduGameHQ · {t.topic}</small><strong>{t.title}</strong>{t.description}</span>
+  <b>{t.play} {t.dir === 'rtl' ? '←' : '→'}</b>
+</a>
+<style>
+  .tide-feature{display:flex;align-items:center;gap:clamp(14px,3vw,36px);margin:20px auto;max-width:1160px;padding:14px;background:#e5f8f4;border-radius:22px;color:#123953;text-decoration:none;font:500 16px/1.45 system-ui}
+  img{flex:none;width:24%;height:auto;border-radius:14px}
+  small,strong{display:block}strong{font-size:1.45em;margin:3px 0}small{color:#126358;font-weight:700}
+  b{margin-inline-start:auto;white-space:nowrap;background:#123953;color:white;padding:12px 18px;border-radius:24px}
+  a:hover b{background:#067268}
+  @media(max-width:650px){.tide-feature{flex-wrap:wrap;font-size:14px}img{width:36%;order:1}span{width:100%}b{order:2}}
+</style>
