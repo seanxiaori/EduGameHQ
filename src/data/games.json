@@ -1673,6 +1673,367 @@
     }
   },
   {
+    "slug": "lost-and-found-desk",
+    "title": "Lost and Found Desk",
+    "category": "puzzle",
+    "categoryName": "Puzzle",
+    "iframeUrl": "https://games.edugamehq.com/games/lost-and-found-desk/",
+    "description": "Which bag belongs to the traveler? Ask for clues and send the other bags back to the shelf.",
+    "gameGuide": {
+      "howToPlay": [
+        "Before the bags split into groups, tap a bag to see its sticker, pattern and handle. Looking is free. Once the bags split, tapping a belt only selects the group. Only the “Hand over” button tries to return a bag. Tap a stamp to ask about a sticker, pattern or handle. Keep the belt that matches the answer. Tap the other belt, then put that group back. Tap again to cancel or pick another belt. Every answer stays on the ticket. Review it for free. Undo brings bags back. Hand over the last bag only when the clues prove it is the only match."
+      ],
+      "tips": [
+        "Ask about the sticker. If the traveler says leaf, put both stars back. Ask about the pattern. If the answer is dots, hand over the dotted bag with a leaf and a round handle opening."
+      ],
+      "controls": {
+        "keyboard": "Tap or click. With a keyboard, use Tab to move, Enter or Space to choose and Escape to cancel.",
+        "touch": "Tap or click. With a keyboard, use Tab to move, Enter or Space to choose and Escape to cancel.",
+        "mouse": "Tap or click. With a keyboard, use Tab to move, Enter or Space to choose and Escape to cancel."
+      }
+    },
+    "thumbnailUrl": "/images/games/lost-and-found-desk/en-wide.png",
+    "image": "/images/games/lost-and-found-desk/en-wide.png",
+    "difficulty": "Easy",
+    "ageRange": "7–8",
+    "minAge": 7,
+    "maxAge": 8,
+    "tags": [
+      "Logic",
+      "Sorting",
+      "Deduction"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-15",
+    "localized": {
+      "en": {
+        "title": "Lost and Found Desk",
+        "description": "Which bag belongs to the traveler? Ask for clues and send the other bags back to the shelf.",
+        "gameGuide": {
+          "howToPlay": [
+            "Before the bags split into groups, tap a bag to see its sticker, pattern and handle. Looking is free. Once the bags split, tapping a belt only selects the group. Only the “Hand over” button tries to return a bag. Tap a stamp to ask about a sticker, pattern or handle. Keep the belt that matches the answer. Tap the other belt, then put that group back. Tap again to cancel or pick another belt. Every answer stays on the ticket. Review it for free. Undo brings bags back. Hand over the last bag only when the clues prove it is the only match."
+          ],
+          "tips": [
+            "Ask about the sticker. If the traveler says leaf, put both stars back. Ask about the pattern. If the answer is dots, hand over the dotted bag with a leaf and a round handle opening."
+          ]
+        },
+        "topic": "Logic puzzle",
+        "count": "Two-question challenge",
+        "ageLabel": "Ages 7–8",
+        "outcome": "Practice with two bags first. Practice does not count. After a return, choose free play or try to finish in two questions. You can still ask a third. In a challenge, only new clues count toward the two questions. You can still finish after a mistake. For a mistake-free finish, avoid putting back a matching group, asking about a new feature that is the same on all remaining matches, or trying to hand over a bag too early. Reviewing a stamp, changing your selection and canceling are free. Undo brings bags back but keeps your questions and mistakes.",
+        "category": "Puzzles & board games",
+        "play": "Start game",
+        "resume": "Select EduGameHQ in the game to open this page in a new tab. Continue in the same browser with storage enabled.",
+        "languages": "Game languages",
+        "language": "Language",
+        "coverAlt": "Four bags on two belts. The ticket shows a leaf sticker. Both bags on the top belt have stars and both below have leaves.",
+        "coverPath": "/images/games/lost-and-found-desk/en-wide.png",
+        "flags": "Tap or click. With a keyboard, use Tab to move, Enter or Space to choose and Escape to cancel.",
+        "warning": "Temporary play. Refreshing clears progress."
+      },
+      "ja": {
+        "title": "わすれものカウンター",
+        "description": "お客さんのかばんはどれかな？ヒントを聞いて、ほかのかばんはたなにもどそう。",
+        "gameGuide": {
+          "howToPlay": [
+            "グループに分かれていないときは、かばんをタップしてシール、もよう、持ち手を見よう。見るだけならミスにならないよ。分かれたあとは、ベルトをタップしてもグループを選ぶだけ。「わたす」を押したときだけ、かばんを返そうとするよ。 スタンプをタップして、シール、もよう、持ち手のどれかについて聞こう。答えに合うベルトのかばんは残そう。もう一方のベルトをタップして、そちらのかばんをたなにもどそう。同じベルトをもう一度タップすると選び直せるよ。別のベルトをタップして選ぶこともできるよ。 答えはぜんぶ、うけとり券に残るよ。見直してもしつもんの数はふえないよ。分ける前にもどすとかばんがもどるよ。ヒントに合うかばんが一つだけだとわかったら、わたそう。"
+          ],
+          "tips": [
+            "シールについて聞こう。「葉っぱ」なら、星のシールがついたかばん2つをたなにもどそう。つぎにもようを聞こう。「水玉」なら、水玉もようで葉っぱのシールがついていて、持ち手の穴がまるいかばんをわたそう。"
+          ]
+        },
+        "topic": "論理パズル",
+        "count": "2つのしつもんチャレンジ",
+        "ageLabel": "7〜8歳",
+        "outcome": "まずはかばん2つでれんしゅう。れんしゅうは記録に入らないよ。かばんを返したら、じゆうにあそぶか、しつもん2つで見つけるチャレンジを選ぼう。3つ目のしつもんもできるよ。 チャレンジの2つのしつもんに数えるのは、新しいヒントだけ。まちがえても最後まで遊べるよ。ノーミスをめざすなら、ヒントに合うグループをたなにもどさないようにしよう。のこった候補でみんな同じ目じるしを新しく聞いたり、かばんを早くわたしすぎたりしないようにね。 スタンプの見直し、選び直し、選択の取り消しは、しつもんにもミスにも数えないよ。分ける前にもどすとかばんはもどるけれど、しつもんとミスの数はそのままだよ。",
+        "category": "パズル・ボードゲーム",
+        "play": "ゲームをはじめる",
+        "resume": "ゲーム内の「EduGameHQ」を押すと、新しいタブでこのページが開きます。保存を許可した同じブラウザで続きを遊べます。",
+        "languages": "ゲームの言語",
+        "language": "言語",
+        "coverAlt": "2本のベルトにかばんが4つ。うけとり券には葉っぱのシール。上のベルトの2つには星、下のベルトの2つには葉っぱのシールがついている。",
+        "coverPath": "/images/games/lost-and-found-desk/ja-wide.png",
+        "flags": "タップかクリックで遊べるよ。キーボードではTabキーで移動、Enterキーかスペースキーで選ぶ、Escキーで取り消し。",
+        "warning": "このプレイは保存されないよ。ページを読みこみ直すと、はじめからになるよ。"
+      },
+      "zh": {
+        "title": "失物招领处",
+        "description": "哪件行李是旅客的？问问线索，把其他行李放回架子。",
+        "gameGuide": {
+          "howToPlay": [
+            "行李没分组时，点一件看看它的贴纸、花纹和提手。查看不算失误。分组后，点传送带只会选中一组。只有点「交给旅客」才算尝试交还。 点一个印章，问贴纸、花纹或提手。留下和答案相符的传送带上的行李。点另一条传送带，把那组行李放回架子。再点同一条可取消，也可以改选另一条。 每个回答都会留在认领单上。回看不算提问。撤销分拣会把行李带回来。只有线索能确定最后一件是唯一符合的行李时，才把它交给旅客。"
+          ],
+          "tips": [
+            "先问贴纸。如果旅客说是叶子，就把贴着星星的两件行李放回架子。再问花纹。如果回答是圆点，就把有圆点花纹、叶子贴纸和圆形提手开口的那件交给旅客。"
+          ]
+        },
+        "topic": "逻辑谜题",
+        "count": "两问挑战",
+        "ageLabel": "7–8岁",
+        "outcome": "先用两件行李练习。练习不计入记录。归还行李后，可以选自由玩，也可以挑战两问找出行李。需要时仍能问第三个问题。 挑战中，只有问到新线索才计入两次提问。出错后仍能继续。想零失误完成，就别把符合线索的一组放回架子，别问剩余候选都相同的新特征，也别太早把行李交给旅客。 回看印章、改选或取消都不算失误。撤销会把行李带回来，提问次数和已有的失误记录都会保留。",
+        "category": "解谜与桌游",
+        "play": "开始游戏",
+        "resume": "在游戏中点「EduGameHQ」，可在新标签页打开本页。允许保存数据后，用同一浏览器就能接着玩。",
+        "languages": "游戏语言",
+        "language": "语言",
+        "coverAlt": "两条传送带上有四件行李。认领单上是叶子贴纸。上面两件贴着星星，下面两件贴着叶子。",
+        "coverPath": "/images/games/lost-and-found-desk/zh-wide.png",
+        "flags": "轻点或点击。用键盘时，按 Tab 移动焦点，按 Enter 或空格键选择，按 Esc 取消。",
+        "warning": "这次游玩不会保存。刷新页面后要从头开始。"
+      },
+      "es": {
+        "title": "Oficina de objetos perdidos",
+        "description": "¿Qué maleta es del viajero? Pide pistas y vuelve a guardar las otras en el estante.",
+        "gameGuide": {
+          "howToPlay": [
+            "Cuando las maletas no estén agrupadas, toca una para ver su pegatina, estampado y asa. Mirar no cuenta como error. Cuando estén separadas, tocar una cinta solo selecciona el grupo. Solo el botón «Entregar» intenta devolver la maleta. Toca un sello para preguntar por la pegatina, el estampado o el asa. Deja las maletas de la cinta que coincide con la respuesta. Toca la otra cinta y vuelve a guardar ese grupo. Toca la misma cinta otra vez para cancelar o toca otra para cambiar de grupo. Cada respuesta queda en la ficha. Mirarla no cuenta como pregunta. Si deshaces el último paso, las maletas vuelven. Entrega la última solo cuando las pistas indiquen que es la única que encaja."
+          ],
+          "tips": [
+            "Pregunta por la pegatina. Si el viajero dice que es una hoja, guarda las dos maletas con estrella. Pregunta por el estampado. Si responde que es de lunares, entrega la maleta con lunares, pegatina de hoja y abertura redonda en el asa."
+          ]
+        },
+        "topic": "Puzle de lógica",
+        "count": "Reto de dos preguntas",
+        "ageLabel": "De 7 a 8 años",
+        "outcome": "Practica primero con dos maletas. La práctica no cuenta. Después de devolver una maleta, elige el juego libre o intenta terminar en dos preguntas. Aún puedes hacer una tercera. En el reto, solo las pistas nuevas cuentan para las dos preguntas. Puedes terminar incluso si te equivocas. Para acabar sin errores, evita guardar un grupo que encaja, preguntar por un detalle nuevo que sea igual en todas las maletas que aún encajan o intentar entregar una maleta demasiado pronto. Revisar un sello, cambiar de grupo o cancelar no cuenta. Deshacer trae las maletas de vuelta y mantiene el recuento de preguntas y errores.",
+        "category": "Puzles y juegos de mesa",
+        "play": "Empezar a jugar",
+        "resume": "Pulsa «EduGameHQ» en el juego para abrir esta página en una pestaña nueva. Continúa en el mismo navegador con el almacenamiento activado.",
+        "languages": "Idiomas del juego",
+        "language": "Idioma",
+        "coverAlt": "Cuatro maletas en dos cintas. La ficha muestra una pegatina de hoja. Las dos maletas de la cinta de arriba llevan estrellas y las dos de abajo llevan hojas.",
+        "coverPath": "/images/games/lost-and-found-desk/es-wide.png",
+        "flags": "Toca o haz clic. Con el teclado, pulsa Tab para moverte, Intro o Espacio para elegir y Esc para cancelar.",
+        "warning": "La partida no se guarda. Si recargas la página, empezarás de nuevo."
+      },
+      "pt-BR": {
+        "title": "Achados e perdidos",
+        "description": "Qual mala é do viajante? Peça pistas e devolva as outras à prateleira.",
+        "gameGuide": {
+          "howToPlay": [
+            "Quando as malas não estiverem separadas em grupos, toque em uma para ver o adesivo, a estampa e a alça. Olhar não conta como erro. Depois da separação, tocar na esteira só seleciona o grupo. Só o botão “Entregar” serve para tentar devolver a mala. Toque em um carimbo para perguntar sobre o adesivo, a estampa ou a alça. Deixe as malas da esteira que combina com a resposta. Toque na outra esteira e guarde aquele grupo de volta. Toque de novo na mesma esteira para cancelar ou escolha outra. Todas as respostas ficam na ficha. Consultá-la não conta como pergunta. Desfazer traz as malas de volta. Só entregue a última mala quando as pistas mostrarem que ela é a única que combina."
+          ],
+          "tips": [
+            "Pergunte sobre o adesivo. Se o viajante disser que é de folha, guarde as duas malas com estrela. Pergunte sobre a estampa. Se a resposta for bolinhas, entregue a mala de bolinhas com adesivo de folha e abertura redonda na alça."
+          ]
+        },
+        "topic": "Desafio de lógica",
+        "count": "Desafio de duas perguntas",
+        "ageLabel": "7 a 8 anos",
+        "outcome": "Treine primeiro com duas malas. O treino não entra na contagem. Depois de devolver uma mala, escolha o jogo livre ou tente terminar com duas perguntas. Você ainda pode fazer uma terceira. No desafio, só pistas novas contam para as duas perguntas. Dá para terminar mesmo se você errar. Para terminar sem erros, evite guardar um grupo que bate com a pista, perguntar sobre um detalhe novo que é igual em todas as malas que ainda combinam ou tentar entregar uma mala cedo demais. Rever um carimbo, mudar a seleção e cancelar não entram na contagem. Desfazer traz as malas de volta, mas mantém a contagem de perguntas e erros.",
+        "category": "Quebra-cabeças e jogos de tabuleiro",
+        "play": "Começar o jogo",
+        "resume": "Toque em “EduGameHQ” no jogo para abrir esta página em uma nova aba. Continue no mesmo navegador com o armazenamento ativado.",
+        "languages": "Idiomas do jogo",
+        "language": "Idioma",
+        "coverAlt": "Quatro malas em duas esteiras. A ficha mostra um adesivo de folha. As duas malas na esteira de cima têm estrelas, e as duas de baixo têm folhas.",
+        "coverPath": "/images/games/lost-and-found-desk/pt-BR-wide.png",
+        "flags": "Toque ou clique. No teclado, use Tab para navegar, Enter ou Espaço para escolher e Esc para cancelar.",
+        "warning": "A partida não é salva. Se recarregar a página, você volta ao começo."
+      },
+      "fr": {
+        "title": "Bureau des objets trouvés",
+        "description": "Quelle valise appartient au voyageur ? Demande des indices et remets les autres valises sur l’étagère.",
+        "gameGuide": {
+          "howToPlay": [
+            "Quand les valises ne sont pas groupées, touche une valise pour voir son autocollant, son motif et sa poignée. Regarder ne compte pas comme une erreur. Après le tri, toucher un tapis sélectionne seulement le groupe. Seul le bouton « Remettre » sert à tenter de rendre la valise. Touche un tampon pour poser une question sur l’autocollant, le motif ou la poignée. Garde les valises du tapis qui correspond à la réponse. Touche l’autre tapis et range ses valises sur l’étagère. Retouche le même tapis pour annuler, ou choisis-en un autre. Toutes les réponses restent sur la fiche. La relire ne compte pas comme une question. Annule le tri pour faire revenir les valises. Remets la dernière valise seulement si les indices montrent que c’est la seule qui convient."
+          ],
+          "tips": [
+            "Pose une question sur l’autocollant. Si le voyageur dit « feuille », range les deux valises avec une étoile. Demande quel est le motif. Si la réponse est « pois », rends-lui la valise à pois avec un autocollant en forme de feuille et une ouverture ronde dans la poignée."
+          ]
+        },
+        "topic": "Énigme logique",
+        "count": "Défi en deux questions",
+        "ageLabel": "7 à 8 ans",
+        "outcome": "Entraîne-toi d’abord avec deux valises. L’entraînement ne compte pas. Après avoir rendu une valise, choisis le jeu libre ou essaie de finir en deux questions. Tu peux quand même en poser une troisième. Dans le défi, seuls les nouveaux indices comptent pour les deux questions. Tu peux finir même si tu te trompes. Pour réussir sans erreur, évite de ranger un groupe qui correspond à l’indice, de poser une nouvelle question sur un détail commun à toutes les valises encore possibles ou de rendre une valise trop tôt. Revoir un tampon, changer de choix ou annuler ne compte pas. Annuler le tri fait revenir les valises et garde les questions et les erreurs en compte.",
+        "category": "Jeux de réflexion et de société",
+        "play": "Lancer le jeu",
+        "resume": "Dans le jeu, touche « EduGameHQ » pour ouvrir cette page dans un nouvel onglet. Pour continuer, utilise le même navigateur avec le stockage activé.",
+        "languages": "Langues du jeu",
+        "language": "Langue",
+        "coverAlt": "Quatre valises sur deux tapis. La fiche montre un autocollant en forme de feuille. Les deux valises du tapis du haut ont des étoiles, et les deux du bas ont des feuilles.",
+        "coverPath": "/images/games/lost-and-found-desk/fr-wide.png",
+        "flags": "Touche ou clique. Au clavier, utilise Tab pour te déplacer, Entrée ou Espace pour choisir et Échap pour annuler.",
+        "warning": "La partie n’est pas sauvegardée. Si tu recharges la page, tu recommences."
+      },
+      "de": {
+        "title": "Fundbüro",
+        "description": "Welcher Koffer gehört dem Fahrgast? Frag nach Hinweisen und stell die anderen Koffer zurück ins Regal.",
+        "gameGuide": {
+          "howToPlay": [
+            "Solange die Koffer nicht in Gruppen stehen, kannst du einen antippen und Aufkleber, Muster und Griff ansehen. Das zählt nicht als Fehler. Nach dem Sortieren wählst du durch Tippen auf ein Band nur die Gruppe aus. Erst mit „Übergeben“ versuchst du, den Koffer zurückzugeben. Tippe auf einen Stempel, um nach Aufkleber, Muster oder Griff zu fragen. Lass die Koffer auf dem Band, das zur Antwort passt. Tippe auf das andere Band und stell diese Gruppe zurück. Tippe zum Abbrechen noch mal darauf oder wähle ein anderes Band. Jede Antwort bleibt auf dem Abholschein stehen. Nachschauen zählt nicht als Frage. Wenn du das Sortieren rückgängig machst, kommen die Koffer zurück. Gib den letzten Koffer erst ab, wenn die Hinweise zeigen, dass nur er passt."
+          ],
+          "tips": [
+            "Frag nach dem Aufkleber. Sagt der Fahrgast „Blatt“, stell beide Koffer mit Stern zurück. Frag nach dem Muster. Lautet die Antwort „Punkte“, gib ihm den Koffer mit Punkten, Blatt-Aufkleber und runder Öffnung im Griff."
+          ]
+        },
+        "topic": "Logikrätsel",
+        "count": "Zwei-Fragen-Challenge",
+        "ageLabel": "7–8 Jahre",
+        "outcome": "Übe zuerst mit zwei Koffern. Die Übung zählt nicht mit. Wenn du einen Koffer zurückgegeben hast, wähle das freie Spiel oder versuch es mit zwei Fragen. Eine dritte Frage ist trotzdem möglich. In der Challenge zählen nur neue Hinweise für die zwei Fragen. Auch nach einem Fehler kannst du weiterspielen. Für einen Abschluss ohne Fehler stell keine passende Gruppe zurück. Frag auch nicht nach einem neuen Merkmal, das bei allen noch passenden Koffern gleich ist, und gib keinen Koffer zu früh ab. Einen Stempel noch mal ansehen, die Auswahl ändern oder abbrechen kostet nichts. Wenn du das Sortieren rückgängig machst, kommen die Koffer zurück. Fragen und Fehler zählen weiter.",
+        "category": "Rätsel und Brettspiele",
+        "play": "Spiel starten",
+        "resume": "Mit „EduGameHQ“ öffnest du diese Seite in einem neuen Tab. Spiele im selben Browser weiter und erlaube das Speichern von Daten.",
+        "languages": "Spielsprachen",
+        "language": "Sprache",
+        "coverAlt": "Vier Koffer auf zwei Bändern. Auf dem Abholschein ist ein Blatt-Aufkleber. Die beiden Koffer auf dem oberen Band haben Sterne, die beiden unten Blätter.",
+        "coverPath": "/images/games/lost-and-found-desk/de-wide.png",
+        "flags": "Tippe oder klicke. Mit der Tastatur wechselst du mit Tab zum nächsten Element, wählst mit Enter oder der Leertaste und brichst mit Esc ab.",
+        "warning": "Dein Spiel wird nicht gespeichert. Wenn du die Seite neu lädst, fängst du von vorn an."
+      },
+      "ko": {
+        "title": "분실물 안내소",
+        "description": "어느 가방이 손님 것일까요? 단서를 물어보고 나머지 가방은 선반에 돌려놓아요.",
+        "gameGuide": {
+          "howToPlay": [
+            "가방이 나뉘지 않았을 때는 가방을 눌러 스티커, 무늬, 손잡이를 살펴보세요. 살펴보는 건 실수가 아니에요. 가방이 나뉜 뒤에는 컨베이어를 눌러도 그 묶음만 선택돼요. “건네주기” 버튼을 눌러야 가방을 돌려주는 시도가 돼요. 도장을 눌러 스티커, 무늬, 손잡이 중 하나를 물어봐요. 답과 맞는 컨베이어의 가방은 남겨요. 다른 쪽 컨베이어를 눌러 그쪽 가방을 선반에 돌려놓아요. 같은 컨베이어를 다시 누르면 선택을 취소할 수 있고, 다른 컨베이어를 누르면 선택을 바꿀 수 있어요. 답은 모두 수령표에 남아요. 다시 봐도 질문 횟수가 늘지 않아요. 분류를 취소하면 가방이 돌아와요. 단서에 맞는 가방이 하나뿐이라는 걸 확인한 뒤에 마지막 가방을 건네요."
+          ],
+          "tips": [
+            "스티커를 물어봐요. 손님이 잎사귀라고 하면 별 스티커가 붙은 가방 두 개를 선반에 돌려놓아요. 무늬를 물어봐요. 물방울무늬라고 하면 잎사귀 스티커가 붙고 손잡이 구멍이 둥근 물방울무늬 가방을 건네요."
+          ]
+        },
+        "topic": "논리 퍼즐",
+        "count": "두 질문 도전",
+        "ageLabel": "7~8세",
+        "outcome": "먼저 가방 두 개로 연습해요. 연습은 기록에 들어가지 않아요. 가방을 돌려준 다음에는 자유 모드를 고르거나 질문 두 번으로 찾아봐요. 세 번째 질문도 할 수 있어요. 도전에서는 새 단서만 두 번의 질문에 포함돼요. 실수해도 끝까지 할 수 있어요. 실수 없이 끝내려면 단서에 맞는 그룹을 선반에 돌려놓거나, 아직 맞는 가방들이 모두 가진 새 특징을 물어보거나, 너무 일찍 가방을 건네지 않도록 해요. 도장을 다시 보거나 선택을 바꾸거나 취소해도 질문이나 실수로 세지 않아요. 분류를 취소하면 가방은 돌아오지만 질문과 실수 횟수는 그대로예요.",
+        "category": "퍼즐·보드게임",
+        "play": "게임 시작",
+        "resume": "게임에서 ‘EduGameHQ’를 누르면 새 탭에서 이 페이지가 열려요. 데이터 저장을 허용한 같은 브라우저에서 이어 하세요.",
+        "languages": "게임 언어",
+        "language": "언어",
+        "coverAlt": "컨베이어 두 줄에 가방이 네 개 있어요. 수령표에는 잎사귀 스티커가 보여요. 위쪽 두 가방에는 별, 아래쪽 두 가방에는 잎사귀 스티커가 붙어 있어요.",
+        "coverPath": "/images/games/lost-and-found-desk/ko-wide.png",
+        "flags": "탭하거나 클릭해요. 키보드에서는 Tab으로 이동하고 Enter나 스페이스바로 선택해요. Esc로 취소해요.",
+        "warning": "이번 게임은 저장되지 않아요. 페이지를 새로고침하면 처음부터 시작해요."
+      },
+      "ru": {
+        "title": "Бюро находок",
+        "description": "Какой чемодан принадлежит пассажиру? Расспроси его о приметах и верни остальные чемоданы на полку.",
+        "gameGuide": {
+          "howToPlay": [
+            "Пока чемоданы не разделены на группы, нажми на чемодан, чтобы рассмотреть наклейку, узор и ручку. Это не ошибка. После разделения нажатие на ленту только выбирает группу. Попытка вернуть чемодан засчитывается лишь при нажатии кнопки «Отдать». Нажми на штамп, чтобы спросить про наклейку, узор или ручку. Оставь чемоданы на ленте, которая подходит под ответ. Нажми на другую ленту и верни её чемоданы на полку. Нажми на ту же ленту ещё раз, чтобы отменить выбор, или выбери другую. Все ответы остаются на талоне. Если перечитать их, нового вопроса не прибавится. Отмена сортировки возвращает чемоданы. Отдай последний чемодан, только если по приметам точно подходит лишь он."
+          ],
+          "tips": [
+            "Спроси про наклейку. Если пассажир скажет «листик», верни на полку оба чемодана со звездой. Спроси про узор. Если ответ — «горошек», отдай чемодан в горошек с наклейкой-листиком и круглым отверстием в ручке."
+          ]
+        },
+        "topic": "Логическая задача",
+        "count": "Задача на два вопроса",
+        "ageLabel": "7–8 лет",
+        "outcome": "Сначала потренируйся на двух чемоданах. Тренировка не идёт в зачёт. После возврата чемодана выбери свободную игру или попробуй уложиться в два вопроса. Третий вопрос всё равно можно задать. В испытании в два вопроса засчитываются только новые подсказки. Даже после ошибки можно закончить игру. Чтобы справиться без ошибок, не убирай на полку подходящую группу, не спрашивай про новую примету, одинаковую у всех ещё подходящих чемоданов, и не пытайся отдать чемодан слишком рано. Просмотр штампа, смена выбора и отмена выбора ничего не прибавляют. Отмена сортировки возвращает чемоданы, но вопросы и ошибки остаются в счёте.",
+        "category": "Головоломки и настольные игры",
+        "play": "Начать игру",
+        "resume": "Нажми «EduGameHQ» в игре, чтобы открыть эту страницу в новой вкладке. Продолжай в том же браузере, разрешив сохранение данных.",
+        "languages": "Языки игры",
+        "language": "Язык",
+        "coverAlt": "Четыре чемодана на двух лентах. На талоне — наклейка с листиком. На обоих чемоданах на верхней ленте — звёзды, на обоих внизу — листики.",
+        "coverPath": "/images/games/lost-and-found-desk/ru-wide.png",
+        "flags": "Коснись экрана или щёлкни мышью. На клавиатуре нажимай Tab для перехода, Enter или пробел для выбора и Esc для отмены.",
+        "warning": "Игра не сохраняется. Если обновить страницу, придётся начать сначала."
+      },
+      "hi": {
+        "title": "खोया-पाया काउंटर",
+        "description": "कौन-सा बैग यात्री का है? सुराग पूछो और बाकी बैग शेल्फ़ पर वापस रखो।",
+        "gameGuide": {
+          "howToPlay": [
+            "जब बैग अलग-अलग समूहों में न हों, तो किसी बैग को छूकर उसका स्टिकर, डिज़ाइन और हैंडल देखो। देखने पर गलती नहीं गिनी जाती। समूह बनने के बाद बेल्ट छूने से सिर्फ़ समूह चुना जाता है। बैग लौटाने की कोशिश तभी गिनी जाती है जब तुम “यात्री को दो” दबाते हो। स्टिकर, डिज़ाइन या हैंडल के बारे में पूछने के लिए किसी मुहर पर टैप करो। जो बेल्ट जवाब से मेल खाती है, उसके बैग वहीं रहने दो। दूसरी बेल्ट पर टैप करो और उसके बैग शेल्फ़ पर वापस रखो। चुनाव रद्द करने के लिए उसी बेल्ट पर फिर टैप करो, या कोई और बेल्ट चुनो। हर जवाब पर्ची पर रहता है। उसे फिर से देखना सवाल नहीं माना जाएगा। छँटाई वापस लेने पर बैग लौट आएँगे। आख़िरी बैग तभी दो जब सुरागों से साफ़ हो कि सिर्फ़ वही मेल खाता है।"
+          ],
+          "tips": [
+            "स्टिकर के बारे में पूछो। अगर यात्री कहे कि स्टिकर पत्ते का है, तो तारे वाले दोनों बैग वापस रखो। डिज़ाइन के बारे में पूछो। अगर जवाब गोल बिंदु है, तो वह बिंदुओं वाला बैग दो जिस पर पत्ते का स्टिकर है और जिसके हैंडल में गोल छेद है।"
+          ]
+        },
+        "topic": "तर्क की पहेली",
+        "count": "दो सवालों की चुनौती",
+        "ageLabel": "7–8 साल",
+        "outcome": "पहले दो बैगों से अभ्यास करो। अभ्यास गिनती में नहीं आता। एक बैग लौटाने के बाद खुला खेल चुनो या दो सवालों में काम पूरा करने की कोशिश करो। तीसरा सवाल भी पूछ सकते हो। चुनौती में दो सवालों की गिनती में सिर्फ़ नए सुराग आते हैं। गलती के बाद भी तुम खेल पूरा कर सकते हो। बिना गलती पूरी करने के लिए सुराग से मेल खाने वाला समूह वापस मत रखो। किसी नई पहचान के बारे में मत पूछो अगर वह अभी मेल खाने वाले सभी बैगों में एक जैसी है। बैग देने में भी जल्दबाज़ी मत करो। मुहर फिर से देखना, चुनाव बदलना या रद्द करना गिनती में नहीं आता। छँटाई वापस लेने से बैग लौटते हैं, पर सवाल और गलतियाँ गिनती में रहते हैं।",
+        "category": "पहेलियाँ और बोर्ड गेम",
+        "play": "खेल शुरू करो",
+        "resume": "इस पेज को नए टैब में खोलने के लिए खेल में “EduGameHQ” दबाएँ। उसी ब्राउज़र में डेटा सहेजने की अनुमति देकर खेल जारी रखें।",
+        "languages": "खेल की भाषाएँ",
+        "language": "भाषा",
+        "coverAlt": "दो बेल्टों पर चार बैग हैं। पर्ची पर पत्ते का स्टिकर है। ऊपर की बेल्ट के दोनों बैगों पर तारे हैं, और नीचे के दोनों बैगों पर पत्ते हैं।",
+        "coverPath": "/images/games/lost-and-found-desk/hi-wide.png",
+        "flags": "टैप या क्लिक करो। कीबोर्ड पर आगे जाने के लिए Tab, चुनने के लिए Enter या Space और रद्द करने के लिए Esc दबाओ।",
+        "warning": "इस खेल की प्रगति सेव नहीं होगी। पेज फिर से लोड करोगे तो खेल शुरू से चलेगा।"
+      },
+      "ar": {
+        "title": "مكتب المفقودات",
+        "description": "أيّ حقيبة تخصّ المسافر؟ اطلب أدلة وأعِد الحقائب الأخرى إلى الرفّ.",
+        "gameGuide": {
+          "howToPlay": [
+            "عندما تكون الحقائب غير مقسّمة إلى مجموعتين، اضغط على حقيبة لترى الملصق والنقشة والمقبض. النظر لا يُحسب خطأً. بعد التقسيم، يحدّد الضغط على السير المجموعة فقط. لا تحاول تسليم الحقيبة إلا عند الضغط على زر «تسليم». اضغط على ختم لتسأل عن الملصق أو النقشة أو المقبض. اترك الحقائب على السير الذي يطابق الإجابة. اضغط على السير الآخر وأعِد حقائبه إلى الرفّ. اضغط على السير نفسه مرة أخرى لإلغاء الاختيار أو اختر سيرًا آخر. تبقى كل الإجابات على بطاقة الاستلام. مراجعتها لا تُحسب سؤالًا. التراجع عن الفرز يعيد الحقائب. سلّم الحقيبة الأخيرة فقط عندما تُبيّن الأدلة أنها الوحيدة المطابقة."
+          ],
+          "tips": [
+            "اسأل عن الملصق. إذا قال المسافر «ورقة شجر»، فأعِد الحقيبتين اللتين عليهما نجمة إلى الرفّ. اسأل عن النقشة. إذا قال «دوائر»، فسلّمه الحقيبة ذات الدوائر وملصق ورقة الشجر والفتحة الدائرية في المقبض."
+          ]
+        },
+        "topic": "لغز منطقي",
+        "count": "تحدّي السؤالين",
+        "ageLabel": "للأعمار ٧–٨ سنوات",
+        "outcome": "تدرّب أولًا بحقيبتين. التدريب لا يدخل في الحساب. بعد إعادة حقيبة إلى صاحبها، اختر اللعب الحرّ أو حاول العثور على الحقيبة بسؤالين. يمكنك طرح سؤال ثالث أيضًا. في التحدّي، الأدلة الجديدة وحدها تُحسب ضمن السؤالين. يمكنك إكمال اللعب حتى لو أخطأت. لتنهي التحدّي بلا أخطاء، تجنّب إعادة مجموعة تطابق الدليل إلى الرفّ، أو السؤال عن ميزة جديدة تتشابه فيها كل الحقائب التي ما زالت تطابق الأدلة، أو محاولة تسليم حقيبة قبل أوانها. مراجعة ختم أو تغيير اختيارك أو إلغاؤه لا يدخل في الحساب. التراجع عن الفرز يعيد الحقائب، لكن تبقى الأسئلة والأخطاء محسوبة.",
+        "category": "ألغاز وألعاب لوحية",
+        "play": "ابدأ اللعب",
+        "resume": "اضغط على «EduGameHQ» في اللعبة لفتح هذه الصفحة في علامة تبويب جديدة. تابع في المتصفح نفسه مع السماح بحفظ البيانات.",
+        "languages": "لغات اللعبة",
+        "language": "اللغة",
+        "coverAlt": "أربع حقائب على سيرين. تُظهر بطاقة الاستلام ملصق ورقة شجر. على حقيبتي السير العلوي نجمتان، وعلى الحقيبتين في الأسفل ورقتا شجر.",
+        "coverPath": "/images/games/lost-and-found-desk/ar-wide.png",
+        "flags": "اضغط أو انقر. بلوحة المفاتيح، استخدم Tab للتنقّل، وEnter أو مفتاح المسافة للاختيار، وEsc للإلغاء.",
+        "warning": "هذه الجولة لا تُحفَظ. إذا أعدت تحميل الصفحة، فستبدأ من جديد."
+      },
+      "he": {
+        "title": "דלפק אבדות ומציאות",
+        "description": "איזו מזוודה שייכת לנוסע? שואלים שאלות כדי לקבל רמזים ומחזירים את שאר המזוודות למדף.",
+        "gameGuide": {
+          "howToPlay": [
+            "כשהמזוודות אינן מחולקות לקבוצות, אפשר ללחוץ על מזוודה כדי לראות את המדבקה, הדוגמה והידית שלה. זה לא נחשב לטעות. אחרי החלוקה, לחיצה על מסוע רק בוחרת קבוצה. רק לחיצה על הכפתור ״למסור״ נחשבת לניסיון להחזיר מזוודה. לוחצים על חותמת כדי לשאול על המדבקה, הדוגמה או הידית. משאירים את המזוודות על המסוע שמתאים לתשובה. לוחצים על המסוע השני ומחזירים את המזוודות שעליו למדף. לחיצה נוספת על אותו מסוע מבטלת את הבחירה. אפשר גם לבחור מסוע אחר. כל תשובה נשמרת בפתק האיסוף. עיון בפתק לא נספר כשאלה. ביטול המיון מחזיר את המזוודות. מוסרים את המזוודה האחרונה רק כשהרמזים מראים שרק היא מתאימה."
+          ],
+          "tips": [
+            "שואלים על המדבקה. אם הנוסע אומר ״עלה״, מחזירים למדף את שתי המזוודות עם הכוכב. שואלים על הדוגמה. אם התשובה היא ״נקודות״, מוסרים את המזוודה עם הנקודות, מדבקת העלה והפתח העגול בידית."
+          ]
+        },
+        "topic": "חידת היגיון",
+        "count": "אתגר שתי השאלות",
+        "ageLabel": "גילאי 7–8",
+        "outcome": "קודם מתרגלים עם שתי מזוודות. התרגול לא נספר. אחרי שמחזירים מזוודה, אפשר לבחור במשחק חופשי או לנסות לסיים בשתי שאלות. בכל מקרה אפשר לשאול שאלה שלישית. באתגר, רק רמזים חדשים נספרים כחלק משתי השאלות. אפשר לסיים גם אחרי טעות. כדי לסיים בלי טעויות, כדאי להימנע מהחזרת קבוצה שמתאימה לרמז, משאלה על פרט חדש שזהה בכל המזוודות שעדיין מתאימות, או מניסיון למסור מזוודה מוקדם מדי. עיון חוזר בחותמת, שינוי בחירה וביטול בחירה לא נספרים. ביטול המיון מחזיר את המזוודות, ומספר השאלות והטעויות נשאר כמו שהוא.",
+        "category": "חידות ומשחקי לוח",
+        "play": "להתחיל לשחק",
+        "resume": "לחצו על ״EduGameHQ״ במשחק כדי לפתוח את הדף הזה בכרטיסייה חדשה. כדי להמשיך לשחק, השתמשו באותו דפדפן ואפשרו שמירת נתונים.",
+        "languages": "שפות המשחק",
+        "language": "שפה",
+        "coverAlt": "ארבע מזוודות על שני מסועים. בפתק האיסוף מופיעה מדבקת עלה. על שתי המזוודות במסוע העליון יש כוכבים, ועל השתיים שמתחת יש עלים.",
+        "coverPath": "/images/games/lost-and-found-desk/he-wide.png",
+        "flags": "מקישים על המסך או לוחצים בעכבר. במקלדת משתמשים ב־Tab למעבר, ב־Enter או במקש הרווח לבחירה וב־Esc לביטול.",
+        "warning": "מה ששיחקת לא נשמר. אחרי רענון הדף המשחק מתחיל מחדש."
+      }
+    }
+  },
+  {
     "slug": "gm-1-on-1-soccer",
     "title": "1 On 1 Soccer",
     "category": "sports",
