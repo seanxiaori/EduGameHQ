@@ -1,9 +1,10 @@
 ---
+import OriginalEmbed from './OriginalEmbed.astro';
 import PreviewLayout from '../layouts/PreviewLayout.astro';
 import { originals, details, locales, type Locale } from '../data/tideport';
 const game = originals.find(g => g.slug === Astro.props.slug)!;
 const tide = game.slug === 'tideport-locks';
-const content = details(game);
+const content = details(game) as Record<Locale, ReturnType<typeof details>[string]>;
 const t = content[Astro.props.lang as Locale];
 const categoryPath = game.category+'-games/';
 ---
@@ -38,6 +39,7 @@ const categoryPath = game.category+'-games/';
         <div class="meta"><span data-label="topic">{t.topic}</span><span data-label="age">{t.age}</span><span data-label="count">{t.count}</span></div>
         <h1 data-label="title">{t.title}</h1>
         <p data-label="description">{t.description}</p>
+        <p class="fallback" data-label="fallback">{t.fallback}</p>
         <button id="play" type="button">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.9Q5 1.5 7.2 2.7L21 10.5Q23.3 12 21 13.5L7.2 21.3Q5 22.5 5 20.1Z"/></svg>
           <span data-label="play">{t.play}</span>
@@ -57,11 +59,7 @@ const categoryPath = game.category+'-games/';
       <section>
         <h2 data-label="how">{t.how}</h2>
         <p data-label="instructions">{t.instructions}</p>
-        {tide && <details>
-          <summary data-label="embed">{t.embed}</summary>
-          <textarea dir="ltr" readonly aria-label="HTML" rows="5">{t.snippet}</textarea>
-          <button type="button" id="copy" data-label="copyLabel">{t.copyLabel}</button>
-        </details>}
+        <OriginalEmbed entry={t} />
       </section>
       <section class="lesson">
         <h2 data-label="learn">{t.learn}</h2>
@@ -94,7 +92,6 @@ const categoryPath = game.category+'-games/';
       const picker = document.getElementById('site-language');
       const frame = document.querySelector('[data-game-player] iframe');
       const field = document.querySelector('textarea[readonly]');
-      const copyButton = document.getElementById('copy');
       const play = document.getElementById('play');
       const player = document.getElementById('player');
       const send = () => {
@@ -128,7 +125,8 @@ const categoryPath = game.category+'-games/';
         picker.value = t.lang;
         picker.setAttribute('aria-label', t.language);
         document.querySelectorAll('[data-label]').forEach(el => el.textContent = t[el.dataset.label]);
-        if (field) field.value = t.snippet;
+        field.value = t.snippet;
+        document.getElementById('copy-status').textContent = '';
         document.querySelector('.cover img').src = t.image;
         document.querySelector('meta[property="og:image"]').content = new URL(t.image, location.href).href;
         document.querySelectorAll('.more a').forEach((a,i) => {
@@ -153,13 +151,6 @@ const categoryPath = game.category+'-games/';
       window.addEventListener('popstate', () => {
         const t = Object.values(content).find(entry => entry.path === location.pathname);
         if (t) apply(t);
-      });
-      copyButton?.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(field.value);
-          copyButton.textContent = content[picker.value].copied;
-          setTimeout(() => copyButton.textContent = content[picker.value].copyLabel, 1800);
-        } catch { field.focus(); field.select(); }
       });
     })();
   </script>
@@ -195,9 +186,8 @@ const categoryPath = game.category+'-games/';
   h2{font-size:clamp(24px,2.1vw,32px);letter-spacing:-.02em;margin:0 0 14px}
   .keys,summary,#external,footer{font-size:15px}
   .keys{margin-top:16px}
-  details{border-top:2px solid var(--foam);margin-top:20px;padding-top:14px}
-  summary{cursor:pointer;color:var(--sea);font-weight:750}
-  textarea{width:100%;margin:14px 0 6px;padding:10px;border-radius:10px;color:var(--ink);font:14px/1.55 monospace;resize:vertical}
+  .fallback{color:var(--sea);font-size:15px}
+  .fallback:empty{display:none}
   .rulers{display:grid;gap:6px;margin:18px 0}
   .rulers div{display:flex;border-radius:8px;overflow:hidden;border:2px solid var(--ink);background:white}
   .rulers b,.rulers i{flex:1;line-height:30px;text-align:center;font-size:21px}

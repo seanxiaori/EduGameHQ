@@ -6,12 +6,25 @@ export const locales = Object.keys(ui) as Locale[];
 export const originals = ['tideport-locks','mirror-harbor','cloud-jam'].map(slug =>
   games.find(entry => entry.slug === slug)!);
 
+const embedHeights = new Map([
+  ['tideport-locks', 820], ['mirror-harbor', 830], ['cloud-jam', 830],
+]);
+
+function embedCode(slug: string, lang: Locale, title: string) {
+  const height = embedHeights.get(slug);
+  if (!height || !locales.includes(lang)) throw new Error('Invalid embed target');
+  const src = 'https://games.edugamehq.com/games/' + slug + '/?lang=' + lang;
+  const label = title.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  return `<iframe src="${src}" title="${label}" width="100%" height="${height}" style="border:0" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>`;
+}
+
 export function details(game: typeof originals[number]) {
   return Object.fromEntries(locales.map(lang => {
     const home = lang === 'en' ? '/' : '/' + lang.toLowerCase() + '/';
     const path = home + 'games/' + game.slug + '/';
     const entry = (game.localized as any)[lang];
-    const gameLocale = game.uiLanguages?.includes(lang) ? lang : 'en';
+    const supported = game.uiLanguages?.includes(lang);
+    const gameLocale = supported ? lang : 'en';
     const url = game.iframeUrl + '?lang=' + gameLocale;
     const pageTitle = entry.title + ' – ' + entry.topic + ' | EduGameHQ';
     const cover = (g:typeof game) => '/images/games/' + g.slug +
@@ -27,7 +40,9 @@ export function details(game: typeof originals[number]) {
       home, path, url, pageTitle, lang, gameLang:gameLocale, catalog: lang === 'pt-BR' ? '/' : home,
       dir: ['ar','he'].includes(lang) ? 'rtl' : 'ltr', image:cover(game), related,
       canonical: 'https://www.edugamehq.com' + path,
-      snippet: game.slug === 'tideport-locks' ? `<iframe src="${url}" title="${pageTitle}" width="100%" height="820" style="border:0" loading="lazy" allowfullscreen></iframe>` : ''
+      fallback: supported ? '' : ui[lang].englishFallback,
+      embedWarning: supported ? '' : ui[lang].englishFallback,
+      snippet: embedCode(game.slug, gameLocale, pageTitle)
     }];
   }));
 }

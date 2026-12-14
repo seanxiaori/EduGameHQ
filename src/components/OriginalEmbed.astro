@@ -1,0 +1,50 @@
+---
+interface Props {
+  entry: {
+    embed: string; embedHint: string; embedWarning: string; snippet: string;
+    copyLabel: string; copied: string; manual: string;
+  };
+}
+const { entry } = Astro.props;
+---
+<details id="embed">
+  <summary data-label="embed">{entry.embed}</summary>
+  <p data-label="embedHint" id="embed-hint">{entry.embedHint}</p>
+  <p data-label="embedWarning">{entry.embedWarning}</p>
+  <textarea id="embed-code" dir="ltr" readonly spellcheck="false" aria-label="HTML" aria-describedby="embed-hint" rows="6">{entry.snippet}</textarea>
+  <button type="button" id="copy" data-label="copyLabel">{entry.copyLabel}</button>
+  <span role="status" aria-live="polite" aria-atomic="true" id="copy-status"></span>
+  <span hidden data-label="copied">{entry.copied}</span>
+  <span hidden data-label="manual">{entry.manual}</span>
+</details>
+<script is:inline>
+  (() => {
+    const root = document.getElementById('embed');
+    const field = root.querySelector('textarea');
+    const status = root.querySelector('[role=status]');
+    if (location.hash === '#embed') root.open = true;
+    root.querySelector('button').addEventListener('click', async () => {
+      const code = field.value;
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(code);
+        if (code === field.value) status.textContent = root.querySelector('[data-label=copied]').textContent;
+      } catch {
+        field.focus();
+        field.select();
+        status.textContent = root.querySelector('[data-label=manual]').textContent;
+      }
+    });
+  })();
+</script>
+<style>
+  details{border-top:2px solid var(--foam);margin-top:20px;padding-top:14px;font-size:15px}
+  summary{cursor:pointer;color:var(--sea);font-weight:750;padding-block:10px}
+  p{margin:6px 0}
+  p:empty{display:none}
+  [data-label=embedWarning]{font-weight:650}
+  textarea{display:block;width:100%;margin:12px 0;padding:10px;border-radius:10px;border:1px solid var(--sea);color:var(--ink);font:14px/1.5 monospace;resize:vertical;overflow-wrap:anywhere}
+  button{border-radius:12px;cursor:pointer;border:1px solid var(--sea);padding:10px 15px;background:white;color:var(--ink);min-height:44px;font:700 15px system-ui}
+  [role=status]{display:block;margin-top:6px;color:var(--sea)}
+  :focus-visible{outline:3px solid var(--sea);outline-offset:4px}
+</style>
