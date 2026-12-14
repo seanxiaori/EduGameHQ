@@ -62,7 +62,11 @@ const locales = ['en', 'ja', 'zh', 'es', 'pt-BR', 'fr', 'de', 'ko', 'ru', 'hi', 
       if (u.origin === games ? remote : live) return r.continue();
       let file =
         (u.origin === site ? dir : gameDir) + u.pathname + (u.pathname.endsWith('/') ? 'index.html' : '');
-      if (!fs.existsSync(file)) return r.fulfill({ status: 404, body: 'missing' });
+      // The home page also prefetches category URLs without a trailing slash.
+      if (fs.statSync(file, { throwIfNoEntry: false })?.isDirectory()) file += '/index.html';
+      if (!fs.statSync(file, { throwIfNoEntry: false })?.isFile()) {
+        return r.fulfill({ status: 404, body: 'missing' });
+      }
       return r.fulfill({ path: file });
     });
     async function go(url) {
