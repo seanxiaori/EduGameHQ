@@ -164,7 +164,7 @@ const { translations } = Astro.props;
     </a>
 
     <!-- 记忆游戏 -->
-    <a href="/memory-games" class="category-card memory">
+    <a href={getLocalizedPath('/memory-games', getLanguageFromPath(Astro.url.pathname))} class="category-card memory">
       <div class="category-card-header">
         <div class="category-floating-elements">
           <span class="floating-symbol">🧠</span>
