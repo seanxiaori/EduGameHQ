@@ -73,8 +73,8 @@ interface Props {
 }
 
 const { kind, page = 1, lang = 'en' } = Astro.props;
-// 巴葡目前只有具备独立翻译详情的科学、数学和记忆游戏，不生成未翻译的分类和分页。
-const ptListing = (kind === 'science' || kind === 'math' || kind === 'memory') && lang === 'pt-BR';
+// 巴葡目前只有具备独立翻译详情的科学、数学、记忆和逻辑游戏，不生成未翻译的分类和分页。
+const ptListing = (kind === 'science' || kind === 'math' || kind === 'memory' || kind === 'puzzle') && lang === 'pt-BR';
 const allGames = games as any[];
 const gamesPerPage = 48;
 
@@ -299,7 +299,16 @@ const configs: Record<ListingKind, ListingConfig> = {
   },
 };
 
-const config = ptListing && kind === 'memory' ? {
+const config = ptListing && kind === 'puzzle' ? {
+  ...configs.puzzle,
+  title: 'Jogos de lógica',
+  eyebrow: 'Pistas e dedução',
+  description: 'Faça perguntas sobre a bagagem e use as respostas para descobrir qual mala pertence ao viajante.',
+  tags: ['Lógica', 'Classificação', 'Dedução'],
+  href: '/pt-br/puzzle-games/',
+  seoTitle: 'Jogos de lógica para crianças | EduGameHQ',
+  seoDescription: 'Compare pistas, separe as malas e devolva a bagagem certa ao viajante.',
+} : ptListing && kind === 'memory' ? {
   ...configs.memory,
   title: 'Jogos de memória',
   eyebrow: 'Memória',
@@ -362,9 +371,9 @@ if (kind === 'football') {
 }
 
 if (ptListing) {
-  listingGames = listingGames.filter(game => game.slug === (kind === 'memory' ? 'squirrel-winter-stash' : kind === 'math' ? 'star-shell-abacus' : 'seed-voyage')).map(game => {
+  listingGames = listingGames.filter(game => game.slug === (kind === 'puzzle' ? 'lost-and-found-desk' : kind === 'memory' ? 'squirrel-winter-stash' : kind === 'math' ? 'star-shell-abacus' : 'seed-voyage')).map(game => {
     const copy = game.localized[lang];
-    return { ...game, title: copy.title, tags: [copy.topic, copy.count], isNew: false };
+    return { ...game, image: copy.coverPath ?? game.image, title: copy.title, tags: [copy.topic, copy.count], isNew: false };
   });
 }
 const heroGames = listingGames.slice(0, 6);

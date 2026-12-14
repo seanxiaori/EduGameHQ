@@ -8,7 +8,7 @@ export const originals = originalSlugs.map(slug =>
   games.find(entry => entry.slug === slug)!);
 
 const embedHeights = new Map([
-  ['tideport-locks', 820], ['mirror-harbor', 830], ['cloud-jam', 830], ['seed-voyage', 760], ['star-shell-abacus', 760], ['squirrel-winter-stash', 720],
+  ['tideport-locks', 820], ['mirror-harbor', 830], ['cloud-jam', 830], ['seed-voyage', 760], ['star-shell-abacus', 760], ['squirrel-winter-stash', 720], ['lost-and-found-desk', 820],
 ]);
 
 function embedCode(slug: string, lang: Locale, title: string) {
@@ -20,7 +20,7 @@ function embedCode(slug: string, lang: Locale, title: string) {
 }
 
 export function details(game: typeof originals[number]) {
-  const direct = game.slug === 'seed-voyage' || game.slug === 'star-shell-abacus' || game.slug === 'squirrel-winter-stash';
+  const direct = game.slug === 'seed-voyage' || game.slug === 'star-shell-abacus' || game.slug === 'squirrel-winter-stash' || game.slug === 'lost-and-found-desk';
   return Object.fromEntries(locales.map(lang => {
     const home = lang === 'en' ? '/' : '/' + lang.toLowerCase() + '/';
     const path = home + 'games/' + game.slug + '/';
@@ -30,7 +30,8 @@ export function details(game: typeof originals[number]) {
     const gameLocale = direct || supported ? lang : 'en';
     const url = game.iframeUrl + '?lang=' + gameLocale;
     const pageTitle = entry.title + ' – ' + entry.topic + ' | EduGameHQ';
-    const cover = (g:typeof game) => g.slug === 'seed-voyage' || g.slug === 'squirrel-winter-stash' ? g.image :
+    const cover = (g:typeof game) => g.slug === 'lost-and-found-desk' ? (g.localized as any)[lang].coverPath :
+      g.slug === 'seed-voyage' || g.slug === 'squirrel-winter-stash' ? g.image :
       g.slug === 'star-shell-abacus' ? '/images/games/' + g.slug + (lang === 'en' ? '' : '-' + lang) + '.png' :
       '/images/games/' + g.slug +
       (lang==='zh'||lang==='ja' ? '-'+lang : '')+'.jpg';
@@ -49,7 +50,7 @@ export function details(game: typeof originals[number]) {
       dir: ['ar','he'].includes(lang) ? 'rtl' : 'ltr', image:cover(game), related,
       canonical: 'https://www.edugamehq.com' + path,
       fallback: supported ? '' : ui[lang].englishFallback,
-      embedWarning: direct ? (entry.memoryHint ?? ui[lang].memoryNotice) : supported ? '' : ui[lang].englishFallback,
+      embedWarning: direct ? (entry.memoryHint ?? entry.warning ?? ui[lang].memoryNotice) : supported ? '' : ui[lang].englishFallback,
       snippet: embedCode(game.slug, gameLocale, pageTitle)
     }];
   }));
