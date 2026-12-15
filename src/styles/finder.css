@@ -242,6 +242,10 @@
 .learn .trail:empty {
   display: none;
 }
+.learn .trail > span {
+  display: inline-block;
+  max-width: 100%;
+}
 .learn .extra h3 {
   margin-block: 22px 14px;
   font-size: 19px;
@@ -414,10 +418,30 @@
   }
 }
 
+.learn .finder .age-note,
+.learn .finder .age-note > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
 .learn .finder .age-note {
   font-size: 13px;
   color: var(--quiet);
-  margin-top: 6px;
+  margin-top: 10px;
+  column-gap: 12px;
+}
+.learn .finder .age-note button {
+  min-width: 46px;
+  min-height: 40px;
+  padding: 4px 10px;
+  color: var(--purple);
+  border-radius: 12px;
+  font-size: 14px;
+}
+.learn .finder .age-note button:is(:hover, :focus-visible) {
+  color: white;
+  background: var(--purple);
 }
 .campus #games .browse-all {
   display: inline-flex;

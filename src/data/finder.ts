@@ -93,16 +93,16 @@ if (
   throw Error('Add an icon for each new subject, topic and play style.');
 }
 export const bandHint = {
-  zh: '学段按年龄范围匹配。选「具体年龄」，只看适合这个年龄的游戏。',
-  en: 'Games may suit part of this age range. Pick an exact age to narrow the list.',
-  ja: 'この年齢層の一部に適したゲームも含みます。年齢を指定して絞り込めます。',
-  es: 'Los juegos pueden cubrir solo parte de la etapa. Elige una edad exacta para afinar.',
-  fr: 'Les jeux peuvent convenir à une partie de cette tranche. Précisez l’âge pour affiner.',
-  de: 'Spiele können für einen Teil der Altersgruppe passen. Wähle ein genaues Alter.',
-  'pt-BR': 'Os jogos podem atender a parte da faixa etária. Escolha a idade exata para refinar.',
-  ko: '이 연령대 일부에 해당하는 게임도 포함해요. 나이를 선택하면 더 정확해요.',
-  ru: 'Игра может подходить для части диапазона. Выберите точный возраст.',
-  ar: 'قد تناسب اللعبة بعض الأعمار ضمن المرحلة. اختر عمرًا محددًا لتضييق النتائج.',
-  hi: 'कुछ खेल इस आयु वर्ग के एक हिस्से के लिए हैं। सही उम्र चुनकर सूची छोटी करें।',
-  he: 'חלק מהמשחקים מתאימים רק לחלק מטווח הגילים. אפשר לבחור גיל מדויק.',
+  zh: '按具体年龄找游戏',
+  en: 'Find games by exact age',
+  ja: '年齢を指定して探す',
+  es: 'Buscar por edad exacta',
+  fr: 'Choisir un âge précis',
+  de: 'Nach genauem Alter suchen',
+  'pt-BR': 'Buscar por idade exata',
+  ko: '나이별로 게임 찾기',
+  ru: 'Найти игры по возрасту',
+  ar: 'ابحث عن ألعاب حسب العمر المحدد',
+  hi: 'उम्र के हिसाब से खेल खोजें',
+  he: 'חיפוש משחקים לפי גיל מדויק',
 };

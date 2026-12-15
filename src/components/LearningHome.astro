@@ -162,6 +162,7 @@ const path = (locale: Locale) => (locale === 'en' ? '/' : '/' + locale.toLowerCa
                     data-group={g.group}
                     data-course={g.topic}
                     data-mode={g.mode}
+                    data-stages={g.stages.join(',')}
                     data-min={g.min}
                     data-max={g.max}
                     data-terms={g.keywords}
@@ -193,7 +194,7 @@ const path = (locale: Locale) => (locale === 'en' ? '/' : '/' + locale.toLowerCa
                           </>
                         </div>
                         <p class="trail">
-                          {t.groups[g.group]} › {g.topicName}
+                          {t.groups[g.group]} › {g.topicName} · <span>{t.play[g.mode]}</span>
                         </p>
                       </div>
                     </a>

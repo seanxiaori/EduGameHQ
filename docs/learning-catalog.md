@@ -4,7 +4,7 @@
 
 1. 在 `src/data/games.json` 登记 `source: "EduGameHQ Original"`、唯一 slug、minAge、maxAge、ageRange、实际支持的 uiLanguages 和本地化内容。每个语言版本的 topic 应能说明本局学到的具体技能，例如「凑十法」。保留真实截图和玩法说明。
 2. 从 `src/data/education-categories.json` 选择二级学习主题和主要玩法。在 `src/data/learning-profiles.js` 末尾追加一项。例如 `{ slug: 'valley-mail-bridge', topic: 'E16', mode: 4 }` 对应工程建造及模拟实验。mode 是 modes 数组下标，从 0 开始。前 3 款的顺序与旧账号记录对应，保持不变。
-3. 一级分类由主题决定。年龄筛选按游戏的实际闭区间计算与五个学段的交集，单岁筛选直接检查上下限。学段标签不替代单款年龄说明。游戏内语言不支持当前语言时，核对英文提示和实际启动地址。
+3. 一级分类由主题决定。学段推荐要求游戏与学段的年龄区间有重叠，仅在分界年龄相接时不计入。例如 5–7 岁同时适合学前和小学低年级，6–8 岁只进小学低年级。仅面向单一年龄的游戏归入该年龄所在学段，分界年龄归入下一学段，18 岁归高中。具体年龄筛选包含游戏年龄上下限，选 6 岁能找到上述两款。学段标签不替代单款年龄说明。游戏内语言不支持当前语言时，核对英文提示和实际启动地址。
 4. 按现有原创详情页约定添加路径、游戏入口、嵌入高度及语言资源。优先提供 `public/learn/<slug>.webp` 和 `<slug>-sm.webp` 两个封面尺寸，缺图时使用目录图片。新条目默认排在首批作品之前。
 5. 运行 `node scripts/test-family.mjs` 和 `npm run build`。用 `node_modules/.bin/astro preview --host 127.0.0.1 --port 4419` 启动本地预览，运行 `node scripts/test-learning.mjs` 及 `node scripts/test-family-browser.mjs http://127.0.0.1:4419`。检查新增年龄段和主题，按需更新组合筛选测试的预期结果。
 

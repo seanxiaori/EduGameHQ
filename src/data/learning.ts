@@ -34,9 +34,17 @@ const library = profiles
       throw Error('Missing learning metadata for ' + p.slug);
     const image = '/learn/' + p.slug + '.webp';
     const small = '/learn/' + p.slug + '-sm.webp';
+    const min = game.minAge;
+    const max = game.maxAge;
     const stages = taxonomy.stages.flatMap((label, i) => {
       const [from, to] = label.match(/\d+/g)!.map(Number);
-      return game.minAge! <= to! && game.maxAge! >= from! ? [i] : [];
+      // Touching a shared endpoint alone doesn't put a game in both school stages.
+      // Single-age games at a boundary belong to the stage starting there.
+      const overlaps =
+        min === max
+          ? min >= from! && (min < to! || (i === taxonomy.stages.length - 1 && min === to))
+          : min < to! && max > from!;
+      return overlaps ? [String(i)] : [];
     });
     return {
       game,

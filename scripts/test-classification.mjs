@@ -58,6 +58,37 @@ try {
     }
     await p.click('#reset');
     assert.equal(await results.count(), profiles.length);
+    const slugs = () =>
+      results.locator('a:first-child').evaluateAll((links) => links.map((a) => a.pathname.split('/').at(-2)));
+    const total = p.locator(library ? '#total' : '#matches');
+    await p.click('[data-band="0"]');
+    if (library) {
+      await p.click('#show-modes');
+      await p.click('[data-style="4"]');
+    } else await p.selectOption('#mode', '4');
+    const preschool = await slugs();
+    assert.ok(preschool.includes('shot-arcs'));
+    assert.ok(!preschool.includes('valley-mail-bridge') && !preschool.includes('seed-voyage'));
+    assert.equal(await total.textContent(), String(preschool.length));
+    assert.deepEqual(await p.locator('.age-note button:visible').allTextContents(), [
+      '3 岁',
+      '4 岁',
+      '5 岁',
+      '6 岁',
+    ]);
+    await p.click('.age-note [value="y6"]');
+    assert.equal(await p.inputValue('#age'), 'y6');
+    assert.equal(await p.inputValue('#mode'), '4');
+    const six = await slugs();
+    for (const slug of ['shot-arcs', 'valley-mail-bridge', 'seed-voyage']) assert.ok(six.includes(slug));
+    assert.equal(await total.textContent(), String(six.length));
+    assert.equal(await p.isVisible('.age-note'), false);
+    await p.selectOption('#age', '3');
+    assert.ok(!(await slugs()).includes('cloud-jam'));
+    await p.click('.age-note [value="y12"]');
+    assert.ok((await slugs()).includes('cloud-jam'));
+    await p.click('#reset');
+    assert.equal(await results.count(), profiles.length);
     console.log(
       'PASS',
       path,
@@ -67,6 +98,7 @@ try {
       'topics',
       taxonomy.modes.length,
       'play styles',
+      'stage and exact age boundaries',
     );
   }
   assert.deepEqual(errors, []);

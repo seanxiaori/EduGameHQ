@@ -188,7 +188,12 @@ const art = ['seedling', 'paintbrush', 'books', 'microscope', 'rocket'];
       </div>
     )
   }
-  <p class="age-note" hidden>{bandHint[lang]}</p>
+  <div class="age-note" hidden>
+    <span>{bandHint[lang]}</span>
+    <div role="group" aria-label={ui.exact}>
+      {t.exactAges.map((label, i) => <button type="button" value={'y' + (i + 3)}>{label}</button>)}
+    </div>
+  </div>
   <div class="selection" hidden>
     <span id="summary" role="status"></span>
     <button id="reset"><Icon name="rotate" size={15} />{t.reset}</button>

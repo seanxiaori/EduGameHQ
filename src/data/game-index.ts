@@ -38,6 +38,7 @@ export function gameIndex(t: ReturnType<typeof learning>) {
       group: String(card.group),
       topic: card.topic,
       mode: String(card.mode),
+      stages: card.stages,
       min: card.min!,
       max: card.max!,
       languages: gameLanguages(game.uiLanguages),

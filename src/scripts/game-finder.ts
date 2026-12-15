@@ -6,7 +6,7 @@ const normalize = (s: string) =>
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
-type Searchable = Pick<IndexGame, 'group' | 'topic' | 'mode' | 'min' | 'max' | 'text'> &
+type Searchable = Pick<IndexGame, 'group' | 'topic' | 'mode' | 'stages' | 'min' | 'max' | 'text'> &
   Partial<Pick<IndexGame, 'languages'>>;
 type Selection = {
   matches: (game: Searchable) => boolean;
@@ -29,6 +29,8 @@ export function setupFinder(
   const topics = [...document.querySelectorAll<HTMLButtonElement>('[data-topic]')];
   const subjects = [...document.querySelectorAll<HTMLButtonElement>('[data-subject]')];
   const bands = [...document.querySelectorAll<HTMLButtonElement>('[data-band]')];
+  const ageNote = document.querySelector<HTMLElement>('.finder .age-note')!;
+  const shortcuts = [...ageNote.querySelectorAll('button')];
   const styles = [...document.querySelectorAll<HTMLButtonElement>('[data-style]')];
   const upcoming = document.querySelector<HTMLElement>('.finder .upcoming')!;
   const toggle = document.getElementById('show-modes');
@@ -100,16 +102,20 @@ export function setupFinder(
     params.forEach((v, k) => url.searchParams.set(k, v));
     if (!restore) url.searchParams.delete('page');
     if (url.href !== location.href) history.replaceState(null, '', url);
-    const years = age.value.startsWith('y')
-      ? [+age.value.slice(1), +age.value.slice(1)]
-      : age.value
-        ? bands[+age.value]!.dataset.range!.split(',').map(Number)
-        : null;
-    document.querySelector<HTMLElement>('.finder .age-note')!.hidden =
-      !age.value || age.value.startsWith('y');
+    const year = age.value.startsWith('y') ? Number(age.value.slice(1)) : null;
+    const stage = year === null ? age.value : '';
+    ageNote.hidden = !stage;
+    if (stage) {
+      const [from, to] = bands[+stage]!.dataset.range!.split(',').map(Number);
+      for (const button of shortcuts) {
+        const n = Number(button.value.slice(1));
+        button.hidden = n < from! || n > to!;
+      }
+    }
     const words = normalize(query).split(/\s+/);
     const matches = (g: Searchable) =>
-      (!years || (g.min <= years[1]! && g.max >= years[0]!)) &&
+      (!stage || g.stages.includes(stage)) &&
+      (year === null || (g.min <= year && g.max >= year)) &&
       (!subject.value || g.group === subject.value) &&
       (!topic.value || g.topic === topic.value) &&
       (!mode.value || g.mode === mode.value) &&
@@ -173,6 +179,13 @@ export function setupFinder(
           }
         }),
     );
+  }
+  for (const button of shortcuts) {
+    button.onclick = () => {
+      age.value = button.value;
+      refresh();
+      age.focus({ preventScroll: true });
+    };
   }
   reset.onclick = () => {
     fields.forEach((f) => (f.value = ''));

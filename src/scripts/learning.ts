@@ -12,6 +12,7 @@ const records = cards.map(({ dataset: g }) => ({
   group: g.group!,
   topic: g.course!,
   mode: g.mode!,
+  stages: g.stages!.split(','),
   min: Number(g.min),
   max: Number(g.max),
   text: g.terms!,
