@@ -5282,5 +5282,421 @@
       }
     },
     "secondImage": "/images/games/attic-shadows/after.jpg"
+  },
+  {
+    "slug": "command-garden",
+    "title": "Command Garden",
+    "category": "coding",
+    "categoryName": "Coding",
+    "iframeUrl": "https://games.edugamehq.com/games/command-garden/",
+    "description": "Loop the actions you want to repeat. Run the same commands on both rows of plants.",
+    "gameGuide": {
+      "howToPlay": [
+        "Pick a command, then tap a space or a block to put it there. Tap the loop, then the drop and the arrow. Repeat twice and press play. Four spaces only. A loop needs one. A check and its drop stay together and need two."
+      ],
+      "tips": [
+        "In the top row, all the round leaves grow in dotted pots. Look below. Would watering dotted pots still work?"
+      ]
+    },
+    "thumbnailUrl": "/images/games/command-garden/en-before.png",
+    "image": "/images/games/command-garden/en-before.png",
+    "difficulty": "Easy",
+    "ageRange": "6–8",
+    "minAge": 6,
+    "maxAge": 8,
+    "tags": [
+      "Coding",
+      "Loops",
+      "Conditions"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-16",
+    "localized": {
+      "en": {
+        "title": "Command Garden",
+        "description": "Loop the actions you want to repeat. Run the same commands on both rows of plants.",
+        "gameGuide": {
+          "howToPlay": [
+            "Pick a command, then tap a space or a block to put it there. Tap the loop, then the drop and the arrow. Repeat twice and press play. Four spaces only. A loop needs one. A check and its drop stay together and need two."
+          ],
+          "tips": [
+            "In the top row, all the round leaves grow in dotted pots. Look below. Would watering dotted pots still work?"
+          ]
+        },
+        "topic": "Coding",
+        "category": "Coding",
+        "count": "Round leaves",
+        "ageLabel": "Ages 6–8 · One player · Build your own garden",
+        "outcome": "Fill each empty drop once and finish at the flag.",
+        "play": "Play",
+        "resume": "Play here or in an embed for a temporary round. Open the standalone game to continue in the same browser when storage is available.",
+        "languages": "Language",
+        "language": "Language",
+        "coverAlt": "Two carts wait at pot 1. Empty drops mark the round leaves at pots 1 and 3 above and 1 and 2 below. Each cart will check a plant and move forward, four times.",
+        "afterAlt": "Both carts have reached house 5. Filled drops mark pots 1 and 3 above and 1 and 2 below. The same loop watered different places.",
+        "flags": "The cart checks the current plant every time. It cannot see the empty drops.",
+        "memoryHint": "Temporary garden. Reloading clears it.",
+        "beforeCaption": "Ready to water the round leaves",
+        "afterCaption": "Both carts are home",
+        "secondImage": "/images/games/command-garden/en-after.png",
+        "coverPath": "/images/games/command-garden/en-before.png",
+        "homeText": "Home"
+      },
+      "es": {
+        "title": "Jardín de instrucciones",
+        "description": "Rodea las acciones que quieras repetir. Usa las mismas instrucciones en las dos filas de plantas.",
+        "gameGuide": {
+          "howToPlay": [
+            "Elige una instrucción y toca una casilla o un bloque para ponerla ahí. Toca el bucle, luego la gota y la flecha. Pon dos repeticiones y toca Ejecutar. Solo hay cuatro casillas. El bucle ocupa una. La comprobación y su gota van juntas y ocupan dos."
+          ],
+          "tips": [
+            "En la fila de arriba, todas las plantas de hojas redondas están en macetas con puntos. Mira abajo. ¿También funcionaría regar las macetas con puntos?"
+          ]
+        },
+        "topic": "Programación",
+        "category": "Programación",
+        "count": "Hojas redondas",
+        "ageLabel": "De 6 a 8 años · Un jugador · Crea tu jardín",
+        "outcome": "Llena cada gota vacía una vez y termina en la bandera.",
+        "play": "Jugar",
+        "resume": "Toca un ave para verla de cerca.",
+        "languages": "Idioma",
+        "language": "Idioma",
+        "coverAlt": "Dos carritos esperan junto a la maceta 1. Las gotas vacías marcan las plantas de hojas redondas en las macetas 1 y 3 de arriba y 1 y 2 de abajo. Cada carrito repetirá cuatro veces lo mismo: mirar la planta y avanzar.",
+        "afterAlt": "Los dos carritos llegaron a la casa 5. Las gotas llenas marcan las macetas 1 y 3 de arriba y 1 y 2 de abajo. El mismo bucle regó lugares distintos.",
+        "flags": "Cada vez, el carrito comprueba la planta que tiene delante. No ve las gotas vacías.",
+        "memoryHint": "Jardín temporal. Se borra al recargar la página.",
+        "beforeCaption": "Todo listo para regar las plantas de hojas redondas",
+        "afterCaption": "Los dos carritos llegaron a casa",
+        "secondImage": "/images/games/command-garden/es-after.png",
+        "coverPath": "/images/games/command-garden/es-before.png",
+        "homeText": "Inicio"
+      },
+      "pt-BR": {
+        "title": "Jardim de comandos",
+        "description": "Faça um laço em volta das ações que quer repetir. Use os mesmos comandos nas duas fileiras de plantas.",
+        "gameGuide": {
+          "howToPlay": [
+            "Escolha um comando e toque numa casa ou num bloco para colocá-lo ali. Toque no laço, depois na gota e na seta. Escolha duas repetições e toque em Executar. São só quatro casas. O laço ocupa uma. O teste e a gota ficam juntos e ocupam duas."
+          ],
+          "tips": [
+            "Na fileira de cima, todas as plantas de folhas redondas estão em vasos com bolinhas. Olhe a fileira de baixo. Regar os vasos com bolinhas ainda funcionaria?"
+          ]
+        },
+        "topic": "Programação",
+        "category": "Programação",
+        "count": "Folhas redondas",
+        "ageLabel": "De 6 a 8 anos · Um jogador · Monte seu jardim",
+        "outcome": "Encha cada gota vazia uma vez e termine na bandeira.",
+        "play": "Jogar",
+        "resume": "Toque em uma ave para ver de perto.",
+        "languages": "Idioma",
+        "language": "Idioma",
+        "coverAlt": "Dois carrinhos esperam no vaso 1. As gotas vazias marcam as folhas redondas nos vasos 1 e 3 de cima e 1 e 2 de baixo. Cada carrinho vai olhar uma planta e avançar, quatro vezes.",
+        "afterAlt": "Os dois carrinhos chegaram à casa 5. As gotas cheias marcam os vasos 1 e 3 de cima e 1 e 2 de baixo. O mesmo laço regou lugares diferentes.",
+        "flags": "A cada vez, o carrinho olha a planta que está na frente dele. Ele não vê as gotas vazias.",
+        "memoryHint": "Jardim temporário. Ele some quando você recarrega a página.",
+        "beforeCaption": "Tudo pronto para regar as plantas de folhas redondas",
+        "afterCaption": "Os dois carrinhos chegaram em casa",
+        "secondImage": "/images/games/command-garden/pt-BR-after.png",
+        "coverPath": "/images/games/command-garden/pt-BR-before.png",
+        "homeText": "Início"
+      },
+      "fr": {
+        "title": "Le jardin des commandes",
+        "description": "Entoure les actions à répéter. Lance les mêmes commandes sur les deux rangées de plantes.",
+        "gameGuide": {
+          "howToPlay": [
+            "Choisis une commande, puis touche une case ou un bloc pour la placer là. Touche la boucle, puis la goutte et la flèche. Règle la boucle sur deux tours et touche « Lancer ». Il n’y a que quatre cases. La boucle en prend une. Le test et sa goutte restent ensemble et prennent deux cases."
+          ],
+          "tips": [
+            "En haut, toutes les plantes aux feuilles rondes poussent dans des pots à pois. Regarde en bas. Est-ce que ça marcherait encore si tu arrosais les pots à pois ?"
+          ]
+        },
+        "topic": "Programmation",
+        "category": "Programmation",
+        "count": "Feuilles rondes",
+        "ageLabel": "6 à 8 ans · En solo · Crée ton jardin",
+        "outcome": "Remplis chaque goutte vide une seule fois et termine au drapeau.",
+        "play": "Jouer",
+        "resume": "Touche un oiseau pour le voir de près.",
+        "languages": "Langue",
+        "language": "Langue",
+        "coverAlt": "Deux chariots attendent au pot 1. Les gouttes vides indiquent les plantes aux feuilles rondes, aux pots 1 et 3 en haut et 1 et 2 en bas. Chaque chariot va regarder une plante puis avancer, quatre fois de suite.",
+        "afterAlt": "Les deux chariots sont arrivés à la maison 5. Les gouttes pleines marquent les pots 1 et 3 en haut et 1 et 2 en bas. La même boucle a arrosé des pots différents.",
+        "flags": "Chaque fois, le chariot regarde la plante devant lui. Il ne voit pas les gouttes vides.",
+        "memoryHint": "Jardin temporaire. Il s’efface si tu recharges la page.",
+        "beforeCaption": "Prêts à arroser les plantes aux feuilles rondes",
+        "afterCaption": "Les deux chariots sont rentrés à la maison",
+        "secondImage": "/images/games/command-garden/fr-after.png",
+        "coverPath": "/images/games/command-garden/fr-before.png",
+        "homeText": "Accueil"
+      },
+      "de": {
+        "title": "Der Befehls-Garten",
+        "description": "Kreise die Aktionen ein, die du wiederholen willst. Führe dieselben Befehle in beiden Pflanzenreihen aus.",
+        "gameGuide": {
+          "howToPlay": [
+            "Wähl einen Befehl und tipp auf ein Feld oder einen Block, um ihn dort einzusetzen. Tipp auf die Schleife, dann auf den Tropfen und den Pfeil. Stell zwei Wiederholungen ein und tipp auf „Starten“. Es gibt nur vier Felder. Eine Schleife braucht eins. Prüfung und Tropfen gehören zusammen und brauchen zwei Felder."
+          ],
+          "tips": [
+            "Oben wachsen alle Pflanzen mit runden Blättern in gepunkteten Töpfen. Schau nach unten. Klappt es da auch, wenn du die gepunkteten Töpfe gießt?"
+          ]
+        },
+        "topic": "Programmieren",
+        "category": "Programmieren",
+        "count": "Runde Blätter",
+        "ageLabel": "6–8 Jahre · Für eine Person · Bau deinen eigenen Garten",
+        "outcome": "Füll jeden leeren Tropfen einmal und halte an der Fahne.",
+        "play": "Spielen",
+        "resume": "Tippe auf einen Vogel, um ihn aus der Nähe zu sehen.",
+        "languages": "Sprache",
+        "language": "Sprache",
+        "coverAlt": "Zwei Wagen warten bei Topf 1. Leere Tropfen markieren die Pflanzen mit runden Blättern oben bei Topf 1 und 3 und unten bei Topf 1 und 2. Jeder Wagen prüft eine Pflanze und fährt weiter, viermal hintereinander.",
+        "afterAlt": "Beide Wagen sind bei Haus 5 angekommen. Volle Tropfen markieren oben Topf 1 und 3 und unten Topf 1 und 2. Dieselbe Schleife hat unterschiedliche Töpfe gegossen.",
+        "flags": "Der Wagen prüft jedes Mal die Pflanze direkt vor ihm. Die leeren Tropfen kann er nicht sehen.",
+        "memoryHint": "Vorübergehender Garten. Wenn du die Seite neu lädst, wird er gelöscht.",
+        "beforeCaption": "Bereit zum Gießen der Pflanzen mit runden Blättern",
+        "afterCaption": "Beide Wagen sind zu Hause",
+        "secondImage": "/images/games/command-garden/de-after.png",
+        "coverPath": "/images/games/command-garden/de-before.png",
+        "homeText": "Startseite"
+      },
+      "ja": {
+        "title": "めいれいガーデン",
+        "description": "くり返したい動きを、わで囲もう。 同じめいれいを、植物の両方の列で動かそう。",
+        "gameGuide": {
+          "howToPlay": [
+            "めいれいをえらんで、置きたいマスやブロックをタップしよう。 「くり返し」をタップして、しずく、矢印の順にタップしよう。2回にして「動かす」を押してね。 使えるのは4マスだけ。くり返しには1マス使うよ。チェックとしずくはセットで2マス使うよ。"
+          ],
+          "tips": [
+            "上の列では、丸い葉っぱの植物はみんな、水玉もようの植木ばちに入っているよ。下の列を見てみよう。水玉もようの植木ばちに水をやれば、下の列でもうまくいくかな？"
+          ]
+        },
+        "topic": "プログラミング",
+        "category": "プログラミング",
+        "count": "丸い葉っぱ",
+        "ageLabel": "6～8歳 · ひとりで · 自分の庭をつくろう",
+        "outcome": "空っぽのしずくを1つずつ1回だけ満たして、旗のところで止まろう。",
+        "play": "あそぶ",
+        "resume": "とりをタップして、近くで見てみよう。",
+        "languages": "言語",
+        "language": "言語",
+        "coverAlt": "2台のカートが植木ばち1で待っています。空っぽのしずくは、上の列の1番と3番、下の列の1番と2番にある丸い葉っぱの目印です。カートはそれぞれ、植物を見て前に進む動きを4回くり返します。",
+        "afterAlt": "2台とも5番のおうちに着きました。水の入ったしずくは、上の列の1番と3番、下の列の1番と2番の植木ばちについています。同じくり返しで、水をやった場所がちがいました。",
+        "flags": "カートはそのたびに、今いるマスの植物をチェックするよ。空っぽのしずくはカートには見えないよ。",
+        "memoryHint": "この庭は一時的なものだよ。ページを読みこみ直すと消えるよ。",
+        "beforeCaption": "丸い葉っぱの植物に水をやる準備",
+        "afterCaption": "2台ともおうちに着いた",
+        "secondImage": "/images/games/command-garden/ja-after.png",
+        "coverPath": "/images/games/command-garden/ja-before.png",
+        "homeText": "ホーム"
+      },
+      "ko": {
+        "title": "명령 정원",
+        "description": "반복하고 싶은 동작을 고리로 묶어 봐. 두 식물 줄에 같은 명령을 실행해 봐.",
+        "gameGuide": {
+          "howToPlay": [
+            "명령을 고른 다음, 놓을 칸이나 블록을 눌러 봐. 반복을 누르고 물방울, 화살표를 차례대로 눌러. 두 번 반복하게 하고 실행을 눌러. 칸은 네 개뿐이야. 반복에는 한 칸이 필요해. 확인과 물방울은 붙어 있고 두 칸이 필요해."
+          ],
+          "tips": [
+            "윗줄에서 둥근 잎은 모두 점무늬 화분에 있어. 아랫줄을 봐. 점무늬 화분에 물을 주면 아랫줄에서도 잘될까?"
+          ]
+        },
+        "topic": "코딩",
+        "category": "코딩",
+        "count": "둥근 잎",
+        "ageLabel": "6~8세 · 혼자서 · 나만의 정원 만들기",
+        "outcome": "빈 물방울을 하나씩 한 번만 채우고 깃발에서 멈춰.",
+        "play": "게임 시작",
+        "resume": "새를 눌러 가까이 봐요.",
+        "languages": "언어",
+        "language": "언어",
+        "coverAlt": "수레 두 대가 1번 화분에서 기다려요. 빈 물방울은 윗줄 1번과 3번, 아랫줄 1번과 2번 화분의 둥근 잎을 표시해요. 각 수레는 식물을 살피고 한 칸 앞으로 가는 일을 네 번 반복해요.",
+        "afterAlt": "두 수레가 5번 집에 도착했어요. 채워진 물방울은 윗줄 1번과 3번, 아랫줄 1번과 2번 화분을 표시해요. 같은 반복 명령으로 서로 다른 곳에 물을 줬어요.",
+        "flags": "수레는 매번 지금 있는 칸의 식물을 살펴봐. 빈 물방울은 볼 수 없어.",
+        "memoryHint": "임시 정원이야. 새로고침하면 사라져.",
+        "beforeCaption": "둥근 잎에 물 줄 준비",
+        "afterCaption": "두 수레가 집에 도착했어요",
+        "secondImage": "/images/games/command-garden/ko-after.png",
+        "coverPath": "/images/games/command-garden/ko-before.png",
+        "homeText": "홈"
+      },
+      "ar": {
+        "title": "حديقة الأوامر",
+        "description": "أحِط الحركات التي تريد تكرارها بحلقة. شغّل الأوامر نفسها في صفّي النباتات.",
+        "gameGuide": {
+          "howToPlay": [
+            "اختر أمرًا، ثم اضغط على خانة أو لبنة لتضعه هناك. اضغط على حلقة التكرار، ثم القطرة والسهم. اضبط التكرار على مرتين، ثم اضغط على «شغّل». هناك أربع خانات فقط. تحتاج حلقة التكرار إلى خانة. الفحص وقطرته يبقيان معًا ويحتاجان إلى خانتين."
+          ],
+          "tips": [
+            "في الصف العلوي، تنمو كل النباتات ذات الأوراق المستديرة في أصص منقّطة. انظر إلى الصف السفلي. هل ينجح ريّ الأصص المنقّطة هناك أيضًا؟"
+          ]
+        },
+        "topic": "البرمجة",
+        "category": "البرمجة",
+        "count": "أوراق مستديرة",
+        "ageLabel": "من 6 إلى 8 سنوات · لاعب واحد · اصنع حديقتك",
+        "outcome": "املأ كل قطرة فارغة مرة واحدة، وتوقّف عند العلم.",
+        "play": "العب",
+        "resume": "المس طائرًا لترى شكله عن قرب.",
+        "languages": "اللغة",
+        "language": "اللغة",
+        "coverAlt": "تنتظر عربتان عند الأصيص 1. تشير القطرات الفارغة إلى النباتات ذات الأوراق المستديرة في الأصيصين 1 و3 أعلاه، و1 و2 أدناه. ستتفقّد كل عربة نبتة ثم تتقدّم، وتكرّر ذلك أربع مرات.",
+        "afterAlt": "وصلت العربتان إلى البيت 5. تظهر القطرات الممتلئة عند الأصيصين 1 و3 أعلاه، و1 و2 أدناه. روت حلقة التكرار نفسها نباتات في أماكن مختلفة.",
+        "flags": "تتفحّص العربة النبتة الموجودة أمامها في كل مرة. لا تستطيع رؤية القطرات الفارغة.",
+        "memoryHint": "هذه حديقة مؤقتة. ستختفي عند إعادة تحميل الصفحة.",
+        "beforeCaption": "الاستعداد لريّ النباتات ذات الأوراق المستديرة",
+        "afterCaption": "وصلت العربتان إلى البيت",
+        "secondImage": "/images/games/command-garden/ar-after.png",
+        "coverPath": "/images/games/command-garden/ar-before.png",
+        "homeText": "الرئيسية"
+      },
+      "hi": {
+        "title": "आदेशों का बगीचा",
+        "description": "जिन कामों को दोहराना है, उन्हें घेरे में रखो। दोनों कतारों के पौधों पर वही आदेश चलाओ।",
+        "gameGuide": {
+          "howToPlay": [
+            "एक आदेश चुनो, फिर उसे रखने के लिए किसी खाने या ब्लॉक पर टैप करो। दोहराव पर टैप करो, फिर बूँद और तीर पर टैप करो। दो बार दोहराने के लिए सेट करो और «चलाओ» दबाओ। सिर्फ़ चार खाने हैं। दोहराव के लिए एक खाना चाहिए। जाँच और उसकी बूँद साथ रहती हैं और दो खाने लेती हैं।"
+          ],
+          "tips": [
+            "ऊपर की कतार में गोल पत्तियों वाले सभी पौधे बिंदीदार गमलों में हैं। नीचे की कतार देखो। क्या वहाँ भी बिंदीदार गमलों में पानी देने से काम बनेगा?"
+          ]
+        },
+        "topic": "कोडिंग",
+        "category": "कोडिंग",
+        "count": "गोल पत्तियाँ",
+        "ageLabel": "6–8 साल · एक खिलाड़ी · अपना बगीचा बनाओ",
+        "outcome": "हर खाली बूँद को एक बार भरो और झंडे पर रुको।",
+        "play": "खेलो",
+        "resume": "किसी चिड़िया को पास से देखने के लिए उस पर टैप करो।",
+        "languages": "भाषा",
+        "language": "भाषा",
+        "coverAlt": "दो गाड़ियाँ गमले 1 के पास खड़ी हैं। खाली बूँदें ऊपर के गमलों 1 और 3 और नीचे के गमलों 1 और 2 की गोल पत्तियाँ दिखाती हैं। हर गाड़ी एक पौधे को देखेगी और आगे बढ़ेगी, ऐसा चार बार होगा।",
+        "afterAlt": "दोनों गाड़ियाँ घर 5 पर पहुँच गई हैं। भरी बूँदें ऊपर के गमलों 1 और 3 और नीचे के गमलों 1 और 2 पर हैं। उसी दोहराव से अलग-अलग जगहों पर पानी पहुँचा।",
+        "flags": "गाड़ी हर बार अपने सामने का पौधा देखती है। उसे खाली बूँदें दिखाई नहीं देतीं।",
+        "memoryHint": "यह बगीचा थोड़ी देर के लिए है। पेज फिर से खोलने पर यह मिट जाएगा।",
+        "beforeCaption": "गोल पत्तियों वाले पौधों को पानी देने की तैयारी",
+        "afterCaption": "दोनों गाड़ियाँ घर पहुँच गईं",
+        "secondImage": "/images/games/command-garden/hi-after.png",
+        "coverPath": "/images/games/command-garden/hi-before.png",
+        "homeText": "मुखपृष्ठ"
+      },
+      "zh": {
+        "title": "指令花园",
+        "description": "圈起想重复的动作。 让两排植物跑同一套指令。",
+        "gameGuide": {
+          "howToPlay": [
+            "选一条指令，再点一个空格或积木，把指令放在那里。 先点「循环」，再点水滴和箭头。设为重复两次，再点「运行」。 只有四格。一个循环占一格。检查和对应的水滴连在一起，占两格。"
+          ],
+          "tips": [
+            "上排的圆叶植物都长在点纹盆里。看看下排。只给点纹盆浇水，还能浇对吗？"
+          ]
+        },
+        "topic": "编程",
+        "category": "编程",
+        "count": "圆叶",
+        "ageLabel": "6–8 岁 · 单人 · 自己造花园",
+        "outcome": "每个空水滴只填满一次，最后停在旗子旁。",
+        "play": "开始玩",
+        "resume": "页面内试玩与外嵌只保留临时进度。用独立入口打开，可在允许存储的同一浏览器里继续。",
+        "languages": "语言",
+        "language": "语言",
+        "coverAlt": "两辆小车在 1 号花盆旁等着。空水滴标出圆叶植物，上排是 1 号和 3 号，下排是 1 号和 2 号。每辆小车都会检查眼前的植物，再前进一步，一共重复四次。",
+        "afterAlt": "两辆小车都到了 5 号小屋。上排 1 号和 3 号花盆、下排 1 号和 2 号花盆旁的水滴填满了。同一个循环浇到了不同的位置。",
+        "flags": "小车每次都检查当前格的植物。它看不见空水滴。",
+        "memoryHint": "这是临时花园，刷新页面就会清空。",
+        "beforeCaption": "准备给圆叶植物浇水",
+        "afterCaption": "两辆小车都到家了",
+        "secondImage": "/images/games/command-garden/zh-after.png",
+        "coverPath": "/images/games/command-garden/zh-before.png",
+        "homeText": "首页"
+      },
+      "ru": {
+        "title": "Сад команд",
+        "description": "Обведи действия, которые хочешь повторить. Запусти одни и те же команды для обоих рядов растений.",
+        "gameGuide": {
+          "howToPlay": [
+            "Выбери команду, затем нажми на клетку или блок, чтобы поставить её туда. Нажми на цикл, затем на каплю и стрелку. Выбери два повтора и нажми «Запустить». Всего четыре клетки. Циклу нужна одна. Проверка и её капля идут вместе и занимают две клетки."
+          ],
+          "tips": [
+            "В верхнем ряду все растения с круглыми листьями растут в горшках в горошек. Посмотри на нижний ряд. Там тоже получится, если поливать горшки в горошек?"
+          ]
+        },
+        "topic": "Программирование",
+        "category": "Программирование",
+        "count": "Круглые листья",
+        "ageLabel": "6–8 лет · Один игрок · Создай свой сад",
+        "outcome": "Наполни каждую пустую каплю один раз и остановись у флажка.",
+        "play": "Играть",
+        "resume": "Нажми на птицу, чтобы рассмотреть её вблизи.",
+        "languages": "Язык",
+        "language": "Язык",
+        "coverAlt": "Две тележки ждут у горшка 1. Пустые капли отмечают круглые листья у горшков 1 и 3 в верхнем ряду и 1 и 2 в нижнем. Каждая тележка четыре раза подряд будет осматривать растение и ехать вперёд.",
+        "afterAlt": "Обе тележки добрались до домика 5. Полные капли отмечают горшки 1 и 3 в верхнем ряду и 1 и 2 в нижнем. Один и тот же цикл полил растения в разных местах.",
+        "flags": "Тележка каждый раз проверяет растение, у которого стоит. Пустых капель она не видит.",
+        "memoryHint": "Это временный сад. Он исчезнет, если обновить страницу.",
+        "beforeCaption": "Всё готово к поливу растений с круглыми листьями",
+        "afterCaption": "Обе тележки дома",
+        "secondImage": "/images/games/command-garden/ru-after.png",
+        "coverPath": "/images/games/command-garden/ru-before.png",
+        "homeText": "Главная"
+      },
+      "he": {
+        "title": "גן הפקודות",
+        "description": "הקיפו את הפעולות שתרצו לחזור עליהן. הפעילו את אותן פקודות בשתי שורות הצמחים.",
+        "gameGuide": {
+          "howToPlay": [
+            "בחרו פקודה, ואז הקישו על משבצת או על לבנה כדי לשים אותה שם. הקישו על הלולאה, ואז על הטיפה והחץ. בחרו שתי חזרות ולחצו על ״להפעיל״. יש רק ארבע משבצות. לולאה תופסת אחת. הבדיקה והטיפה שלה נשארות יחד ותופסות שתיים."
+          ],
+          "tips": [
+            "בשורה העליונה כל הצמחים עם העלים העגולים גדלים בעציצים עם נקודות. הביטו למטה. האם השקיית העציצים עם הנקודות תעבוד גם שם?"
+          ]
+        },
+        "topic": "תכנות",
+        "category": "תכנות",
+        "count": "עלים עגולים",
+        "ageLabel": "גילאי 6–8 · משחק ליחיד · בונים גן משלכם",
+        "outcome": "מלאו כל טיפה ריקה פעם אחת וסיימו ליד הדגל.",
+        "play": "לשחק",
+        "resume": "מקישים על ציפור כדי לראות אותה מקרוב.",
+        "languages": "שפה",
+        "language": "שפה",
+        "coverAlt": "שתי עגלות מחכות ליד עציץ 1. טיפות ריקות מסמנות את העלים העגולים בעציצים 1 ו־3 למעלה ובעציצים 1 ו־2 למטה. כל עגלה תבדוק צמח ותתקדם, ארבע פעמים.",
+        "afterAlt": "שתי העגלות הגיעו לבית 5. טיפות מלאות מסמנות את עציצים 1 ו־3 למעלה ואת עציצים 1 ו־2 למטה. אותה לולאה השקתה מקומות שונים.",
+        "flags": "העגלה בודקת כל פעם את הצמח שלידה. היא לא רואה את הטיפות הריקות.",
+        "memoryHint": "זה גן זמני. רענון הדף ימחק אותו.",
+        "beforeCaption": "מוכנים להשקות את הצמחים עם העלים העגולים",
+        "afterCaption": "שתי העגלות הגיעו הביתה",
+        "secondImage": "/images/games/command-garden/he-after.png",
+        "coverPath": "/images/games/command-garden/he-before.png",
+        "homeText": "דף הבית"
+      }
+    }
   }
 ]

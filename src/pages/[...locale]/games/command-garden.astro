@@ -1,0 +1,11 @@
+---
+import OriginalDetail from '../../../components/OriginalDetail.astro';
+import { locales } from '../../../data/tideport';
+export function getStaticPaths() {
+  return locales.map(lang => ({
+    params: { locale: lang === 'en' ? undefined : lang.toLowerCase() },
+    props: { lang },
+  }));
+}
+---
+<OriginalDetail slug="command-garden" lang={Astro.props.lang} />
