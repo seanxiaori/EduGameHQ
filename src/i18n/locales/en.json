@@ -1162,18 +1162,17 @@
     },
     "page_title": "Privacy Policy",
     "page_description": "Your privacy and safety are our top priorities. Learn how we protect children's information and comply with international privacy laws.",
-    "last_updated": "Last updated: January 2025",
+    "last_updated": "Last updated · 2026-12-14",
     "sections": {
       "introduction": {
         "title": "Introduction",
-        "content": "EduGameHQ.com is committed to protecting the privacy of our users, especially children. This Privacy Policy explains how we collect, use, and protect information when you visit our educational gaming platform."
+        "content": "EduGameHQ.com is committed to protecting the privacy of our users, especially children. This Privacy Policy explains how we collect, use, and protect information when you visit our educational gaming platform. Adult accounts are optional. Resend sends a code to your email or Google verifies your identity and email. We use a session cookie for up to 30 days. Cloudflare stores a pseudonymous ID, security records, and only the favorites and daily practice you choose to sync (games and correct answer count for the last 30 saved dates). Delete a day or your account to remove cloud data. Local saves stay on your device."
       },
       "information_collection": {
         "title": "Information We Collect",
         "dont_collect_title": "Information We Do NOT Collect",
         "dont_collect_items": [
           "Personal information from children under 13",
-          "Names, addresses, or contact information",
           "Photos or videos",
           "Location data",
           "Social media profiles"
@@ -1182,7 +1181,7 @@
         "may_collect_items": [
           {
             "label": "Game Progress",
-            "detail": "Stored locally on your device only"
+            "detail": "Local by default"
           },
           {
             "label": "Anonymous Usage Data",
@@ -1207,7 +1206,7 @@
         "title": "Cookies and Local Storage",
         "content": "We use minimal cookies and local storage to enhance your experience:",
         "items": [
-          "Remember your game progress (stored on your device only)",
+          "Game Progress · Local by default",
           "Ensure the website functions properly",
           "Display non-personalized advertisements"
         ],

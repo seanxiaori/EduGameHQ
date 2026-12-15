@@ -1144,18 +1144,17 @@
     },
     "page_title": "Politique de Confidentialité",
     "page_description": "Votre vie privée et votre sécurité sont nos principales priorités. Découvrez comment nous protégeons les informations des enfants et respectons les lois internationales sur la confidentialité.",
-    "last_updated": "Dernière mise à jour: Octobre 2025",
+    "last_updated": "Dernière mise à jour · 2026-12-14",
     "sections": {
       "introduction": {
         "title": "Introduction",
-        "content": "EduGameHQ.com s'engage à protéger la vie privée de nos utilisateurs, en particulier des enfants. Cette Politique de Confidentialité explique comment nous collectons, utilisons et protégeons les informations lorsque vous visitez notre plateforme de jeux éducatifs."
+        "content": "EduGameHQ.com s'engage à protéger la vie privée de nos utilisateurs, en particulier des enfants. Cette Politique de Confidentialité explique comment nous collectons, utilisons et protégeons les informations lorsque vous visitez notre plateforme de jeux éducatifs. Le compte adulte est facultatif. Resend envoie un code par e-mail ou Google vérifie votre identité et votre adresse. Le cookie de session dure 30 jours au maximum. Cloudflare conserve un identifiant pseudonyme, des données de sécurité et les favoris et exercices choisis (jeux et bonnes réponses des 30 derniers jours enregistrés). Supprimer une journée ou le compte ne supprime pas les données locales."
       },
       "information_collection": {
         "title": "Informations que nous collectons",
         "dont_collect_title": "Informations que nous NE collectons PAS",
         "dont_collect_items": [
           "Informations personnelles des enfants de moins de 13 ans",
-          "Noms, adresses ou coordonnées",
           "Photos ou vidéos",
           "Données de localisation",
           "Profils de réseaux sociaux"
@@ -1164,7 +1163,7 @@
         "may_collect_items": [
           {
             "label": "Progression du jeu",
-            "detail": "Stocké uniquement localement sur votre appareil"
+            "detail": "Sur votre appareil par défaut"
           },
           {
             "label": "Données d'utilisation anonymes",
@@ -1189,7 +1188,7 @@
         "title": "Cookies et stockage local",
         "content": "Nous utilisons un minimum de cookies et de stockage local pour améliorer votre expérience:",
         "items": [
-          "Se souvenir de votre progression de jeu (stocké uniquement sur votre appareil)",
+          "Progression du jeu · Sur votre appareil par défaut",
           "Assurer le bon fonctionnement du site web",
           "Afficher des publicités non personnalisées"
         ],
