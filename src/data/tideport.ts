@@ -7,6 +7,7 @@ export const locales = Object.keys(ui) as Locale[];
 export const originals = originalSlugs.map((slug) => games.find((entry) => entry.slug === slug)!);
 
 export const embedHeights = new Map([
+  ['shot-arcs', 940],
   ['island-hops', 760],
   ['valley-mail-bridge', 960],
   ['tideport-locks', 820],
@@ -28,11 +29,15 @@ export function embedCode(slug: string, lang: Locale, title: string) {
     .replaceAll('"', '&quot;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;');
+  if (slug === 'shot-arcs') {
+    return `<iframe src="${src}" title="${label}" width="100%" height="${height}" style="border:0;display:block" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>`;
+  }
   return `<iframe src="${src}" title="${label}" width="100%" height="${height}" style="border:0" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>`;
 }
 
 export function details(game: (typeof originals)[number]) {
   const direct =
+    game.slug === 'shot-arcs' ||
     game.slug === 'island-hops' ||
     game.slug === 'valley-mail-bridge' ||
     game.slug === 'seed-voyage' ||
@@ -51,7 +56,7 @@ export function details(game: (typeof originals)[number]) {
       const url = game.iframeUrl + '?lang=' + gameLocale;
       const pageTitle = entry.title + ' – ' + entry.topic + ' | EduGameHQ';
       const cover = (g: typeof game) =>
-        g.slug === 'island-hops' || g.slug === 'lost-and-found-desk' || g.slug === 'color-garden'
+        g.slug === 'shot-arcs' || g.slug === 'island-hops' || g.slug === 'lost-and-found-desk' || g.slug === 'color-garden'
           ? (g.localized as any)[lang].coverPath
           : g.slug === 'valley-mail-bridge' || g.slug === 'seed-voyage' || g.slug === 'squirrel-winter-stash'
             ? g.image
