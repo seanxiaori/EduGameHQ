@@ -1,0 +1,17 @@
+---
+import {copyFor} from '../data/family';
+const lang=Astro.url.pathname.split('/')[1]||'en';
+const t=copyFor(lang);
+const href=(lang==='en'?'':'/'+lang)+'/family/';
+---
+<a class="family-link" href={href} dir={['ar','he'].includes(lang)?'rtl':'ltr'}>
+  <span aria-hidden="true">★</span>
+  <strong>{t.title}</strong> {t.daily}
+  <b aria-hidden="true">{['ar','he'].includes(lang)?'←':'→'}</b>
+</a>
+<style>
+.family-link{max-width:1160px;margin:12px auto 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;color:#372a89;font:500 16px/1.45 system-ui;background:#eeebff;text-decoration:none;border-radius:16px}
+.family-link:hover{background:#e4dfff}
+span{color:#fff2ac;background:#5344c7;border-radius:50%;text-align:center;width:30px;line-height:30px}
+b{margin-inline-start:auto}
+</style>

@@ -1149,18 +1149,17 @@
     },
     "page_title": "Datenschutzrichtlinie",
     "page_description": "Ihre Privatsphäre und Sicherheit sind unsere obersten Prioritäten. Erfahren Sie, wie wir Kinderinformationen schützen und internationale Datenschutzgesetze einhalten.",
-    "last_updated": "Zuletzt aktualisiert: Oktober 2025",
+    "last_updated": "Zuletzt aktualisiert · 2026-12-14",
     "sections": {
       "introduction": {
         "title": "Einführung",
-        "content": "EduGameHQ.com ist dem Schutz der Privatsphäre unserer Benutzer, insbesondere von Kindern, verpflichtet. Diese Datenschutzrichtlinie erklärt, wie wir Informationen sammeln, verwenden und schützen, wenn Sie unsere Bildungsspielplattform besuchen."
+        "content": "EduGameHQ.com ist dem Schutz der Privatsphäre unserer Benutzer, insbesondere von Kindern, verpflichtet. Diese Datenschutzrichtlinie erklärt, wie wir Informationen sammeln, verwenden und schützen, wenn Sie unsere Bildungsspielplattform besuchen. Das Konto für Erwachsene ist freiwillig. Resend sendet einen E-Mail-Code oder Google bestätigt Identität und E-Mail. Das Sitzungscookie gilt bis zu 30 Tage. Cloudflare speichert eine pseudonyme Kennung, Sicherheitsdaten und die ausgewählten Favoriten und Übungen (Spiele und richtige Antworten der letzten 30 gespeicherten Tage). Einzelne Tage oder das Konto lassen sich löschen. Lokale Spielstände bleiben erhalten."
       },
       "information_collection": {
         "title": "Informationen, die wir sammeln",
         "dont_collect_title": "Informationen, die wir NICHT sammeln",
         "dont_collect_items": [
           "Persönliche Informationen von Kindern unter 13 Jahren",
-          "Namen, Adressen oder Kontaktinformationen",
           "Fotos oder Videos",
           "Standortdaten",
           "Social-Media-Profile"
@@ -1169,7 +1168,7 @@
         "may_collect_items": [
           {
             "label": "Spielfortschritt",
-            "detail": "Nur lokal auf Ihrem Gerät gespeichert"
+            "detail": "Standardmäßig lokal"
           },
           {
             "label": "Anonyme Nutzungsdaten",
@@ -1194,7 +1193,7 @@
         "title": "Cookies und lokale Speicherung",
         "content": "Wir verwenden minimale Cookies und lokale Speicherung, um Ihr Erlebnis zu verbessern:",
         "items": [
-          "Ihren Spielfortschritt merken (nur auf Ihrem Gerät gespeichert)",
+          "Spielfortschritt · Standardmäßig lokal",
           "Sicherstellen, dass die Website ordnungsgemäß funktioniert",
           "Nicht personalisierte Werbung anzeigen"
         ],

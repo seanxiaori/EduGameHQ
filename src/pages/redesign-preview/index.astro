@@ -1,5 +1,6 @@
 ---
 import PreviewLayout from '../../layouts/PreviewLayout.astro';
+import FamilyLink from '../../components/FamilyLink.astro';
 import PreviewLogo from '../../components/redesign/PreviewLogo.astro';
 import PreviewNavIcon from '../../components/redesign/PreviewNavIcon.astro';
 import PreviewGameTile from '../../components/redesign/PreviewGameTile.astro';
@@ -170,6 +171,7 @@ const quietLinks = [
               <p>Play browser games for math practice, word skills, science, geography, and problem solving.</p>
               {isProductionHome && <PreviewDesktopResume games={desktopPuzzles} source="home" />}
             </header>
+            {isProductionHome && <FamilyLink />}
             <div class="preview-panel preview-feature-board expanded">
               <div class="preview-hero-carousel" aria-label="Featured game carousel">
                 {heroGames.map((game, index) => (

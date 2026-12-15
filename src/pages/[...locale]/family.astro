@@ -4,7 +4,7 @@ import games from '../../data/games.json';
 import privacy from '../../data/familyPrivacy.json';
 import '../../styles/family.css';
 export function getStaticPaths(){
-  return languages.filter(lang=>lang==='zh').map(lang=>({params:{locale:lang==='en'?undefined:lang},props:{lang}}));
+  return languages.map(lang=>({params:{locale:lang==='en'?undefined:lang},props:{lang}}));
 }
 const {lang}=Astro.props;
 const t=copyFor(lang);
