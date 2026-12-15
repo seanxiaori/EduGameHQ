@@ -1,6 +1,6 @@
 import gamesData from '../data/published-games';
 import type { Game } from '../types/game';
-import { isEnglishOnlyGamePage, isExcludedFromSearch } from './search-indexing.mjs';
+import { isExcludedFromSearch } from './search-indexing.mjs';
 
 export function generateSitemapForLanguage(languageCode: string) {
   // 基础URL
@@ -92,7 +92,7 @@ ${allPages
 ${page.lastmod ? `    <lastmod>${page.lastmod}</lastmod>` : ''}
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
-${isEnglishOnlyGamePage(purePath) ? '' : generateHreflang(purePath)}
+${generateHreflang(purePath)}
   </url>`;
   })
   .join('\n')}
