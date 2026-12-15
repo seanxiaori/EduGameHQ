@@ -36,7 +36,7 @@ bindFavorite(save, slug);
 new MutationObserver(favoriteLabel).observe(save, { attributes: true, attributeFilter: ['aria-pressed'] });
 const expanded = () => deck.classList.contains('expanded');
 
-if (slug === 'valley-mail-bridge') {
+if (slug === 'valley-mail-bridge' || slug === 'island-hops') {
   // Rotation changes the header height. Track a fully visible deck when
   // aligned at launch or left slightly below the top by fullscreen exit.
   let width = innerWidth;
@@ -72,6 +72,12 @@ if (slug === 'valley-mail-bridge') {
     // Ignore height-only changes such as browser chrome or a soft keyboard.
     const turned =
       (width > height) !== (innerWidth > innerHeight) && (innerWidth - width) * (innerHeight - height) < 0;
+    // On Island Hops the visual viewport can move during rotation, before
+    // resize fires. Keep the pre-turn alignment unless user input canceled it.
+    if (slug === 'island-hops' && turned && alignedAt !== undefined) {
+      if (exitAt === alignedAt) exitAt = scrollY;
+      alignedAt = scrollY;
+    }
     width = innerWidth;
     height = innerHeight;
     if (
@@ -94,7 +100,9 @@ if (slug === 'valley-mail-bridge') {
   }
 
   function yieldToUser() {
-    if (settling) alignedAt = undefined;
+    if (settling || (slug === 'island-hops' && (width !== innerWidth || height !== innerHeight))) {
+      alignedAt = undefined;
+    }
   }
   new ResizeObserver(rememberAlignment).observe(frame);
   window.addEventListener('scroll', rememberAlignment, { passive: true });
