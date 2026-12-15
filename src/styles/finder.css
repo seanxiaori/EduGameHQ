@@ -1,5 +1,6 @@
 .finder {
-  margin-bottom: 17px;
+  margin-bottom: 20px;
+  container-type: inline-size;
 }
 .stages,
 .fields {
@@ -59,32 +60,143 @@
 }
 .fields {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 11px;
+  margin-top: 14px;
+  gap: clamp(8px, 0.75vw, 16px);
 }
 .fields:has(#gameLanguage) {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .learn .fields :is(label, #show-modes) {
-  border-radius: 13px;
-  gap: 7px;
-  padding: 7px 12px;
-  min-height: 40px;
-  font-size: 14px;
+  justify-content: flex-start;
+  min-height: clamp(60px, 5.5cqi, 78px);
   min-width: 0;
+  gap: clamp(6px, .8cqi, 15px);
+  padding: 9px clamp(10px, 1.1cqi, 20px);
+  border: 1px solid #cdd9f2;
+  border-radius: 17px;
+  box-shadow: 0 3px 0 #dbe4f6;
+  font-size: clamp(16px, 1.48cqi, 21px);
+  line-height: 1.2;
+  text-align: start;
+  white-space: normal;
 }
 .fields span {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
-.fields svg:first-child {
-  color: var(--purple);
+.fields img {
+  width: clamp(30px, 3cqi, 46px);
+  height: auto;
+  flex: none;
 }
-.fields svg:last-of-type {
+.fields bdi {
+  flex: none;
+  font-size: clamp(13px, 1.1cqi, 16px);
+  line-height: 1.55;
+  min-width: 1.65em;
+  padding: 0 .45em;
+  border-radius: 10px;
+  color: #5635c0;
+  background: #eee9ff;
+  text-align: center;
+}
+.fields svg {
+  flex: none;
   margin-inline-start: auto;
+  color: #6046ce;
+  stroke-width: 2.6;
 }
-.learn .fields .chosen {
+.learn .fields :is(label, #show-modes):is(:hover, :focus-within),
+.learn .fields label.chosen,
+.learn .fields .mode-field.chosen :is(button, label),
+.learn #show-modes[aria-expanded='true'] {
   border-color: var(--purple);
-  color: #5235b7;
+  box-shadow: 0 3px 0 #b8adfa;
+  color: #4827b0;
+  background: #faf8ff;
+}
+.fields .chosen bdi {
+  display: none;
+}
+@container (min-width: 771px) {
+  .learn .fields:has(#gameLanguage) :is(label, #show-modes) {
+    font-size: clamp(15px, 1.35cqi, 19px);
+    gap: 7px;
+    padding-inline: 10px;
+  }
+}
+@container (min-width: 811px) and (max-width: 960px) {
+  .learn .fields label:has(#age) {
+    padding-inline: 8px;
+    gap: 5px;
+  }
+}
+@container (max-width: 810px) {
+  .fields bdi { display: none; }
+}
+@container (max-width: 1450px) {
+  .fields label:has(#gameLanguage) bdi { display: none; }
+}
+@container (max-width: 1190px) {
+  .fields:has(#gameLanguage) bdi { display: none; }
+}
+@container (max-width: 770px) {
+  .learn .fields :is(label, #show-modes) {
+    min-height: 54px;
+    padding: 8px;
+    gap: 5px;
+    font-size: 15px;
+    border-radius: 14px;
+  }
+  .fields img { width: 26px; }
+  .fields svg { width: 18px; }
+}
+@container (max-width: 360px) {
+  .learn .fields :is(label, #show-modes) {
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+  .fields img { width: 23px; }
+}
+@container (max-width: 675px) {
+  .campus .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@supports (appearance: base-select) {
+  .learn .fields select, .learn .fields select::picker(select) {
+    appearance: base-select;
+  }
+  .learn .fields select::picker(select) {
+    background: white;
+    color: var(--ink);
+    border-radius: 16px;
+    border: 1px solid #ccd7ef;
+    box-shadow: 0 6px 22px #18245824;
+    padding: 6px;
+    max-height: min(42dvh, 440px);
+    min-width: max(anchor-size(width), min(290px, 100vw - 24px));
+    max-width: calc(100vw - 24px);
+    margin-block: 6px;
+  }
+  @media (max-width: 619px) {
+    .learn .fields select::picker(select) {
+      position-area: block-end span-all;
+      position-try-fallbacks: flip-block;
+      justify-self: center;
+      width: calc(100vw - 24px);
+    }
+  }
+  .fields option {
+    font-size: 16px;
+    min-height: 46px;
+    padding: 9px 12px;
+    white-space: normal;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .fields option:is(:checked, :hover, :focus-visible) {
+    color: #4a27bc;
+    background: #eeeaff;
+  }
 }
 .finder .selection,
 .subtopics {
@@ -172,14 +284,6 @@
   .campus .stages img {
     display: none;
   }
-  .campus .fields label {
-    font-size: 12px;
-    padding: 6px;
-    gap: 3px;
-  }
-  .campus .fields label svg:first-child {
-    display: none;
-  }
 }
 @media (max-width: 910px) {
   .learn .stages button {
@@ -193,11 +297,6 @@
   .stages small {
     font-size: 11px;
   }
-  .learn .fields :is(label, #show-modes) {
-    padding: 6px 8px;
-    font-size: 13px;
-    gap: 4px;
-  }
 }
 @media (max-width: 760px) {
   .fields label:has(#gameLanguage) {
@@ -209,12 +308,6 @@
   .learn .fields,
   .fields:has(#gameLanguage) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .campus .fields label svg:first-child {
-    display: block;
-  }
-  .learn .fields :is(label, #show-modes) {
-    min-height: 37px;
   }
   .learn .stages bdi {
     font-size: 13px;
@@ -420,11 +513,6 @@
 .learn .mode-field:focus-within {
   border-radius: 13px;
   outline: 2px solid var(--purple);
-}
-.learn .fields .mode-field.chosen :is(button, label),
-.learn #show-modes[aria-expanded='true'] {
-  color: var(--purple);
-  border-color: currentColor;
 }
 .learn #show-modes[aria-expanded='true'] svg:last-child {
   transform: rotate(180deg);

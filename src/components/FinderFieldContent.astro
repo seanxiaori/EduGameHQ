@@ -1,0 +1,15 @@
+---
+import Icon from './LearnIcon.astro';
+
+interface Props {
+  art: string;
+  label: string;
+  count: number | string;
+}
+const { art, label, count } = Astro.props;
+---
+
+<img src={'/learn/icons/' + art + '.webp'} alt="" width="36" height="36" />
+<span>{label}</span>
+<bdi aria-hidden="true">{count}</bdi>
+<Icon name="down" size={22} />

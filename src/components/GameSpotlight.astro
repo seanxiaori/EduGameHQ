@@ -36,10 +36,24 @@ if (
 
 <section class="spotlight" aria-label={ui.fresh}>
   <div class="billboard">
-    <div class="slides" aria-live="polite">
+    <button
+      type="button"
+      class="rotation"
+      data-pause={ui.pause}
+      data-resume={ui.resume}
+      aria-label={ui.pause}
+      hidden
+    >
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="currentColor">
+        <rect x="4" y="3" width="3.5" height="12" rx="1"></rect>
+        <rect x="10.5" y="3" width="3.5" height="12" rx="1"></rect>
+      </svg>
+      <Icon name="play" size={18} />
+    </button>
+    <div class="slides" aria-live="off">
       {
         featured.map((game, i) => (
-          <div class="slide" hidden={i !== 0} data-slide={game.slug}>
+          <div class="slide" aria-hidden={i === 0 ? 'false' : 'true'} inert={i !== 0} data-slide={game.slug}>
             <img
               class="landscape"
               src={i === 0 ? game.banner : undefined}
@@ -63,18 +77,17 @@ if (
                   </>
                 </div>
                 <h2>
-                  <a href={game.url}>{game.title}</a>
+                  <span>{game.title}</span>
                 </h2>
                 <p>{ui.challenges[i]}</p>
                 <div class="launch-actions">
                   <a
                     class="start"
-                    href={game.destination}
-                    data-launch={game.slug}
-                    aria-label={ui.play + ' · ' + game.title}
+                    href={game.url}
+                    aria-label={ui.details + ' · ' + game.title}
                   >
-                    <Icon name="play" size={20} />
-                    {ui.play}
+                    {ui.details}
+                    <Icon name="right" size={20} />
                   </a>
                   <button
                     type="button"
@@ -92,6 +105,7 @@ if (
         ))
       }
     </div>
+    <div class="slide-progress" aria-hidden="true"></div>
     <div class="wrap control-row">
       <div class="slide-controls">
         <button type="button" data-step="-1" aria-label={ui.prev}><Icon name="right" size={19} /></button>
@@ -119,49 +133,125 @@ if (
   const stage = document.querySelector<HTMLElement>('.billboard')!;
   const slides = [...stage.querySelectorAll<HTMLElement>('[data-slide]')];
   const markers = [...stage.querySelectorAll<HTMLButtonElement>('[data-index]')];
+  const track = stage.querySelector<HTMLElement>('.slides')!;
+  const rotation = stage.querySelector<HTMLButtonElement>('.rotation')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const progress = stage
+    .querySelector<HTMLElement>('.slide-progress')!
+    .animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 6000, fill: 'both' });
   let active = 0;
-  function show(index: number) {
-    active = (index + slides.length) % slides.length;
+  let requested = 0;
+  let paused = motion.matches;
+  let inView = false;
+  let hovering = false;
+  let start: Touch | undefined;
+  function canRotate() {
+    return inView && !paused && !hovering && !start && !document.hidden;
+  }
+  function sync() {
+    const running = canRotate();
+    stage.toggleAttribute('data-running', running);
+    rotation.toggleAttribute('data-paused', paused);
+    rotation.title = paused ? rotation.dataset.resume! : rotation.dataset.pause!;
+    rotation.setAttribute('aria-label', rotation.title);
+    track.setAttribute('aria-live', running ? 'off' : 'polite');
+    if (running) progress.play();
+    else progress.pause();
+  }
+  async function show(index: number, automatic = false) {
+    const next = (index + slides.length) % slides.length;
+    const ticket = ++requested;
+    const art = slides[next]!.querySelector('img')!;
+    if (!art.hasAttribute('src')) {
+      art.srcset = art.dataset.set!;
+      art.src = art.dataset.src!;
+    }
+    // Leave the current game playable while the next illustration downloads.
+    if (!art.naturalWidth) await art.decode().catch(() => {});
+    if (ticket !== requested) return;
+    progress.currentTime = 0;
+    if (automatic && !canRotate()) return;
+    active = next;
     slides.forEach((slide, i) => {
-      const art = slide.querySelector('img')!;
-      if (i === active && !art.hasAttribute('src')) {
-        art.srcset = art.dataset.set!;
-        art.src = art.dataset.src!;
-      }
-      slide.hidden = i !== active;
+      slide.inert = i !== active;
+      slide.setAttribute('aria-hidden', String(i !== active));
       markers[i]!.setAttribute('aria-current', String(i === active));
     });
+    sync();
   }
+  progress.onfinish = () => show(active + 1, true);
+  rotation.hidden = false;
+  rotation.onclick = () => {
+    paused = !paused;
+    if (!paused) hovering = false;
+    sync();
+  };
+  motion.addEventListener('change', () => {
+    paused = motion.matches;
+    sync();
+  });
+  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(
+    ([entry]) => {
+      inView = !!entry && entry.intersectionRatio >= 0.25;
+      sync();
+    },
+    { threshold: 0.25 },
+  ).observe(stage);
+  stage.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'mouse') {
+      hovering = true;
+      sync();
+    }
+  });
+  stage.addEventListener('pointerleave', () => {
+    hovering = false;
+    sync();
+  });
+  stage.addEventListener('focusin', (e) => {
+    if (e.target !== rotation && (e.target as Element).matches(':focus-visible')) {
+      paused = true;
+      sync();
+    }
+  });
+  sync();
   markers.forEach((button, i) => (button.onclick = () => show(i)));
   stage
     .querySelectorAll<HTMLButtonElement>('[data-step]')
     .forEach((b) => (b.onclick = () => show(active + Number(b.dataset.step))));
   stage.querySelectorAll<HTMLButtonElement>('[data-wish]').forEach((b) => bindFavorite(b, b.dataset.wish!));
   const direction = document.dir === 'rtl' ? -1 : 1;
-  stage.addEventListener('keydown', (event) => {
+  stage.addEventListener('keydown', async (event) => {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
     event.preventDefault();
-    show(active + (event.key === 'ArrowRight' ? direction : -direction));
+    await show(active + (event.key === 'ArrowRight' ? direction : -direction));
     markers[active]!.focus({ preventScroll: true });
   });
-  let start: Touch | undefined;
   stage.addEventListener(
     'touchstart',
     (e) => {
       start = e.touches.length === 1 ? e.touches[0] : undefined;
+      sync();
     },
     { passive: true },
   );
+  stage.addEventListener('touchcancel', () => {
+    start = undefined;
+    sync();
+  });
   stage.addEventListener(
     'touchend',
     (e) => {
       const end = e.changedTouches[0];
       if (!start || !end) return;
       const dx = start.clientX - end.clientX;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(start.clientY - end.clientY) * 1.5)
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(start.clientY - end.clientY) * 1.5) {
+        if (e.cancelable) e.preventDefault();
         show(active + Math.sign(dx) * direction);
+      }
       start = undefined;
+      sync();
     },
-    { passive: true },
+    { passive: false },
   );
 </script>

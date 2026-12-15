@@ -19,11 +19,27 @@ try {
   const go = async (path) => assert.equal((await p.goto(origin + path)).status(), 200, path);
   const fit = async (name) =>
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + ' overflow');
+  const checkFields = async () => {
+    assert.ok(
+      await p
+        .locator('.fields > label, .mode-field')
+        .evaluateAll((items) =>
+          items.every(
+            (el) => el.getBoundingClientRect().height >= 52 && el.scrollWidth <= el.clientWidth + 1,
+          ),
+        ),
+      'Filter target too small or overflowing on ' + p.url() + ' at ' + p.viewportSize().width,
+    );
+  };
   const visible = p.locator('[data-game]:visible');
   for (const code of ['en', 'zh', 'es', 'fr', 'ja', 'de', 'ar', 'he', 'hi', 'ko', 'ru', 'pt-br']) {
     const home = code === 'en' ? '/' : '/' + code + '/';
     await go(home);
     assert.equal(await visible.count(), profiles.length);
+    for (const slide of await p.locator('[data-slide]').all()) {
+      const slug = await slide.getAttribute('data-slide');
+      assert.equal(await slide.locator('.start').getAttribute('href'), home + 'games/' + slug + '/');
+    }
     assert.equal(await p.locator('iframe').count(), 0);
     await p.waitForFunction(() =>
       [...document.querySelectorAll('img[src]')].slice(0, 6).every((img) => img.complete && img.naturalWidth),
@@ -31,6 +47,13 @@ try {
     for (const width of [1920, 1440, 1280, 1000, 960, 768, 657, 620, 390, 320]) {
       await p.setViewportSize({ width, height: 820 });
       await fit(code + width);
+      await checkFields();
+      if (width >= 620) {
+        assert.ok(
+          await p.locator('.browse').evaluate((el) => el.scrollHeight <= el.clientHeight + 1),
+          'Sidebar needs its own scrollbar at ' + width,
+        );
+      }
     }
     assert.equal(await p.locator('.stages button').count(), 5);
     assert.equal(await p.locator('#topic optgroup').count(), 9);
@@ -42,6 +65,7 @@ try {
     for (const width of [320, 390, 620, 657, 768, 1024, 1440]) {
       await p.setViewportSize({ width, height: 820 });
       await fit('library ' + code + width);
+      await checkFields();
     }
     assert.equal(await p.locator('article').count(), profiles.length);
     assert.deepEqual(
@@ -118,21 +142,28 @@ try {
   await activeSlide.locator('.wish').click();
   assert.equal(await p.locator('#saved-covers a').count(), 0);
   await p.click('[data-step="1"]');
-  assert.notEqual(await activeSlide.getAttribute('data-slide'), heroSlug);
+  await p.waitForFunction(
+    (slug) => document.querySelector('[data-slide][aria-hidden="false"]').dataset.slide !== slug,
+    heroSlug,
+  );
   await p.keyboard.press('ArrowLeft');
   assert.equal(await activeSlide.getAttribute('data-slide'), heroSlug);
   for (const dot of await p.locator('[data-index]').all()) {
     await dot.click();
-    const slug = await activeSlide.getAttribute('data-slide');
-    await p.waitForFunction(() => document.querySelector('[data-slide]:not([hidden]) img').naturalWidth > 0);
-    assert.equal(await activeSlide.locator('h2 a').getAttribute('href'), '/zh/games/' + slug + '/');
-    assert.equal(
-      await activeSlide.locator('.start').getAttribute('href'),
-      'https://games.edugamehq.com/games/' + slug + '/?lang=zh',
+    await p.waitForSelector(
+      '[data-index="' + (await dot.getAttribute('data-index')) + '"][aria-current="true"]',
     );
+    const slug = await activeSlide.getAttribute('data-slide');
+    assert.ok(await activeSlide.locator('img').evaluate((img) => img.naturalWidth > 0));
+    assert.equal(await activeSlide.locator('a').count(), 1);
+    assert.equal(await activeSlide.locator('.start').getAttribute('href'), '/zh/games/' + slug + '/');
   }
+  const selected = await activeSlide.getAttribute('data-slide');
+  const historyBefore = await p.evaluate(() => localStorage.getItem('gamePlayHistory'));
   await activeSlide.locator('.start').click();
-  await p.waitForURL('https://games.edugamehq.com/games/**');
+  await p.waitForURL(origin + '/zh/games/' + selected + '/');
+  assert.equal(await p.locator('#player iframe').getAttribute('src'), null);
+  assert.equal(await p.evaluate(() => localStorage.getItem('gamePlayHistory')), historyBefore);
   await p.goBack();
   await p.waitForSelector('#resume');
   assert.equal(await p.locator('#resume img').count(), 1);

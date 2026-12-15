@@ -111,7 +111,11 @@ try {
   assert.equal(await p.locator("#stars").innerText(), "☆☆☆");
   active = true;
   await p.reload();
+  await p.waitForSelector("#google img");
+  assert.ok(await p.locator("#google img").evaluate(img => img.naturalWidth > 0));
+  assert.ok(await p.isDisabled("#google"));
   await p.check("#adult");
+  assert.ok(await p.isEnabled("#google"));
   await p.fill("#email", "parent@example.test");
   await p.click("#send");
   await p.fill("#code", "000000");

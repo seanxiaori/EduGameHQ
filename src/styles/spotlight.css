@@ -24,12 +24,25 @@
   overflow: hidden;
   touch-action: pan-y pinch-zoom;
 }
+.billboard .slides {
+  display: grid;
+}
+/* Reserve the tallest translation so rotating never moves the filters. */
 .billboard .slide {
+  grid-area: 1 / 1;
+  min-width: 0;
   position: relative;
   isolation: isolate;
   min-height: var(--height);
   display: flex;
   align-items: center;
+}
+.billboard .slide[aria-hidden='true'] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.billboard .slide[aria-hidden='false'] {
+  z-index: 1;
 }
 .billboard .slide::before,
 .billboard .landscape {
@@ -118,11 +131,11 @@
   -webkit-text-stroke: 0.009em;
   margin: 21px 0 12px;
 }
-.learn .pitch h2:lang(zh) a {
+.learn .pitch h2:lang(zh) span {
   position: relative;
   display: inline-block;
 }
-.learn .pitch h2:lang(zh) a:after {
+.learn .pitch h2:lang(zh) span:after {
   content: '';
   position: absolute;
   inset: -0.12em -0.32em auto auto;
@@ -176,7 +189,50 @@
 .learn .billboard .wish[aria-pressed='true'] {
   background: white;
 }
+/* The details link owns the full slide. Independent controls stay above it. */
+[dir='rtl'] .billboard .start svg {
+  transform: scaleX(-1);
+}
+.billboard .start::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.billboard .wish {
+  position: relative;
+  z-index: 2;
+}
+.learn .billboard .rotation {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 4.5%;
+  bottom: 5%;
+  min-height: 38px;
+  width: 38px;
+  padding: 0;
+  color: white;
+  background: #0a2039ab;
+  border: 1.5px solid #ffffffb5;
+}
+.rotation[data-paused] svg:first-child,
+.rotation:not([data-paused]) svg:last-child {
+  display: none;
+}
+.slide-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--sun);
+  transform-origin: left;
+  pointer-events: none;
+  z-index: 2;
+}
+[dir='rtl'] .slide-progress {
+  transform-origin: right;
+}
 .learn .control-row {
+  z-index: 2;
   position: absolute;
   bottom: 7%;
   inset-inline: 0;
@@ -185,6 +241,8 @@
 .slide-controls {
   gap: 15px;
   width: max-content;
+}
+.slide-controls button {
   pointer-events: auto;
 }
 .learn .slide-controls [data-step] {
@@ -226,30 +284,92 @@
 }
 @media (hover: hover) {
   .learn .billboard .start:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.07);
+    background: linear-gradient(#ffef92, #ffd12a);
   }
   .learn .billboard button:not([data-index]):hover {
     color: #192948;
     background: white;
   }
-  .learn .pitch h2 a:hover {
-    color: #ffdc65;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .slide:not([hidden]) .pitch {
-    animation: arrive 0.35s ease-out;
+  .billboard .landscape {
+    visibility: visible;
+    transition:
+      opacity 0.48s ease,
+      visibility 0.48s;
   }
-  @keyframes arrive {
+  .billboard [aria-hidden='true'] .landscape {
+    visibility: hidden;
+    opacity: 0;
+    transition-delay: 0.24s;
+  }
+  .billboard [aria-hidden='false'] .landscape {
+    animation: scene-zoom 6.6s ease-out both paused;
+  }
+  .billboard[data-running] [aria-hidden='false'] .landscape {
+    animation-play-state: running;
+  }
+  .billboard [aria-hidden='false'] .pitch :is(.facts, h2, p) {
+    animation: pitch-in 0.42s cubic-bezier(0.18, 0.78, 0.22, 1) backwards;
+  }
+  .billboard [aria-hidden='false'] .pitch h2 {
+    animation-delay: 0.05s;
+  }
+  .billboard [aria-hidden='false'] .pitch p {
+    animation-delay: 0.1s;
+  }
+  .billboard [aria-hidden='false'] .new svg {
+    animation: sparkle 0.78s 0.28s ease-out;
+  }
+  .billboard .start svg,
+  .billboard .markers button {
+    transition:
+      translate 0.2s ease,
+      transform 0.24s ease,
+      border-color 0.2s;
+  }
+  .billboard .start:hover svg {
+    translate: 3px;
+  }
+  [dir='rtl'] .billboard .start:hover svg {
+    translate: -3px;
+  }
+  @keyframes scene-zoom {
+    from {
+      scale: 1;
+    }
+    to {
+      scale: 1.055;
+    }
+  }
+  @keyframes pitch-in {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      translate: 0 12px;
     }
     to {
       opacity: 1;
-      transform: none;
+      translate: 0;
     }
+  }
+  @keyframes sparkle {
+    45% {
+      scale: 1.38;
+      rotate: 24deg;
+    }
+  }
+}
+@media (max-width: 390px) {
+  .learn .billboard .rotation {
+    min-height: 32px;
+    width: 32px;
+    inset-inline-end: 3%;
+  }
+  .learn .billboard .slide-controls {
+    gap: 6px;
+  }
+  .learn .billboard .markers {
+    gap: 5px;
   }
 }
 @media (max-width: 1160px) {

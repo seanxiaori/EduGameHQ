@@ -86,7 +86,10 @@ const catalog=collection.cards.map(g=>[g.slug,g.title,g.small||g.image,g.url]);
         <div id="guest">
           <fieldset disabled id="access">
             <label class="adult"><input type="checkbox" id="adult"/>{t.adult}</label>
-            <button id="google" class="outline" disabled>{t.google}</button>
+            <button type="button" id="google" disabled>
+              <img src="/images/brand/google-g.png" alt="" width="20" height="20" />
+              <span>{t.google}</span>
+            </button>
             <form id="emailForm"><label for="email">{t.email}</label>
               <input id="email" type="email" autocomplete="email" maxlength="254" required dir="ltr"/>
               <button id="send" disabled>{t.send}</button>

@@ -6,6 +6,7 @@ import { languageLabel } from '../data/game-languages';
 import { locales, type Locale } from '../data/tideport';
 import { subjectArt, topicArt, modeArt, comingSoon, bandHint } from '../data/finder';
 import Icon from './LearnIcon.astro';
+import FieldContent from './FinderFieldContent.astro';
 import '../styles/finder.css';
 interface Props {
   lang: Locale;
@@ -58,7 +59,7 @@ const art = ['seedling', 'paintbrush', 'books', 'microscope', 'rocket'];
   }
   <div class="fields">
     <label
-      ><Icon name="people" size={17} /><span>{ui.exact}</span><Icon name="down" size={14} />
+      ><FieldContent art="graduation_cap" label={ui.exact} count="3–18" />
       <select id="age" aria-label={ui.exact}>
         <option value="">{t.ages}</option>
         <optgroup label={ui.exact}
@@ -76,7 +77,7 @@ const art = ['seedling', 'paintbrush', 'books', 'microscope', 'rocket'];
       </select></label
     >
     <label
-      ><Icon name="all" size={16} /><span>{ui.subject}</span><Icon name="down" size={14} />
+      ><FieldContent art="books" label={ui.subject} count={t.groups.length} />
       <select id="subject" aria-label={ui.subject}>
         <option value="">{ui.subject}</option>
         {
@@ -89,7 +90,7 @@ const art = ['seedling', 'paintbrush', 'books', 'microscope', 'rocket'];
       </select></label
     >
     <label
-      ><Icon name="mind" size={17} /><span>{ui.topic}</span><Icon name="down" size={14} />
+      ><FieldContent art="puzzle_piece" label={ui.topic} count={ui.topics.length} />
       <select id="topic" aria-label={ui.topic}>
         <option value="">{ui.topic}</option>
         {
@@ -115,19 +116,11 @@ const art = ['seedling', 'paintbrush', 'books', 'microscope', 'rocket'];
       {
         library ? (
           <button type="button" id="show-modes" aria-controls="play-modes" aria-expanded="false">
-            <>
-              <Icon name="games" size={18} />
-              <span>{ui.mode}</span>
-              <Icon name="down" size={14} />
-            </>
+            <FieldContent art="video_game" label={ui.mode} count={t.play.length} />
           </button>
         ) : (
           <label for="mode">
-            <>
-              <Icon name="games" size={18} />
-              <span>{ui.mode}</span>
-              <Icon name="down" size={14} />
-            </>
+            <FieldContent art="video_game" label={ui.mode} count={t.play.length} />
           </label>
         )
       }
@@ -145,11 +138,7 @@ const art = ['seedling', 'paintbrush', 'books', 'microscope', 'rocket'];
     {
       library && (
         <label>
-          <>
-            <Icon name="globe" size={17} />
-            <span>{languageLabel[lang]}</span>
-            <Icon name="down" size={14} />
-          </>
+          <FieldContent art="globe_showing_asia-australia" label={languageLabel[lang]} count={locales.length} />
           <select id="gameLanguage" aria-label={languageLabel[lang]}>
             <option value="">{languageLabel[lang]}</option>
             {locales.map((code) => (

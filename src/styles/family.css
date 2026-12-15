@@ -201,11 +201,25 @@ main input:not([type="checkbox"]) {
   border: 1px solid #bec6dc;
   margin: 6px 0 12px;
 }
-.outline {
+#google:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-inline: 12px;
   background: white;
-  border: 1px solid #b3bdd5;
-  color: #222944;
+  border: 1px solid #747775;
+  color: #1f1f1f;
+  font: 500 14px/20px "Google Sans", system-ui, sans-serif;
   margin-bottom: 18px;
+}
+#google img {
+  flex: none;
+  object-fit: contain;
+}
+#google:enabled:hover {
+  filter: none;
+  box-shadow: 0 2px 5px #1b234619;
 }
 .plain {
   background: transparent;

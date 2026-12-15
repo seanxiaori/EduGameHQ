@@ -41,6 +41,7 @@ export const topics = taxonomy.topics.map((t, i) => ({
 export function finder(lang: Locale) {
   const [age, exact, subject, topic, mode, originals, more, top, ...stages] = labels[lang].split('|');
   const topicNames = names[lang].split('|');
+  if (!exact || !subject || !topic || !mode) throw Error('Missing filter label for ' + lang);
   if (topicNames.length !== topics.length || stages.length !== taxonomy.stages.length)
     throw Error('Missing topics for ' + lang);
   return {

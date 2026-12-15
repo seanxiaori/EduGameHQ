@@ -49,6 +49,7 @@ export function setupFinder(
       ...parents.filter((p) => !subject.value || p.dataset.parent === subject.value),
     );
     topic.value = current;
+    topic.parentElement!.querySelector('bdi')!.textContent = String(topic.options.length - 1);
     for (const el of fields) {
       const label = el.parentElement!;
       const text = label.querySelector('span')!;
