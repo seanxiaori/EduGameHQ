@@ -2840,6 +2840,385 @@
     }
   },
   {
+    "slug": "island-hops",
+    "title": "Island Hops",
+    "category": "puzzle",
+    "categoryName": "Puzzle",
+    "iframeUrl": "https://games.edugamehq.com/games/island-hops/",
+    "description": "Tap a neighboring island to hop over a buoy. Collect every letter before you reach the lighthouse.",
+    "gameGuide": {
+      "howToPlay": [
+        "Tap a neighboring island to hop over a buoy. Collect every letter before you reach the lighthouse."
+      ],
+      "tips": [
+        "The lighthouse is one hop to the right. What will happen to the letters below if you go there now?"
+      ]
+    },
+    "thumbnailUrl": "/images/games/island-hops/en-before.png",
+    "image": "/images/games/island-hops/en-before.png",
+    "difficulty": "Easy",
+    "ageRange": "6–8",
+    "minAge": 6,
+    "maxAge": 8,
+    "tags": [
+      "Board games",
+      "Planning"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-15",
+    "localized": {
+      "en": {
+        "title": "Island Hops",
+        "description": "Tap a neighboring island to hop over a buoy. Collect every letter before you reach the lighthouse.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tap a neighboring island to hop over a buoy. Collect every letter before you reach the lighthouse."
+          ],
+          "tips": [
+            "The lighthouse is one hop to the right. What will happen to the letters below if you go there now?"
+          ]
+        },
+        "topic": "Board games",
+        "category": "Thinking & puzzles",
+        "count": "Solo hopping puzzle",
+        "ageLabel": "Ages 6–8 · Early primary",
+        "outcome": "The lighthouse is one hop to the right. What will happen to the letters below if you go there now?",
+        "play": "Start playing",
+        "languages": "Game languages",
+        "language": "Language",
+        "coverAlt": "Four islands in a square. A little tern waits at the top left, the lighthouse is at the top right and both lower islands have letters. The bag is empty.",
+        "afterAlt": "The tern has hopped down to the bottom left. Ripples mark the sunken island above. The bag holds one of two letters. The other is at the bottom right and the lighthouse is at the top right.",
+        "memoryHint": "Play stays in this frame until you reload.",
+        "beforeCaption": "Two letters are waiting.",
+        "afterCaption": "One hop down, one letter in the bag.",
+        "secondImage": "/images/games/island-hops/en-after.png",
+        "coverPath": "/images/games/island-hops/en-before.png"
+      },
+      "es": {
+        "title": "Saltos entre islas",
+        "description": "Toca una isla vecina para saltar por encima de una boya. Recoge todas las cartas antes de llegar al faro.",
+        "gameGuide": {
+          "howToPlay": [
+            "Toca una isla vecina para saltar por encima de una boya. Recoge todas las cartas antes de llegar al faro."
+          ],
+          "tips": [
+            "El faro está a un salto hacia la derecha. ¿Qué pasará con las cartas de abajo si vas allí ahora?"
+          ]
+        },
+        "topic": "Juegos de mesa",
+        "category": "Ingenio y puzles",
+        "count": "Puzle de saltos para una persona",
+        "ageLabel": "De 6 a 8 años · Primeros cursos de primaria",
+        "outcome": "El faro está a un salto hacia la derecha. ¿Qué pasará con las cartas de abajo si vas allí ahora?",
+        "play": "Empezar a jugar",
+        "languages": "Idiomas del juego",
+        "language": "Idioma",
+        "coverAlt": "Cuatro islas forman un cuadrado. Un charrán pequeño espera arriba a la izquierda. El faro está arriba a la derecha y hay una carta en cada isla de abajo. La bolsa está vacía.",
+        "afterAlt": "El charrán saltó a la isla de abajo a la izquierda. Las ondas de arriba marcan la isla hundida. Hay una de las dos cartas en la bolsa. La otra está abajo a la derecha y el faro, arriba a la derecha.",
+        "memoryHint": "La partida se queda en este recuadro hasta que recargues la página.",
+        "beforeCaption": "Dos cartas te esperan.",
+        "afterCaption": "Un salto hacia abajo, una carta en la bolsa.",
+        "secondImage": "/images/games/island-hops/es-after.png",
+        "coverPath": "/images/games/island-hops/es-before.png"
+      },
+      "pt-BR": {
+        "title": "Pulos entre ilhas",
+        "description": "Toque numa ilha vizinha para pular por cima de uma boia. Pegue todas as cartas antes de chegar ao farol.",
+        "gameGuide": {
+          "howToPlay": [
+            "Toque numa ilha vizinha para pular por cima de uma boia. Pegue todas as cartas antes de chegar ao farol."
+          ],
+          "tips": [
+            "O farol fica a um pulo para a direita. O que vai acontecer com as cartas lá embaixo se você for até lá agora?"
+          ]
+        },
+        "topic": "Jogos de tabuleiro",
+        "category": "Raciocínio e quebra-cabeças",
+        "count": "Quebra-cabeça de pulos para uma pessoa",
+        "ageLabel": "De 6 a 8 anos · Primeiros anos do ensino fundamental",
+        "outcome": "O farol fica a um pulo para a direita. O que vai acontecer com as cartas lá embaixo se você for até lá agora?",
+        "play": "Começar a jogar",
+        "languages": "Idiomas do jogo",
+        "language": "Idioma",
+        "coverAlt": "Quatro ilhas formam um quadrado. Uma pequena andorinha-do-mar espera no alto à esquerda. O farol fica no alto à direita e há uma carta em cada ilha de baixo. A bolsa está vazia.",
+        "afterAlt": "A andorinha-do-mar pulou para a ilha de baixo à esquerda. Ondinhas lá em cima marcam a ilha que afundou. Uma das duas cartas está na bolsa. A outra fica embaixo à direita, e o farol fica em cima à direita.",
+        "memoryHint": "O jogo fica neste quadro até você recarregar a página.",
+        "beforeCaption": "Duas cartas estão esperando.",
+        "afterCaption": "Um pulo para baixo, uma carta na bolsa.",
+        "secondImage": "/images/games/island-hops/pt-br-after.png",
+        "coverPath": "/images/games/island-hops/pt-br-before.png"
+      },
+      "fr": {
+        "title": "Sauts d’île en île",
+        "description": "Touche une île voisine pour sauter par-dessus une bouée. Ramasse toutes les lettres avant d’atteindre le phare.",
+        "gameGuide": {
+          "howToPlay": [
+            "Touche une île voisine pour sauter par-dessus une bouée. Ramasse toutes les lettres avant d’atteindre le phare."
+          ],
+          "tips": [
+            "Le phare est à un saut vers la droite. Que va-t-il arriver aux lettres du bas si tu y vas maintenant ?"
+          ]
+        },
+        "topic": "Jeux de plateau",
+        "category": "Réflexion et casse-têtes",
+        "count": "Casse-tête de sauts en solo",
+        "ageLabel": "6 à 8 ans · Début du primaire",
+        "outcome": "Le phare est à un saut vers la droite. Que va-t-il arriver aux lettres du bas si tu y vas maintenant ?",
+        "play": "Commencer à jouer",
+        "languages": "Langues du jeu",
+        "language": "Langue",
+        "coverAlt": "Quatre îles forment un carré. Une petite sterne attend en haut à gauche. Le phare est en haut à droite et il y a une lettre sur chacune des deux îles du bas. Le sac est vide.",
+        "afterAlt": "La sterne a sauté sur l’île en bas à gauche. Au-dessus, des ronds dans l’eau marquent l’île qui a coulé. Le sac contient une des deux lettres. L’autre est en bas à droite, et le phare est en haut à droite.",
+        "memoryHint": "Ta partie reste dans ce cadre jusqu’à ce que tu recharges la page.",
+        "beforeCaption": "Deux lettres t’attendent.",
+        "afterCaption": "Un saut vers le bas, une lettre dans le sac.",
+        "secondImage": "/images/games/island-hops/fr-after.png",
+        "coverPath": "/images/games/island-hops/fr-before.png"
+      },
+      "de": {
+        "title": "Inselhüpfen",
+        "description": "Tipp auf eine Nachbarinsel, um über eine Boje zu hüpfen. Sammle alle Briefe, bevor du den Leuchtturm erreichst.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tipp auf eine Nachbarinsel, um über eine Boje zu hüpfen. Sammle alle Briefe, bevor du den Leuchtturm erreichst."
+          ],
+          "tips": [
+            "Der Leuchtturm ist einen Sprung nach rechts entfernt. Was passiert mit den Briefen unten, wenn du jetzt dorthin hüpfst?"
+          ]
+        },
+        "topic": "Brettspiele",
+        "category": "Denken und Knobeln",
+        "count": "Hüpf-Rätsel für eine Person",
+        "ageLabel": "6–8 Jahre · Erste Grundschuljahre",
+        "outcome": "Der Leuchtturm ist einen Sprung nach rechts entfernt. Was passiert mit den Briefen unten, wenn du jetzt dorthin hüpfst?",
+        "play": "Losspielen",
+        "languages": "Spielsprachen",
+        "language": "Sprache",
+        "coverAlt": "Vier Inseln bilden ein Quadrat. Eine kleine Seeschwalbe wartet oben links. Der Leuchtturm steht oben rechts. Auf jeder unteren Insel liegt ein Brief. Die Tasche ist leer.",
+        "afterAlt": "Die Seeschwalbe ist auf die Insel unten links gehüpft. Wellenringe darüber zeigen, wo die Insel versunken ist. Einer der zwei Briefe ist in der Tasche. Der andere liegt unten rechts. Der Leuchtturm steht oben rechts.",
+        "memoryHint": "Dein Spiel bleibt in diesem Fenster, bis du die Seite neu lädst.",
+        "beforeCaption": "Zwei Briefe warten auf dich.",
+        "afterCaption": "Ein Sprung nach unten, ein Brief in der Tasche.",
+        "secondImage": "/images/games/island-hops/de-after.png",
+        "coverPath": "/images/games/island-hops/de-before.png"
+      },
+      "ja": {
+        "title": "島から島へジャンプ",
+        "description": "となりの島をタップして、ブイをこえてジャンプしよう。灯台に着く前に、手紙を全部集めよう。",
+        "gameGuide": {
+          "howToPlay": [
+            "となりの島をタップして、ブイをこえてジャンプしよう。灯台に着く前に、手紙を全部集めよう。"
+          ],
+          "tips": [
+            "右にひとつ跳ぶと灯台だよ。いま灯台に行ったら、下の手紙はどうなるかな？"
+          ]
+        },
+        "topic": "ボードゲーム",
+        "category": "考えるゲーム・パズル",
+        "count": "ひとりで遊ぶジャンプパズル",
+        "ageLabel": "6～8歳 · 小学校低学年",
+        "outcome": "右にひとつ跳ぶと灯台だよ。いま灯台に行ったら、下の手紙はどうなるかな？",
+        "play": "遊びはじめる",
+        "languages": "ゲームの言語",
+        "language": "言語",
+        "coverAlt": "4つの島が四角く並んでいます。左上に小さなアジサシが待っていて、右上には灯台があります。下の2つの島には手紙が1通ずつあり、かばんは空っぽです。",
+        "afterAlt": "アジサシは左下の島に跳びました。その上には、島がしずんだあとに波の輪が広がっています。手紙は2通のうち1通がかばんに入り、もう1通は右下の島にあります。灯台は右上です。",
+        "memoryHint": "ゲームはこの枠の中に残るよ。読みこみ直すと消えるよ。",
+        "beforeCaption": "手紙が2通待っているよ。",
+        "afterCaption": "下にひと跳び、かばんに手紙が1通。",
+        "secondImage": "/images/games/island-hops/ja-after.png",
+        "coverPath": "/images/games/island-hops/ja-before.png"
+      },
+      "ko": {
+        "title": "섬에서 섬으로 폴짝",
+        "description": "옆 섬을 눌러 부표를 넘어 폴짝 뛰어 봐. 등대에 도착하기 전에 편지를 모두 모아.",
+        "gameGuide": {
+          "howToPlay": [
+            "옆 섬을 눌러 부표를 넘어 폴짝 뛰어 봐. 등대에 도착하기 전에 편지를 모두 모아."
+          ],
+          "tips": [
+            "오른쪽으로 한 번 뛰면 등대야. 지금 거기로 가면 아래쪽 편지들은 어떻게 될까?"
+          ]
+        },
+        "topic": "보드게임",
+        "category": "생각 놀이와 퍼즐",
+        "count": "혼자 푸는 점프 퍼즐",
+        "ageLabel": "6~8세 · 초등 저학년",
+        "outcome": "오른쪽으로 한 번 뛰면 등대야. 지금 거기로 가면 아래쪽 편지들은 어떻게 될까?",
+        "play": "게임 시작",
+        "languages": "게임 언어",
+        "language": "언어",
+        "coverAlt": "섬 네 개가 네모 모양으로 놓여 있어요. 작은 제비갈매기는 왼쪽 위에서 기다리고, 등대는 오른쪽 위에 있어요. 아래쪽 두 섬에는 편지가 한 통씩 있어요. 가방은 비어 있어요.",
+        "afterAlt": "제비갈매기가 왼쪽 아래 섬으로 뛰었어요. 그 위에는 가라앉은 섬의 물결이 보여요. 편지 두 통 중 한 통이 가방에 있어요. 다른 한 통은 오른쪽 아래에 있고 등대는 오른쪽 위에 있어요.",
+        "memoryHint": "새로고침하기 전까지 이 화면에 게임이 남아 있어.",
+        "beforeCaption": "편지 두 통이 기다리고 있어.",
+        "afterCaption": "아래로 한 번 폴짝, 가방에 편지 한 통.",
+        "secondImage": "/images/games/island-hops/ko-after.png",
+        "coverPath": "/images/games/island-hops/ko-before.png"
+      },
+      "ar": {
+        "title": "قفز بين الجزر",
+        "description": "اضغط على جزيرة مجاورة لتقفز فوق عوامة. اجمع كل الرسائل قبل أن تصل إلى المنارة.",
+        "gameGuide": {
+          "howToPlay": [
+            "اضغط على جزيرة مجاورة لتقفز فوق عوامة. اجمع كل الرسائل قبل أن تصل إلى المنارة."
+          ],
+          "tips": [
+            "المنارة على بُعد قفزة واحدة إلى اليمين. ماذا سيحدث للرسائل في الأسفل إذا ذهبت إليها الآن؟"
+          ]
+        },
+        "topic": "ألعاب لوحية",
+        "category": "تفكير وألغاز",
+        "count": "لغز قفز للاعب واحد",
+        "ageLabel": "من 6 إلى 8 سنوات · الصفوف الابتدائية الأولى",
+        "outcome": "المنارة على بُعد قفزة واحدة إلى اليمين. ماذا سيحدث للرسائل في الأسفل إذا ذهبت إليها الآن؟",
+        "play": "ابدأ اللعب",
+        "languages": "لغات اللعبة",
+        "language": "اللغة",
+        "coverAlt": "أربع جزر على شكل مربّع. ينتظر طائر خرشنة صغير في أعلى اليسار. المنارة في أعلى اليمين، وعلى كلّ جزيرة في الأسفل رسالة. الحقيبة فارغة.",
+        "afterAlt": "قفزت الخرشنة إلى الجزيرة في أسفل اليسار. تظهر تموّجات فوقها في مكان الجزيرة الغارقة. في الحقيبة رسالة واحدة من رسالتين. الرسالة الأخرى في أسفل اليمين والمنارة في أعلى اليمين.",
+        "memoryHint": "تبقى لعبتك في هذا الإطار حتى تعيد تحميل الصفحة.",
+        "beforeCaption": "هناك رسالتان تنتظرانك.",
+        "afterCaption": "قفزة إلى الأسفل، ورسالة في الحقيبة.",
+        "secondImage": "/images/games/island-hops/ar-after.png",
+        "coverPath": "/images/games/island-hops/ar-before.png"
+      },
+      "hi": {
+        "title": "टापू से टापू पर छलाँग",
+        "description": "पास वाले टापू पर टैप करके तैरते निशान के ऊपर से छलाँग लगाओ।प्रकाशस्तंभ पहुँचने से पहले सारी चिट्ठियाँ इकट्ठी करो।",
+        "gameGuide": {
+          "howToPlay": [
+            "पास वाले टापू पर टैप करके तैरते निशान के ऊपर से छलाँग लगाओ।प्रकाशस्तंभ पहुँचने से पहले सारी चिट्ठियाँ इकट्ठी करो।"
+          ],
+          "tips": [
+            "दाईं ओर एक छलाँग पर प्रकाशस्तंभ है। अगर तुम अभी वहाँ गए, तो नीचे की चिट्ठियों का क्या होगा?"
+          ]
+        },
+        "topic": "बोर्ड गेम",
+        "category": "सोच और पहेलियाँ",
+        "count": "एक खिलाड़ी की छलाँग वाली पहेली",
+        "ageLabel": "6–8 साल · शुरुआती प्राथमिक कक्षाएँ",
+        "outcome": "दाईं ओर एक छलाँग पर प्रकाशस्तंभ है। अगर तुम अभी वहाँ गए, तो नीचे की चिट्ठियों का क्या होगा?",
+        "play": "खेल शुरू करो",
+        "languages": "खेल की भाषाएँ",
+        "language": "भाषा",
+        "coverAlt": "चार टापू चौकोर आकार में हैं। एक नन्हा समुद्री अबाबील ऊपर बाईं ओर इंतज़ार कर रहा है। प्रकाशस्तंभ ऊपर दाईं ओर है और नीचे के दोनों टापुओं पर एक-एक चिट्ठी है। थैला खाली है।",
+        "afterAlt": "समुद्री अबाबील छलाँग लगाकर नीचे बाईं ओर के टापू पर आ गया है। उसके ऊपर पानी की लहरें डूबे हुए टापू की जगह दिखाती हैं। दो चिट्ठियों में से एक थैले में है। दूसरी नीचे दाईं ओर है और प्रकाशस्तंभ ऊपर दाईं ओर है।",
+        "memoryHint": "पेज फिर से लोड करने तक तुम्हारा खेल इसी फ़्रेम में रहेगा।",
+        "beforeCaption": "दो चिट्ठियाँ तुम्हारा इंतज़ार कर रही हैं।",
+        "afterCaption": "नीचे एक छलाँग, थैले में एक चिट्ठी।",
+        "secondImage": "/images/games/island-hops/hi-after.png",
+        "coverPath": "/images/games/island-hops/hi-before.png"
+      },
+      "zh": {
+        "title": "跳岛棋",
+        "description": "点相邻的岛，跳过浮标。到灯塔之前，先把信收齐。",
+        "gameGuide": {
+          "howToPlay": [
+            "点相邻的岛，跳过浮标。到灯塔之前，先把信收齐。"
+          ],
+          "tips": [
+            "向右跳一步就是灯塔。要是现在就过去，下面的信会怎么样？"
+          ]
+        },
+        "topic": "棋类游戏",
+        "category": "思维与益智",
+        "count": "单人跳岛解谜",
+        "ageLabel": "6–8 岁 · 小学低年级",
+        "outcome": "向右跳一步就是灯塔。要是现在就过去，下面的信会怎么样？",
+        "play": "开始玩",
+        "languages": "游戏语言",
+        "language": "语言",
+        "coverAlt": "四座岛排成一个方形。小燕鸥在左上岛等着，灯塔在右上岛，下排两座岛各有一封信。袋子是空的。",
+        "afterAlt": "小燕鸥跳到了左下岛。上方沉下去的岛只剩水纹。两封信中已有一封装进袋里，另一封还在右下岛，灯塔位于右上岛。",
+        "memoryHint": "游戏保留在这个框内，刷新后清空。",
+        "beforeCaption": "有两封信等着收。",
+        "afterCaption": "向下跳一步，袋里多一封信。",
+        "secondImage": "/images/games/island-hops/zh-after.png",
+        "coverPath": "/images/games/island-hops/zh-before.png"
+      },
+      "ru": {
+        "title": "Прыжки по островам",
+        "description": "Нажми на соседний остров, чтобы перепрыгнуть через буй. Собери все письма до того, как доберёшься до маяка.",
+        "gameGuide": {
+          "howToPlay": [
+            "Нажми на соседний остров, чтобы перепрыгнуть через буй. Собери все письма до того, как доберёшься до маяка."
+          ],
+          "tips": [
+            "Маяк в одном прыжке вправо. Что будет с письмами внизу, если прыгнуть туда сейчас?"
+          ]
+        },
+        "topic": "Настольные игры",
+        "category": "Логика и головоломки",
+        "count": "Головоломка с прыжками для одного игрока",
+        "ageLabel": "6–8 лет · Первые классы школы",
+        "outcome": "Маяк в одном прыжке вправо. Что будет с письмами внизу, если прыгнуть туда сейчас?",
+        "play": "Начать игру",
+        "languages": "Языки игры",
+        "language": "Язык",
+        "coverAlt": "Четыре острова образуют квадрат. Маленькая крачка ждёт вверху слева. Маяк стоит вверху справа, а на каждом из двух нижних островов лежит письмо. Сумка пуста.",
+        "afterAlt": "Крачка прыгнула на остров внизу слева. Круги на воде над ним отмечают затонувший остров. В сумке одно из двух писем. Другое лежит внизу справа, а маяк стоит вверху справа.",
+        "memoryHint": "Игра остаётся в этой рамке, пока ты не обновишь страницу.",
+        "beforeCaption": "Тебя ждут два письма.",
+        "afterCaption": "Прыжок вниз, и одно письмо в сумке.",
+        "secondImage": "/images/games/island-hops/ru-after.png",
+        "coverPath": "/images/games/island-hops/ru-before.png"
+      },
+      "he": {
+        "title": "קפיצות בין האיים",
+        "description": "הקישו על אי סמוך כדי לקפוץ מעל מצוף. אספו את כל המכתבים לפני שתגיעו למגדלור.",
+        "gameGuide": {
+          "howToPlay": [
+            "הקישו על אי סמוך כדי לקפוץ מעל מצוף. אספו את כל המכתבים לפני שתגיעו למגדלור."
+          ],
+          "tips": [
+            "המגדלור נמצא קפיצה אחת ימינה. מה יקרה למכתבים למטה אם תקפצו אליו עכשיו?"
+          ]
+        },
+        "topic": "משחקי לוח",
+        "category": "חשיבה וחידות",
+        "count": "חידת קפיצות לשחקן אחד",
+        "ageLabel": "גילאי 6–8 · כיתות יסודי ראשונות",
+        "outcome": "המגדלור נמצא קפיצה אחת ימינה. מה יקרה למכתבים למטה אם תקפצו אליו עכשיו?",
+        "play": "מתחילים לשחק",
+        "languages": "שפות המשחק",
+        "language": "שפה",
+        "coverAlt": "ארבעה איים מסודרים בריבוע. שחפית קטנה מחכה למעלה משמאל. המגדלור למעלה מימין, ועל כל אחד משני האיים למטה יש מכתב. התיק ריק.",
+        "afterAlt": "השחפית קפצה לאי שלמטה משמאל. אדוות מעליו מסמנות את האי ששקע. בתיק יש מכתב אחד מתוך שניים. המכתב השני נמצא למטה מימין, והמגדלור למעלה מימין.",
+        "memoryHint": "המשחק נשאר במסגרת הזו עד לרענון הדף.",
+        "beforeCaption": "שני מכתבים מחכים לכם.",
+        "afterCaption": "קפיצה אחת למטה, מכתב אחד בתיק.",
+        "secondImage": "/images/games/island-hops/he-after.png",
+        "coverPath": "/images/games/island-hops/he-before.png"
+      }
+    }
+  },
+  {
     "slug": "gm-1-on-1-soccer",
     "title": "1 On 1 Soccer",
     "category": "sports",

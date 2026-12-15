@@ -234,3 +234,5 @@ body {
     padding: 12px;
   }
 }
+
+.room img[src*="island-hops"] { object-position: 50% 18%; }

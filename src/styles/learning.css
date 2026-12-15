@@ -534,3 +534,5 @@
     max-width: 100%;
   }
 }
+
+.learn .art img[src*="island-hops"] { object-position: 50% 18%; }

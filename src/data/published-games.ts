@@ -1,10 +1,11 @@
-// Source records stay intact until release approval. Only reviewed originals can be published.
+// Only reviewed originals may enter the catalog.
 import records from './games.json';
 import { profiles } from './learning-profiles.js';
 
 const reviewed = new Set(profiles.map((p) => p.slug));
 const games = records.filter((game) => game.source === 'EduGameHQ Original');
 if (
+  games.length !== records.length ||
   games.length !== profiles.length ||
   reviewed.size !== profiles.length ||
   new Set(games.map((g) => g.slug)).size !== games.length ||

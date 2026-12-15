@@ -11,4 +11,5 @@ export const profiles = [
   { slug: 'color-garden', topic: 'E25', mode: 5 },
   { slug: 'valley-mail-bridge', topic: 'E16', mode: 4 },
   { slug: 'tidal-trace', topic: 'E29', mode: 7 },
+  { slug: 'island-hops', topic: 'E30', mode: 7 },
 ];

@@ -6,7 +6,7 @@ import type { Locale } from './tideport';
 import { copyFor } from './family';
 import { existsSync } from 'node:fs';
 
-// Navigation is limited to populated topics. Keep the complete taxonomy for publishing.
+// New releases not listed here sort before the initial group.
 
 const first = [
   'valley-mail-bridge',
@@ -118,6 +118,7 @@ export function learning(lang: Locale) {
     const label = (
       {
         zh: {
+          'island-hops': '棋路规划',
           'valley-mail-bridge': '搭桥与承重',
           'star-shell-abacus': '凑十法',
           'squirrel-winter-stash': '位置记忆',
@@ -128,6 +129,7 @@ export function learning(lang: Locale) {
           'seed-voyage': '种子风传播',
         },
         en: {
+          'island-hops': 'Planning moves',
           'valley-mail-bridge': 'Bridge building',
           'star-shell-abacus': 'Making ten',
           'color-garden': 'Color mixing',

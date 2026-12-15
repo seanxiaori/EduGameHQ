@@ -18,10 +18,13 @@ const stash = game.slug === 'squirrel-winter-stash';
 const desk = game.slug === 'lost-and-found-desk';
 const garden = game.slug === 'color-garden';
 const bridge = game.slug === 'valley-mail-bridge';
-const direct = bridge || garden || desk || stash || game.slug === 'seed-voyage' || abacus;
+const hops = game.slug === 'island-hops';
+const direct = hops || bridge || garden || desk || stash || game.slug === 'seed-voyage' || abacus;
 const tide = game.slug === 'tideport-locks';
 const content = details(game) as Record<Locale, ReturnType<typeof details>[string]>;
 const t = content[Astro.props.lang as Locale];
+const frameWidth = hops ? 750 : bridge ? 1580 : garden ? 1280 : 692;
+const frameHeight = hops ? (['zh', 'ko', 'ar'].includes(t.lang) ? 934 : 948) : bridge ? 774 : garden ? 850 : 564;
 const collection = learning(t.lang);
 const card = collection.cards.find((c) => c.slug === game.slug)!;
 const banner = launches.some((slug) => slug === game.slug)
@@ -83,7 +86,7 @@ if (!direct) {
       gamePlatform: 'Web browser',
       inLanguage: game.uiLanguages,
       typicalAgeRange:
-        bridge || garden
+        hops || bridge || garden
           ? '6-8'
           : desk
             ? '7-8'
@@ -173,7 +176,7 @@ if (!direct) {
                 >{t.learn}</span
               >
             </h2>
-            {direct && <p>{t.question}</p>}
+            {direct && t.question !== t.outcome && <p>{t.question}</p>}
             <p data-label="outcome">{t.outcome}</p>
             {
               tide && (
@@ -214,15 +217,15 @@ if (!direct) {
                   />
                   <img src={t.image} alt={t.coverAlt} width="1280" height="800" loading="lazy" />
                 </picture>
-              ) : stash || bridge || garden ? (
+              ) : stash || bridge || garden || hops ? (
                 <>
                   <figure>
                     <>
                       <img
                         alt={t.coverAlt}
                         src={t.image}
-                        width={bridge ? 1580 : garden ? 1280 : 692}
-                        height={bridge ? 774 : garden ? 850 : 564}
+                        width={frameWidth}
+                        height={frameHeight}
                         loading="lazy"
                       />
                       <figcaption>{t.beforeCaption ?? t.coverAlt}</figcaption>
@@ -233,8 +236,8 @@ if (!direct) {
                       <img
                         alt={t.afterAlt}
                         src={t.afterImage}
-                        width={bridge ? 1580 : garden ? 1280 : 692}
-                        height={bridge ? 774 : garden ? 850 : 564}
+                        width={frameWidth}
+                        height={frameHeight}
                       />
                       <figcaption>{t.afterCaption ?? t.afterAlt}</figcaption>
                     </>
@@ -252,7 +255,7 @@ if (!direct) {
             }
           </div>
 
-          {direct && <p class="resume">{t.resume}</p>}
+          {direct && t.resume && <p class="resume">{t.resume}</p>}
           {
             direct && (
               <details class="game-languages">

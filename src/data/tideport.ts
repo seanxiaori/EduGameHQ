@@ -8,6 +8,7 @@ export const originals = originalSlugs.map((slug) => games.find((entry) => entry
 
 export const embedHeights = new Map([
   ['tidal-trace', 840],
+  ['island-hops', 760],
   ['valley-mail-bridge', 960],
   ['tideport-locks', 820],
   ['mirror-harbor', 830],
@@ -33,6 +34,7 @@ export function embedCode(slug: string, lang: Locale, title: string) {
 
 export function details(game: (typeof originals)[number]) {
   const direct =
+    game.slug === 'island-hops' ||
     game.slug === 'valley-mail-bridge' ||
     game.slug === 'seed-voyage' ||
     game.slug === 'star-shell-abacus' ||
@@ -50,7 +52,7 @@ export function details(game: (typeof originals)[number]) {
       const url = game.iframeUrl + '?lang=' + gameLocale;
       const pageTitle = entry.title + ' – ' + entry.topic + ' | EduGameHQ';
       const cover = (g: typeof game) =>
-        g.slug === 'lost-and-found-desk' || g.slug === 'color-garden'
+        g.slug === 'island-hops' || g.slug === 'lost-and-found-desk' || g.slug === 'color-garden'
           ? (g.localized as any)[lang].coverPath
           : g.slug === 'valley-mail-bridge' || g.slug === 'seed-voyage' || g.slug === 'squirrel-winter-stash'
             ? g.image
