@@ -4123,5 +4123,374 @@
       }
     },
     "secondImage": "/images/games/birdwatching-binoculars/en-second.png"
+  },
+  {
+    "slug": "weather-wardrobe",
+    "title": "Weather Wardrobe",
+    "category": "self-care",
+    "categoryName": "Self-care",
+    "iframeUrl": "https://games.edugamehq.com/games/weather-wardrobe/",
+    "description": "Look at both stops. What will keep Bear covered and leave enough paws free?",
+    "gameGuide": {
+      "howToPlay": [
+        "Tap or click gear to pack it. Tap again to put it away. Use × to unpack before leaving. Press the footprints to try a stop."
+      ],
+      "tips": [
+        "Pack a hooded poncho and either a sun hat or an umbrella. On the sunny walk, wear the hat or open the umbrella. At the rainy stop, put the umbrella away first if it is open. Put on the poncho and use both paws to carry the tray waiting there."
+      ]
+    },
+    "thumbnailUrl": "/images/games/weather-wardrobe/sun.png",
+    "image": "/images/games/weather-wardrobe/sun.png",
+    "difficulty": "Easy",
+    "ageRange": "5–7",
+    "minAge": 5,
+    "maxAge": 7,
+    "tags": [
+      "Self-care",
+      "Weather",
+      "Role-play"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-16",
+    "localized": {
+      "en": {
+        "title": "Weather Wardrobe",
+        "description": "Look at both stops. What will keep Bear covered and leave enough paws free?",
+        "gameGuide": {
+          "howToPlay": [
+            "Tap or click gear to pack it. Tap again to put it away. Use × to unpack before leaving. Press the footprints to try a stop."
+          ],
+          "tips": [
+            "Pack a hooded poncho and either a sun hat or an umbrella. On the sunny walk, wear the hat or open the umbrella. At the rainy stop, put the umbrella away first if it is open. Put on the poncho and use both paws to carry the tray waiting there."
+          ]
+        },
+        "topic": "Self-care",
+        "count": "Role-play",
+        "ageLabel": "Ages 5–7",
+        "outcome": "Worn and packed items count together. An open umbrella or a magnifier uses one paw. A tray needs two.",
+        "play": "Play or continue",
+        "resume": "Play here or in an embed for a temporary round. Open the standalone game to continue in the same browser when storage is available.",
+        "languages": "Game languages",
+        "language": "Language",
+        "coverAlt": "Bear walks in the shade of an open umbrella on a sunny path.",
+        "flags": "Use the arrow keys and Enter, or Tab and Space.",
+        "warning": "Progress is temporary.",
+        "category": "Self-care",
+        "afterAlt": "In the rain, Bear wears a hooded poncho and holds a tray with both paws.",
+        "pair": "At stop 2, going back to the wardrobe keeps your gear and restarts the trip at stop 1. After some trips, you can change just the second stop. Look at both stops and decide what to pack this time."
+      },
+      "ja": {
+        "title": "お天気クローゼット",
+        "description": "行く場所を2つとも見てみよう。クマさんが日ざしや雨をよけて、ひつような手を空けておくには、何をもっていけばいいかな？",
+        "gameGuide": {
+          "howToPlay": [
+            "ものをタップかクリックして、もっていくものに入れよう。もう一度タップするとしまえるよ。出発前に外すなら×を押そう。足あとを押すと、その場所でやってみられるよ。"
+          ],
+          "tips": [
+            "フードつき雨ポンチョと、日よけぼうしか、かさのどちらかをもっていこう。晴れた道では、ぼうしをかぶるか、かさをさそう。雨の場所でかさが開いていたら、先にしまおう。ポンチョを着て、そこにあるおぼんをりょう手ではこぼう。"
+          ]
+        },
+        "topic": "身の回りのこと",
+        "count": "ごっこ遊び",
+        "ageLabel": "5〜7歳",
+        "outcome": "身につけるものと、かばんに入れるものは、合わせて数えるよ。かさをさしたり、虫めがねを使ったりすると、手を1つ使うよ。おぼんにはりょう手がひつようだよ。",
+        "play": "あそぶ・つづける",
+        "resume": "とりをタップして、近くで見てみよう。",
+        "languages": "ゲームの言語",
+        "language": "言語",
+        "coverAlt": "クマさんが晴れた道を、開いたかさの日かげで歩いている。",
+        "flags": "矢印キーとEnterキー、またはTabキーとスペースキーで遊べるよ。",
+        "warning": "進みぐあいは保存されないよ。",
+        "category": "身の回りのこと",
+        "afterAlt": "雨の中、クマさんがフードつき雨ポンチョを着て、おぼんをりょう手で持っている。",
+        "pair": "2つ目の場所からクローゼットへ戻ると、持ちものはそのままで、1つ目の場所からやり直せるよ。お出かけによっては、終わったあとに2つ目の場所だけ変えられるよ。2つの場所を見て、今度は何を持っていくか決めよう。"
+      },
+      "zh": {
+        "title": "衣橱天气台",
+        "description": "看看两站。带什么能帮小熊遮阳或挡雨，还能空出够用的手？",
+        "gameGuide": {
+          "howToPlay": [
+            "点按或点击东西，就带上它。再点一下可以收起它。出发前按 × 可把它移出背包。按脚印试试这一站。"
+          ],
+          "tips": [
+            "带上带帽雨披，再选一顶遮阳帽或一把伞。晴天散步时，戴帽子或撑开伞。到了下雨的那一站，如果伞还撑着，先把它收起来。穿上雨披，用两只手端起等在那里的托盘。"
+          ]
+        },
+        "topic": "生活自理",
+        "count": "角色扮演",
+        "ageLabel": "5–7岁",
+        "outcome": "穿戴的和放进包里的东西一起算。撑伞或用放大镜各占一只手。端托盘要用两只手。",
+        "play": "开始或继续",
+        "resume": "页面内试玩与外嵌只保留临时进度。用独立入口打开，可在允许存储的同一浏览器里继续。",
+        "languages": "游戏语言",
+        "language": "语言",
+        "coverAlt": "小熊走在阳光下的小路上，一把撑开的伞为它遮阳。",
+        "flags": "用方向键和 Enter 键，或用 Tab 键和空格键。",
+        "warning": "进度只会临时保留。",
+        "category": "生活自理",
+        "afterAlt": "雨中，小熊穿着带帽雨披，两只手端着托盘。",
+        "pair": "在第 2 站回衣橱，会保留已带的物品，并从第 1 站重新出发。完成某些旅程后，可以只换第二站。看看两站，再决定这次带什么。"
+      },
+      "es": {
+        "title": "El armario del tiempo",
+        "description": "Mira las dos paradas. ¿Qué protegerá al osito del tiempo y le dejará las patas libres que necesita?",
+        "gameGuide": {
+          "howToPlay": [
+            "Toca o haz clic en un objeto para llevarlo. Tócalo otra vez para guardarlo. Pulsa × para sacarlo de la mochila antes de salir. Toca las huellas para probar la parada."
+          ],
+          "tips": [
+            "Lleva un poncho con capucha y elige un sombrero para el sol o un paraguas. En el paseo al sol, ponte el sombrero o abre el paraguas. En la parada con lluvia, guarda primero el paraguas si está abierto. Ponte el poncho y usa las dos patas para llevar la bandeja que te espera allí."
+          ]
+        },
+        "topic": "Autocuidado",
+        "count": "Juego de roles",
+        "ageLabel": "De 5 a 7 años",
+        "outcome": "Lo que llevas puesto y lo que guardas en la mochila cuentan juntos. Un paraguas abierto o una lupa ocupan una pata. La bandeja necesita dos.",
+        "play": "Jugar o continuar",
+        "resume": "Toca un ave para verla de cerca.",
+        "languages": "Idiomas del juego",
+        "language": "Idioma",
+        "coverAlt": "El osito camina por un sendero soleado a la sombra de un paraguas abierto.",
+        "flags": "Usa las flechas y la tecla Intro, o Tab y la barra espaciadora.",
+        "warning": "Tu avance no se guarda.",
+        "category": "Autocuidado",
+        "afterAlt": "Bajo la lluvia, el osito lleva un poncho con capucha y sostiene una bandeja con las dos patas.",
+        "pair": "Si vuelves al armario desde la parada 2, conservas lo que llevas y vuelves a empezar en la parada 1. Al terminar algunos viajes, puedes cambiar solo la segunda parada. Mira las dos paradas y decide qué llevar esta vez."
+      },
+      "pt-BR": {
+        "title": "Guarda-roupa do tempo",
+        "description": "Veja as duas paradas. O que protege o ursinho do tempo e deixa livres as patas de que ele precisa?",
+        "gameGuide": {
+          "howToPlay": [
+            "Toque ou clique num item para levar. Toque de novo para guardar. Use × para tirar o item da mochila antes de sair. Toque nas pegadas para tentar a parada."
+          ],
+          "tips": [
+            "Leve uma capa de chuva com capuz e escolha um chapéu de sol ou um guarda-chuva. No passeio ao sol, coloque o chapéu ou abra o guarda-chuva. Na parada com chuva, guarde o guarda-chuva primeiro se ele estiver aberto. Vista a capa e use as duas patas para levar a bandeja que está lá."
+          ]
+        },
+        "topic": "Autocuidado",
+        "count": "Faz de conta",
+        "ageLabel": "De 5 a 7 anos",
+        "outcome": "O que você veste e o que leva na mochila contam juntos. Um guarda-chuva aberto ou uma lupa ocupa uma pata. A bandeja precisa de duas.",
+        "play": "Jogar ou continuar",
+        "resume": "Toque em uma ave para ver de perto.",
+        "languages": "Idiomas do jogo",
+        "language": "Idioma",
+        "coverAlt": "O ursinho caminha por um caminho ensolarado à sombra de um guarda-chuva aberto.",
+        "flags": "Use as setas e Enter, ou Tab e a barra de espaço.",
+        "warning": "Seu progresso é temporário.",
+        "category": "Autocuidado",
+        "afterAlt": "Na chuva, o ursinho veste uma capa de chuva com capuz e segura uma bandeja com as duas patas.",
+        "pair": "Se você voltar ao guarda-roupa na parada 2, mantém seus itens e recomeça o passeio na parada 1. Depois de alguns passeios, dá para trocar só a segunda parada. Veja as duas paradas e decida o que levar desta vez."
+      },
+      "fr": {
+        "title": "L’armoire météo",
+        "description": "Regarde les deux étapes. Que peut prendre l’ourson pour se protéger du soleil ou de la pluie et garder assez de pattes libres ?",
+        "gameGuide": {
+          "howToPlay": [
+            "Touche ou clique sur un objet pour l’emporter. Touche-le encore pour le ranger. Appuie sur × pour l’enlever du sac avant de partir. Touche les empreintes pour essayer une étape."
+          ],
+          "tips": [
+            "Emporte un poncho à capuche et choisis un chapeau de soleil ou un parapluie. Pour la promenade au soleil, mets le chapeau ou ouvre le parapluie. À l’étape sous la pluie, range d’abord le parapluie s’il est ouvert. Enfile le poncho et porte avec tes deux pattes le plateau qui t’attend là."
+          ]
+        },
+        "topic": "Autonomie au quotidien",
+        "count": "Jeu de rôle",
+        "ageLabel": "5 à 7 ans",
+        "outcome": "Ce que tu portes et ce que tu mets dans le sac comptent ensemble. Un parapluie ouvert ou une loupe prend une patte. Il en faut deux pour un plateau.",
+        "play": "Jouer ou continuer",
+        "resume": "Touche un oiseau pour le voir de près.",
+        "languages": "Langues du jeu",
+        "language": "Langue",
+        "coverAlt": "L’ourson marche sur un chemin ensoleillé, à l’ombre d’un parapluie ouvert.",
+        "flags": "Utilise les flèches et Entrée, ou Tab et la barre d’espace.",
+        "warning": "Ta progression est temporaire.",
+        "category": "Autonomie au quotidien",
+        "afterAlt": "Sous la pluie, l’ourson porte un poncho à capuche et tient un plateau avec ses deux pattes.",
+        "pair": "Si tu retournes à l’armoire depuis le deuxième arrêt, tu gardes ton matériel et tu recommences au premier arrêt. Après certains trajets, tu peux changer seulement le deuxième arrêt. Regarde les deux arrêts et décide quoi emporter cette fois."
+      },
+      "de": {
+        "title": "Der Wetter-Kleiderschrank",
+        "description": "Schau dir beide Stopps an. Was schützt den Bären vor Sonne oder Regen und lässt ihm genug Pfoten frei?",
+        "gameGuide": {
+          "howToPlay": [
+            "Tippe oder klicke auf eine Sache, um sie mitzunehmen. Tippe noch mal darauf, um sie zu verstauen. Mit × packst du sie vor dem Losgehen wieder aus. Tippe auf die Fußspuren, um einen Stopp zu probieren."
+          ],
+          "tips": [
+            "Pack einen Regenponcho mit Kapuze ein und wähle dazu einen Sonnenhut oder einen Schirm. Setz für den Spaziergang in der Sonne den Hut auf oder spann den Schirm auf. Wenn es am zweiten Stopp regnet, pack den Schirm zuerst weg, falls er offen ist. Zieh den Poncho an und trag das Tablett, das dort wartet, mit beiden Pfoten."
+          ]
+        },
+        "topic": "Selbstständigkeit im Alltag",
+        "count": "Rollenspiel",
+        "ageLabel": "5–7 Jahre",
+        "outcome": "Angezogene und eingepackte Sachen zählen zusammen. Ein offener Schirm oder eine Lupe braucht eine Pfote. Für ein Tablett brauchst du zwei.",
+        "play": "Spielen oder weiterspielen",
+        "resume": "Tippe auf einen Vogel, um ihn aus der Nähe zu sehen.",
+        "languages": "Spielsprachen",
+        "language": "Sprache",
+        "coverAlt": "Der Bär läuft auf einem sonnigen Weg im Schatten eines aufgespannten Schirms.",
+        "flags": "Benutze die Pfeiltasten und Enter oder Tab und die Leertaste.",
+        "warning": "Dein Spielstand wird nicht gespeichert.",
+        "category": "Selbstständigkeit im Alltag",
+        "afterAlt": "Im Regen trägt der Bär einen Regenponcho mit Kapuze und hält ein Tablett mit beiden Pfoten.",
+        "pair": "Wenn du bei Halt 2 zum Schrank zurückgehst, behältst du deine Sachen und startest die Tour wieder bei Halt 1. Nach manchen Touren kannst du nur den zweiten Halt ändern. Schau dir beide Halte an und entscheide, was du diesmal mitnimmst."
+      },
+      "ko": {
+        "title": "날씨 옷장",
+        "description": "두 곳을 모두 봐요. 곰이 햇빛이나 비를 피하면서 필요한 앞발을 비워 두려면 뭘 챙겨야 할까요?",
+        "gameGuide": {
+          "howToPlay": [
+            "물건을 누르거나 클릭해 챙겨요. 다시 누르면 넣어 둬요. 출발 전에 빼려면 ×를 눌러요. 발자국을 누르면 그곳에서 해 볼 수 있어요."
+          ],
+          "tips": [
+            "모자 달린 우비와 함께 햇빛 가리개 모자나 우산 중 하나를 챙겨요. 맑은 날 산책할 때는 모자를 쓰거나 우산을 펴요. 비 오는 곳에서 우산을 펴고 있다면 먼저 접어서 넣어요. 우비를 입고 그곳에 있는 쟁반을 두 앞발로 들어 옮겨요."
+          ]
+        },
+        "topic": "생활 자립",
+        "count": "역할 놀이",
+        "ageLabel": "5~7세",
+        "outcome": "입은 것과 가방에 넣은 것은 함께 세요. 우산을 펴거나 돋보기를 쓰면 앞발 하나를 써요. 쟁반은 두 앞발이 필요해요.",
+        "play": "시작하거나 이어 하기",
+        "resume": "새를 눌러 가까이 봐요.",
+        "languages": "게임 언어",
+        "language": "언어",
+        "coverAlt": "곰이 활짝 편 우산 그늘 아래에서 햇빛이 드는 길을 걸어요.",
+        "flags": "방향키와 Enter 키, 또는 Tab 키와 스페이스바를 써요.",
+        "warning": "진행 내용은 저장되지 않아요.",
+        "category": "생활 자립",
+        "afterAlt": "빗속에서 곰이 모자 달린 우비를 입고 두 앞발로 쟁반을 들어요.",
+        "pair": "두 번째 장소에서 옷장으로 돌아가면 챙긴 물건은 그대로 두고 첫 번째 장소부터 다시 시작해요. 어떤 여행을 마치면 두 번째 장소만 바꿀 수 있어요. 두 장소를 보고 이번에 뭘 가져갈지 정해요."
+      },
+      "ru": {
+        "title": "Шкаф на любую погоду",
+        "description": "Посмотри на обе остановки. Что защитит Мишку от солнца или дождя и оставит свободными нужные лапы?",
+        "gameGuide": {
+          "howToPlay": [
+            "Нажми на вещь или коснись её, чтобы взять с собой. Нажми ещё раз, чтобы убрать её. До выхода нажми ×, чтобы вынуть вещь из рюкзака. Нажми на следы, чтобы попробовать пройти остановку."
+          ],
+          "tips": [
+            "Возьми накидку от дождя с капюшоном и выбери панаму или зонт. На прогулке под солнцем надень панаму или раскрой зонт. На дождливой остановке сначала убери зонт, если он раскрыт. Надень накидку и неси поднос, который ждёт там, обеими лапами."
+          ]
+        },
+        "topic": "Самообслуживание",
+        "count": "Ролевая игра",
+        "ageLabel": "5–7 лет",
+        "outcome": "Вещи на Мишке и в рюкзаке считаются вместе. Для раскрытого зонта или лупы нужна одна лапа. Для подноса нужны две.",
+        "play": "Играть или продолжить",
+        "resume": "Нажми на птицу, чтобы рассмотреть её вблизи.",
+        "languages": "Языки игры",
+        "language": "Язык",
+        "coverAlt": "Мишка идёт по солнечной тропинке в тени раскрытого зонта.",
+        "flags": "Используй клавиши со стрелками и Enter или Tab и пробел.",
+        "warning": "Прогресс временный.",
+        "category": "Самообслуживание",
+        "afterAlt": "Под дождём Мишка в накидке с капюшоном держит поднос обеими лапами.",
+        "pair": "Если на остановке 2 вернуться к шкафу, вещи останутся с тобой, а поездка начнётся снова с остановки 1. После некоторых поездок можно сменить только вторую остановку. Посмотри на обе остановки и реши, что взять на этот раз."
+      },
+      "hi": {
+        "title": "मौसम की अलमारी",
+        "description": "दोनों पड़ाव देखो। क्या भालू को धूप या बारिश से बचाएगा और उसके ज़रूरत भर पंजे खाली रखेगा?",
+        "gameGuide": {
+          "howToPlay": [
+            "सामान साथ लेने के लिए उसे छुओ या क्लिक करो। उसे रख देने के लिए फिर छुओ। निकलने से पहले बैग से हटाने के लिए × दबाओ। पड़ाव आज़माने के लिए पैरों के निशान दबाओ।"
+          ],
+          "tips": [
+            "टोपी वाली बरसाती रखो और साथ में धूप की टोपी या छाता चुनो। धूप में टहलते समय टोपी पहनो या छाता खोलो। बारिश वाले पड़ाव पर अगर छाता खुला है, तो पहले उसे बंद करके रख दो। बरसाती पहनो और वहाँ रखी ट्रे को दोनों पंजों से उठाकर ले जाओ।"
+          ]
+        },
+        "topic": "अपना ध्यान रखना",
+        "count": "किरदार निभाने का खेल",
+        "ageLabel": "5–7 साल",
+        "outcome": "पहनी हुई और बैग में रखी चीज़ें साथ गिनी जाती हैं। खुले छाते या आवर्धक शीशे के लिए एक पंजा चाहिए। ट्रे के लिए दोनों पंजे चाहिए।",
+        "play": "खेलो या जारी रखो",
+        "resume": "किसी चिड़िया को पास से देखने के लिए उस पर टैप करो।",
+        "languages": "खेल की भाषाएँ",
+        "language": "भाषा",
+        "coverAlt": "भालू धूप वाले रास्ते पर खुले छाते की छाँव में चल रहा है।",
+        "flags": "तीर वाली कुंजियाँ और Enter, या Tab और Space इस्तेमाल करो।",
+        "warning": "खेल की प्रगति सेव नहीं होगी।",
+        "category": "अपना ध्यान रखना",
+        "afterAlt": "बारिश में भालू टोपी वाली बरसाती पहने है और दोनों पंजों से ट्रे पकड़े है।",
+        "pair": "दूसरे पड़ाव से अलमारी में लौटने पर तुम्हारा सामान साथ रहता है और सफ़र पहले पड़ाव से फिर शुरू होता है। कुछ सफ़र पूरे होने पर तुम सिर्फ़ दूसरा पड़ाव बदल सकते हो। दोनों पड़ाव देखो और तय करो कि इस बार क्या ले जाना है।"
+      },
+      "ar": {
+        "title": "خزانة الطقس",
+        "description": "انظر إلى المحطّتين. ماذا يأخذ الدبّ ليحتمي من الشمس أو المطر وتبقى لديه كفّان أو كفّ فارغة بقدر حاجته؟",
+        "gameGuide": {
+          "howToPlay": [
+            "اضغط على غرض أو انقر عليه لتأخذه. اضغط عليه ثانيةً لتضعه في الحقيبة. استخدم × لإخراجه قبل الانطلاق. اضغط على آثار الأقدام لتجرّب المحطّة."
+          ],
+          "tips": [
+            "خذ رداء مطر بغطاء رأس، واختر معه قبّعة للشمس أو مظلّة. عند المشي في الشمس، ارتدِ القبّعة أو افتح المظلّة. عند المحطّة الممطرة، ضع المظلّة في الحقيبة أوّلًا إن كانت مفتوحة. ارتدِ رداء المطر واحمل الصينيّة التي تنتظرك هناك بكلتا كفّيك."
+          ]
+        },
+        "topic": "العناية بالنفس",
+        "count": "تمثيل الأدوار",
+        "ageLabel": "للأعمار من ٥ إلى ٧ سنوات",
+        "outcome": "تُحسب الأشياء التي ترتديها والتي تضعها في الحقيبة معًا. تحتاج المظلّة المفتوحة أو العدسة المكبّرة إلى كفّ واحدة. وتحتاج الصينيّة إلى كفّين.",
+        "play": "العب أو تابع",
+        "resume": "المس طائرًا لترى شكله عن قرب.",
+        "languages": "لغات اللعبة",
+        "language": "اللغة",
+        "coverAlt": "يمشي الدبّ على درب مشمس في ظلّ مظلّة مفتوحة.",
+        "flags": "استخدم مفاتيح الأسهم وEnter، أو Tab ومفتاح المسافة.",
+        "warning": "تقدّمك مؤقت.",
+        "category": "العناية بالنفس",
+        "afterAlt": "تحت المطر، يرتدي الدبّ رداء مطر بغطاء رأس ويحمل صينيّة بكلتا كفّيه.",
+        "pair": "إذا عدت من المحطة الثانية إلى الخزانة، فستحتفظ بأغراضك وتبدأ الرحلة من المحطة الأولى من جديد. بعد بعض الرحلات، يمكنك تغيير المحطة الثانية فقط. انظر إلى المحطتين واختر ما ستحمله هذه المرة."
+      },
+      "he": {
+        "title": "ארון מזג האוויר",
+        "description": "מסתכלים על שתי התחנות. מה יגן על הדוב מהשמש או מהגשם וישאיר לו מספיק כפות פנויות?",
+        "gameGuide": {
+          "howToPlay": [
+            "לוחצים על פריט כדי לקחת אותו. לוחצים שוב כדי להחזיר אותו לתיק. לפני היציאה, לוחצים על × כדי להוציא אותו מהתיק. לוחצים על עקבות הכפות כדי לנסות את התחנה."
+          ],
+          "tips": [
+            "לוקחים שכמיית גשם עם ברדס ובוחרים כובע שמש או מטרייה. בטיול בשמש חובשים את הכובע או פותחים את המטרייה. בתחנה הגשומה, אם המטרייה פתוחה, קודם סוגרים אותה ומחזירים לתיק. לובשים את השכמייה ונושאים בשתי הכפות את המגש שמחכה שם."
+          ]
+        },
+        "topic": "עצמאות בחיי היום־יום",
+        "count": "משחק תפקידים",
+        "ageLabel": "גילאי 5–7",
+        "outcome": "סופרים יחד את מה שלובשים ואת מה שבתיק. מטרייה פתוחה או זכוכית מגדלת תופסות כף אחת. למגש צריך שתיים.",
+        "play": "לשחק או להמשיך",
+        "resume": "מקישים על ציפור כדי לראות אותה מקרוב.",
+        "languages": "שפות המשחק",
+        "language": "שפה",
+        "coverAlt": "הדוב הולך בשביל שטוף שמש, בצל מטרייה פתוחה.",
+        "flags": "משתמשים במקשי החצים וב־Enter, או ב־Tab ובמקש הרווח.",
+        "warning": "ההתקדמות זמנית.",
+        "category": "עצמאות בחיי היום־יום",
+        "afterAlt": "בגשם, הדוב לובש שכמיית גשם עם ברדס ומחזיק מגש בשתי כפותיו.",
+        "pair": "אם חוזרים לארון מהתחנה השנייה, הציוד נשאר איתך והטיול מתחיל שוב בתחנה הראשונה. אחרי טיולים מסוימים אפשר להחליף רק את התחנה השנייה. מסתכלים על שתי התחנות ומחליטים מה לקחת הפעם."
+      }
+    },
+    "secondImage": "/images/games/weather-wardrobe/rain.png"
   }
 ]
