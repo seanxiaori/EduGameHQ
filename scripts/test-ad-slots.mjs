@@ -28,13 +28,17 @@ const ad = {
   getBoundingClientRect: () => ({ width }),
   getAttribute: () => status,
 };
-const container = { dataset: {}, querySelector: () => ad };
+let loads = 0;
+const loader = { content: {}, replaceWith() { loads++; } };
+const ownerDocument = { querySelector: () => loader, importNode: (content) => content };
+const container = { dataset: {}, ownerDocument, querySelector: () => ad };
 const root = { querySelectorAll: () => [container] };
 initAdSlots(root);
 assert.equal(window.adsbygoogle.length, 0, 'Offscreen unit must not request');
 assert.equal(classes.has('adsbygoogle'), false, 'Waiting units must not be selected by another unit’s push');
 intersections[0]([{ isIntersecting: true }]);
 assert.equal(window.adsbygoogle.length, 0, 'Zero-width unit must wait for layout');
+assert.equal(loads, 0);
 width = 320;
 resizes[0]();
 assert.equal(window.adsbygoogle.length, 1);
@@ -44,6 +48,7 @@ initAdSlots(root);
 resizes[0]();
 intersections[0]([{ isIntersecting: true }]);
 assert.equal(window.adsbygoogle.length, 1, 'Repeated init/scroll/resize must not refresh ads');
+assert.equal(loads, 1);
 mutations[0]();
 assert.equal(container.dataset.adState, 'requested', 'Unknown response must not be treated as no fill');
 status = 'filled';

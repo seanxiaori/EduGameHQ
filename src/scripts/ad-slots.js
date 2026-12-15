@@ -27,6 +27,9 @@ export function initAdSlots(root = document) {
       intersection?.disconnect();
       resize?.disconnect();
       try {
+        const doc = container.ownerDocument;
+        const loader = doc.querySelector('template[data-adsense-loader]');
+        if (loader) loader.replaceWith(doc.importNode(loader.content, true));
         (window.adsbygoogle = window.adsbygoogle || []).push({});
       } catch {
         // Do not retry or collapse a possibly in-flight Google request.
@@ -42,7 +45,7 @@ export function initAdSlots(root = document) {
       intersection = new IntersectionObserver((entries) => {
         nearViewport = entries.some((entry) => entry.isIntersecting);
         request();
-      }, { rootMargin: '300px 0px' });
+      }, { rootMargin: '180px 0px' });
       intersection.observe(container);
     }
     request();

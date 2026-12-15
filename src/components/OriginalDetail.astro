@@ -203,7 +203,6 @@ if (!direct) {
             {!direct && <p data-label="question">{t.question}</p>}
           </section>
         </article>
-        <AdSlot lang={t.lang} placement="guide" />
         <section class="panel examples">
           <h2>
             <img src="/learn/icons/magnifying_glass_tilted_left.webp" alt="" width="34" height="34" /><span
@@ -278,6 +277,7 @@ if (!direct) {
       <GameRail lang={t.lang} slug={game.slug} min={game.minAge!} max={game.maxAge!} />
     </div>
     <GameSuggestions lang={t.lang} slug={game.slug} min={game.minAge!} max={game.maxAge!} />
+    <AdSlot lang={t.lang} placement="guide" />
   </main>
   <div class="learn site-end"><LearningFooter lang={t.lang} t={collection} /></div>
   {

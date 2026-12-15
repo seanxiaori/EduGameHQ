@@ -19,7 +19,7 @@ try {
     const url = r.request().url();
     if (new URL(url).origin === origin) return r.continue();
     if (url === loader && !blocked)
-      return r.fulfill({ contentType: 'application/javascript', body: 'window.adsbygoogle ||= [];' });
+      return r.fulfill({ contentType: 'application/javascript', body: 'window.loaderRuns = (window.loaderRuns || 0) + 1;' });
     return r.abort();
   });
   const slot = (name) => p.locator('[data-ad-container="' + name + '"]');
@@ -27,24 +27,33 @@ try {
     const el = slot(name);
     await el.scrollIntoViewIfNeeded();
     await el.locator('ins.adsbygoogle[data-ad-requested]').waitFor({ state: 'attached' });
-    assert.ok(await el.locator('ins').evaluate((tag) => tag.getBoundingClientRect().width >= 250));
+    await p.waitForFunction(() => window.loaderRuns > 0);
+    assert.equal(await p.evaluate(() => window.loaderRuns), 1);
+    assert.equal(await p.evaluate(() => window.adsbygoogle.length), 1);
+    const { width, height } = await el.locator('ins').boundingBox();
+    assert.ok(width >= 250 && width <= 728, name + ' width ' + width);
+    assert.equal(height, width >= 728 ? 90 : width >= 468 ? 60 : 50);
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   };
-  for (const width of [1440, 320]) {
+  for (const width of [2560, 1920, 1440, 1024, 768, 620, 390, 320]) {
     await p.setViewportSize({ width, height: 800 });
     await p.goto(origin + '/zh/');
+    await p.waitForSelector('[data-ad-state="waiting"]', { state: 'attached' });
+    assert.equal(await p.evaluate(() => window.loaderRuns), undefined);
+    assert.equal(await p.locator('[data-ad-container]').count(), 1);
+    await p.fill('#find', 'zzzzzzzzzzzz');
+    await p.waitForSelector('.empty');
+    assert.equal(await slot('home').isVisible(), false);
+    await p.fill('#find', '');
     await requested('home');
     assert.ok(
       await p.evaluate(
         () =>
-          document.querySelector('[data-ad-container="home"]').getBoundingClientRect().top >
-          document.querySelector('.spotlight').getBoundingClientRect().bottom,
+          document.querySelector('[data-ad-container="home"]').getBoundingClientRect().top >=
+          document.querySelector('.lobby').getBoundingClientRect().bottom,
       ),
     );
-    if (width === 1440) await requested('sidebar');
-    else assert.equal(await slot('sidebar').isVisible(), false);
     await requested('home');
-    assert.equal(await p.evaluate(() => window.adsbygoogle.length), width === 1440 ? 2 : 1);
     await slot('home')
       .locator('ins')
       .evaluate((el) => (el.dataset.adStatus = 'filled'));
@@ -56,11 +65,16 @@ try {
     await p.goto(origin + '/zh/library/?q=zzzzzzzzzzz');
     await p.waitForSelector('#empty');
     assert.equal(await slot('listing').isVisible(), false);
+    assert.equal(await p.evaluate(() => window.loaderRuns), undefined);
     await p.click('#reset');
     await requested('listing');
     for (const slug of ['shot-arcs', 'tideport-locks']) {
       await p.goto(origin + '/zh/games/' + slug + '/');
       await requested('guide');
+      assert.ok(await p.evaluate(() =>
+        document.querySelector('[data-ad-unit]').getBoundingClientRect().top >
+        document.querySelector('#explore-games').getBoundingClientRect().bottom
+      ));
       const gap = await p.evaluate(
         () =>
           document.querySelector('[data-ad-unit]').getBoundingClientRect().top -
@@ -72,6 +86,7 @@ try {
   }
   blocked = true;
   await p.goto(origin + '/zh/');
+  await slot('home').scrollIntoViewIfNeeded();
   await p.waitForSelector('html[data-ad-loader="failed"]');
   assert.equal(await p.locator('[data-ad-container]:visible').count(), 0);
   assert.deepEqual(errors, []);

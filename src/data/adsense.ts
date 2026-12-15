@@ -1,10 +1,9 @@
 // AdSense publisher and existing display units. Keep Google sign-in and GA independent.
 export const publisher = 'ca-pub-6509438403900392';
 export const displayAds = {
-  home: { id: '6219019448', format: 'horizontal' },
-  sidebar: { id: '1922752061', format: 'rectangle' },
-  listing: { id: '3312192068', format: 'horizontal' },
-  guide: { id: '2088202749', format: 'rectangle' },
+  home: '6219019448',
+  listing: '3312192068',
+  guide: '2088202749',
 } as const;
 
 export const adLabels = {

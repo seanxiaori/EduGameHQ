@@ -7,22 +7,16 @@ interface Props {
   lang: Locale;
 }
 const { placement, lang } = Astro.props;
-const { id, format } = displayAds[placement];
 const label = adLabels[lang];
 ---
 
-<section class="ad-slot" aria-label={label} data-ad-container={placement} data-format={format}>
-  <div class="ad-slot-inner">
-    <div class="ad-slot-label">{label}</div>
-    <ins
-      data-ad-unit
-      style="display:block"
-      data-ad-client={publisher}
-      data-ad-slot={id}
-      data-ad-format={format}
-      data-tag-for-age-treatment="1"
-      data-full-width-responsive="false"></ins>
-  </div>
+<section class="ad-slot" aria-label={label} data-ad-container={placement}>
+  <span class="ad-label">{label}</span>
+  <ins
+    data-ad-unit
+    data-ad-client={publisher}
+    data-ad-slot={displayAds[placement]}
+    data-tag-for-age-treatment="1"></ins>
 </section>
 
 <script>
@@ -32,49 +26,43 @@ const label = adLabels[lang];
 </script>
 
 <style>
+  /* The ad lives in normal flow, outside all card grids and player controls. */
   .ad-slot {
-    width: 100%;
-    min-width: 0;
-    margin: 24px auto;
-    display: flex;
-    justify-content: center;
-  }
-  .ad-slot-inner {
-    width: min(100%, 994px);
-    min-height: 128px;
-    padding: 8px 10px;
-    border: 1px solid #dce4f2;
-    border-radius: 14px;
-    background: white;
-  }
-  .ad-slot-label {
-    margin-bottom: 6px;
-    color: #536581;
-    font:
-      600 12px/16px system-ui,
-      sans-serif;
+    container-type: inline-size;
+    width: min(100%, 760px);
+    margin: 36px auto 24px;
+    padding-inline: 10px;
     text-align: center;
   }
-  .ad-slot[data-format='rectangle'] .ad-slot-inner {
-    width: min(100%, 358px);
-    min-height: 290px;
+  .ad-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: #536581;
+    font: 600 12px/16px system-ui, sans-serif;
   }
-  .ad-slot[data-ad-container='home'] {
-    /* On phones the home columns become one ordered flex list. Keep games first. */
-    order: 1;
-    margin-bottom: 0;
+  .ad-label::before,
+  .ad-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #d5deed;
   }
-  .ad-slot[data-ad-container='sidebar'] {
-    margin: 0;
-    padding: 0;
-    box-shadow: none;
-    background: none;
+  /* Reserve the actual creative size before loading. Never clip a creative. */
+  ins {
+    display: block;
+    margin-inline: auto;
+    width: min(100%, 320px);
+    height: 50px;
   }
-  @media (max-width: 1299px) {
-    .ad-slot[data-ad-container='sidebar'] {
-      display: none;
-    }
+  @container (min-width: 468px) {
+    ins { width: 468px; height: 60px; }
   }
+  @container (min-width: 728px) {
+    ins { width: 728px; height: 90px; }
+  }
+  :global(.lobby:not(:has([data-game]:not([hidden])))) + .ad-slot,
   :global(html[data-ad-loader='failed']) .ad-slot,
   .ad-slot[data-ad-state='empty'] {
     display: none;

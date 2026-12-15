@@ -134,7 +134,6 @@ const path = (locale: Locale) => (locale === 'en' ? '/' : '/' + locale.toLowerCa
         </aside>
         <div class="center">
           <GameSpotlight {lang} {t} />
-          <AdSlot {lang} placement="home" />
           <section id="games">
             <div class="toolbar">
               <h2>
@@ -271,9 +270,9 @@ const path = (locale: Locale) => (locale === 'en' ? '/' : '/' + locale.toLowerCa
               ))
             }
           </section>
-          <AdSlot {lang} placement="sidebar" />
         </aside>
       </div>
+      <AdSlot {lang} placement="home" />
       <template id="cover">
         <a
           ><img alt="" width="360" height="225" referrerpolicy="no-referrer" />

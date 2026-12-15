@@ -14,6 +14,7 @@ export function verifyAdPages(root, locales, slugs) {
     const html = readFileSync(join(root, path, 'index.html'), 'utf8');
     assert.equal(html.split('adsbygoogle.js').length - 1, Number(!!units.length), path);
     if (units.length) {
+      assert.ok(html.includes('<template data-adsense-loader'), path);
       assert.ok(html.includes('src="' + loader + '"'), path);
       assert.ok(html.includes('name="google-adsense-account" content="' + client + '"'), path);
     }
@@ -31,7 +32,7 @@ export function verifyAdPages(root, locales, slugs) {
   }
   for (const lang of locales) {
     const home = lang === 'en' ? '' : lang.toLowerCase() + '/';
-    check(home, ['6219019448', '1922752061']);
+    check(home, ['6219019448']);
     const listings = [
       'library',
       'search',
