@@ -35,6 +35,78 @@ const favoriteLabel = () =>
 bindFavorite(save, slug);
 new MutationObserver(favoriteLabel).observe(save, { attributes: true, attributeFilter: ['aria-pressed'] });
 const expanded = () => deck.classList.contains('expanded');
+
+if (slug === 'valley-mail-bridge') {
+  // Rotation changes the header height. Track a fully visible deck when
+  // aligned at launch or left slightly below the top by fullscreen exit.
+  let width = innerWidth;
+  let height = innerHeight;
+  let alignedAt: number | undefined;
+  let exitAt: number | undefined;
+  let settling = 0;
+  function playing() {
+    const view = window.visualViewport;
+    if (view && (view.scale !== 1 || view.offsetTop !== 0 || view.height < innerHeight - 1)) return false;
+    return !document.hidden && !player.hidden && !expanded() && !document.fullscreenElement && !dialog.open;
+  }
+
+  function rememberAlignment() {
+    if (settling || width !== innerWidth || height !== innerHeight) return;
+    const managed = alignedAt === scrollY || exitAt === scrollY;
+    alignedAt = undefined;
+    if (exitAt !== scrollY) exitAt = undefined;
+    if (!playing()) return;
+    const box = deck.getBoundingClientRect();
+    if (box.top >= -1 && box.bottom <= height + 1 && (managed || box.top <= 1)) alignedAt = scrollY;
+  }
+
+  // Both native fullscreen and the CSS fallback update this button after
+  // toggling the deck. Read the position after scrollIntoView('nearest').
+  new MutationObserver(() => {
+    exitAt = playing() ? scrollY : undefined;
+    rememberAlignment();
+  }).observe(expand, { attributes: true, attributeFilter: ['aria-pressed'] });
+
+  function settle() {
+    settling = 0;
+    // Ignore height-only changes such as browser chrome or a soft keyboard.
+    const turned =
+      (width > height) !== (innerWidth > innerHeight) && (innerWidth - width) * (innerHeight - height) < 0;
+    width = innerWidth;
+    height = innerHeight;
+    if (
+      turned &&
+      alignedAt === scrollY &&
+      playing() &&
+      (document.activeElement === frame ||
+        document.activeElement === document.body ||
+        (document.activeElement === expand && exitAt === scrollY))
+    ) {
+      const box = deck.getBoundingClientRect();
+      if (box.height <= height && (box.top < -1 || box.bottom > height + 1)) {
+        const delta = box.top < 0 ? Math.floor(box.top) : Math.ceil(box.bottom - height);
+        window.scrollBy({ top: delta, behavior: 'instant' });
+        if (exitAt === alignedAt) exitAt = scrollY;
+        alignedAt = scrollY;
+      }
+    }
+    rememberAlignment();
+  }
+
+  function yieldToUser() {
+    if (settling) alignedAt = undefined;
+  }
+  new ResizeObserver(rememberAlignment).observe(frame);
+  window.addEventListener('scroll', rememberAlignment, { passive: true });
+  window.addEventListener('resize', () => {
+    window.clearTimeout(settling);
+    settling = window.setTimeout(settle, 180);
+  });
+  for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'focusin', 'fullscreenchange']) {
+    document.addEventListener(event, yieldToUser, { passive: true, capture: true });
+  }
+}
+
 function sync() {
   language = document.documentElement.lang as Locale;
   text = playerUI(language);
