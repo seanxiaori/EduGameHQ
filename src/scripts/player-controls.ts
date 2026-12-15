@@ -37,11 +37,12 @@ new MutationObserver(favoriteLabel).observe(save, { attributes: true, attributeF
 const expanded = () => deck.classList.contains('expanded');
 
 if (slug === 'valley-mail-bridge') {
-  // The header above the player changes height on rotation. Remember only
-  // a flush, fully visible deck, never a position chosen partway down the page.
+  // Rotation changes the header height. Track a fully visible deck when
+  // aligned at launch or left slightly below the top by fullscreen exit.
   let width = innerWidth;
   let height = innerHeight;
   let alignedAt: number | undefined;
+  let exitAt: number | undefined;
   let settling = 0;
   function playing() {
     const view = window.visualViewport;
@@ -51,11 +52,20 @@ if (slug === 'valley-mail-bridge') {
 
   function rememberAlignment() {
     if (settling || width !== innerWidth || height !== innerHeight) return;
+    const managed = alignedAt === scrollY || exitAt === scrollY;
     alignedAt = undefined;
+    if (exitAt !== scrollY) exitAt = undefined;
     if (!playing()) return;
     const box = deck.getBoundingClientRect();
-    if (Math.abs(box.top) <= 1 && box.bottom <= height + 1) alignedAt = scrollY;
+    if (box.top >= -1 && box.bottom <= height + 1 && (managed || box.top <= 1)) alignedAt = scrollY;
   }
+
+  // Both native fullscreen and the CSS fallback update this button after
+  // toggling the deck. Read the position after scrollIntoView('nearest').
+  new MutationObserver(() => {
+    exitAt = playing() ? scrollY : undefined;
+    rememberAlignment();
+  }).observe(expand, { attributes: true, attributeFilter: ['aria-pressed'] });
 
   function settle() {
     settling = 0;
@@ -68,11 +78,16 @@ if (slug === 'valley-mail-bridge') {
       turned &&
       alignedAt === scrollY &&
       playing() &&
-      (document.activeElement === frame || document.activeElement === document.body)
+      (document.activeElement === frame ||
+        document.activeElement === document.body ||
+        (document.activeElement === expand && exitAt === scrollY))
     ) {
       const box = deck.getBoundingClientRect();
-      if (box.height <= height + 1 && (box.top < -1 || box.bottom > height + 1)) {
-        window.scrollBy({ top: box.top, behavior: 'instant' });
+      if (box.height <= height && (box.top < -1 || box.bottom > height + 1)) {
+        const delta = box.top < 0 ? Math.floor(box.top) : Math.ceil(box.bottom - height);
+        window.scrollBy({ top: delta, behavior: 'instant' });
+        if (exitAt === alignedAt) exitAt = scrollY;
+        alignedAt = scrollY;
       }
     }
     rememberAlignment();
