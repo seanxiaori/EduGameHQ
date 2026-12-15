@@ -14,7 +14,7 @@
 按环境核对配置。在生产前测试两条真实登录路径。不要把任何密钥加入仓库、客户端变量或聊天。
 
 1. 复核 [Resend 域名](https://resend.com/domains) 所列 login.edugamehq.com 的记录，配置 DNS 并验证。保持追踪关闭。只给该域名配置发送权限。服务端 RESEND_API_KEY 使用安全的密钥绑定，发件地址为 login@login.edugamehq.com。[Resend 发送接口](https://resend.com/docs/api-reference/emails/send-email)
-2. 在 [Cloudflare Pages 绑定](https://developers.cloudflare.com/pages/functions/bindings/) 中为预览环境使用单独的 D1，依次执行 migrations/0001_family.sql 和 migrations/0002_learning_profiles.sql（已执行 0001 的环境只需 0002），绑定 FAMILY_DB。FAMILY_ORIGIN 必须等于固定 HTTPS 站点来源，不带路径和尾斜杠。FAMILY_SECRET 使用高熵随机值，至少 32 字符。它用于派生账户标识，轮换前需要迁移方案。
+2. 在 [Cloudflare Pages 绑定](https://developers.cloudflare.com/pages/functions/bindings/) 中为预览环境使用单独的 D1，依次执行 migrations/0001_family.sql 和 migrations/0002_learning_profiles.sql（旧环境首次确认同步新游戏时会自动补上缺失的 activities 列，已有该列时请跳过 0002），绑定 FAMILY_DB。FAMILY_ORIGIN 必须等于固定 HTTPS 站点来源，不带路径和尾斜杠。FAMILY_SECRET 使用高熵随机值，至少 32 字符。它用于派生账户标识，轮换前需要迁移方案。
 3. 按 [Google Web 应用授权流程](https://developers.google.com/identity/protocols/oauth2/web-server) 配置 Web 客户端、测试用户和精确回调地址。服务端绑定 GOOGLE_CLIENT_ID、GOOGLE_CLIENT_SECRET。回调为 FAMILY_ORIGIN 后接 /api/family/callback。生产如使用 www 主域，地址为 https://www.edugamehq.com/api/family/callback 。预览凭据与生产隔离。
 4. 实际联调需经授权使用测试地址、测试账号。检查取消、拒绝、过期、重放、重登、跨设备保存与删除、同语言回跳和无凭据降级。复核广告隔离及同源脚本权限，完善公开隐私政策。没有配置时登录区停用，游戏架仍可使用。测试通过且具备对应发布授权后才可上线。回退可先关闭登录入口与凭据绑定并恢复旧版静态站，保留数据库。
 

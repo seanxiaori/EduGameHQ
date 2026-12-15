@@ -34,7 +34,7 @@ const mf = new Miniflare({
 });
 try {
   const db = await mf.getD1Database("FAMILY_DB");
-  const migration = readFileSync("migrations/0001_family.sql", "utf8") + readFileSync("migrations/0002_learning_profiles.sql","utf8");
+  const migration = readFileSync("migrations/0001_family.sql", "utf8") + (process.env.FAMILY_PREMIGRATED ? readFileSync("migrations/0002_learning_profiles.sql","utf8") : "");
   for (const stmt of migration.split(";"))
     if (stmt.trim()) await db.prepare(stmt).run();
   const call = async (op, data, cookie = "") =>
@@ -82,6 +82,9 @@ try {
     200,
   );
   assert.deepEqual(await learning(), [{ day, correct: 3, practice: 5, activities: [] }]);
+  const activities = ["island-hops"];
+  assert.equal((await call("learning", { ...report, activities }, session)).status, 200);
+  assert.deepEqual(await learning(), [{ day, correct: 3, practice: 5, activities }]);
   assert.equal(
     (await call("learning", { day, remove: true, confirm: true }, session))
       .status,

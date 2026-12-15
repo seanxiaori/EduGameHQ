@@ -133,7 +133,7 @@ assert.equal((await call("learning", item, user)).status, 200);
 // A pilot account and its saved day survive the additive migration.
 const originalJournal = [{ day, correct: 3, practice: 1, activities: [] }];
 assert.deepEqual((await status(user)).learning, originalJournal);
-db.exec(readFileSync("migrations/0002_learning_profiles.sql", "utf8"));
+if (process.env.FAMILY_PREMIGRATED) db.exec(readFileSync("migrations/0002_learning_profiles.sql", "utf8"));
 assert.deepEqual((await status(user)).learning, originalJournal);
 assert.equal(
   (await call("learning", { ...item, correct: 1, practice: 4, activities: ["valley-mail-bridge"] }, secondDevice))

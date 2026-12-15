@@ -230,7 +230,7 @@ async function handle(req, env) {
       )
     )
       return fail();
-    await db.batch([
+    const saveDay = () => db.batch([
       activities.length === 0 ? sql(
         `INSERT INTO family_learning(account,day,correct,practice) VALUES(?,?,?,?)
          ON CONFLICT(account,day) DO UPDATE SET correct=MAX(correct,excluded.correct),
@@ -256,6 +256,19 @@ async function handle(req, env) {
         account,
       ),
     ]);
+    try {
+      await saveDay();
+    } catch (error) {
+      // Existing pilot databases may still be on 0001 at the first confirmed sync.
+      if (!activities.length || !/no column named activities|no such column: (?:family_learning\.)?activities/i.test(String(error))) throw error;
+      try {
+        await sql("ALTER TABLE family_learning ADD COLUMN activities TEXT NOT NULL DEFAULT '[]'").run();
+      } catch (concurrent) {
+        // Another device can finish the same additive migration first.
+        if (!/duplicate column name: activities/i.test(String(concurrent))) throw concurrent;
+      }
+      await saveDay();
+    }
     return reply({ ok: true });
   }
   if (op === "pin") {
