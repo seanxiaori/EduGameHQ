@@ -14,6 +14,8 @@ const t=copyFor(lang);
 const home=lang==='en'?'/':'/'+lang+'/';
 const code=(lang==='pt-br'?'pt-BR':lang) as Locale;
 const collection=learning(code);
+const notice=privacy[lang as keyof typeof privacy];
+const policyHome=lang==='pt-br'?'/':home;
 const catalog=collection.cards.map(g=>[g.slug,g.title,g.small||g.image,g.url]);
 ---
 <!doctype html>
@@ -79,11 +81,8 @@ const catalog=collection.cards.map(g=>[g.slug,g.title,g.small||g.image,g.url]);
       <aside>
         <div class="mark" aria-hidden="true"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3Z" stroke-linejoin="round"/><path d="M12 17c-9-5-2-9 0-5 2-4 9 0 0 5" fill="currentColor" stroke="none"/></svg></div>
         <h2 id="account">{t.account}</h2>
-        <p>{t.scope}</p>
-        <details><summary>{t.account} · {t.records}</summary>
-          <p>{privacy[lang as keyof typeof privacy]}</p>
-        </details>
         <div id="guest">
+          <p>{notice.intro}</p>
           <fieldset disabled id="access">
             <label class="adult"><input type="checkbox" id="adult"/>{t.adult}</label>
             <button type="button" id="google" disabled>
@@ -104,6 +103,14 @@ const catalog=collection.cards.map(g=>[g.slug,g.title,g.small||g.image,g.url]);
         </div>
         <div id="member" hidden><button id="logout">{t.logout}</button><button class="plain" id="remove">{t.remove}</button></div>
         <p role="status" id="message"></p>
+        <div class="account-privacy">
+          <details>
+            <summary>{notice.label}</summary>
+            <p>{notice.records}</p>
+            <p>{notice.account}</p>
+          </details>
+          <a href={policyHome+'privacy-policy/#introduction'}>{collection.utility[0]}{lang==='pt-br'?' (EN)':''}</a>
+        </div>
       </aside>
     </div>
   </main>

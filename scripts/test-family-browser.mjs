@@ -77,6 +77,19 @@ try {
     );
     assert.equal(await p.locator("#favorites a").count(), 1);
     assert.ok(await p.locator("#send").isDisabled());
+    const account = p.locator("aside:has(#account)");
+    assert.match(await account.locator("#guest").textContent(), /EduGameHQ/);
+    assert.doesNotMatch(await account.textContent(), /Resend|Cloudflare/i);
+    await account.locator("summary").click();
+    assert.match(await account.locator("details").innerText(), /30/);
+    const policy = await account.locator(".account-privacy a").getAttribute("href");
+    assert.equal(policy, (lang === "pt-br" ? "/" : home) + "privacy-policy/#introduction");
+    const response = await p.request.get(origin + policy);
+    assert.ok(response.ok(), lang + " privacy link");
+    const policyHtml = await response.text();
+    assert.match(policyHtml, /id="introduction"/);
+    assert.match(policyHtml, /Resend/);
+    assert.match(policyHtml, /Cloudflare/);
     assert.equal(
       await p.evaluate(() => document.documentElement.scrollWidth),
       320,
@@ -149,7 +162,7 @@ try {
   assert.equal(await p.locator("#pins a").count(), 0);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: 12 home links and locales, 320px, RTL, guest, math and reload, simulated sign-in, explicit pin, sign-out",
+    "PASS: 12 home links, account notices and policies, 320px, RTL, guest, math and reload, simulated sign-in, explicit pin, sign-out",
   );
 } finally {
   await browser.close();
