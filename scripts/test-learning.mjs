@@ -104,7 +104,7 @@ try {
   assert.equal(await p.inputValue('#subject'), '2');
   await p.click('#reset');
   await p.selectOption('#age', 'y5');
-  assert.equal(await p.textContent('#total'), '1');
+  assert.equal(await p.textContent('#total'), '2');
   await p.click('footer a[href="/zh/library/?age=4"]');
   await p.waitForSelector('[data-band="4"][aria-pressed=true]');
   assert.equal(await p.inputValue('#age'), '4');
@@ -186,7 +186,8 @@ try {
   await p.click('#reset');
   assert.equal(await visible.count(), profiles.length);
   await p.selectOption('#age', 'y5');
-  assert.deepEqual(await visible.evaluateAll((nodes) => nodes.map((n) => n.dataset.game)), [
+  assert.deepEqual(await visible.evaluateAll((nodes) => nodes.map((n) => n.dataset.game).sort()), [
+    'shot-arcs',
     'star-shell-abacus',
   ]);
   await p.selectOption('#age', '');

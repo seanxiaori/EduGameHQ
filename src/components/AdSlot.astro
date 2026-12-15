@@ -1,116 +1,82 @@
 ---
-interface Props {
-  className?: string;
-  format?: 'auto' | 'horizontal' | 'rectangle';
-  label?: string;
-  placement?: 'game-below-player' | 'game-after-info' | 'content';
-  reserve?: 'compact' | 'leaderboard' | 'rectangle';
-  slot?: string;
-}
+import { adLabels, displayAds, publisher } from '../data/adsense';
+import type { Locale } from '../data/tideport';
 
-const {
-  className = '',
-  format = 'auto',
-  label = 'Advertisement',
-  placement = 'content',
-  reserve = format === 'rectangle' ? 'rectangle' : format === 'horizontal' ? 'leaderboard' : 'compact',
-  slot = '3769513448',
-} = Astro.props;
+interface Props {
+  placement: keyof typeof displayAds;
+  lang: Locale;
+}
+const { placement, lang } = Astro.props;
+const { id, format } = displayAds[placement];
+const label = adLabels[lang];
 ---
 
-<section class={`ad-slot ad-slot--${placement} ${className}`} aria-label={label || 'Sponsored'} data-ad-container data-ad-reserve={reserve}>
+<section class="ad-slot" aria-label={label} data-ad-container={placement} data-format={format}>
   <div class="ad-slot-inner">
-    {label && <div class="ad-slot-label">{label}</div>}
+    <div class="ad-slot-label">{label}</div>
     <ins
       data-ad-unit
       style="display:block"
-      data-ad-client="ca-pub-6509438403900392"
-      data-ad-slot={slot}
+      data-ad-client={publisher}
+      data-ad-slot={id}
       data-ad-format={format}
-      data-full-width-responsive="false"
-    ></ins>
-    <script>
-      import { initAdSlots } from '../scripts/ad-slots.js';
-      initAdSlots();
-      document.addEventListener('astro:page-load', () => initAdSlots());
-    </script>
+      data-tag-for-age-treatment="1"
+      data-full-width-responsive="false"></ins>
   </div>
 </section>
+
+<script>
+  import { initAdSlots } from '../scripts/ad-slots.js';
+  initAdSlots();
+  document.addEventListener('astro:page-load', () => initAdSlots());
+</script>
 
 <style>
   .ad-slot {
     width: 100%;
-    margin: 1.5rem 0 2rem;
+    min-width: 0;
+    margin: 24px auto;
     display: flex;
     justify-content: center;
   }
-
   .ad-slot-inner {
-    width: min(100%, 760px);
-    min-height: 112px;
-    padding: 0.75rem;
-    border: 1px solid #E5E7EB;
-    border-radius: 8px;
-    background: #FFFFFF;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+    width: min(100%, 994px);
+    min-height: 128px;
+    padding: 8px 10px;
+    border: 1px solid #dce4f2;
+    border-radius: 14px;
+    background: white;
   }
-
   .ad-slot-label {
-    margin-bottom: 0.5rem;
-    color: #64748B;
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+    color: #536581;
+    font:
+      600 12px/16px system-ui,
+      sans-serif;
     text-align: center;
-    text-transform: uppercase;
   }
-
-  .ad-slot[data-ad-state="empty"] {
-    min-height: 0;
+  .ad-slot[data-format='rectangle'] .ad-slot-inner {
+    width: min(100%, 358px);
+    min-height: 290px;
+  }
+  .ad-slot[data-ad-container='home'] {
+    /* On phones the home columns become one ordered flex list. Keep games first. */
+    order: 1;
+    margin-bottom: 0;
+  }
+  .ad-slot[data-ad-container='sidebar'] {
     margin: 0;
-    opacity: 0;
-    overflow: hidden;
-  }
-
-  .ad-slot[data-ad-state="empty"] .ad-slot-inner {
-    min-height: 0;
-    height: 0;
     padding: 0;
-    border: 0;
     box-shadow: none;
+    background: none;
   }
-
-  .ad-slot[data-ad-reserve="leaderboard"] .ad-slot-inner {
-    min-height: 112px;
+  @media (max-width: 1299px) {
+    .ad-slot[data-ad-container='sidebar'] {
+      display: none;
+    }
   }
-
-  .ad-slot[data-ad-reserve="rectangle"] .ad-slot-inner,
-  .ad-slot--game-after-info .ad-slot-inner {
-    min-height: 250px;
-  }
-
-  .ad-slot--game-below-player {
-    margin-top: 150px;
-  }
-
-  @media (max-width: 767px) {
-    .ad-slot {
-      margin: 1.25rem 0 1.75rem;
-    }
-
-    .ad-slot--game-below-player {
-      margin-top: 150px;
-    }
-
-    .ad-slot-inner,
-    .ad-slot[data-ad-reserve="leaderboard"] .ad-slot-inner {
-      min-height: 104px;
-      padding: 0.625rem;
-      border-radius: 6px;
-    }
-
-    .ad-slot--game-after-info .ad-slot-inner {
-      min-height: 180px;
-    }
+  :global(html[data-ad-loader='failed']) .ad-slot,
+  .ad-slot[data-ad-state='empty'] {
+    display: none;
   }
 </style>

@@ -1,6 +1,7 @@
 import { readFile, readdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, join } from 'node:path';
+import { verifyAdPages } from './adsense-release.mjs';
 import { profiles } from '../src/data/learning-profiles.js';
 
 const published = new Set(profiles.map(({ slug }) => slug));
@@ -27,7 +28,12 @@ async function filterArtwork(root) {
   await rm(join(root, 'screenshots'), { recursive: true, force: true });
 }
 
+export function checkAdRelease(root) {
+  return verifyAdPages(root, locales, published);
+}
+
 export async function checkRelease(root) {
+  checkAdRelease(root);
   for (const lang of locales) {
     const dir = join(root, lang === 'en' ? '' : lang.toLowerCase());
     const home = await readFile(join(dir, 'index.html'), 'utf8');

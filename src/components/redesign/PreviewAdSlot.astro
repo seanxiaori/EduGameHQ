@@ -1,4 +1,5 @@
 ---
+import { publisher } from '../../data/adsense';
 interface Props {
   className?: string;
   slot?: string;
@@ -21,7 +22,8 @@ const {
   <ins
     data-ad-unit
     style="display:block"
-    data-ad-client="ca-pub-6509438403900392"
+    data-ad-client={publisher}
+    data-tag-for-age-treatment="1"
     data-ad-slot={slot}
     data-ad-format={format}
     data-full-width-responsive="false"

@@ -1,4 +1,5 @@
 ---
+import AdSlot from './AdSlot.astro';
 import Layout from '../layouts/PreviewLayout.astro';
 import GameFinder from './GameFinder.astro';
 import LearningFooter from './LearningFooter.astro';
@@ -46,7 +47,7 @@ const entries = gameIndex(t);
   title={title + ' | EduGameHQ'}
   description={t.description!}
   lang={lang}
-  showAds={false}
+  showAds={!shelf}
   robots="noindex, follow"
 >
   <SiteHeader {lang} library route={view + '/'} />
@@ -83,6 +84,7 @@ const entries = gameIndex(t);
           >→</button
         >
       </div>
+      {!shelf && <AdSlot {lang} placement="listing" />}
       <noscript
         >{
           entries.map((g) => (
@@ -183,6 +185,10 @@ const entries = gameIndex(t);
   </script>
 </Layout>
 <style>
+  /* Never request a manual ad for an empty result set. */
+  .tiles:empty ~ :global([data-ad-container]) {
+    display: none;
+  }
   #shelf-empty {
     padding: 6vh 12px;
     text-align: center;

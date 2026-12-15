@@ -1,0 +1,11 @@
+---
+import { publisher } from '../data/adsense';
+---
+
+<meta name="google-adsense-account" content={publisher} />
+<script
+  async
+  src={'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + publisher}
+  crossorigin="anonymous"
+  onerror="document.documentElement.dataset.adLoader='failed'"
+  is:inline></script>

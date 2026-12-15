@@ -1,4 +1,5 @@
 ---
+import AdSlot from './AdSlot.astro';
 import SiteHeader from './SiteHeader.astro';
 import LearningFooter from './LearningFooter.astro';
 import { playerUI } from '../data/player-ui';
@@ -202,6 +203,7 @@ if (!direct) {
             {!direct && <p data-label="question">{t.question}</p>}
           </section>
         </article>
+        <AdSlot lang={t.lang} placement="guide" />
         <section class="panel examples">
           <h2>
             <img src="/learn/icons/magnifying_glass_tilted_left.webp" alt="" width="34" height="34" /><span
