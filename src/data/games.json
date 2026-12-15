@@ -3687,5 +3687,441 @@
         "coverPath": "/images/games/shot-arcs/low.png"
       }
     }
+  },
+  {
+    "slug": "birdwatching-binoculars",
+    "title": "Birdwatching Binoculars",
+    "category": "puzzle",
+    "categoryName": "Puzzle",
+    "iframeUrl": "https://games.edugamehq.com/games/birdwatching-binoculars/",
+    "description": "Check its beak and tail, then take a photo.",
+    "gameGuide": {
+      "howToPlay": [
+        "Tap a bird to see it up close.",
+        "Check its beak and tail, then take a photo.",
+        "Tap another bird to switch or tap an empty spot to deselect."
+      ],
+      "tips": [
+        "Compare the shapes and try another bird."
+      ],
+      "controls": {
+        "keyboard": "Use the arrow keys to move, Enter to take a photo and Esc to deselect.",
+        "touch": "Use the arrow keys to move, Enter to take a photo and Esc to deselect.",
+        "mouse": "Use the arrow keys to move, Enter to take a photo and Esc to deselect."
+      }
+    },
+    "thumbnailUrl": "/images/games/birdwatching-binoculars/en-first.png",
+    "image": "/images/games/birdwatching-binoculars/en-first.png",
+    "difficulty": "Easy",
+    "ageRange": "5–7",
+    "minAge": 5,
+    "maxAge": 7,
+    "tags": [
+      "Puzzles",
+      "Observation",
+      "Birds"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-15",
+    "localized": {
+      "en": {
+        "title": "Birdwatching Binoculars",
+        "description": "Check its beak and tail, then take a photo.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tap a bird to see it up close.",
+            "Check its beak and tail, then take a photo.",
+            "Tap another bird to switch or tap an empty spot to deselect."
+          ],
+          "tips": [
+            "Compare the shapes and try another bird."
+          ]
+        },
+        "topic": "Thinking and puzzles · Observation and reaction",
+        "count": "Solo adventure",
+        "ageLabel": "Ages 5–7 · Kindergarten and early primary",
+        "outcome": "Look for a long straight beak and a forked tail. The bird at the top left has the right beak but a rounded tail. The bird at the bottom left has both a long straight beak and a forked tail.",
+        "category": "Puzzles & board games",
+        "play": "Play",
+        "resume": "Play here or in an embed for a temporary round. Open the standalone game to continue in the same browser when storage is available.",
+        "languages": "Game languages",
+        "language": "Language",
+        "coverAlt": "Look for a long straight beak and a forked tail. The bird at the top left has the right beak but a rounded tail.",
+        "afterAlt": "The bird at the bottom left has both a long straight beak and a forked tail.",
+        "beforeCaption": "First photo",
+        "afterCaption": "Try another bird",
+        "flags": "Use the arrow keys to move, Enter to take a photo and Esc to deselect.",
+        "warning": "Progress is temporary.",
+        "coverPath": "/images/games/birdwatching-binoculars/en-first.png",
+        "secondImage": "/images/games/birdwatching-binoculars/en-second.png"
+      },
+      "ja": {
+        "title": "ことりをさがす双眼鏡",
+        "description": "くちばしと尾を見てから、写真をとろう。",
+        "gameGuide": {
+          "howToPlay": [
+            "とりをタップして、近くで見てみよう。",
+            "くちばしと尾を見てから、写真をとろう。",
+            "別のとりをタップすると選び直せるよ。何もない場所をタップすると選択を取り消せるよ。"
+          ],
+          "tips": [
+            "形をくらべて、別のとりを見てみよう。"
+          ]
+        },
+        "topic": "思考とパズル・観察と反応",
+        "count": "ひとりで冒険",
+        "ageLabel": "5〜7歳・年長と小学校低学年",
+        "outcome": "長くてまっすぐなくちばしと、先が二つに分かれた尾をさがそう。左上のとりはくちばしの形が合っているけれど、尾は丸いよ。 左下のとりは、長くてまっすぐなくちばしと、先が二つに分かれた尾をしているよ。",
+        "category": "パズル・ボードゲーム",
+        "play": "あそぶ",
+        "resume": "とりをタップして、近くで見てみよう。",
+        "languages": "ゲームの言語",
+        "language": "言語",
+        "coverAlt": "長くてまっすぐなくちばしと、先が二つに分かれた尾をさがそう。左上のとりはくちばしの形が合っているけれど、尾は丸いよ。",
+        "afterAlt": "左下のとりは、長くてまっすぐなくちばしと、先が二つに分かれた尾をしているよ。",
+        "beforeCaption": "最初の写真",
+        "afterCaption": "別のとりをさがそう",
+        "flags": "矢印キーで移動、Enterキーで写真をとり、Escキーで選択を取り消せるよ。",
+        "warning": "進みぐあいは保存されないよ。",
+        "coverPath": "/images/games/birdwatching-binoculars/ja-first.png",
+        "secondImage": "/images/games/birdwatching-binoculars/ja-second.png"
+      },
+      "zh": {
+        "title": "寻鸟望远镜",
+        "description": "看看鸟嘴和尾巴，再拍张照片。",
+        "gameGuide": {
+          "howToPlay": [
+            "点一只鸟，凑近看看。",
+            "看看鸟嘴和尾巴，再拍张照片。",
+            "点另一只鸟可换选，点空白处可取消选择。"
+          ],
+          "tips": [
+            "比比形状，再试试另一只鸟。"
+          ]
+        },
+        "topic": "思维与益智 · 观察与反应力",
+        "count": "单人冒险",
+        "ageLabel": "5–7 岁 · 学前大班至小学低年级",
+        "outcome": "找长直嘴和叉尾巴。左上角的鸟嘴形状对了，尾巴却是圆的。 左下角的鸟既有长直嘴，也有叉尾巴。",
+        "category": "解谜与桌游",
+        "play": "开始玩",
+        "resume": "页面内试玩与外嵌只保留临时进度。用独立入口打开，可在允许存储的同一浏览器里继续。",
+        "languages": "游戏语言",
+        "language": "语言",
+        "coverAlt": "找长直嘴和叉尾巴。左上角的鸟嘴形状对了，尾巴却是圆的。",
+        "afterAlt": "左下角的鸟既有长直嘴，也有叉尾巴。",
+        "beforeCaption": "第一张照片",
+        "afterCaption": "试试另一只鸟",
+        "flags": "用方向键移动，按 Enter 拍照，按 Esc 取消选择。",
+        "warning": "进度只会临时保留。",
+        "coverPath": "/images/games/birdwatching-binoculars/zh-first.png",
+        "secondImage": "/images/games/birdwatching-binoculars/zh-second.png"
+      },
+      "es": {
+        "title": "Busca aves con prismáticos",
+        "description": "Mira su pico y su cola. Luego haz una foto.",
+        "gameGuide": {
+          "howToPlay": [
+            "Toca un ave para verla de cerca.",
+            "Mira su pico y su cola. Luego haz una foto.",
+            "Toca otra ave para cambiar tu elección o un sitio vacío para quitarla."
+          ],
+          "tips": [
+            "Compara las formas y prueba con otra ave."
+          ]
+        },
+        "topic": "Lógica y puzles · Observación y reacción",
+        "count": "Aventura para un jugador",
+        "ageLabel": "De 5 a 7 años · Infantil y primeros cursos de primaria",
+        "outcome": "Busca un pico largo y recto y una cola en forma de V. El ave de arriba a la izquierda tiene el pico correcto, pero su cola es redondeada. El ave de abajo a la izquierda tiene un pico largo y recto y una cola en forma de V.",
+        "category": "Puzles y juegos de mesa",
+        "play": "Jugar",
+        "resume": "Toca un ave para verla de cerca.",
+        "languages": "Idiomas del juego",
+        "language": "Idioma",
+        "coverAlt": "Busca un pico largo y recto y una cola en forma de V. El ave de arriba a la izquierda tiene el pico correcto, pero su cola es redondeada.",
+        "afterAlt": "El ave de abajo a la izquierda tiene un pico largo y recto y una cola en forma de V.",
+        "beforeCaption": "Primera foto",
+        "afterCaption": "Prueba con otra ave",
+        "flags": "Usa las flechas para moverte, Enter para hacer una foto y Esc para quitar la selección.",
+        "warning": "Tu avance no se guarda.",
+        "coverPath": "/images/games/birdwatching-binoculars/es-first.png",
+        "secondImage": "/images/games/birdwatching-binoculars/es-second.png"
+      },
+      "pt-BR": {
+        "title": "Binóculos para observar aves",
+        "description": "Confira o bico e a cauda. Depois tire uma foto.",
+        "gameGuide": {
+          "howToPlay": [
+            "Toque em uma ave para ver de perto.",
+            "Confira o bico e a cauda. Depois tire uma foto.",
+            "Toque em outra ave para trocar ou num lugar vazio para cancelar a seleção."
+          ],
+          "tips": [
+            "Compare as formas e tente com outra ave."
+          ]
+        },
+        "topic": "Raciocínio e quebra-cabeças · Observação e reação",
+        "count": "Aventura para uma pessoa",
+        "ageLabel": "De 5 a 7 anos · Pré-escola e início do ensino fundamental",
+        "outcome": "Procure um bico longo e reto e uma cauda em forma de V. A ave de cima à esquerda tem o bico certo, mas a cauda é arredondada. A ave de baixo à esquerda tem um bico longo e reto e uma cauda em forma de V.",
+        "category": "Quebra-cabeças e jogos de tabuleiro",
+        "play": "Jogar",
+        "resume": "Toque em uma ave para ver de perto.",
+        "languages": "Idiomas do jogo",
+        "language": "Idioma",
+        "coverAlt": "Procure um bico longo e reto e uma cauda em forma de V. A ave de cima à esquerda tem o bico certo, mas a cauda é arredondada.",
+        "afterAlt": "A ave de baixo à esquerda tem um bico longo e reto e uma cauda em forma de V.",
+        "beforeCaption": "Primeira foto",
+        "afterCaption": "Tente com outra ave",
+        "flags": "Use as setas para se mover, Enter para tirar uma foto e Esc para cancelar a seleção.",
+        "warning": "Seu progresso é temporário.",
+        "coverPath": "/images/games/birdwatching-binoculars/pt-BR-first.png",
+        "secondImage": "/images/games/birdwatching-binoculars/pt-BR-second.png"
+      },
+      "fr": {
+        "title": "Jumelles à oiseaux",
+        "description": "Regarde son bec et sa queue, puis prends une photo.",
+        "gameGuide": {
+          "howToPlay": [
+            "Touche un oiseau pour le voir de près.",
+            "Regarde son bec et sa queue, puis prends une photo.",
+            "Touche un autre oiseau pour changer de choix, ou un endroit vide pour l’annuler."
+          ],
+          "tips": [
+            "Compare les formes et essaie avec un autre oiseau."
+          ]
+        },
+        "topic": "Réflexion et puzzles · Observation et réaction",
+        "count": "Aventure en solo",
+        "ageLabel": "5–7 ans · Maternelle et début du primaire",
+        "outcome": "Cherche un bec long et droit et une queue en V. L’oiseau en haut à gauche a le bon bec, mais sa queue est arrondie. L’oiseau en bas à gauche a un bec long et droit et une queue en V.",
+        "category": "Jeux de réflexion et de société",
+        "play": "Jouer",
+        "resume": "Touche un oiseau pour le voir de près.",
+        "languages": "Langues du jeu",
+        "language": "Langue",
+        "coverAlt": "Cherche un bec long et droit et une queue en V. L’oiseau en haut à gauche a le bon bec, mais sa queue est arrondie.",
+        "afterAlt": "L’oiseau en bas à gauche a un bec long et droit et une queue en V.",
+        "beforeCaption": "Première photo",
+        "afterCaption": "Essaie avec un autre oiseau",
+        "flags": "Utilise les flèches pour te déplacer, Entrée pour prendre une photo et Échap pour annuler ton choix.",
+        "warning": "Ta progression est temporaire.",
+        "coverPath": "/images/games/birdwatching-binoculars/fr-first.png",
+        "secondImage": "/images/games/birdwatching-binoculars/fr-second.png"
+      },
+      "de": {
+        "title": "Vögel im Fernglas",
+        "description": "Schau dir Schnabel und Schwanz an. Mach dann ein Foto.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tippe auf einen Vogel, um ihn aus der Nähe zu sehen.",
+            "Schau dir Schnabel und Schwanz an. Mach dann ein Foto.",
+            "Tippe auf einen anderen Vogel, um zu wechseln, oder auf eine leere Stelle, um die Auswahl aufzuheben."
+          ],
+          "tips": [
+            "Vergleiche die Formen und probier einen anderen Vogel."
+          ]
+        },
+        "topic": "Denken und Rätseln · Beobachtung und Reaktion",
+        "count": "Solo-Abenteuer",
+        "ageLabel": "5–7 Jahre · Kindergarten und Grundschulanfang",
+        "outcome": "Gesucht sind ein langer, gerader Schnabel und ein gegabelter Schwanz. Beim Vogel oben links passt der Schnabel, aber der Schwanz ist rund. Der Vogel unten links hat einen langen, geraden Schnabel und einen gegabelten Schwanz.",
+        "category": "Rätsel und Brettspiele",
+        "play": "Spielen",
+        "resume": "Tippe auf einen Vogel, um ihn aus der Nähe zu sehen.",
+        "languages": "Spielsprachen",
+        "language": "Sprache",
+        "coverAlt": "Gesucht sind ein langer, gerader Schnabel und ein gegabelter Schwanz. Beim Vogel oben links passt der Schnabel, aber der Schwanz ist rund.",
+        "afterAlt": "Der Vogel unten links hat einen langen, geraden Schnabel und einen gegabelten Schwanz.",
+        "beforeCaption": "Erstes Foto",
+        "afterCaption": "Probier einen anderen Vogel",
+        "flags": "Bewege dich mit den Pfeiltasten. Mach mit Enter ein Foto. Hebe mit Esc die Auswahl auf.",
+        "warning": "Dein Spielstand wird nicht gespeichert.",
+        "coverPath": "/images/games/birdwatching-binoculars/de-first.png",
+        "secondImage": "/images/games/birdwatching-binoculars/de-second.png"
+      },
+      "ko": {
+        "title": "쌍안경으로 새 찾기",
+        "description": "부리와 꼬리를 살펴본 뒤 사진을 찍어요.",
+        "gameGuide": {
+          "howToPlay": [
+            "새를 눌러 가까이 봐요.",
+            "부리와 꼬리를 살펴본 뒤 사진을 찍어요.",
+            "다른 새를 누르면 선택이 바뀌고, 빈 곳을 누르면 선택이 취소돼요."
+          ],
+          "tips": [
+            "모양을 비교하고 다른 새를 골라 봐요."
+          ]
+        },
+        "topic": "사고력과 퍼즐 · 관찰과 반응",
+        "count": "혼자 하는 모험",
+        "ageLabel": "5~7세 · 유치원과 초등 저학년",
+        "outcome": "길고 곧은 부리와 끝이 두 갈래인 꼬리를 찾아요. 왼쪽 위 새는 부리 모양이 맞지만 꼬리는 둥글어요. 왼쪽 아래 새는 길고 곧은 부리와 끝이 두 갈래인 꼬리가 있어요.",
+        "category": "퍼즐·보드게임",
+        "play": "놀이 시작",
+        "resume": "새를 눌러 가까이 봐요.",
+        "languages": "게임 언어",
+        "language": "언어",
+        "coverAlt": "길고 곧은 부리와 끝이 두 갈래인 꼬리를 찾아요. 왼쪽 위 새는 부리 모양이 맞지만 꼬리는 둥글어요.",
+        "afterAlt": "왼쪽 아래 새는 길고 곧은 부리와 끝이 두 갈래인 꼬리가 있어요.",
+        "beforeCaption": "첫 사진",
+        "afterCaption": "다른 새 골라 보기",
+        "flags": "방향키로 이동하고, Enter로 사진을 찍고, Esc로 선택을 취소해요.",
+        "warning": "진행 내용은 저장되지 않아요.",
+        "coverPath": "/images/games/birdwatching-binoculars/ko-first.png",
+        "secondImage": "/images/games/birdwatching-binoculars/ko-second.png"
+      },
+      "ru": {
+        "title": "Птицы в бинокле",
+        "description": "Посмотри на клюв и хвост, затем сделай фото.",
+        "gameGuide": {
+          "howToPlay": [
+            "Нажми на птицу, чтобы рассмотреть её вблизи.",
+            "Посмотри на клюв и хвост, затем сделай фото.",
+            "Нажми на другую птицу, чтобы сменить выбор, или на пустое место, чтобы его снять."
+          ],
+          "tips": [
+            "Сравни формы и попробуй выбрать другую птицу."
+          ]
+        },
+        "topic": "Логика и головоломки · Наблюдение и реакция",
+        "count": "Одиночное приключение",
+        "ageLabel": "5–7 лет · Детский сад и первые классы школы",
+        "outcome": "Найди птицу с длинным прямым клювом и раздвоенным хвостом. У птицы вверху слева подходящий клюв, но хвост закруглённый. У птицы внизу слева есть и длинный прямой клюв, и раздвоенный хвост.",
+        "category": "Головоломки и настольные игры",
+        "play": "Играть",
+        "resume": "Нажми на птицу, чтобы рассмотреть её вблизи.",
+        "languages": "Языки игры",
+        "language": "Язык",
+        "coverAlt": "Найди птицу с длинным прямым клювом и раздвоенным хвостом. У птицы вверху слева подходящий клюв, но хвост закруглённый.",
+        "afterAlt": "У птицы внизу слева есть и длинный прямой клюв, и раздвоенный хвост.",
+        "beforeCaption": "Первое фото",
+        "afterCaption": "Попробуй выбрать другую птицу",
+        "flags": "Перемещайся стрелками, нажимай Enter, чтобы сделать фото, и Esc, чтобы снять выбор.",
+        "warning": "Прогресс временный.",
+        "coverPath": "/images/games/birdwatching-binoculars/ru-first.png",
+        "secondImage": "/images/games/birdwatching-binoculars/ru-second.png"
+      },
+      "hi": {
+        "title": "दूरबीन से चिड़िया ढूँढो",
+        "description": "उसकी चोंच और पूँछ देखो, फिर फ़ोटो लो।",
+        "gameGuide": {
+          "howToPlay": [
+            "किसी चिड़िया को पास से देखने के लिए उस पर टैप करो।",
+            "उसकी चोंच और पूँछ देखो, फिर फ़ोटो लो।",
+            "चुनाव बदलने के लिए दूसरी चिड़िया पर टैप करो या चुनाव हटाने के लिए खाली जगह पर टैप करो।"
+          ],
+          "tips": [
+            "आकारों की तुलना करो और किसी दूसरी चिड़िया को आज़माओ।"
+          ]
+        },
+        "topic": "सोच और पहेलियाँ · अवलोकन और प्रतिक्रिया",
+        "count": "अकेले खेलने का रोमांच",
+        "ageLabel": "उम्र 5–7 साल · किंडरगार्टन और शुरुआती प्राथमिक कक्षाएँ",
+        "outcome": "लंबी सीधी चोंच और दो सिरों वाली पूँछ ढूँढो। ऊपर बाईं ओर की चिड़िया की चोंच सही है, मगर उसकी पूँछ का सिरा गोल है। नीचे बाईं ओर की चिड़िया की चोंच लंबी और सीधी है, और उसकी पूँछ के दो सिरे हैं।",
+        "category": "पहेलियाँ और बोर्ड गेम",
+        "play": "खेलें",
+        "resume": "किसी चिड़िया को पास से देखने के लिए उस पर टैप करो।",
+        "languages": "खेल की भाषाएँ",
+        "language": "भाषा",
+        "coverAlt": "लंबी सीधी चोंच और दो सिरों वाली पूँछ ढूँढो। ऊपर बाईं ओर की चिड़िया की चोंच सही है, मगर उसकी पूँछ का सिरा गोल है।",
+        "afterAlt": "नीचे बाईं ओर की चिड़िया की चोंच लंबी और सीधी है, और उसकी पूँछ के दो सिरे हैं।",
+        "beforeCaption": "पहली फ़ोटो",
+        "afterCaption": "किसी दूसरी चिड़िया को आज़माओ",
+        "flags": "तीर वाली कुंजियों से नज़र इधर-उधर ले जाओ, Enter से फ़ोटो लो और Esc से चुनाव हटाओ।",
+        "warning": "खेल की प्रगति सेव नहीं होगी।",
+        "coverPath": "/images/games/birdwatching-binoculars/hi-first.png",
+        "secondImage": "/images/games/birdwatching-binoculars/hi-second.png"
+      },
+      "ar": {
+        "title": "منظار البحث عن الطيور",
+        "description": "انظر إلى منقار الطائر وذيله ثم التقط صورة.",
+        "gameGuide": {
+          "howToPlay": [
+            "المس طائرًا لترى شكله عن قرب.",
+            "انظر إلى منقار الطائر وذيله ثم التقط صورة.",
+            "المس طائرًا آخر لتغيير اختيارك أو مكانًا فارغًا لإلغائه."
+          ],
+          "tips": [
+            "قارن الأشكال وجرّب طائرًا آخر."
+          ]
+        },
+        "topic": "تفكير وألغاز · ملاحظة وردّ فعل",
+        "count": "مغامرة فردية",
+        "ageLabel": "للأعمار من ٥ إلى ٧ سنوات · الروضة وبداية المرحلة الابتدائية",
+        "outcome": "ابحث عن منقار طويل مستقيم وذيل مشقوق الطرف. منقار الطائر أعلى اليسار مطابق، لكن ذيله مستدير. للطائر أسفل اليسار منقار طويل مستقيم وذيل مشقوق الطرف.",
+        "category": "ألغاز وألعاب لوحية",
+        "play": "العب",
+        "resume": "المس طائرًا لترى شكله عن قرب.",
+        "languages": "لغات اللعبة",
+        "language": "اللغة",
+        "coverAlt": "ابحث عن منقار طويل مستقيم وذيل مشقوق الطرف. منقار الطائر أعلى اليسار مطابق، لكن ذيله مستدير.",
+        "afterAlt": "للطائر أسفل اليسار منقار طويل مستقيم وذيل مشقوق الطرف.",
+        "beforeCaption": "الصورة الأولى",
+        "afterCaption": "جرّب طائرًا آخر",
+        "flags": "استخدم مفاتيح الأسهم للتنقّل، وEnter لالتقاط صورة، وEsc لإلغاء الاختيار.",
+        "warning": "تقدّمك مؤقت.",
+        "coverPath": "/images/games/birdwatching-binoculars/ar-first.png",
+        "secondImage": "/images/games/birdwatching-binoculars/ar-second.png"
+      },
+      "he": {
+        "title": "משקפת לצפרות",
+        "description": "בודקים את המקור והזנב ואז מצלמים.",
+        "gameGuide": {
+          "howToPlay": [
+            "מקישים על ציפור כדי לראות אותה מקרוב.",
+            "בודקים את המקור והזנב ואז מצלמים.",
+            "מקישים על ציפור אחרת כדי להחליף בחירה, או על מקום ריק כדי לבטל אותה."
+          ],
+          "tips": [
+            "משווים את הצורות ומנסים לצלם ציפור אחרת."
+          ]
+        },
+        "topic": "חשיבה וחידות · התבוננות ותגובה",
+        "count": "הרפתקה לשחקן אחד",
+        "ageLabel": "לגילאי 5–7 · גן ותחילת בית הספר היסודי",
+        "outcome": "מחפשים מקור ארוך וישר וזנב מפוצל. לציפור למעלה משמאל יש מקור מתאים, אבל הזנב שלה מעוגל. לציפור למטה משמאל יש גם מקור ארוך וישר וגם זנב מפוצל.",
+        "category": "חידות ומשחקי לוח",
+        "play": "לשחק",
+        "resume": "מקישים על ציפור כדי לראות אותה מקרוב.",
+        "languages": "שפות המשחק",
+        "language": "שפה",
+        "coverAlt": "מחפשים מקור ארוך וישר וזנב מפוצל. לציפור למעלה משמאל יש מקור מתאים, אבל הזנב שלה מעוגל.",
+        "afterAlt": "לציפור למטה משמאל יש גם מקור ארוך וישר וגם זנב מפוצל.",
+        "beforeCaption": "תמונה ראשונה",
+        "afterCaption": "מנסים ציפור אחרת",
+        "flags": "משתמשים בחיצים כדי לזוז, ב־Enter כדי לצלם וב־Esc כדי לבטל את הבחירה.",
+        "warning": "ההתקדמות זמנית.",
+        "coverPath": "/images/games/birdwatching-binoculars/he-first.png",
+        "secondImage": "/images/games/birdwatching-binoculars/he-second.png"
+      }
+    },
+    "secondImage": "/images/games/birdwatching-binoculars/en-second.png"
   }
 ]

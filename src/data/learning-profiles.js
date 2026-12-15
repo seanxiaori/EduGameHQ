@@ -12,4 +12,5 @@ export const profiles = [
   { slug: 'valley-mail-bridge', topic: 'E16', mode: 4 },
   { slug: 'island-hops', topic: 'E30', mode: 7 },
   { slug: 'shot-arcs', topic: 'E36', mode: 4 },
+  { slug: 'birdwatching-binoculars', topic: 'E33', mode: 3 },
 ];

@@ -36,7 +36,8 @@ bindFavorite(save, slug);
 new MutationObserver(favoriteLabel).observe(save, { attributes: true, attributeFilter: ['aria-pressed'] });
 const expanded = () => deck.classList.contains('expanded');
 
-if (slug === 'valley-mail-bridge' || slug === 'island-hops') {
+const trackRotationScroll = slug === 'island-hops' || slug === 'birdwatching-binoculars';
+if (slug === 'valley-mail-bridge' || trackRotationScroll) {
   // Rotation changes the header height. Track a fully visible deck when
   // aligned at launch or left slightly below the top by fullscreen exit.
   let width = innerWidth;
@@ -72,9 +73,9 @@ if (slug === 'valley-mail-bridge' || slug === 'island-hops') {
     // Ignore height-only changes such as browser chrome or a soft keyboard.
     const turned =
       (width > height) !== (innerWidth > innerHeight) && (innerWidth - width) * (innerHeight - height) < 0;
-    // On Island Hops the visual viewport can move during rotation, before
+    // The visual viewport can move during rotation, before
     // resize fires. Keep the pre-turn alignment unless user input canceled it.
-    if (slug === 'island-hops' && turned && alignedAt !== undefined) {
+    if (trackRotationScroll && turned && alignedAt !== undefined) {
       if (exitAt === alignedAt) exitAt = scrollY;
       alignedAt = scrollY;
     }
@@ -100,7 +101,7 @@ if (slug === 'valley-mail-bridge' || slug === 'island-hops') {
   }
 
   function yieldToUser() {
-    if (settling || (slug === 'island-hops' && (width !== innerWidth || height !== innerHeight))) {
+    if (settling || (trackRotationScroll && (width !== innerWidth || height !== innerHeight))) {
       alignedAt = undefined;
     }
   }
