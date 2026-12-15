@@ -64,7 +64,7 @@ export function generateSitemapForLanguage(languageCode: string) {
   // 生成hreflang链接
   const generateHreflang = (purePath: string) => {
     // purePath is the language-neutral path like "/" or "/games/tetris/" or "/math-games/"
-    const languages = ['/games/valley-mail-bridge/', '/games/seed-voyage/', '/science-games/', '/games/star-shell-abacus/', '/math-games/', '/games/squirrel-winter-stash/', '/memory-games/', '/games/lost-and-found-desk/', '/puzzle-games/', '/games/color-garden/', '/art-games/'].includes(purePath)
+    const languages = ['/games/island-hops/', '/games/valley-mail-bridge/', '/games/seed-voyage/', '/science-games/', '/games/star-shell-abacus/', '/math-games/', '/games/squirrel-winter-stash/', '/memory-games/', '/games/lost-and-found-desk/', '/puzzle-games/', '/games/color-garden/', '/art-games/'].includes(purePath)
       ? [...allLanguages, 'pt-BR'] : allLanguages;
     return languages.map(lang => {
       let hreflangUrl;

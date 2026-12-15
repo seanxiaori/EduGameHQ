@@ -72,6 +72,7 @@ const starShell = allGames.find(game => game.slug === 'star-shell-abacus');
 const squirrel = allGames.find(game => game.slug === 'squirrel-winter-stash');
 const desk = allGames.find(game => game.slug === 'lost-and-found-desk');
 const garden = allGames.find(game => game.slug === 'color-garden');
+const hops = allGames.find(game => game.slug === 'island-hops');
 const bridge = allGames.find(game => game.slug === 'valley-mail-bridge');
 const heroSideGames = isProductionHome && bridge && garden && desk && squirrel && seedVoyage && starShell
   ? [seedVoyage, starShell, squirrel, desk, garden, bridge]
@@ -115,6 +116,7 @@ const shareLinks = [
 ];
 const homeHref = isProductionHome ? '/' : '/redesign-preview/';
 const quickLinks = [
+  ...(isProductionHome && hops ? [[hops.title, `/games/${hops.slug}/`]] : []),
   ...(isProductionHome && bridge ? [[bridge.title, `/games/${bridge.slug}/`]] : []),
   ...(isProductionHome && garden ? [[garden.title, `/games/${garden.slug}/`]] : []),
   ...(isProductionHome && desk ? [[desk.title, `/games/${desk.slug}/`]] : []),

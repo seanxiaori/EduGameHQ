@@ -380,7 +380,7 @@ if (kind === 'football') {
 }
 
 if (ptListing) {
-  listingGames = listingGames.filter(game => (kind === 'science' && game.slug === 'valley-mail-bridge') || game.slug === (kind === 'art' ? 'color-garden' : kind === 'puzzle' ? 'lost-and-found-desk' : kind === 'memory' ? 'squirrel-winter-stash' : kind === 'math' ? 'star-shell-abacus' : 'seed-voyage')).map(game => {
+  listingGames = listingGames.filter(game => (kind === 'puzzle' && game.slug === 'island-hops') || (kind === 'science' && game.slug === 'valley-mail-bridge') || game.slug === (kind === 'art' ? 'color-garden' : kind === 'puzzle' ? 'lost-and-found-desk' : kind === 'memory' ? 'squirrel-winter-stash' : kind === 'math' ? 'star-shell-abacus' : 'seed-voyage')).map(game => {
     const copy = game.localized[lang];
     return { ...game, image: copy.coverPath ?? game.image, title: copy.title, tags: [copy.topic, copy.count], isNew: false };
   });
