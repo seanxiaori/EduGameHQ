@@ -4896,5 +4896,391 @@
         "coverPath": "/images/games/firefly-drum-crew/125-he.png"
       }
     }
+  },
+  {
+    "slug": "attic-shadows",
+    "title": "Attic Shadows",
+    "category": "puzzle",
+    "categoryName": "Puzzle",
+    "iframeUrl": "https://games.edugamehq.com/games/attic-shadows/",
+    "description": "Make the shadow with two wooden pieces. They can overlap!",
+    "gameGuide": {
+      "howToPlay": [
+        "Pick a piece, then tap where its pivot goes. You can also drag it. Here and in embeds, choose “Place piece” to confirm the preview. The arrows turn the piece a quarter turn around its dot. Light the lamp. Stars show gaps and slanted edges show extra squares."
+      ],
+      "tips": [
+        "Double stripes show where the pieces overlap."
+      ],
+      "controls": {
+        "keyboard": "Use Tab to pick a control, arrow keys to move across the board and Enter to place a piece. Escape cancels a drag.",
+        "touch": "Use Tab to pick a control, arrow keys to move across the board and Enter to place a piece. Escape cancels a drag.",
+        "mouse": "Use Tab to pick a control, arrow keys to move across the board and Enter to place a piece. Escape cancels a drag."
+      }
+    },
+    "thumbnailUrl": "/images/games/attic-shadows/before.jpg",
+    "image": "/images/games/attic-shadows/before.jpg",
+    "difficulty": "Easy",
+    "ageRange": "5–7",
+    "minAge": 5,
+    "maxAge": 7,
+    "tags": [
+      "Puzzles",
+      "Shapes",
+      "Rotation"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-16",
+    "localized": {
+      "en": {
+        "title": "Attic Shadows",
+        "description": "Make the shadow with two wooden pieces. They can overlap!",
+        "gameGuide": {
+          "howToPlay": [
+            "Pick a piece, then tap where its pivot goes. You can also drag it. Here and in embeds, choose “Place piece” to confirm the preview. The arrows turn the piece a quarter turn around its dot. Light the lamp. Stars show gaps and slanted edges show extra squares."
+          ],
+          "tips": [
+            "Double stripes show where the pieces overlap."
+          ]
+        },
+        "topic": "Puzzle",
+        "count": "Creative sandbox",
+        "ageLabel": "Ages 5–7 · Kindergarten to early primary",
+        "outcome": "Check the next outline. Can you turn a piece without moving its pivot?",
+        "category": "Puzzles & board games",
+        "play": "Play",
+        "resume": "Play here or in an embed for a temporary round. Open the standalone game to continue in the same browser when storage is available.",
+        "languages": "Game languages",
+        "language": "Language",
+        "coverAlt": "The straight piece fills the top row. The bent piece pivots in the centre and overlaps the top middle square.",
+        "afterAlt": "The bent piece turns a quarter turn counterclockwise around the centre to cover the new bottom middle square. The straight piece stays in place.",
+        "beforeCaption": "Overlap one square.",
+        "afterCaption": "Turn the bent piece in place.",
+        "flags": "Use Tab to pick a control, arrow keys to move across the board and Enter to place a piece. Escape cancels a drag.",
+        "warning": "Temporary play. Progress won’t be saved."
+      },
+      "ja": {
+        "title": "屋根裏のかげあそび",
+        "description": "木のピースを2つ使ってかげを作ろう。ピースは重ねてもいいよ！",
+        "gameGuide": {
+          "howToPlay": [
+            "ピースをえらんで、点を置くマスをタップしよう。ピースをひきずって置くこともできるよ。 このページと埋め込み版では、プレビュー後に「ピースを置く」を押します。 矢印を押すと、ピースが点を中心に4分の1回転するよ。 ランプをつけよう。星は足りないマス、ななめのふちははみ出したマスを表すよ。"
+          ],
+          "tips": [
+            "線が2重のマスでは、ピースが重なっているよ。"
+          ]
+        },
+        "topic": "パズル",
+        "count": "自由に作るあそび",
+        "ageLabel": "5〜7歳 · 年長〜小学校低学年",
+        "outcome": "つぎのかたちを見てみよう。点を動かさずにピースを回せるかな？",
+        "category": "パズル・ボードゲーム",
+        "play": "あそぶ",
+        "resume": "とりをタップして、近くで見てみよう。",
+        "languages": "ゲームの言語",
+        "language": "言語",
+        "coverAlt": "まっすぐなピースが上の列をうめている。L字のピースの回すときの中心は盤の真ん中にあり、上の列の真ん中で2つのピースが重なっている。",
+        "afterAlt": "L字のピースを盤の真ん中を中心に、時計の針と反対に4分の1回転させる。下の列に増えた真ん中のマスがうまる。まっすぐなピースはそのまま。",
+        "beforeCaption": "1マスだけ重ねよう。",
+        "afterCaption": "L字のピースをその場で回そう。",
+        "flags": "Tabキーでボタンをえらび、矢印キーで盤のマスを移動し、Enterキーでピースを置こう。Escキーでドラッグを取り消せるよ。",
+        "warning": "一時プレイ。進みぐあいは保存されないよ。"
+      },
+      "zh": {
+        "title": "拼影阁楼",
+        "description": "用两块木片拼出影子。木片可以叠在一起！",
+        "gameGuide": {
+          "howToPlay": [
+            "选一块木片，再点支点要放的格子。也可以直接拖动木片。 在本页或嵌入页，预览后点「放下拼片」才会落片。 点箭头，木片会绕着支点转四分之一圈。 点亮灯。星星标出缺口，斜边标出多盖的格子。"
+          ],
+          "tips": [
+            "双纹表示两块木片叠在一起的地方。"
+          ]
+        },
+        "topic": "解谜",
+        "count": "自由创作",
+        "ageLabel": "5–7 岁 · 学前大班至小学低年级",
+        "outcome": "看看下一个轮廓。你能让支点留在原格，只转动木片吗？",
+        "category": "解谜与桌游",
+        "play": "开始玩",
+        "resume": "页面内试玩与外嵌只保留临时进度。用独立入口打开，可在允许存储的同一浏览器里继续。",
+        "languages": "游戏语言",
+        "language": "语言",
+        "coverAlt": "直条填满顶行。弯片的支点在棋盘中央，两块木片在顶行中间一格重叠。",
+        "afterAlt": "弯片绕棋盘中央逆时针转四分之一圈，盖住底行新增的中间一格。直条留在原位。",
+        "beforeCaption": "叠住一格。",
+        "afterCaption": "原地转动弯片。",
+        "flags": "用 Tab 选控件，方向键在棋盘上移动，Enter 放下木片。按 Esc 取消拖动。",
+        "warning": "临时游玩，进度不会保存。"
+      },
+      "es": {
+        "title": "Sombras en el desván",
+        "description": "Haz la sombra con dos piezas de madera. ¡Puedes poner una sobre la otra!",
+        "gameGuide": {
+          "howToPlay": [
+            "Elige una pieza y toca la casilla donde irá su punto de giro. También puedes arrastrarla. Aquí y en la versión incrustada, confirma la vista previa con «Colocar pieza». Las flechas giran la pieza un cuarto de vuelta alrededor de su punto. Enciende la lámpara. Las estrellas marcan los huecos y los bordes inclinados marcan las casillas que sobran."
+          ],
+          "tips": [
+            "Las rayas dobles marcan dónde se superponen las piezas."
+          ]
+        },
+        "topic": "Puzle",
+        "count": "Creación libre",
+        "ageLabel": "De 5 a 7 años · Infantil y primeros cursos de primaria",
+        "outcome": "Mira el siguiente contorno. ¿Puedes girar una pieza sin mover su punto de giro?",
+        "category": "Puzles y juegos de mesa",
+        "play": "Jugar",
+        "resume": "Toca un ave para verla de cerca.",
+        "languages": "Idiomas del juego",
+        "language": "Idioma",
+        "coverAlt": "La pieza recta llena la fila de arriba. El punto de giro de la pieza en L está en el centro. Las dos piezas se superponen en la casilla de arriba, en el medio.",
+        "afterAlt": "La pieza en L da un cuarto de vuelta al revés del reloj, alrededor del centro, y cubre la nueva casilla de abajo, en el medio. La pieza recta se queda en su sitio.",
+        "beforeCaption": "Superpón las piezas en una casilla.",
+        "afterCaption": "Gira la pieza en L sin cambiarla de sitio.",
+        "flags": "Usa Tab para elegir un control, las flechas para moverte por el tablero y Enter para colocar una pieza. Pulsa Esc para dejar de arrastrar.",
+        "warning": "Partida temporal. Tu avance no se guarda."
+      },
+      "pt-BR": {
+        "title": "Sombras no sótão",
+        "description": "Faça a sombra com duas peças de madeira. Elas podem ficar uma sobre a outra!",
+        "gameGuide": {
+          "howToPlay": [
+            "Escolha uma peça e toque onde vai ficar o ponto de giro. Você também pode arrastá-la. Aqui e no jogo incorporado, confirme a prévia com “Colocar peça”. As setas giram a peça um quarto de volta em torno do ponto. Acenda a lâmpada. As estrelas mostram o que falta e as bordas inclinadas mostram os quadrados que sobram."
+          ],
+          "tips": [
+            "As listras duplas mostram onde as peças ficam uma sobre a outra."
+          ]
+        },
+        "topic": "Quebra-cabeça",
+        "count": "Criação livre",
+        "ageLabel": "De 5 a 7 anos · Pré-escola e início do ensino fundamental",
+        "outcome": "Olhe o próximo contorno. Dá para girar uma peça sem mudar o ponto de giro de lugar?",
+        "category": "Quebra-cabeças e jogos de tabuleiro",
+        "play": "Jogar",
+        "resume": "Toque em uma ave para ver de perto.",
+        "languages": "Idiomas do jogo",
+        "language": "Idioma",
+        "coverAlt": "A peça reta preenche a linha de cima. A peça em L tem o ponto de giro no centro e fica sobre a peça reta no quadrado do meio da linha de cima.",
+        "afterAlt": "A peça em L gira um quarto de volta no sentido anti-horário em torno do centro e cobre o novo quadrado do meio da linha de baixo. A peça reta fica no lugar.",
+        "beforeCaption": "Sobreponha as peças em um quadrado.",
+        "afterCaption": "Gire a peça em L no lugar.",
+        "flags": "Use Tab para escolher um controle, as setas para andar pelo tabuleiro e Enter para colocar uma peça. Esc cancela o arraste.",
+        "warning": "Partida temporária. Seu progresso não será salvo."
+      },
+      "fr": {
+        "title": "Les ombres du grenier",
+        "description": "Crée l’ombre avec deux pièces en bois. Elles peuvent se chevaucher !",
+        "gameGuide": {
+          "howToPlay": [
+            "Choisis une pièce, puis touche la case où placer son point de rotation. Tu peux aussi la faire glisser. Ici et dans le jeu intégré, valide l’aperçu avec « Poser la pièce ». Les flèches font tourner la pièce d’un quart de tour autour de son point. Allume la lampe. Les étoiles signalent les cases manquantes et les bords obliques les cases en trop."
+          ],
+          "tips": [
+            "Les doubles rayures montrent où les pièces se chevauchent."
+          ]
+        },
+        "topic": "Puzzle",
+        "count": "Création libre",
+        "ageLabel": "5–7 ans · Maternelle et début du primaire",
+        "outcome": "Regarde le contour suivant. Peux-tu faire tourner une pièce sans déplacer son point de rotation ?",
+        "category": "Jeux de réflexion et de société",
+        "play": "Jouer",
+        "resume": "Touche un oiseau pour le voir de près.",
+        "languages": "Langues du jeu",
+        "language": "Langue",
+        "coverAlt": "La pièce droite remplit la ligne du haut. Le point de rotation de la pièce en L est au centre. Les pièces se chevauchent sur la case du haut au milieu.",
+        "afterAlt": "La pièce en L tourne d’un quart de tour autour du centre, dans le sens inverse des aiguilles d’une montre, pour couvrir la nouvelle case du bas au milieu. La pièce droite reste en place.",
+        "beforeCaption": "Superpose les pièces sur une case.",
+        "afterCaption": "Tourne la pièce en L sur place.",
+        "flags": "Utilise Tab pour choisir une commande, les flèches pour te déplacer sur le plateau et Entrée pour poser une pièce. Échap annule le déplacement en cours.",
+        "warning": "Partie temporaire. Ta partie ne sera pas sauvegardée."
+      },
+      "de": {
+        "title": "Schatten auf dem Dachboden",
+        "description": "Mach den Schatten aus zwei Holzteilen. Sie dürfen übereinanderliegen!",
+        "gameGuide": {
+          "howToPlay": [
+            "Wähle ein Teil und tippe auf das Feld für seinen Drehpunkt. Du kannst das Teil auch ziehen. Hier und in eingebetteten Spielen bestätigst du die Vorschau mit „Teil ablegen“. Die Pfeile drehen das Teil um eine Vierteldrehung um seinen Punkt. Mach die Lampe an. Sterne zeigen Lücken, schräge Ränder zeigen überstehende Felder."
+          ],
+          "tips": [
+            "Doppelte Streifen zeigen, wo die Teile übereinanderliegen."
+          ]
+        },
+        "topic": "Rätsel",
+        "count": "Freies Gestalten",
+        "ageLabel": "5–7 Jahre · Kindergarten bis Grundschulanfang",
+        "outcome": "Schau dir den nächsten Umriss an. Kannst du ein Teil drehen, ohne seinen Drehpunkt zu verschieben?",
+        "category": "Rätsel und Brettspiele",
+        "play": "Spielen",
+        "resume": "Tippe auf einen Vogel, um ihn aus der Nähe zu sehen.",
+        "languages": "Spielsprachen",
+        "language": "Sprache",
+        "coverAlt": "Das gerade Teil füllt die obere Zeile. Der Drehpunkt des L-förmigen Teils liegt in der Mitte. Die Teile liegen auf dem oberen mittleren Feld übereinander.",
+        "afterAlt": "Das L-förmige Teil dreht sich um die Mitte eine Vierteldrehung gegen den Uhrzeigersinn und bedeckt das neue mittlere Feld unten. Das gerade Teil bleibt liegen.",
+        "beforeCaption": "Lege die Teile auf einem Feld übereinander.",
+        "afterCaption": "Dreh das L-förmige Teil auf der Stelle.",
+        "flags": "Wähle mit Tab eine Schaltfläche, bewege dich mit den Pfeiltasten übers Brett und lege ein Teil mit Enter ab. Esc bricht das Ziehen ab.",
+        "warning": "Kurze Spielrunde. Dein Spielstand wird nicht gespeichert."
+      },
+      "ko": {
+        "title": "다락방 그림자 맞추기",
+        "description": "나무 조각 두 개로 그림자를 만들어요. 조각을 겹쳐도 돼요!",
+        "gameGuide": {
+          "howToPlay": [
+            "조각을 고른 뒤 회전점을 놓을 칸을 눌러요. 조각을 끌어서 놓아도 돼요. 이 페이지와 삽입된 게임에서는 미리 본 후 “조각 놓기”을 눌러요. 화살표를 누르면 조각이 점을 중심으로 4분의 1바퀴 돌아요. 램프를 켜요. 별은 빈 곳, 비스듬한 테두리는 삐져나온 칸을 보여 줘요."
+          ],
+          "tips": [
+            "줄무늬가 두 겹인 곳은 조각이 겹쳐 있어요."
+          ]
+        },
+        "topic": "퍼즐",
+        "count": "자유 창작",
+        "ageLabel": "5~7세 · 유치원~초등 저학년",
+        "outcome": "다음 윤곽을 봐요. 회전점을 옮기지 않고 조각을 돌릴 수 있나요?",
+        "category": "퍼즐·보드게임",
+        "play": "놀이 시작",
+        "resume": "새를 눌러 가까이 봐요.",
+        "languages": "게임 언어",
+        "language": "언어",
+        "coverAlt": "곧은 조각이 맨 위 줄을 채워요. ㄱ자 조각의 회전점은 한가운데 있고, 두 조각은 맨 위 줄 가운데 칸에서 겹쳐요.",
+        "afterAlt": "ㄱ자 조각이 한가운데를 중심으로 시계 반대 방향으로 4분의 1바퀴 돌아, 맨 아래 줄에 새로 생긴 가운데 칸을 덮어요. 곧은 조각은 그대로 있어요.",
+        "beforeCaption": "한 칸에서 겹쳐요.",
+        "afterCaption": "ㄱ자 조각을 제자리에서 돌려요.",
+        "flags": "Tab 키로 조작할 항목을 고르고, 방향키로 판 위를 이동하고, Enter 키로 조각을 놓아요. Esc 키로 끌기를 취소해요.",
+        "warning": "임시로 놀아요. 진행 내용은 저장되지 않아요."
+      },
+      "ru": {
+        "title": "Тени на чердаке",
+        "description": "Сделай тень из двух деревянных деталей. Их можно накладывать друг на друга!",
+        "gameGuide": {
+          "howToPlay": [
+            "Выбери деталь и нажми на клетку для её точки вращения. Деталь можно и перетащить. Здесь и во встроенной игре подтвердите предпросмотр кнопкой «Положить деталь». Стрелки поворачивают деталь на четверть оборота вокруг её точки. Зажги лампу. Звёздочки покажут пропуски, а скошенные края — лишние клетки."
+          ],
+          "tips": [
+            "Двойные полоски показывают, где детали лежат друг на друге."
+          ]
+        },
+        "topic": "Головоломка",
+        "count": "Свободное творчество",
+        "ageLabel": "5–7 лет · Детский сад и первые классы",
+        "outcome": "Посмотри на следующий контур. Можешь повернуть деталь, оставив точку вращения на месте?",
+        "category": "Головоломки и настольные игры",
+        "play": "Играть",
+        "resume": "Нажми на птицу, чтобы рассмотреть её вблизи.",
+        "languages": "Языки игры",
+        "language": "Язык",
+        "coverAlt": "Прямая деталь заполняет верхний ряд. Точка вращения детали уголком находится в центре. Детали накладываются друг на друга в средней клетке верхнего ряда.",
+        "afterAlt": "Деталь уголком поворачивается вокруг центра на четверть оборота против часовой стрелки и закрывает новую среднюю клетку нижнего ряда. Прямая деталь остаётся на месте.",
+        "beforeCaption": "Наложи детали друг на друга на одной клетке.",
+        "afterCaption": "Поверни деталь уголком на месте.",
+        "flags": "Нажимай Tab, чтобы выбрать кнопку, стрелки — чтобы двигаться по доске, и Enter — чтобы положить деталь. Esc отменяет перетаскивание.",
+        "warning": "Временная игра. Прогресс не сохранится."
+      },
+      "hi": {
+        "title": "अटारी की परछाइयाँ",
+        "description": "लकड़ी के दो टुकड़ों से परछाईं बनाओ। वे एक-दूसरे के ऊपर भी रखे जा सकते हैं!",
+        "gameGuide": {
+          "howToPlay": [
+            "टुकड़ा चुनो, फिर उस खाने पर टैप करो जहाँ उसका घूमने का बिंदु रखना है। टुकड़े को खींचकर भी रख सकते हो। यहाँ और एम्बेड किए गए खेल में झलक देखने के बाद “टुकड़ा रखें” दबाएँ। तीर टुकड़े को उसके बिंदु के चारों ओर चौथाई चक्कर घुमाते हैं। बत्ती जलाओ। तारे खाली खाने दिखाते हैं और तिरछे किनारे बाहर निकले खाने दिखाते हैं।"
+          ],
+          "tips": [
+            "दोहरी धारियाँ दिखाती हैं कि टुकड़े कहाँ एक-दूसरे के ऊपर हैं।"
+          ]
+        },
+        "topic": "पहेली",
+        "count": "खुला रचनात्मक खेल",
+        "ageLabel": "उम्र 5–7 साल · किंडरगार्टन से शुरुआती प्राथमिक कक्षाएँ",
+        "outcome": "अगली आकृति देखो। क्या टुकड़े का घूमने का बिंदु अपनी जगह रखकर उसे घुमा सकते हो?",
+        "category": "पहेलियाँ और बोर्ड गेम",
+        "play": "खेलें",
+        "resume": "किसी चिड़िया को पास से देखने के लिए उस पर टैप करो।",
+        "languages": "खेल की भाषाएँ",
+        "language": "भाषा",
+        "coverAlt": "सीधा टुकड़ा ऊपर की पंक्ति भरता है। मुड़े टुकड़े का घूमने का बिंदु पट के बीच में है। ऊपर की पंक्ति के बीच वाले खाने में दोनों टुकड़े एक-दूसरे पर हैं।",
+        "afterAlt": "मुड़ा टुकड़ा पट के बीच के चारों ओर घड़ी की सुइयों के उलट चौथाई चक्कर घूमकर नीचे का नया बीच वाला खाना ढकता है। सीधा टुकड़ा अपनी जगह रहता है।",
+        "beforeCaption": "एक खाने पर दोनों टुकड़े एक-दूसरे के ऊपर रखो।",
+        "afterCaption": "मुड़े टुकड़े को उसी जगह घुमाओ।",
+        "flags": "Tab से कंट्रोल चुनो, तीर वाली कुंजियों से पट पर चलो और Enter से टुकड़ा रखो। खींचना रद्द करने के लिए Esc दबाओ।",
+        "warning": "अभी खेलो। खेल की प्रगति सेव नहीं होगी।"
+      },
+      "ar": {
+        "title": "ظلال العلّية",
+        "description": "اصنع الظلّ بقطعتين خشبيتين. يمكن أن تتداخلا!",
+        "gameGuide": {
+          "howToPlay": [
+            "اختر قطعة ثم المس الخانة التي ستضع فيها نقطة دورانها. يمكنك أيضًا سحب القطعة. هنا وفي اللعبة المضمّنة، أكّد المعاينة بالضغط على «وضع القطعة». تدير الأسهم القطعة ربع دورة حول نقطتها. أشعل المصباح. تشير النجوم إلى الفراغات، والحواف المائلة إلى الخانات الزائدة."
+          ],
+          "tips": [
+            "تبيّن الخطوط المزدوجة أين تتداخل القطعتان."
+          ]
+        },
+        "topic": "لغز",
+        "count": "إبداع حر",
+        "ageLabel": "للأعمار من ٥ إلى ٧ سنوات · الروضة وبداية المرحلة الابتدائية",
+        "outcome": "انظر إلى الشكل التالي. هل يمكنك تدوير قطعة من دون تحريك نقطة دورانها؟",
+        "category": "ألغاز وألعاب لوحية",
+        "play": "العب",
+        "resume": "المس طائرًا لترى شكله عن قرب.",
+        "languages": "لغات اللعبة",
+        "language": "اللغة",
+        "coverAlt": "تملأ القطعة المستقيمة الصف العلوي. نقطة دوران القطعة على شكل زاوية في منتصف اللوحة، وتتداخل القطعتان في الخانة الوسطى من الصف العلوي.",
+        "afterAlt": "تدور القطعة على شكل زاوية ربع دورة حول الوسط عكس اتجاه عقارب الساعة، فتغطّي الخانة الجديدة في وسط الصف السفلي. وتبقى القطعة المستقيمة في مكانها.",
+        "beforeCaption": "اجعل القطعتين تتداخلان في خانة واحدة.",
+        "afterCaption": "أدر القطعة على شكل زاوية في مكانها.",
+        "flags": "استخدم Tab لاختيار زر، ومفاتيح الأسهم للتنقّل على اللوحة، وEnter لوضع قطعة. مفتاح Esc يلغي السحب.",
+        "warning": "لعب مؤقت. لن يُحفَظ تقدّمك."
+      },
+      "he": {
+        "title": "צללים בעליית הגג",
+        "description": "יוצרים צל משני חלקי עץ. אפשר להניח אותם זה על זה!",
+        "gameGuide": {
+          "howToPlay": [
+            "בוחרים חלק ומקישים על המשבצת שבה תהיה נקודת הסיבוב שלו. אפשר גם לגרור אותו. כאן ובמשחק המוטמע, אשרו את התצוגה המקדימה בלחיצה על ״להניח חלק״. החיצים מסובבים את החלק רבע סיבוב סביב הנקודה שלו. מדליקים את המנורה. כוכבים מסמנים חורים, ושוליים אלכסוניים מסמנים משבצות מיותרות."
+          ],
+          "tips": [
+            "פסים כפולים מראים איפה החלקים מונחים זה על זה."
+          ]
+        },
+        "topic": "חידה",
+        "count": "יצירה חופשית",
+        "ageLabel": "לגילאי 5–7 · גן ותחילת בית הספר היסודי",
+        "outcome": "מסתכלים על קווי המתאר הבאים. אפשר לסובב חלק בלי להזיז את נקודת הסיבוב שלו?",
+        "category": "חידות ומשחקי לוח",
+        "play": "לשחק",
+        "resume": "מקישים על ציפור כדי לראות אותה מקרוב.",
+        "languages": "שפות המשחק",
+        "language": "שפה",
+        "coverAlt": "החלק הישר ממלא את השורה העליונה. נקודת הסיבוב של החלק הכפוף נמצאת במרכז הלוח. שני החלקים חופפים במשבצת האמצעית בשורה העליונה.",
+        "afterAlt": "החלק הכפוף מסתובב רבע סיבוב סביב המרכז נגד כיוון השעון ומכסה את המשבצת האמצעית החדשה בשורה התחתונה. החלק הישר נשאר במקום.",
+        "beforeCaption": "מניחים את החלקים זה על זה במשבצת אחת.",
+        "afterCaption": "מסובבים את החלק הכפוף במקום.",
+        "flags": "משתמשים ב־Tab כדי לבחור פקד, בחיצים כדי לזוז על הלוח וב־Enter כדי להניח חלק. Esc מבטל גרירה.",
+        "warning": "משחק זמני. ההתקדמות לא תישמר."
+      }
+    },
+    "secondImage": "/images/games/attic-shadows/after.jpg"
   }
 ]
