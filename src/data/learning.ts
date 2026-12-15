@@ -156,7 +156,7 @@ export function learning(lang: Locale) {
       slug: game.slug,
       destination: game.iframeUrl + '?lang=' + (fallback ? 'en' : lang),
       title,
-      image: game.slug === 'birdwatching-binoculars' || game.slug === 'firefly-drum-crew' || game.slug === 'command-garden' || game.slug === 'cargo-check-crew' ? entry.coverPath : image,
+      image: game.slug === 'birdwatching-binoculars' || game.slug === 'firefly-drum-crew' || game.slug === 'command-garden' || game.slug === 'cargo-check-crew' || game.slug === 'town-radio' ? entry.coverPath : image,
       small,
       url,
       min: game.minAge,

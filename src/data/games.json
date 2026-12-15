@@ -6126,5 +6126,421 @@
         "homeText": "דף הבית"
       }
     }
+  },
+  {
+    "slug": "town-radio",
+    "title": "Town Radio",
+    "category": "language",
+    "categoryName": "English",
+    "iframeUrl": "https://games.edugamehq.com/games/town-radio/",
+    "description": "You’re the radio host! Try saying the word. Listen to any tapes, choose one and send it to town.",
+    "gameGuide": {
+      "howToPlay": [
+        "Tap a letter for its sound or a pair for two separate sounds. Try the whole word for help. You can change your tape before you broadcast."
+      ],
+      "tips": [
+        "After you send, compare the two words. Tap a column to hear the two sounds in order. Change tapes to try again. After switching tapes, tap Last broadcast to review what you sent. Your new pick stays in place. After a broadcast, try Find the changes. Listen to both words. Pick every sound that changed."
+      ]
+    },
+    "thumbnailUrl": "/images/games/town-radio/en-before.png",
+    "image": "/images/games/town-radio/en-before.png",
+    "difficulty": "Easy",
+    "ageRange": "5–7",
+    "minAge": 5,
+    "maxAge": 7,
+    "tags": [
+      "English sounds",
+      "Listening",
+      "Role play"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-16",
+    "localized": {
+      "en": {
+        "title": "Town Radio",
+        "description": "You’re the radio host! Try saying the word. Listen to any tapes, choose one and send it to town.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tap a letter for its sound or a pair for two separate sounds. Try the whole word for help. You can change your tape before you broadcast."
+          ],
+          "tips": [
+            "After you send, compare the two words. Tap a column to hear the two sounds in order. Change tapes to try again. After switching tapes, tap Last broadcast to review what you sent. Your new pick stays in place. After a broadcast, try Find the changes. Listen to both words. Pick every sound that changed."
+          ]
+        },
+        "topic": "English sounds",
+        "category": "English",
+        "count": "English",
+        "ageLabel": "Ages 5–7 · English sounds",
+        "outcome": "Try saying map. Send the matching tape to deliver a map.",
+        "play": "Start",
+        "resume": "Continue on the game page in this browser when storage is available. Each embedded game is temporary practice. Opening the game page keeps its own progress.",
+        "languages": "Language",
+        "language": "Language",
+        "coverAlt": "Target word: map",
+        "afterAlt": "Town received map",
+        "pair": "We don’t record you or check what you say or hear. A screen reader may say the word for you.",
+        "memoryHint": "Temporary practice. Progress won’t be saved.",
+        "beforeCaption": "Target word: map",
+        "afterCaption": "Town received map",
+        "secondImage": "/images/games/town-radio/en-after.png",
+        "coverPath": "/images/games/town-radio/en-before.png",
+        "homeText": "Home"
+      },
+      "ja": {
+        "title": "まちのラジオきょく",
+        "description": "きみはラジオの係だよ！ 単語を言ってみよう。聞きたいテープを聞いて、1本えらんで町へ送ろう。",
+        "gameGuide": {
+          "howToPlay": [
+            "文字をタップすると、その音が聞けるよ。となり合う2文字なら、2つの音をじゅんばんに1つずつ聞けるよ。こまったら単語ぜんたいを聞こう。放送する前ならテープを入れかえられるよ。"
+          ],
+          "tips": [
+            "送ったら、2つの単語をくらべよう。同じ列をタップすると、上と下の音がじゅんばんに聞けるよ。テープをかえてもう一度ためそう。 テープをかえても「前の放送」でふりかえられるよ。えらんだテープはそのまま。放送したら「ちがう音をさがそう」にも挑戦しよう。 2つの単語を聞こう。音がちがうところをぜんぶえらぼう。"
+          ]
+        },
+        "topic": "英語の音",
+        "category": "英語",
+        "count": "英語",
+        "ageLabel": "5〜7歳 · 英語の音",
+        "outcome": "map と言ってみよう。合っているテープを送って、地図をとどけよう。",
+        "play": "はじめる",
+        "resume": "このブラウザーで保存できるときは、ゲームページでつづきから遊べるよ。うめこみのゲームは、その場だけのれんしゅうだよ。ゲームページを開くと、そこでのつづきから遊べるよ。",
+        "languages": "言語",
+        "language": "ことば",
+        "coverAlt": "さがす単語：map",
+        "afterAlt": "町にとどいたよ：map",
+        "pair": "きみの声は録音しないよ。何を言ったか、何を聞いたかも調べないよ。画面読み上げが単語を読んでくれることがあるよ。",
+        "memoryHint": "いまだけのれんしゅうだよ。つづきは保存されないよ。",
+        "beforeCaption": "さがす単語：map",
+        "afterCaption": "町にとどいたよ：map",
+        "secondImage": "/images/games/town-radio/ja-after.png",
+        "coverPath": "/images/games/town-radio/ja-before.png",
+        "homeText": "ホーム"
+      },
+      "zh": {
+        "title": "小镇广播站",
+        "description": "你是广播员！先试着读这个词。听听录音带，选一盘，再发播给小镇。",
+        "gameGuide": {
+          "howToPlay": [
+            "点一个字母听它的音，点一组相邻字母依次听两个分开的音。需要帮助时，可以听整个词。发播前可以换带。"
+          ],
+          "tips": [
+            "发播后，看看两个词。点一列，从上到下听两个音。换一盘带再试一次。 换带后点“上一发”回看，刚选的带还在。发播后也能玩“找出变了的音”。 听两个词，把变了的音都圈出来。"
+          ]
+        },
+        "topic": "英语字母音",
+        "category": "英语听说读写",
+        "count": "英语听说读写",
+        "ageLabel": "5–7 岁 · 英语字母音",
+        "outcome": "试着读 map。发播对应的录音带，把地图送到小镇。",
+        "play": "开始",
+        "resume": "浏览器允许存档时，可以在本浏览器的游戏页续玩。每个嵌入游戏都是临时练习。打开游戏页后，接着游戏页自己的进度玩。",
+        "languages": "语言",
+        "language": "语言",
+        "coverAlt": "目标词：map",
+        "afterAlt": "小镇收到：map",
+        "pair": "游戏不会录你的声音，也不会检查你说了什么或听到了什么。读屏可能会替你读出这个词。",
+        "memoryHint": "临时练习，进度不会保存。",
+        "beforeCaption": "目标词：map",
+        "afterCaption": "小镇收到：map",
+        "secondImage": "/images/games/town-radio/zh-after.png",
+        "coverPath": "/images/games/town-radio/zh-before.png",
+        "homeText": "首页"
+      },
+      "es": {
+        "title": "Radio del pueblo",
+        "description": "¡Estás al mando de la radio! Intenta decir la palabra. Escucha las cintas que quieras, elige una y envíala al pueblo.",
+        "gameGuide": {
+          "howToPlay": [
+            "Toca una letra para oír su sonido o dos juntas para oír sus sonidos por separado y en orden. Si necesitas ayuda, escucha la palabra entera. Puedes cambiar de cinta antes de emitir."
+          ],
+          "tips": [
+            "Después de enviar la cinta, compara las dos palabras. Toca una columna para oír los dos sonidos en orden. Cambia de cinta para volver a intentarlo. Al cambiar de cinta, pulsa Última emisión para revisar lo que enviaste sin perder tu selección. Tras emitir, prueba Busca los cambios. Escucha las dos palabras. Marca todos los sonidos que cambiaron."
+          ]
+        },
+        "topic": "Sonidos del inglés",
+        "category": "Inglés",
+        "count": "Inglés",
+        "ageLabel": "5–7 años · Sonidos del inglés",
+        "outcome": "Intenta decir map. Envía la cinta que coincida para entregar un mapa.",
+        "play": "Empezar",
+        "resume": "Si el navegador permite guardar, puedes seguir en la página del juego desde este navegador. Cada juego incrustado es una práctica temporal. La página del juego conserva su propio progreso.",
+        "languages": "Idioma",
+        "language": "Idioma",
+        "coverAlt": "Palabra buscada: map",
+        "afterAlt": "El pueblo recibió map",
+        "pair": "No grabamos tu voz ni comprobamos qué dices o qué oyes. Un lector de pantalla puede decir la palabra por ti.",
+        "memoryHint": "Práctica temporal. No se guardará el progreso.",
+        "beforeCaption": "Palabra buscada: map",
+        "afterCaption": "El pueblo recibió map",
+        "secondImage": "/images/games/town-radio/es-after.png",
+        "coverPath": "/images/games/town-radio/es-before.png",
+        "homeText": "Inicio"
+      },
+      "pt-BR": {
+        "title": "Rádio da vila",
+        "description": "Você comanda a rádio! Tente dizer a palavra. Ouça as fitas que quiser, escolha uma e mande para a vila.",
+        "gameGuide": {
+          "howToPlay": [
+            "Toque numa letra para ouvir seu som ou num par para ouvir os dois sons separados, em ordem. Se precisar de ajuda, ouça a palavra inteira. Você pode trocar a fita antes de transmitir."
+          ],
+          "tips": [
+            "Depois de enviar, compare as duas palavras. Toque numa coluna para ouvir os dois sons em ordem. Troque a fita para tentar de novo. Depois de trocar de fita, toque em Última transmissão para rever o envio sem perder a escolha. Após transmitir, experimente Ache as mudanças. Ouça as duas palavras. Marque todos os sons que mudaram."
+          ]
+        },
+        "topic": "Sons do inglês",
+        "category": "Inglês",
+        "count": "Inglês",
+        "ageLabel": "5–7 anos · Sons do inglês",
+        "outcome": "Tente dizer map. Envie a fita que combina para entregar um mapa.",
+        "play": "Começar",
+        "resume": "Se o navegador puder salvar, você pode continuar na página do jogo neste navegador. Cada jogo incorporado é uma prática temporária. A página do jogo mantém o próprio progresso.",
+        "languages": "Idioma",
+        "language": "Idioma",
+        "coverAlt": "Palavra pedida: map",
+        "afterAlt": "A vila recebeu map",
+        "pair": "A gente não grava sua voz nem verifica o que você diz ou ouve. Um leitor de tela pode dizer a palavra para você.",
+        "memoryHint": "Prática temporária. O progresso não será salvo.",
+        "beforeCaption": "Palavra pedida: map",
+        "afterCaption": "A vila recebeu map",
+        "secondImage": "/images/games/town-radio/pt-BR-after.png",
+        "coverPath": "/images/games/town-radio/pt-BR-before.png",
+        "homeText": "Início"
+      },
+      "fr": {
+        "title": "Radio du village",
+        "description": "C’est toi qui animes la radio ! Essaie de dire le mot. Écoute les cassettes de ton choix, choisis-en une et envoie-la au village.",
+        "gameGuide": {
+          "howToPlay": [
+            "Touche une lettre pour entendre le son qu’elle fait, ou deux lettres voisines pour entendre les deux sons séparément, dans l’ordre. Écoute le mot entier si tu as besoin d’aide. Tu peux changer de cassette avant la diffusion."
+          ],
+          "tips": [
+            "Après l’envoi, compare les deux mots. Touche une colonne pour entendre les deux sons dans l’ordre. Change de cassette pour réessayer. Après avoir changé de cassette, touche Dernière diffusion pour revoir ton envoi sans perdre ton choix. Après la diffusion, essaie Trouve les changements. Écoute les deux mots. Marque tous les sons qui ont changé."
+          ]
+        },
+        "topic": "Sons de l’anglais",
+        "category": "Anglais",
+        "count": "Anglais",
+        "ageLabel": "5–7 ans · Sons de l’anglais",
+        "outcome": "Essaie de dire map. Envoie la cassette qui correspond pour livrer une carte.",
+        "play": "Démarrer",
+        "resume": "Si le navigateur permet d’enregistrer, tu peux reprendre sur la page du jeu dans ce navigateur. Chaque jeu intégré sert d’entraînement temporaire. La page du jeu garde sa propre progression.",
+        "languages": "Langue",
+        "language": "Langue",
+        "coverAlt": "Mot recherché : map",
+        "afterAlt": "Le village a reçu map",
+        "pair": "Nous n’enregistrons pas ta voix et ne vérifions pas ce que tu dis ou entends. Un lecteur d’écran peut lire le mot pour toi.",
+        "memoryHint": "Entraînement temporaire. Ta progression ne sera pas enregistrée.",
+        "beforeCaption": "Mot recherché : map",
+        "afterCaption": "Le village a reçu map",
+        "secondImage": "/images/games/town-radio/fr-after.png",
+        "coverPath": "/images/games/town-radio/fr-before.png",
+        "homeText": "Accueil"
+      },
+      "de": {
+        "title": "Dorfradio",
+        "description": "Du machst Radio! Versuch, das Wort zu sagen. Hör dir Kassetten an, wähle eine aus und sende sie ans Dorf.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tipp auf einen Buchstaben für seinen Laut oder auf zwei benachbarte Buchstaben für beide Laute getrennt nacheinander. Hör dir bei Bedarf das ganze Wort an. Vor dem Senden kannst du die Kassette wechseln."
+          ],
+          "tips": [
+            "Vergleiche nach dem Senden die zwei Wörter. Tipp auf eine Spalte, um beide Laute nacheinander zu hören. Wechsel die Kassette und versuch es noch mal. Tippe nach dem Kassettenwechsel auf „Letzte Sendung“. Deine neue Wahl bleibt erhalten. Probiere nach der Sendung „Finde die Unterschiede“ aus. Hör dir beide Wörter an. Markiere alle Laute, die sich geändert haben."
+          ]
+        },
+        "topic": "Englische Laute",
+        "category": "Englisch",
+        "count": "Englisch",
+        "ageLabel": "5–7 Jahre · Englische Laute",
+        "outcome": "Versuch, map zu sagen. Sende die passende Kassette, damit eine Landkarte ankommt.",
+        "play": "Start",
+        "resume": "Wenn der Browser speichern kann, kannst du auf der Spielseite in diesem Browser weiterspielen. Jedes eingebettete Spiel ist eine Übung für jetzt. Die Spielseite behält ihren eigenen Spielstand.",
+        "languages": "Sprache",
+        "language": "Sprache",
+        "coverAlt": "Gesuchtes Wort: map",
+        "afterAlt": "Im Dorf kam map an",
+        "pair": "Wir nehmen deine Stimme nicht auf und prüfen nicht, was du sagst oder hörst. Ein Screenreader kann dir das Wort vorlesen.",
+        "memoryHint": "Übung für jetzt. Dein Fortschritt wird nicht gespeichert.",
+        "beforeCaption": "Gesuchtes Wort: map",
+        "afterCaption": "Im Dorf kam map an",
+        "secondImage": "/images/games/town-radio/de-after.png",
+        "coverPath": "/images/games/town-radio/de-before.png",
+        "homeText": "Startseite"
+      },
+      "ko": {
+        "title": "마을 방송국",
+        "description": "네가 방송 진행자야! 단어를 말해 봐. 듣고 싶은 테이프를 들어 보고, 하나를 골라 마을에 보내 봐.",
+        "gameGuide": {
+          "howToPlay": [
+            "글자 하나를 누르면 그 소리가 나와. 붙어 있는 두 글자를 누르면 두 소리가 차례로 따로 나와. 도움이 필요하면 단어 전체를 들어 봐. 방송하기 전에는 테이프를 바꿀 수 있어."
+          ],
+          "tips": [
+            "보낸 뒤 두 단어를 비교해 봐. 한 열을 누르면 두 소리를 차례로 들을 수 있어. 테이프를 바꿔서 다시 해 봐. 테이프를 바꾼 뒤 지난 방송을 눌러도 새 선택은 그대로야. 방송 후 달라진 소리 찾기도 해 봐. 두 단어를 들어 봐. 달라진 소리를 모두 골라."
+          ]
+        },
+        "topic": "영어 소리",
+        "category": "영어",
+        "count": "영어",
+        "ageLabel": "5–7세 · 영어 소리",
+        "outcome": "map을 말해 봐. 맞는 테이프를 보내 지도를 전해 줘.",
+        "play": "시작",
+        "resume": "저장할 수 있는 브라우저에서는 이 브라우저의 게임 페이지에서 이어서 할 수 있어. 다른 페이지에 삽입된 게임은 잠깐 연습하는 곳이야. 게임 페이지를 열면 그 페이지의 진행 기록으로 이어서 해.",
+        "languages": "언어",
+        "language": "언어",
+        "coverAlt": "찾는 단어: map",
+        "afterAlt": "마을에 도착한 단어: map",
+        "pair": "네 목소리를 녹음하지 않아. 네가 무슨 말을 했는지, 어떤 소리를 들었는지도 확인하지 않아. 화면 읽기 도구가 단어를 읽어 줄 수 있어.",
+        "memoryHint": "임시 연습이야. 진행 기록은 저장되지 않아.",
+        "beforeCaption": "찾는 단어: map",
+        "afterCaption": "마을에 도착한 단어: map",
+        "secondImage": "/images/games/town-radio/ko-after.png",
+        "coverPath": "/images/games/town-radio/ko-before.png",
+        "homeText": "홈"
+      },
+      "ru": {
+        "title": "Радио городка",
+        "description": "Ты ведущий на радио! Попробуй сказать слово. Послушай любые кассеты, выбери одну и отправь её в городок.",
+        "gameGuide": {
+          "howToPlay": [
+            "Нажми на букву, чтобы услышать её звук, или на две соседние буквы, чтобы услышать оба звука по очереди. Если нужна помощь, послушай слово целиком. До эфира кассету можно заменить."
+          ],
+          "tips": [
+            "После отправки сравни два слова. Нажми на столбик, чтобы услышать оба звука по очереди. Поменяй кассету и попробуй ещё раз. Смени кассету и посмотри, что прозвучало в прошлом эфире. Новый выбор сохранится. После эфира попробуй найти отличия на слух. Послушай оба слова. Отметь все звуки, которые изменились."
+          ]
+        },
+        "topic": "Звуки английского",
+        "category": "Английский",
+        "count": "Английский",
+        "ageLabel": "5–7 лет · Звуки английского",
+        "outcome": "Попробуй сказать map. Отправь подходящую кассету, чтобы доставить карту.",
+        "play": "Начать",
+        "resume": "Если браузер позволяет сохранять, продолжай на странице игры в этом браузере. Встроенная игра — временная тренировка. На странице игры сохраняется её собственный прогресс.",
+        "languages": "Язык",
+        "language": "Язык",
+        "coverAlt": "Нужное слово: map",
+        "afterAlt": "В городке получили map",
+        "pair": "Мы не записываем твой голос и не проверяем, что ты говоришь или слышишь. Экранный диктор может прочитать слово за тебя.",
+        "memoryHint": "Временная тренировка. Прогресс не сохранится.",
+        "beforeCaption": "Нужное слово: map",
+        "afterCaption": "В городке получили map",
+        "secondImage": "/images/games/town-radio/ru-after.png",
+        "coverPath": "/images/games/town-radio/ru-before.png",
+        "homeText": "Главная"
+      },
+      "hi": {
+        "title": "कस्बे का रेडियो",
+        "description": "तुम रेडियो चलाते हो! शब्द बोलकर देखो। जो टेप चाहो सुनो, एक चुनो और कस्बे में भेजो।",
+        "gameGuide": {
+          "howToPlay": [
+            "अक्षर पर टैप करके उसकी ध्वनि सुनो। साथ वाले दो अक्षरों पर टैप करके उनकी ध्वनियाँ अलग-अलग, बारी-बारी से सुनो। मदद चाहिए तो पूरा शब्द सुनो। प्रसारण से पहले टेप बदल सकते हो।"
+          ],
+          "tips": [
+            "भेजने के बाद दोनों शब्दों की तुलना करो। किसी खाने पर टैप करके ऊपर और नीचे की ध्वनियाँ बारी-बारी से सुनो। टेप बदलकर फिर कोशिश करो। टेप बदलने के बाद पिछला प्रसारण देखो। नया चुनाव बना रहेगा। प्रसारण के बाद बदलाव ढूँढो खेलो। दोनों शब्द सुनो। जितनी ध्वनियाँ बदली हैं, उन सबको चुनो।"
+          ]
+        },
+        "topic": "अंग्रेज़ी की ध्वनियाँ",
+        "category": "अंग्रेज़ी",
+        "count": "अंग्रेज़ी",
+        "ageLabel": "5–7 साल · अंग्रेज़ी की ध्वनियाँ",
+        "outcome": "map बोलकर देखो। नक्शा पहुँचाने के लिए उससे मेल खाने वाला टेप भेजो।",
+        "play": "शुरू करो",
+        "resume": "अगर इस ब्राउज़र में प्रगति सेव हो सकती है, तो इसी ब्राउज़र में खेल के पेज पर आगे खेल सकते हो। किसी दूसरे पेज में लगा खेल बस उसी समय के अभ्यास के लिए है। खेल का पेज खोलने पर वहाँ की अपनी प्रगति बनी रहती है।",
+        "languages": "भाषा",
+        "language": "भाषा",
+        "coverAlt": "ढूँढने का शब्द: map",
+        "afterAlt": "कस्बे को मिला: map",
+        "pair": "हम तुम्हारी आवाज़ रिकॉर्ड नहीं करते। तुम क्या बोलते या सुनते हो, उसकी जाँच भी नहीं करते। स्क्रीन रीडर शब्द पढ़कर सुना सकता है।",
+        "memoryHint": "अभी का अभ्यास। प्रगति सेव नहीं होगी।",
+        "beforeCaption": "ढूँढने का शब्द: map",
+        "afterCaption": "कस्बे को मिला: map",
+        "secondImage": "/images/games/town-radio/hi-after.png",
+        "coverPath": "/images/games/town-radio/hi-before.png",
+        "homeText": "मुखपृष्ठ"
+      },
+      "ar": {
+        "title": "إذاعة البلدة",
+        "description": "أنت مذيع البلدة! حاول نطق الكلمة. استمع إلى ما تريد من الأشرطة، واختر شريطًا وأرسله إلى البلدة.",
+        "gameGuide": {
+          "howToPlay": [
+            "اضغط على حرف لسماع صوته، أو على حرفين متجاورين لسماع صوتيهما منفصلين بالترتيب. استمع إلى الكلمة كاملة إذا احتجت إلى مساعدة. يمكنك تبديل الشريط قبل البث."
+          ],
+          "tips": [
+            "بعد الإرسال، قارن الكلمتين. اضغط على عمود لتسمع الصوتين بالترتيب. بدّل الشريط وحاول مرة أخرى. بعد تبديل الشريط، اضغط على «آخر بثّ» لمراجعته دون فقدان اختيارك الجديد. بعد البثّ جرّب «اكتشف ما تغيّر». استمع إلى الكلمتين. اختر كل صوت تغيّر."
+          ]
+        },
+        "topic": "أصوات الإنجليزية",
+        "category": "الإنجليزية",
+        "count": "الإنجليزية",
+        "ageLabel": "من 5 إلى 7 سنوات · أصوات الإنجليزية",
+        "outcome": "حاول نطق map. أرسل الشريط المطابق لتصل خريطة إلى البلدة.",
+        "play": "ابدأ",
+        "resume": "إذا سمح المتصفّح بالحفظ، يمكنك متابعة اللعب من صفحة اللعبة في هذا المتصفّح. كل نسخة مضمّنة من اللعبة تدريب مؤقت. تحتفظ صفحة اللعبة بتقدّمها الخاص عند فتحها.",
+        "languages": "اللغة",
+        "language": "اللغة",
+        "coverAlt": "الكلمة المطلوبة: map",
+        "afterAlt": "وصلت إلى البلدة كلمة map",
+        "pair": "لا نسجّل صوتك ولا نتحقّق مما تقوله أو تسمعه. قد يقرأ قارئ الشاشة الكلمة لك.",
+        "memoryHint": "تدريب مؤقت. لن يُحفظ تقدّمك.",
+        "beforeCaption": "الكلمة المطلوبة: map",
+        "afterCaption": "وصلت إلى البلدة كلمة map",
+        "secondImage": "/images/games/town-radio/ar-after.png",
+        "coverPath": "/images/games/town-radio/ar-before.png",
+        "homeText": "الرئيسية"
+      },
+      "he": {
+        "title": "רדיו העיירה",
+        "description": "היום אתם מנחים ברדיו! נסו לומר את המילה. האזינו לקלטות שתרצו, בחרו אחת ושלחו אותה לעיירה.",
+        "gameGuide": {
+          "howToPlay": [
+            "הקישו על אות כדי לשמוע את הצליל שלה, או על שתי אותיות צמודות כדי לשמוע את הצלילים בנפרד, לפי הסדר. לעזרה, האזינו למילה השלמה. אפשר להחליף קלטת לפני השידור."
+          ],
+          "tips": [
+            "אחרי השליחה השוו בין שתי המילים. הקישו על עמודה כדי לשמוע את שני הצלילים לפי הסדר. החליפו קלטת ונסו שוב. אחרי החלפת הקלטת אפשר לחזור לשידור האחרון בלי לאבד את הבחירה החדשה. אחרי השידור נסו את ״מצאו מה השתנה״. האזינו לשתי המילים. סמנו את כל הצלילים שהשתנו."
+          ]
+        },
+        "topic": "צלילים באנגלית",
+        "category": "אנגלית",
+        "count": "אנגלית",
+        "ageLabel": "גילי 5–7 · צלילים באנגלית",
+        "outcome": "נסו לומר map. שלחו את הקלטת המתאימה כדי למסור מפה לעיירה.",
+        "play": "התחלה",
+        "resume": "כשהדפדפן מאפשר שמירה, אפשר להמשיך בדף המשחק באותו דפדפן. כל משחק מוטמע הוא תרגול זמני. כשפותחים את דף המשחק ממשיכים מההתקדמות שנשמרה בדף עצמו.",
+        "languages": "שפה",
+        "language": "שפה",
+        "coverAlt": "המילה שמחפשים: map",
+        "afterAlt": "לעיירה הגיעה המילה map",
+        "pair": "אנחנו לא מקליטים אתכם ולא בודקים מה אמרתם או מה שמעתם. קורא מסך יכול להקריא לכם את המילה.",
+        "memoryHint": "תרגול זמני. ההתקדמות לא תישמר.",
+        "beforeCaption": "המילה שמחפשים: map",
+        "afterCaption": "לעיירה הגיעה המילה map",
+        "secondImage": "/images/games/town-radio/he-after.png",
+        "coverPath": "/images/games/town-radio/he-before.png",
+        "homeText": "דף הבית"
+      }
+    }
   }
 ]

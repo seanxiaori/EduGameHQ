@@ -18,4 +18,5 @@ export const profiles = [
   { slug: 'attic-shadows', topic: 'E31', mode: 7 },
   { slug: 'command-garden', topic: 'E14', mode: 7 },
   { slug: 'cargo-check-crew', topic: 'E39', mode: 0 },
+  { slug: 'town-radio', topic: 'E02', mode: 2 },
 ];
