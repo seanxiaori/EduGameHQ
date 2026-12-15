@@ -1,4 +1,6 @@
 ---
+import { playerUI } from '../data/player-ui';
+import '../styles/site-language.css';
 import Icon from './LearnIcon.astro';
 import ui from '../data/tideport-ui.json';
 import { locales, type Locale } from '../data/tideport';
@@ -7,8 +9,9 @@ interface Props {
   lang: Locale;
   route?: string;
   original?: boolean;
+  libraryName?: string;
 }
-const { lang, route = '', original = false } = Astro.props;
+const { lang, route = '', original = false, libraryName } = Astro.props;
 const root = (code: Locale) => (code === 'en' ? '/' : '/' + code.toLowerCase() + '/');
 const destination = (code: Locale) => {
   if (original) return code;
@@ -25,12 +28,41 @@ const destination = (code: Locale) => {
     return home + route;
   return home + 'library/';
 };
+const choices: Record<Locale, [string, string, string]> = {
+  en: ['Aa', 'blue', 'Choose language'],
+  ja: ['あ', 'rose', '言語を選択'],
+  zh: ['文', 'orange', '切换语言'],
+  es: ['Ñ', 'mint', 'Elige un idioma'],
+  'pt-BR': ['Ã', 'mint', 'Escolha o idioma'],
+  fr: ['Ç', 'blue', 'Choisir la langue'],
+  de: ['Ä', 'orange', 'Sprache wählen'],
+  ko: ['한', 'violet', '언어 선택'],
+  ru: ['Я', 'violet', 'Выберите язык'],
+  hi: ['अ', 'rose', 'भाषा चुनें'],
+  ar: ['ع', 'mint', 'اختر اللغة'],
+  he: ['א', 'blue', 'בחירת שפה'],
+};
+const globe = '/learn/icons/globe_showing_asia-australia.webp';
 ---
 
-<label class="language">
-  <Icon name="globe" />
-  <span data-label="languageCode">{lang === 'zh' ? '中文' : lang.split('-')[0]!.toUpperCase()}</span>
-  <Icon name="down" size={15} />
+<div class="language">
+  <button
+    type="button"
+    class="locale-trigger"
+    aria-haspopup="dialog"
+    aria-controls="language-panel"
+    aria-expanded="false"
+  >
+    <img src={globe} alt="" width="30" height="30" />
+    <span class="locale-caption">
+      <span class="locale-label">{lang === 'zh' ? choices[lang][2] : ui[lang].language}</span>
+      <bdi>{ui[lang].name}</bdi>
+      <span class="locale-code" aria-hidden="true"
+        >{lang === 'zh' ? '中文' : lang.split('-')[0]!.toUpperCase()}</span
+      >
+    </span>
+    <Icon name="down" size={17} />
+  </button>
   <select id={original ? 'site-language' : 'locale'} aria-label={ui[lang].language} autocomplete="off">
     {
       locales.map((code) => (
@@ -40,22 +72,77 @@ const destination = (code: Locale) => {
       ))
     }
   </select>
-</label>
+  <dialog id="language-panel" aria-labelledby="language-heading">
+    <div class="locale-head">
+      <div class="locale-art" aria-hidden="true">
+        <img src={globe} alt="" width="45" height="45" />
+        <Icon name="spark" size={17} />
+      </div>
+      <h2 id="language-heading">{choices[lang][2]}</h2>
+      <button class="locale-close" type="button" aria-label={playerUI(lang).close}
+        ><Icon name="close" /></button
+      >
+    </div>
+    <div class="locale-options">
+      {
+        locales.map((code) => (
+          <button
+            type="button"
+            class="locale-choice"
+            data-locale={code}
+            aria-pressed={code === lang}
+            data-title={choices[code][2]}
+            data-label-text={ui[code].language}
+            data-close={playerUI(code).close}
+          >
+            <span aria-hidden="true" class={'locale-letter ' + choices[code][1]}>
+              {choices[code][0]}
+            </span>
+            <span class="locale-names">
+              <bdi lang={code}>{ui[code].name}</bdi>
+              <span class="locale-translation" />
+              {libraryName && route !== 'library/' && destination(code) === root(code) + 'library/' && (
+                <span class="locale-fallback">
+                  <Icon name="right" size={14} />
+                  {libraryName}
+                </span>
+              )}
+            </span>
+            <svg class="locale-tick" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
+              <circle cx="10" cy="10" r="10" fill="currentColor" />
+              <path
+                d="m5.5 10 3 3 6-6"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        ))
+      }
+    </div>
+    {
+      original && (
+        <div class="locale-confirm" hidden>
+          <p id="language-warning">{playerUI(lang).confirmReload}</p>
+          <button type="button" class="locale-resume" aria-describedby="language-warning">
+            {playerUI(lang).resume}
+          </button>
+          <button type="button" class="locale-apply">
+            <>
+              <Icon name="rotate" size={16} />
+              <bdi />
+            </>
+          </button>
+        </div>
+      )
+    }
+  </dialog>
+</div>
 <script>
-  const picker = document.querySelector<HTMLSelectElement>('.language #locale');
-  if (picker) {
-    picker.addEventListener('change', () => {
-      const code = picker.selectedOptions[0]!.dataset.code!;
-      try {
-        localStorage.setItem('edugamehq.siteLanguage', code.toLowerCase());
-      } catch {}
-      const next = new URL(picker.value, location.origin);
-      next.search = location.search;
-      if (!next.hash) next.hash = location.hash;
-      location.assign(next);
-    });
-    window.addEventListener('pageshow', () => {
-      picker.selectedIndex = Array.from(picker.options).findIndex((o) => o.defaultSelected);
-    });
-  }
+  import { setupLanguage } from '../scripts/site-language';
+  const control = document.getElementById('language-panel')?.parentElement;
+  if (control) setupLanguage(control);
 </script>

@@ -49,7 +49,7 @@ const page = route ?? Astro.url.pathname.slice(home.length).replace(/\/?$/, '/')
         <img src="/learn/icons/backpack.webp" width="27" height="27" alt="" />
         <span data-label="mine">{t.mine}</span>
       </a>
-      <SiteLanguage {lang} route={page} {original} />
+      <SiteLanguage {lang} route={page} {original} libraryName={t.full ?? t.explore ?? ""} />
     </div>
   </header>
 </div>
@@ -107,7 +107,7 @@ const page = route ?? Astro.url.pathname.slice(home.length).replace(/\/?$/, '/')
       font-size: 14px;
     }
   }
-  @media (max-width: 680px) {
+  @media (max-width: 740px) {
     .site-head .mast {
       gap: 8px;
     }
@@ -134,6 +134,40 @@ const page = route ?? Astro.url.pathname.slice(home.length).replace(/\/?$/, '/')
     .site-head .brand img {
       width: 30px;
       height: 30px;
+    }
+  }
+  @media (max-width: 520px) {
+    .site-head .mast {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 40px 40px;
+      gap: 8px 5px;
+    }
+    .site-head .brand {
+      grid-area: 1 / 1 / 2 / -1;
+      width: max-content;
+      margin: 0;
+      justify-self: start;
+    }
+    .site-head .mast :global(.language) {
+      grid-area: 1 / 1 / 2 / -1;
+      justify-self: end;
+    }
+    .site-head form { grid-area: 2 / 1; margin: 0; width: 100%; }
+    .shortcut {
+      grid-row: 2;
+      min-height: 40px;
+      justify-content: center;
+      background: #f4f6fb;
+      border-radius: 12px;
+    }
+    .library-link { max-width: none; }
+    .library-link img { display: block; }
+    .library-link span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
   }
   @media (max-width: 400px) {

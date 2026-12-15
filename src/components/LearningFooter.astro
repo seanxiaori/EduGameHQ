@@ -3,6 +3,7 @@ import { getTranslations } from '../i18n/utils';
 import type { learning } from '../data/learning';
 import type { Locale } from '../data/tideport';
 import Icon from './LearnIcon.astro';
+import labels from '../data/tideport-ui.json';
 import '../styles/learning-footer.css';
 interface Props {
   t: ReturnType<typeof learning>;
@@ -58,7 +59,12 @@ const family = home + 'family/';
     </div>
   </div>
   <div class="bottom">
-    <span dir="ltr">© {new Date().getFullYear()} EduGameHQ</span><a href="#top"
+    <span dir="ltr">© {new Date().getFullYear()} EduGameHQ</span>
+    <button type="button" class="footer-language" aria-haspopup="dialog" aria-controls="language-panel">
+      <img src="/learn/icons/globe_showing_asia-australia.webp" alt="" width="23" height="23" />
+      {lang === 'zh' ? '切换语言' : labels[lang].language} · <bdi>{labels[lang].name}</bdi>
+    </button>
+    <a href="#top"
       >{ui.top}<Icon name="right" size={16} /></a>
   </div>
 </footer>

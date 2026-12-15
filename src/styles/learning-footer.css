@@ -68,9 +68,28 @@
 .foot .bottom {
   border-top: 1px solid var(--line);
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   align-items: center;
   justify-content: space-between;
   padding: 18px 12px;
+}
+.learn .foot .footer-language {
+  display: none;
+  background: #f2f0ff;
+  color: #5034b7;
+  border-color: #dcd7ff;
+  font: inherit;
+  font-weight: 850;
+}
+html:has(.language.enhanced) .foot .footer-language {
+  display: inline-flex;
+}
+@media (max-width: 620px) {
+  .foot .footer-language {
+    order: -1;
+    width: 100%;
+  }
 }
 .foot .bottom a {
   display: flex;

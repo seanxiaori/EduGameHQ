@@ -39,7 +39,6 @@ if (!direct) {
     const current = copy.cards.find((c) => c.slug === game.slug)!;
     Object.assign(content[code], {
       adLabel: adLabels[code],
-      languageCode: code === 'zh' ? '中文' : code.split('-')[0]!.toUpperCase(),
       library: copy.full,
       mine: copy.mine,
       search: copy.search,
@@ -307,6 +306,7 @@ if (!direct) {
       const picker = document.getElementById('site-language');
       const { paths, content } = config;
       if (paths) {
+        picker.dataset.reloadGame = 'true';
         picker.addEventListener('change', () => {
           try {
             localStorage.setItem('edugamehq.siteLanguage', picker.value.toLowerCase());

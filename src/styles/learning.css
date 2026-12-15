@@ -436,11 +436,6 @@
   }
   .learn .language {
     margin-inline-start: auto;
-    font-size: 13px;
-    gap: 3px;
-  }
-  .learn .language svg:last-of-type {
-    display: none;
   }
   .learn .account {
     padding: 9px 12px;
@@ -519,17 +514,29 @@
 .learn .empty p {
   margin-bottom: 12px;
 }
-@media (max-width: 365px) {
+@media (max-width: 480px), (min-width: 620px) and (max-width: 890px) {
   .learn .account span {
     display: none;
   }
   .learn .account svg {
     display: block;
   }
-  .learn .account {
-    padding: 9px;
+  .learn .mast .account {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    flex: none;
     border-radius: 50%;
   }
+}
+@media (max-width: 400px) {
+  .learn.campus .mast { column-gap: 6px; }
+  .learn.campus .brand { font-size: 18px; }
+  .learn.campus .brand img { width: 29px; height: 32px; margin-right: 4px; }
+}
+@media (max-width: 365px) {
+  .learn.campus .mast { padding-inline: 0; gap: 6px 4px; }
+  .learn.campus .brand { font-size: 16px; }
   .learn .toolbar label {
     max-width: 100%;
   }
