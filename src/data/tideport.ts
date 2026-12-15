@@ -9,6 +9,7 @@ export const originals = originalSlugs.map((slug) => games.find((entry) => entry
 export const embedHeights = new Map([
   ['birdwatching-binoculars', 820],
   ['weather-wardrobe', 850],
+  ['firefly-drum-crew', 880],
   ['shot-arcs', 940],
   ['island-hops', 760],
   ['valley-mail-bridge', 960],
@@ -39,6 +40,7 @@ export function embedCode(slug: string, lang: Locale, title: string) {
 
 export function details(game: (typeof originals)[number]) {
   const direct =
+    game.slug === 'firefly-drum-crew' ||
     game.slug === 'weather-wardrobe' ||
     game.slug === 'birdwatching-binoculars' ||
     game.slug === 'shot-arcs' ||
@@ -60,7 +62,7 @@ export function details(game: (typeof originals)[number]) {
       const url = game.iframeUrl + '?lang=' + gameLocale;
       const pageTitle = entry.title + ' – ' + entry.topic + ' | EduGameHQ';
       const cover = (g: typeof game) =>
-        g.slug === 'birdwatching-binoculars' || g.slug === 'shot-arcs' || g.slug === 'island-hops' || g.slug === 'lost-and-found-desk' || g.slug === 'color-garden'
+        g.slug === 'firefly-drum-crew' || g.slug === 'birdwatching-binoculars' || g.slug === 'shot-arcs' || g.slug === 'island-hops' || g.slug === 'lost-and-found-desk' || g.slug === 'color-garden'
           ? (g.localized as any)[lang].coverPath
           : g.slug === 'weather-wardrobe' || g.slug === 'valley-mail-bridge' || g.slug === 'seed-voyage' || g.slug === 'squirrel-winter-stash'
             ? g.image

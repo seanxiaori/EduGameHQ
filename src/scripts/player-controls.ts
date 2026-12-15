@@ -36,7 +36,7 @@ bindFavorite(save, slug);
 new MutationObserver(favoriteLabel).observe(save, { attributes: true, attributeFilter: ['aria-pressed'] });
 const expanded = () => deck.classList.contains('expanded');
 
-const trackRotationScroll = slug === 'island-hops' || slug === 'birdwatching-binoculars' || slug === 'color-garden' || slug === 'seed-voyage' || slug === 'weather-wardrobe';
+const trackRotationScroll = slug === 'island-hops' || slug === 'birdwatching-binoculars' || slug === 'color-garden' || slug === 'seed-voyage' || slug === 'weather-wardrobe' || slug === 'firefly-drum-crew';
 if (slug === 'valley-mail-bridge' || trackRotationScroll) {
   // Rotation changes the header height. Track a fully visible deck when
   // aligned at launch or left slightly below the top by fullscreen exit.
