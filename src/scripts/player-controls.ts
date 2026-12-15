@@ -35,6 +35,63 @@ const favoriteLabel = () =>
 bindFavorite(save, slug);
 new MutationObserver(favoriteLabel).observe(save, { attributes: true, attributeFilter: ['aria-pressed'] });
 const expanded = () => deck.classList.contains('expanded');
+
+if (slug === 'valley-mail-bridge') {
+  // The header above the player changes height on rotation. Remember only
+  // a flush, fully visible deck, never a position chosen partway down the page.
+  let width = innerWidth;
+  let height = innerHeight;
+  let alignedAt: number | undefined;
+  let settling = 0;
+  function playing() {
+    const view = window.visualViewport;
+    if (view && (view.scale !== 1 || view.offsetTop !== 0 || view.height < innerHeight - 1)) return false;
+    return !document.hidden && !player.hidden && !expanded() && !document.fullscreenElement && !dialog.open;
+  }
+
+  function rememberAlignment() {
+    if (settling || width !== innerWidth || height !== innerHeight) return;
+    alignedAt = undefined;
+    if (!playing()) return;
+    const box = deck.getBoundingClientRect();
+    if (Math.abs(box.top) <= 1 && box.bottom <= height + 1) alignedAt = scrollY;
+  }
+
+  function settle() {
+    settling = 0;
+    // Ignore height-only changes such as browser chrome or a soft keyboard.
+    const turned =
+      (width > height) !== (innerWidth > innerHeight) && (innerWidth - width) * (innerHeight - height) < 0;
+    width = innerWidth;
+    height = innerHeight;
+    if (
+      turned &&
+      alignedAt === scrollY &&
+      playing() &&
+      (document.activeElement === frame || document.activeElement === document.body)
+    ) {
+      const box = deck.getBoundingClientRect();
+      if (box.height <= height + 1 && (box.top < -1 || box.bottom > height + 1)) {
+        window.scrollBy({ top: box.top, behavior: 'instant' });
+      }
+    }
+    rememberAlignment();
+  }
+
+  function yieldToUser() {
+    if (settling) alignedAt = undefined;
+  }
+  new ResizeObserver(rememberAlignment).observe(frame);
+  window.addEventListener('scroll', rememberAlignment, { passive: true });
+  window.addEventListener('resize', () => {
+    window.clearTimeout(settling);
+    settling = window.setTimeout(settle, 180);
+  });
+  for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'focusin', 'fullscreenchange']) {
+    document.addEventListener(event, yieldToUser, { passive: true, capture: true });
+  }
+}
+
 function sync() {
   language = document.documentElement.lang as Locale;
   text = playerUI(language);
