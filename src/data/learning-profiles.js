@@ -14,4 +14,5 @@ export const profiles = [
   { slug: 'shot-arcs', topic: 'E36', mode: 4 },
   { slug: 'birdwatching-binoculars', topic: 'E33', mode: 3 },
   { slug: 'weather-wardrobe', topic: 'E35', mode: 2 },
+  { slug: 'firefly-drum-crew', topic: 'E24', mode: 5 },
 ];

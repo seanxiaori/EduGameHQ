@@ -4492,5 +4492,409 @@
       }
     },
     "secondImage": "/images/games/weather-wardrobe/rain.png"
+  },
+  {
+    "slug": "firefly-drum-crew",
+    "title": "Firefly Drum Crew",
+    "category": "creative",
+    "categoryName": "Creative",
+    "iframeUrl": "https://games.edugamehq.com/games/firefly-drum-crew/",
+    "description": "Watch the fireflies or listen. When the sticks change hands, tap the same rhythm on the drum.",
+    "gameGuide": {
+      "howToPlay": [
+        "Start with your first tap. Choose Done after your last one. Play both rows to hear where you paused."
+      ],
+      "tips": [
+        "Tap twice, wait for two beats, then tap once. Can you move the quick pair to the end?"
+      ]
+    },
+    "thumbnailUrl": "/images/games/firefly-drum-crew/125-en.png",
+    "image": "/images/games/firefly-drum-crew/125-en.png",
+    "difficulty": "Easy",
+    "ageRange": "5–7",
+    "minAge": 5,
+    "maxAge": 7,
+    "tags": [
+      "Music",
+      "Rhythm",
+      "Percussion"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-16",
+    "localized": {
+      "en": {
+        "title": "Firefly Drum Crew",
+        "description": "Watch the fireflies or listen. When the sticks change hands, tap the same rhythm on the drum.",
+        "gameGuide": {
+          "howToPlay": [
+            "Start with your first tap. Choose Done after your last one. Play both rows to hear where you paused."
+          ],
+          "tips": [
+            "Tap twice, wait for two beats, then tap once. Can you move the quick pair to the end?"
+          ]
+        },
+        "topic": "Music and rhythm",
+        "category": "Creative play",
+        "count": "Choose a rhythm",
+        "ageLabel": "Ages 5–7",
+        "outcome": "Lead the crew to hear the fireflies play back your own rhythm.",
+        "play": "Play now",
+        "resume": "Play here or in an embed for a temporary round. Open the standalone game to continue in the same browser when storage is available.",
+        "languages": "Game languages",
+        "language": "Language",
+        "coverAlt": "Two fireflies flank a golden drum. In both rows below it, dots on beats 1, 2 and 5 show two taps close together, then a long pause before the last tap.",
+        "afterAlt": "Two fireflies flank a golden drum. Both rows below it show a dot on beat 1, a long gap and two dots close together on beats 4 and 5.",
+        "flags": "Watch or listen to the drum crew.",
+        "memoryHint": "Practice here. Nothing is saved.",
+        "beforeCaption": "Two quick taps at the start",
+        "afterCaption": "Two quick taps at the end",
+        "secondImage": "/images/games/firefly-drum-crew/145-en.png",
+        "coverPath": "/images/games/firefly-drum-crew/125-en.png"
+      },
+      "ja": {
+        "title": "ほたるのたいこ隊",
+        "description": "ほたるを見たり、音を聞いたりしよう。ばちがわたったら、同じリズムでたいこをたたこう。",
+        "gameGuide": {
+          "howToPlay": [
+            "1回目をたたくと始まるよ。最後にたたいたら「おしまい」をえらぼう。2つの列を再生して、どこで休んだか聞こう。"
+          ],
+          "tips": [
+            "2回たたいて、2拍休んで、1回たたこう。続けてたたく2回を最後にできるかな？"
+          ]
+        },
+        "topic": "音楽とリズム",
+        "category": "創作あそび",
+        "count": "リズムをえらぼう",
+        "ageLabel": "5〜7歳",
+        "outcome": "自分のリズムでたいこ隊をリードしよう。ほたるがまねする音を聞いてみよう。",
+        "play": "今すぐ遊ぶ",
+        "resume": "とりをタップして、近くで見てみよう。",
+        "languages": "ゲームの言語",
+        "language": "言語",
+        "coverAlt": "金色のたいこの両側にほたるが1匹ずついる。下の2列はどちらも1拍目、2拍目、5拍目に点がある。続けて2回たたいて、長く休んでから最後に1回たたく。",
+        "afterAlt": "金色のたいこの両側にほたるが1匹ずついる。下の2列はどちらも1拍目に点があり、長い間が空いて、4拍目と5拍目に点が並ぶ。",
+        "flags": "たいこ隊を見たり、音を聞いたりしよう。",
+        "memoryHint": "ここで練習できるよ。記録は残らないよ。",
+        "beforeCaption": "はじめに続けて2回",
+        "afterCaption": "おわりに続けて2回",
+        "secondImage": "/images/games/firefly-drum-crew/145-ja.png",
+        "coverPath": "/images/games/firefly-drum-crew/125-ja.png"
+      },
+      "zh": {
+        "title": "萤火鼓队",
+        "description": "看看萤火虫怎么敲，或听听鼓声。鼓槌交到你手里时，敲出同样的节奏。",
+        "gameGuide": {
+          "howToPlay": [
+            "敲第一下就开始。敲完最后一下，选「敲完了」。播放两行节奏，听听你在哪里停了一会儿。"
+          ],
+          "tips": [
+            "敲两下，空两拍，再敲一下。你能把挨着的两下移到最后吗？"
+          ]
+        },
+        "topic": "音乐与节奏",
+        "category": "创意游戏",
+        "count": "选个节奏",
+        "ageLabel": "5–7 岁",
+        "outcome": "给鼓队领拍，听萤火虫回敲你编的节奏。",
+        "play": "开始玩",
+        "resume": "页面内试玩与外嵌只保留临时进度。用独立入口打开，可在允许存储的同一浏览器里继续。",
+        "languages": "游戏语言",
+        "language": "语言",
+        "coverAlt": "金色鼓的两边各有一只萤火虫。鼓下两行都在第 1、2、5 拍有圆点，表示先敲挨着的两下，停一会儿，再敲最后一下。",
+        "afterAlt": "金色鼓的两边各有一只萤火虫。鼓下两行都在第 1 拍有一个圆点，隔一段长停顿后，第 4、5 拍有两个挨着的圆点。",
+        "flags": "看看鼓队怎么敲，或听听鼓声。",
+        "memoryHint": "在这里练习，记录不会保存。",
+        "beforeCaption": "开头两下挨着",
+        "afterCaption": "末尾两下挨着",
+        "secondImage": "/images/games/firefly-drum-crew/145-zh.png",
+        "coverPath": "/images/games/firefly-drum-crew/125-zh.png"
+      },
+      "es": {
+        "title": "Las luciérnagas del tambor",
+        "description": "Mira a las luciérnagas o escúchalas. Cuando pasen las baquetas, toca el mismo ritmo en el tambor.",
+        "gameGuide": {
+          "howToPlay": [
+            "El primer golpe marca el inicio. Después del último, elige «Listo». Reproduce las dos filas para oír dónde hiciste una pausa."
+          ],
+          "tips": [
+            "Da dos golpes, deja pasar dos pulsos y da un golpe más. ¿Puedes poner los dos golpes seguidos al final?"
+          ]
+        },
+        "topic": "Música y ritmo",
+        "category": "Juego creativo",
+        "count": "Elige un ritmo",
+        "ageLabel": "De 5 a 7 años",
+        "outcome": "Guía al grupo y escucha cómo las luciérnagas repiten tu propio ritmo.",
+        "play": "Jugar ahora",
+        "resume": "Toca un ave para verla de cerca.",
+        "languages": "Idiomas del juego",
+        "language": "Idioma",
+        "coverAlt": "Hay una luciérnaga a cada lado de un tambor dorado. En las dos filas de abajo, los puntos en los pulsos 1, 2 y 5 muestran dos golpes seguidos, una pausa larga y el último golpe.",
+        "afterAlt": "Hay una luciérnaga a cada lado de un tambor dorado. Las dos filas de abajo muestran un punto en el pulso 1, una pausa larga y dos puntos seguidos en los pulsos 4 y 5.",
+        "flags": "Mira o escucha al grupo del tambor.",
+        "memoryHint": "Practica aquí. No se guarda nada.",
+        "beforeCaption": "Dos golpes seguidos al inicio",
+        "afterCaption": "Dos golpes seguidos al final",
+        "secondImage": "/images/games/firefly-drum-crew/145-es.png",
+        "coverPath": "/images/games/firefly-drum-crew/125-es.png"
+      },
+      "pt-BR": {
+        "title": "Vagalumes do tambor",
+        "description": "Veja ou escute os vagalumes. Quando eles passarem as baquetas, toque o mesmo ritmo no tambor.",
+        "gameGuide": {
+          "howToPlay": [
+            "Comece com a primeira batida. Depois da última, escolha «Terminei». Toque as duas fileiras para ouvir onde você fez a pausa."
+          ],
+          "tips": [
+            "Dê duas batidas, espere dois tempos e bata mais uma vez. Dá para pôr as duas batidas juntinhas no fim?"
+          ]
+        },
+        "topic": "Música e ritmo",
+        "category": "Brincadeira criativa",
+        "count": "Escolha um ritmo",
+        "ageLabel": "De 5 a 7 anos",
+        "outcome": "Guie a turma e ouça os vagalumes repetirem o ritmo que você criou.",
+        "play": "Jogar agora",
+        "resume": "Toque em uma ave para ver de perto.",
+        "languages": "Idiomas do jogo",
+        "language": "Idioma",
+        "coverAlt": "Há um vagalume de cada lado de um tambor dourado. Nas duas fileiras abaixo, os pontos nos tempos 1, 2 e 5 mostram duas batidas juntas, uma pausa longa e a última batida.",
+        "afterAlt": "Há um vagalume de cada lado de um tambor dourado. Nas duas fileiras abaixo, há um ponto no tempo 1, uma pausa longa e dois pontos próximos nos tempos 4 e 5.",
+        "flags": "Veja ou ouça a turma do tambor.",
+        "memoryHint": "Pratique aqui. Nada é salvo.",
+        "beforeCaption": "Duas batidas juntas no início",
+        "afterCaption": "Duas batidas juntas no fim",
+        "secondImage": "/images/games/firefly-drum-crew/145-pt-BR.png",
+        "coverPath": "/images/games/firefly-drum-crew/125-pt-BR.png"
+      },
+      "fr": {
+        "title": "Les lucioles du tambour",
+        "description": "Regarde les lucioles ou écoute-les. Quand les baguettes changent de mains, joue le même rythme sur le tambour.",
+        "gameGuide": {
+          "howToPlay": [
+            "Ton premier coup donne le départ. Après le dernier, choisis « J’ai fini ». Joue les deux lignes pour entendre où tu as fait une pause."
+          ],
+          "tips": [
+            "Frappe deux fois, laisse passer deux temps, puis frappe une fois. Peux-tu mettre les deux coups rapprochés à la fin ?"
+          ]
+        },
+        "topic": "Musique et rythme",
+        "category": "Jeu créatif",
+        "count": "Choisis un rythme",
+        "ageLabel": "De 5 à 7 ans",
+        "outcome": "Mène la bande et écoute les lucioles rejouer le rythme que tu as inventé.",
+        "play": "Jouer maintenant",
+        "resume": "Touche un oiseau pour le voir de près.",
+        "languages": "Langues du jeu",
+        "language": "Langue",
+        "coverAlt": "Deux lucioles entourent un tambour doré. Dans les deux lignes en dessous, les points aux temps 1, 2 et 5 montrent deux coups rapprochés, puis une longue pause avant le dernier coup.",
+        "afterAlt": "Deux lucioles entourent un tambour doré. Les deux lignes en dessous montrent un point au temps 1, une longue pause, puis deux points rapprochés aux temps 4 et 5.",
+        "flags": "Regarde ou écoute la bande au tambour.",
+        "memoryHint": "Entraîne-toi ici. Rien n’est enregistré.",
+        "beforeCaption": "Deux coups rapprochés au début",
+        "afterCaption": "Deux coups rapprochés à la fin",
+        "secondImage": "/images/games/firefly-drum-crew/145-fr.png",
+        "coverPath": "/images/games/firefly-drum-crew/125-fr.png"
+      },
+      "de": {
+        "title": "Die Glühwürmchen-Trommelbande",
+        "description": "Schau den Glühwürmchen zu oder hör ihnen zu. Wenn sie die Trommelstöcke weitergeben, trommle denselben Rhythmus.",
+        "gameGuide": {
+          "howToPlay": [
+            "Mit deinem ersten Schlag geht’s los. Wähle nach dem letzten „Fertig“. Spiel beide Reihen ab und hör, wo du eine Pause gemacht hast."
+          ],
+          "tips": [
+            "Trommle zweimal, warte zwei Taktschläge und trommle einmal. Kannst du die zwei Schläge dicht hintereinander ans Ende setzen?"
+          ]
+        },
+        "topic": "Musik und Rhythmus",
+        "category": "Kreatives Spiel",
+        "count": "Wähle einen Rhythmus",
+        "ageLabel": "5–7 Jahre",
+        "outcome": "Führe die Trommelbande an und hör zu, wie die Glühwürmchen deinen eigenen Rhythmus nachspielen.",
+        "play": "Jetzt spielen",
+        "resume": "Tippe auf einen Vogel, um ihn aus der Nähe zu sehen.",
+        "languages": "Spielsprachen",
+        "language": "Sprache",
+        "coverAlt": "Zwei Glühwürmchen stehen neben einer goldenen Trommel, eins auf jeder Seite. In beiden Reihen darunter markieren Punkte die Taktschläge 1, 2 und 5: zwei kurze Schläge dicht hintereinander, dann eine lange Pause vor dem letzten Schlag.",
+        "afterAlt": "Zwei Glühwürmchen stehen neben einer goldenen Trommel, eins auf jeder Seite. Beide Reihen darunter zeigen einen Punkt auf Taktschlag 1, eine lange Pause und zwei Punkte dicht beieinander auf den Taktschlägen 4 und 5.",
+        "flags": "Schau der Trommelbande zu oder hör ihr zu.",
+        "memoryHint": "Übe hier. Es wird nichts gespeichert.",
+        "beforeCaption": "Zwei schnelle Schläge am Anfang",
+        "afterCaption": "Zwei schnelle Schläge am Ende",
+        "secondImage": "/images/games/firefly-drum-crew/145-de.png",
+        "coverPath": "/images/games/firefly-drum-crew/125-de.png"
+      },
+      "ko": {
+        "title": "반딧불이 북소리단",
+        "description": "반딧불이를 보거나 소리를 들어요. 북채가 넘어오면 같은 리듬으로 북을 쳐요.",
+        "gameGuide": {
+          "howToPlay": [
+            "첫 번째 두드림으로 시작해요. 마지막에 ‘다 했어요’를 골라요. 두 줄을 재생해 어디서 쉬었는지 들어요."
+          ],
+          "tips": [
+            "두 번 치고, 두 박 쉬고, 한 번 쳐요. 붙어 있는 두 번을 맨 뒤로 옮길 수 있나요?"
+          ]
+        },
+        "topic": "음악과 리듬",
+        "category": "창작 놀이",
+        "count": "리듬을 골라요",
+        "ageLabel": "5~7세",
+        "outcome": "북소리단을 이끌어 봐요. 반딧불이가 내가 만든 리듬을 따라 쳐요.",
+        "play": "지금 놀기",
+        "resume": "새를 눌러 가까이 봐요.",
+        "languages": "게임 언어",
+        "language": "언어",
+        "coverAlt": "금빛 북 양쪽에 반딧불이가 한 마리씩 있어요. 아래 두 줄 모두 1, 2, 5번째 박에 점이 있어요. 두 번 연달아 치고 길게 쉰 뒤 마지막으로 한 번 쳐요.",
+        "afterAlt": "금빛 북 양쪽에 반딧불이가 한 마리씩 있어요. 아래 두 줄 모두 첫 박에 점이 있고, 긴 간격 뒤 4번째와 5번째 박에 점이 나란히 있어요.",
+        "flags": "북소리단을 보거나 소리를 들어요.",
+        "memoryHint": "여기서 연습해요. 기록은 저장되지 않아요.",
+        "beforeCaption": "처음에 붙여서 두 번",
+        "afterCaption": "마지막에 붙여서 두 번",
+        "secondImage": "/images/games/firefly-drum-crew/145-ko.png",
+        "coverPath": "/images/games/firefly-drum-crew/125-ko.png"
+      },
+      "ru": {
+        "title": "Светлячки-барабанщики",
+        "description": "Смотри на светлячков или слушай их. Когда палочки передадут тебе, повтори тот же ритм на барабане.",
+        "gameGuide": {
+          "howToPlay": [
+            "Первый удар даёт старт. После последнего выбери «Готово». Воспроизведи обе строки, чтобы услышать, где была пауза."
+          ],
+          "tips": [
+            "Ударь два раза, подожди две доли и ударь ещё раз. Получится поставить два близких удара в конец?"
+          ]
+        },
+        "topic": "Музыка и ритм",
+        "category": "Творческая игра",
+        "count": "Выбери ритм",
+        "ageLabel": "5–7 лет",
+        "outcome": "Возглавь команду и послушай, как светлячки повторят придуманный тобой ритм.",
+        "play": "Играть сейчас",
+        "resume": "Нажми на птицу, чтобы рассмотреть её вблизи.",
+        "languages": "Языки игры",
+        "language": "Язык",
+        "coverAlt": "По бокам золотого барабана два светлячка. В обеих строках под ним точки на долях 1, 2 и 5 показывают два близких удара, затем длинную паузу перед последним ударом.",
+        "afterAlt": "По бокам золотого барабана два светлячка. В обеих строках под ним одна точка на доле 1, длинная пауза и две точки рядом на долях 4 и 5.",
+        "flags": "Смотри, как играет команда, или слушай её.",
+        "memoryHint": "Тренируйся здесь. Ничего не сохраняется.",
+        "beforeCaption": "Два быстрых удара в начале",
+        "afterCaption": "Два быстрых удара в конце",
+        "secondImage": "/images/games/firefly-drum-crew/145-ru.png",
+        "coverPath": "/images/games/firefly-drum-crew/125-ru.png"
+      },
+      "hi": {
+        "title": "जुगनुओं की ढोल टोली",
+        "description": "जुगनुओं को देखो या सुनो। जब ढोल की छड़ियाँ तुम्हें मिलें, तो ढोल पर वही ताल बजाओ।",
+        "gameGuide": {
+          "howToPlay": [
+            "पहली थाप से शुरू करो। आखिरी थाप के बाद «हो गया» चुनो। दोनों कतारें बजाकर सुनो कि तुम कहाँ रुके।"
+          ],
+          "tips": [
+            "दो थापें दो, दो मात्राएँ रुको, फिर एक थाप दो। क्या पास-पास वाली दो थापें अंत में रख सकते हो?"
+          ]
+        },
+        "topic": "संगीत और ताल",
+        "category": "रचनात्मक खेल",
+        "count": "एक ताल चुनो",
+        "ageLabel": "उम्र 5–7 साल",
+        "outcome": "टोली की अगुवाई करो और सुनो कि जुगनू तुम्हारी बनाई ताल कैसे बजाते हैं।",
+        "play": "अभी खेलो",
+        "resume": "किसी चिड़िया को पास से देखने के लिए उस पर टैप करो।",
+        "languages": "खेल की भाषाएँ",
+        "language": "भाषा",
+        "coverAlt": "सुनहरे ढोल के दोनों ओर एक-एक जुगनू है। नीचे की दोनों कतारों में मात्रा 1, 2 और 5 पर बिंदु हैं। पहले दो थापें पास-पास हैं, फिर लंबे ठहराव के बाद आखिरी थाप है।",
+        "afterAlt": "सुनहरे ढोल के दोनों ओर एक-एक जुगनू है। नीचे की दोनों कतारों में मात्रा 1 पर एक बिंदु है। लंबे ठहराव के बाद मात्रा 4 और 5 पर दो पास-पास के बिंदु हैं।",
+        "flags": "ढोल टोली को देखो या सुनो।",
+        "memoryHint": "यहाँ अभ्यास करो। कुछ भी सेव नहीं होगा।",
+        "beforeCaption": "शुरू में दो पास-पास की थापें",
+        "afterCaption": "अंत में दो पास-पास की थापें",
+        "secondImage": "/images/games/firefly-drum-crew/145-hi.png",
+        "coverPath": "/images/games/firefly-drum-crew/125-hi.png"
+      },
+      "ar": {
+        "title": "فرقة اليراعات للطبول",
+        "description": "شاهد اليراعات أو استمع إليها. عندما تنتقل عصي الطبل، اعزف الإيقاع نفسه على الطبل.",
+        "gameGuide": {
+          "howToPlay": [
+            "ابدأ بضربتك الأولى. بعد آخر ضربة اختر «تمّ». شغّل الصفّين لتسمع أين توقّفت."
+          ],
+          "tips": [
+            "اضرب مرتين، وانتظر نبضتين، ثم اضرب مرة. هل يمكنك وضع الضربتين المتقاربتين في النهاية؟"
+          ]
+        },
+        "topic": "موسيقى وإيقاع",
+        "category": "لعب إبداعي",
+        "count": "اختر إيقاعًا",
+        "ageLabel": "للأعمار من ٥ إلى ٧ سنوات",
+        "outcome": "قُد الفرقة لتسمع اليراعات تعيد عزف إيقاعك الخاص.",
+        "play": "العب الآن",
+        "resume": "المس طائرًا لترى شكله عن قرب.",
+        "languages": "لغات اللعبة",
+        "language": "اللغة",
+        "coverAlt": "يراعة على كل جانب من طبل ذهبي. في الصفّين أسفله، تُظهر النقاط عند النبضات ١ و٢ و٥ ضربتين متقاربتين، ثم وقفة طويلة قبل الضربة الأخيرة.",
+        "afterAlt": "يراعة على كل جانب من طبل ذهبي. في الصفّين أسفله، تظهر نقطة عند النبضة ١، ثم وقفة طويلة ونقطتان متقاربتان عند النبضتين ٤ و٥.",
+        "flags": "شاهد فرقة الطبول أو استمع إليها.",
+        "memoryHint": "تدرّب هنا. لن يُحفَظ شيء.",
+        "beforeCaption": "ضربتان متقاربتان في البداية",
+        "afterCaption": "ضربتان متقاربتان في النهاية",
+        "secondImage": "/images/games/firefly-drum-crew/145-ar.png",
+        "coverPath": "/images/games/firefly-drum-crew/125-ar.png"
+      },
+      "he": {
+        "title": "להקת הגחליליות המתופפות",
+        "description": "אפשר לצפות בגחליליות או להקשיב להן. כשהמקלות עוברים לידיים שלך, מתופפים באותו קצב.",
+        "gameGuide": {
+          "howToPlay": [
+            "המכה הראשונה מתחילה את התור. אחרי המכה האחרונה בוחרים ״סיימתי״. משמיעים את שתי השורות כדי לשמוע איפה הייתה ההפסקה."
+          ],
+          "tips": [
+            "מתופפים פעמיים, מחכים שתי פעימות ואז מתופפים פעם אחת. אפשר להעביר את שתי המכות הצמודות לסוף?"
+          ]
+        },
+        "topic": "מוזיקה וקצב",
+        "category": "משחק יצירתי",
+        "count": "בחירת קצב",
+        "ageLabel": "לגילאי 5–7",
+        "outcome": "מובילים את הלהקה ומקשיבים לגחליליות מנגנות את הקצב שהמצאת.",
+        "play": "לשחק עכשיו",
+        "resume": "מקישים על ציפור כדי לראות אותה מקרוב.",
+        "languages": "שפות המשחק",
+        "language": "שפה",
+        "coverAlt": "משני צידי תוף זהוב עומדות שתי גחליליות. בשתי השורות שמתחתיו יש נקודות בפעימות 1, 2 ו־5. הן מציינות שתי מכות צמודות, ואז הפסקה ארוכה לפני המכה האחרונה.",
+        "afterAlt": "משני צידי תוף זהוב עומדות שתי גחליליות. בשתי השורות שמתחתיו מופיעות נקודה בפעימה 1, הפסקה ארוכה ושתי נקודות צמודות בפעימות 4 ו־5.",
+        "flags": "אפשר לצפות בלהקת המתופפים או להקשיב לה.",
+        "memoryHint": "אפשר להתאמן כאן. שום דבר לא נשמר.",
+        "beforeCaption": "שתי מכות צמודות בהתחלה",
+        "afterCaption": "שתי מכות צמודות בסוף",
+        "secondImage": "/images/games/firefly-drum-crew/145-he.png",
+        "coverPath": "/images/games/firefly-drum-crew/125-he.png"
+      }
+    }
   }
 ]

@@ -24,12 +24,13 @@ const hops = game.slug === 'island-hops';
 const shots = game.slug === 'shot-arcs';
 const birds = game.slug === 'birdwatching-binoculars';
 const wardrobe = game.slug === 'weather-wardrobe';
-const direct = wardrobe || birds || shots || hops || bridge || garden || desk || stash || game.slug === 'seed-voyage' || abacus;
+const drums = game.slug === 'firefly-drum-crew';
+const direct = drums || wardrobe || birds || shots || hops || bridge || garden || desk || stash || game.slug === 'seed-voyage' || abacus;
 const tide = game.slug === 'tideport-locks';
 const content = details(game) as Record<Locale, ReturnType<typeof details>[string]>;
 const t = content[Astro.props.lang as Locale];
-const frameWidth = wardrobe ? 606 : birds ? 375 : shots ? 820 : hops ? 750 : bridge ? 1580 : garden ? 1280 : 692;
-const frameHeight = wardrobe ? 366 : birds ? (t.lang === 'zh' || t.lang === 'en' ? 790 : 592) : shots ? 385 : hops ? (['zh', 'ko', 'ar'].includes(t.lang) ? 934 : 948) : bridge ? 774 : garden ? 850 : 564;
+const frameWidth = drums ? 480 : wardrobe ? 606 : birds ? 375 : shots ? 820 : hops ? 750 : bridge ? 1580 : garden ? 1280 : 692;
+const frameHeight = drums ? 850 : wardrobe ? 366 : birds ? (t.lang === 'zh' || t.lang === 'en' ? 790 : 592) : shots ? 385 : hops ? (['zh', 'ko', 'ar'].includes(t.lang) ? 934 : 948) : bridge ? 774 : garden ? 850 : 564;
 const collection = learning(t.lang);
 const card = collection.cards.find((c) => c.slug === game.slug)!;
 const banner = launches.some((slug) => slug === game.slug)
@@ -91,7 +92,7 @@ if (!direct) {
       gamePlatform: 'Web browser',
       inLanguage: game.uiLanguages,
       typicalAgeRange:
-        wardrobe || birds || shots ? '5-7' : hops || bridge || garden
+        drums || wardrobe || birds || shots ? '5-7' : hops || bridge || garden
           ? '6-8'
           : desk
             ? '7-8'
@@ -123,7 +124,7 @@ if (!direct) {
           standalone={direct}
         >
           <section class="launch" id="intro" slot="intro">
-            <img class="art" alt="" src={banner} width={wardrobe || birds || shots ? frameWidth : 1080} height={wardrobe || birds || shots ? frameHeight : 620} fetchpriority="high" />
+            <img class="art" alt="" src={banner} width={drums || wardrobe || birds || shots ? frameWidth : 1080} height={drums || wardrobe || birds || shots ? frameHeight : 620} fetchpriority="high" />
             <div class="copy">
               <div class="meta">
                 <bdi data-label="ages">{card.ages}</bdi><span data-label="topic">{t.topic}</span><span
@@ -226,7 +227,7 @@ if (!direct) {
                   />
                   <img src={t.image} alt={t.coverAlt} width="1280" height="800" loading="lazy" />
                 </picture>
-              ) : wardrobe || birds || stash || bridge || garden || hops || shots ? (
+              ) : drums || wardrobe || birds || stash || bridge || garden || hops || shots ? (
                 <>
                   <figure>
                     <>
