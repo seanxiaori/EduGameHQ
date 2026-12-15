@@ -17,4 +17,5 @@ export const profiles = [
   { slug: 'firefly-drum-crew', topic: 'E24', mode: 5 },
   { slug: 'attic-shadows', topic: 'E31', mode: 7 },
   { slug: 'command-garden', topic: 'E14', mode: 7 },
+  { slug: 'cargo-check-crew', topic: 'E39', mode: 0 },
 ];
