@@ -8,10 +8,15 @@ const stash = game.slug === 'squirrel-winter-stash';
 const desk = game.slug === 'lost-and-found-desk';
 const garden = game.slug === 'color-garden';
 const bridge = game.slug === 'valley-mail-bridge';
-const direct = bridge || garden || desk || stash || game.slug === 'seed-voyage' || abacus;
+const hops = game.slug === 'island-hops';
+const direct = hops || bridge || garden || desk || stash || game.slug === 'seed-voyage' || abacus;
 const tide = game.slug === 'tideport-locks';
 const content = details(game) as Record<Locale, ReturnType<typeof details>[string]>;
 const t = content[Astro.props.lang as Locale];
+const frameWidth = hops ? 750 : bridge ? 1580 : garden ? 1280 : 692;
+const frameHeight = hops
+  ? (['zh', 'ko', 'ar'].includes(t.lang) ? 934 : 948)
+  : bridge ? 774 : garden ? 850 : 564;
 const categoryPath = game.category+'-games/';
 ---
 <PreviewLayout title={t.pageTitle} description={t.description} lang={t.lang} canonical={t.canonical} robots="index, follow">
@@ -26,7 +31,7 @@ const categoryPath = game.category+'-games/';
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       '@context':'https://schema.org','@type':'VideoGame',name:t.title,url:t.canonical,
       description:t.description,image:new URL(t.image, Astro.site).href,gamePlatform:'Web browser',
-      inLanguage:game.uiLanguages,typicalAgeRange:bridge || garden ? '6-8' : desk ? '7-8' : stash ? '6-7' : abacus ? '5-8' : direct ? '6-10' : undefined,playMode:'SinglePlayer',isAccessibleForFree:true,
+      inLanguage:game.uiLanguages,typicalAgeRange:hops || bridge || garden ? '6-8' : desk ? '7-8' : stash ? '6-7' : abacus ? '5-8' : direct ? '6-10' : undefined,playMode:'SinglePlayer',isAccessibleForFree:true,
       author:{'@type':'Organization',name:'EduGameHQ'}
     })} />
   <main data-slug={game.slug}>
@@ -42,9 +47,9 @@ const categoryPath = game.category+'-games/';
         {desk ? <picture>
           <source media="(max-width:480px)" srcset={'/images/games/lost-and-found-desk/'+t.lang+'-narrow.png'} />
           <img src={t.image} alt={t.coverAlt} width="1280" height="800" fetchpriority="high" />
-        </picture> : stash || bridge || garden ? <>
-          <figure><img alt={t.coverAlt} src={t.image} width={bridge ? 1580 : garden ? 1280 : 692} height={bridge ? 774 : garden ? 850 : 564} fetchpriority="high" /><figcaption>{t.beforeCaption ?? t.coverAlt}</figcaption></figure>
-          <figure><img alt={t.afterAlt} src={t.afterImage} width={bridge ? 1580 : garden ? 1280 : 692} height={bridge ? 774 : garden ? 850 : 564} /><figcaption>{t.afterCaption ?? t.afterAlt}</figcaption></figure>
+        </picture> : stash || bridge || garden || hops ? <>
+          <figure><img alt={t.coverAlt} src={t.image} width={frameWidth} height={frameHeight} fetchpriority="high" /><figcaption>{t.beforeCaption ?? t.coverAlt}</figcaption></figure>
+          <figure><img alt={t.afterAlt} src={t.afterImage} width={frameWidth} height={frameHeight} /><figcaption>{t.afterCaption ?? t.afterAlt}</figcaption></figure>
         </> : <img alt={t.coverAlt} src={t.image} width={abacus ? 960 : direct ? 1280 : 1120} height={abacus ? 936 : direct ? 720 : 840} fetchpriority="high" />}
       </div>
       <div class="copy">
@@ -83,7 +88,7 @@ const categoryPath = game.category+'-games/';
       </section>
       <section class="lesson">
         <h2 data-label="learn">{t.learn}</h2>
-        {direct && <p>{t.question}</p>}
+        {direct && (!hops || t.question !== t.outcome) && <p>{t.question}</p>}
         <p data-label="outcome">{t.outcome}</p>
         {tide && <div class="rulers" dir="ltr" role="img" aria-label="1/4 + 1/4 = 1/2">
           <div><b>¼</b><b>¼</b><i></i><i></i></div>
@@ -272,9 +277,9 @@ const categoryPath = game.category+'-games/';
   main[data-slug="cloud-jam"]{--sea:#8b275d;--foam:#f8c7dc}
   .cover{aspect-ratio:4/3;align-self:center;min-height:0}
   .cover img{inset:0}
-  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"],[data-slug="squirrel-winter-stash"],[data-slug="lost-and-found-desk"],[data-slug="color-garden"],[data-slug="valley-mail-bridge"]){--sea:#165b50;--foam:#c5e5bb;--buoy:#ffce62}
+  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"],[data-slug="squirrel-winter-stash"],[data-slug="lost-and-found-desk"],[data-slug="color-garden"],[data-slug="valley-mail-bridge"],[data-slug="island-hops"]){--sea:#165b50;--foam:#c5e5bb;--buoy:#ffce62}
   main[data-slug="squirrel-winter-stash"] .cover{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px;border-radius:18px}
-  main[data-slug="color-garden"] .cover,main[data-slug="valley-mail-bridge"] .cover{aspect-ratio:auto;display:grid;gap:10px;padding:8px;border-radius:18px}
+  main[data-slug="color-garden"] .cover,main[data-slug="island-hops"] .cover,main[data-slug="valley-mail-bridge"] .cover{aspect-ratio:auto;display:grid;gap:10px;padding:8px;border-radius:18px}
   .cover figure{margin:0;min-width:0;display:grid;grid-template-rows:auto 1fr;background:white;border-radius:12px;overflow:hidden}
   .cover figure img{position:static;width:100%;height:auto}
   figcaption{padding:8px 4px;text-align:center;font-size:14px;font-weight:750;align-self:center}
@@ -284,8 +289,8 @@ const categoryPath = game.category+'-games/';
   @media(max-width:480px){main[data-slug="lost-and-found-desk"] .cover{aspect-ratio:375/667;width:min(100%,220px);justify-self:center}}
   main[data-slug="seed-voyage"] .cover{aspect-ratio:16/9}
   main[data-slug="star-shell-abacus"] .cover{aspect-ratio:960/936}
-  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"],[data-slug="squirrel-winter-stash"],[data-slug="lost-and-found-desk"],[data-slug="color-garden"],[data-slug="valley-mail-bridge"]) .meta span{max-width:100%}
-  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"],[data-slug="squirrel-winter-stash"],[data-slug="lost-and-found-desk"],[data-slug="color-garden"],[data-slug="valley-mail-bridge"]) .copy{min-width:0}
+  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"],[data-slug="squirrel-winter-stash"],[data-slug="lost-and-found-desk"],[data-slug="color-garden"],[data-slug="valley-mail-bridge"],[data-slug="island-hops"]) .meta span{max-width:100%}
+  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"],[data-slug="squirrel-winter-stash"],[data-slug="lost-and-found-desk"],[data-slug="color-garden"],[data-slug="valley-mail-bridge"],[data-slug="island-hops"]) .copy{min-width:0}
   .game-languages,.resume{font-size:15px}
   .game-languages{margin-top:16px;padding:0;border:0;color:var(--sea)}
   .game-languages bdi{display:inline-block;margin-inline-start:10px}
