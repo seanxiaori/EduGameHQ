@@ -1,1 +1,19 @@
-{"version":1,"include":["/api/family/*"],"exclude":[]}
+{
+  "version": 1,
+  "include": [
+    "/api/family/*",
+    "/games/*",
+    "/ja/games/*",
+    "/zh/games/*",
+    "/es/games/*",
+    "/pt-br/games/*",
+    "/fr/games/*",
+    "/de/games/*",
+    "/ko/games/*",
+    "/ru/games/*",
+    "/hi/games/*",
+    "/ar/games/*",
+    "/he/games/*"
+  ],
+  "exclude": []
+}

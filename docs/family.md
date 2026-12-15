@@ -18,7 +18,7 @@
 3. 按 [Google Web 应用授权流程](https://developers.google.com/identity/protocols/oauth2/web-server) 配置 Web 客户端、测试用户和精确回调地址。服务端绑定 GOOGLE_CLIENT_ID、GOOGLE_CLIENT_SECRET。回调为 FAMILY_ORIGIN 后接 /api/family/callback。生产如使用 www 主域，地址为 https://www.edugamehq.com/api/family/callback 。预览凭据与生产隔离。
 4. 实际联调需经授权使用测试地址、测试账号。检查取消、拒绝、过期、重放、重登、跨设备保存与删除、同语言回跳和无凭据降级。复核广告隔离及同源脚本权限，完善公开隐私政策。没有配置时登录区停用，游戏架仍可使用。测试通过且具备对应发布授权后才可上线。回退可先关闭登录入口与凭据绑定并恢复旧版静态站，保留数据库。
 
-public/_routes.json 只允许 /api/family/* 触发 Pages Functions。普通游戏页面继续静态访问。
+只有 /api/family/* 使用家庭账号接口。游戏详情请求单独核对已发布清单，现有游戏继续读取静态页面，下架地址直接返回多语言 404。
 
 ## 本地测试
 
