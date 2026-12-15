@@ -5698,5 +5698,433 @@
         "homeText": "דף הבית"
       }
     }
+  },
+  {
+    "slug": "cargo-check-crew",
+    "title": "Cargo Check Crew",
+    "category": "assessment",
+    "categoryName": "Primary assessment",
+    "iframeUrl": "https://games.edugamehq.com/games/cargo-check-crew/",
+    "description": "Did the clerk circle the right shells? Pack the bag, stamp it and check your work.",
+    "gameGuide": {
+      "howToPlay": [
+        "Tap a group to pack it or put it back. You can also stamp the bag as it is. Stamp both orders before comparing them."
+      ],
+      "tips": [
+        "How many shells does Leo have? How many more shells does Leo have than Mina?"
+      ]
+    },
+    "thumbnailUrl": "/images/games/cargo-check-crew/en-before.png",
+    "image": "/images/games/cargo-check-crew/en-before.png",
+    "difficulty": "Easy",
+    "ageRange": "6–8",
+    "minAge": 6,
+    "maxAge": 8,
+    "tags": [
+      "Comparing quantities",
+      "One-to-one matching",
+      "Word problems"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-16",
+    "localized": {
+      "en": {
+        "title": "Cargo Check Crew",
+        "description": "Did the clerk circle the right shells? Pack the bag, stamp it and check your work.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tap a group to pack it or put it back. You can also stamp the bag as it is. Stamp both orders before comparing them."
+          ],
+          "tips": [
+            "How many shells does Leo have? How many more shells does Leo have than Mina?"
+          ]
+        },
+        "topic": "Find and fix mistakes",
+        "category": "Primary assessment",
+        "count": "Primary assessment",
+        "ageLabel": "Ages 6–8 · Grades 1–2 · Find and fix mistakes",
+        "outcome": "Mina has 2 shells. Leo has 3 more. Leo has 5 shells, but only 3 more than Mina. Which shells does the question ask for?",
+        "play": "Start",
+        "resume": "Continue on the game page in this browser when storage is available. Each embedded game is temporary practice. Opening the game page keeps its own progress.",
+        "languages": "Language",
+        "language": "Language",
+        "coverAlt": "Mina has 2 shells. Leo has 3 more than Mina. In the bag: 3",
+        "afterAlt": "First choice: 3 Pack 2 more.",
+        "flags": "Use Tab to move and Enter or Space to choose. You can type a number for a number order.",
+        "pair": "Choose a number. See the pictures after all three stamps. Get a hint? This order will count as practice.",
+        "memoryHint": "Temporary practice",
+        "beforeCaption": "How many shells does Leo have?",
+        "afterCaption": "Pack 2 more. Take the matched shells and the extras.",
+        "secondImage": "/images/games/cargo-check-crew/en-after.png",
+        "coverPath": "/images/games/cargo-check-crew/en-before.png",
+        "homeText": "Home"
+      },
+      "ja": {
+        "title": "にもつチェック隊",
+        "description": "係の人が丸で囲んだ貝がらは合っているかな？ ふくろに入れて、はんこを押して、たしかめよう。",
+        "gameGuide": {
+          "howToPlay": [
+            "グループをタップして、ふくろに入れたり、もどしたりしよう。そのままはんこを押してもいいよ。2つの注文にはんこを押してからくらべよう。"
+          ],
+          "tips": [
+            "レオは貝がらを何こ持っているかな？ レオの貝がらはミナより何こ多いかな？"
+          ]
+        },
+        "topic": "まちがいを見つけて直す",
+        "category": "小学校のテスト",
+        "count": "小学校のテスト",
+        "ageLabel": "6〜8歳 · 小学1〜2年生 · まちがいを見つけて直す",
+        "outcome": "ミナは貝がらを2こ持っているよ。レオはミナより3こ多いよ。レオは5こ持っていて、ミナより多いのは3こだよ。問題はどの貝がらのことかな？",
+        "play": "スタート",
+        "resume": "このブラウザーで保存できるときは、ゲームページでつづきから遊べるよ。うめこみのゲームは、その場だけのれんしゅうだよ。ゲームページを開くと、そこでのつづきから遊べるよ。",
+        "languages": "言語",
+        "language": "ことば",
+        "coverAlt": "ミナは貝がらを2こ持っているよ。レオはミナより3こ多いよ。 ふくろの中：3",
+        "afterAlt": "最初にえらんだ数：3 あと2こ入れよう。",
+        "flags": "Tabキーで移動し、Enterキーかスペースキーでえらべるよ。数字の注文では数字を入力できるよ。",
+        "pair": "数字をえらぼう。3つの注文にはんこを押すと絵が見られるよ。 ヒントを見る？ この注文はれんしゅうになるよ。",
+        "memoryHint": "その場だけのれんしゅう",
+        "beforeCaption": "レオは貝がらを何こ持っているかな？",
+        "afterCaption": "あと2こ入れよう。 ペアになった貝がらも、多いぶんの貝がらも入れよう。",
+        "secondImage": "/images/games/cargo-check-crew/ja-after.png",
+        "coverPath": "/images/games/cargo-check-crew/ja-before.png",
+        "homeText": "ホーム"
+      },
+      "zh": {
+        "title": "错因探险队",
+        "description": "记录员圈对贝壳了吗？把贝壳装进袋里，盖章，再核对。",
+        "gameGuide": {
+          "howToPlay": [
+            "点一组贝壳，把它装进袋里或放回去。也可照原样盖章。两张订单都盖章后再对照。"
+          ],
+          "tips": [
+            "里奥有几枚贝壳？ 里奥比米娜多几枚贝壳？"
+          ]
+        },
+        "topic": "找错与修复",
+        "category": "小学阶段测评",
+        "count": "小学阶段测评",
+        "ageLabel": "6–8 岁 · 小学一至二年级 · 找错与修复",
+        "outcome": "米娜有 2 枚贝壳。里奥比她多 3 枚。里奥有 5 枚贝壳，只比米娜多 3 枚。题目要的是哪一组贝壳？",
+        "play": "开始",
+        "resume": "浏览器允许存档时，可以在本浏览器的游戏页续玩。每个嵌入游戏都是临时练习。打开游戏页后，接着游戏页自己的进度玩。",
+        "languages": "语言",
+        "language": "语言",
+        "coverAlt": "米娜有 2 枚贝壳。里奥比米娜多 3 枚。 袋里有 3 枚",
+        "afterAlt": "首次选择：3 再装 2 枚。",
+        "flags": "按 Tab 移动焦点，按回车键或空格键选择。数字订单可直接输入数字。",
+        "pair": "选一个数字。三张订单都盖章后就能看图。 要看提示吗？这张订单会算作练习。",
+        "memoryHint": "临时练习",
+        "beforeCaption": "里奥有几枚贝壳？",
+        "afterCaption": "再装 2 枚。 把配对的和多出的贝壳都装进去。",
+        "secondImage": "/images/games/cargo-check-crew/zh-after.png",
+        "coverPath": "/images/games/cargo-check-crew/zh-before.png",
+        "homeText": "首页"
+      },
+      "es": {
+        "title": "Equipo de carga",
+        "description": "¿Marcó bien las conchas el encargado? Llena la bolsa, séllala y comprueba tu trabajo.",
+        "gameGuide": {
+          "howToPlay": [
+            "Toca un grupo para meterlo en la bolsa o devolverlo. También puedes sellar la bolsa tal como está. Sella los dos pedidos antes de compararlos."
+          ],
+          "tips": [
+            "¿Cuántas conchas tiene Leo? ¿Cuántas conchas más tiene Leo que Mina?"
+          ]
+        },
+        "topic": "Encuentra y corrige errores",
+        "category": "Pruebas de primaria",
+        "count": "Pruebas de primaria",
+        "ageLabel": "6–8 años · 1.º–2.º de primaria · Encuentra y corrige errores",
+        "outcome": "Mina tiene 2 conchas. Leo tiene 3 más. Leo tiene 5 conchas, pero solo 3 más que Mina. ¿Qué conchas pide la pregunta?",
+        "play": "Empezar",
+        "resume": "Si el navegador permite guardar, puedes seguir en la página del juego desde este navegador. Cada juego incrustado es una práctica temporal. La página del juego conserva su propio progreso.",
+        "languages": "Idioma",
+        "language": "Idioma",
+        "coverAlt": "Mina tiene 2 conchas. Leo tiene 3 más que Mina. En la bolsa: 3",
+        "afterAlt": "Primera elección: 3 Añade 2 más.",
+        "flags": "Usa Tab para moverte y Enter o Espacio para elegir. En un pedido numérico puedes teclear un número.",
+        "pair": "Elige un número. Verás los dibujos tras sellar los tres pedidos. ¿Quieres una pista? Este pedido contará como práctica.",
+        "memoryHint": "Práctica temporal",
+        "beforeCaption": "¿Cuántas conchas tiene Leo?",
+        "afterCaption": "Añade 2 más. Mete las conchas con pareja y las que sobran.",
+        "secondImage": "/images/games/cargo-check-crew/es-after.png",
+        "coverPath": "/images/games/cargo-check-crew/es-before.png",
+        "homeText": "Inicio"
+      },
+      "pt-BR": {
+        "title": "Equipe de Conferência",
+        "description": "Será que o encarregado circulou as conchas certas? Encha a sacola, carimbe e confira.",
+        "gameGuide": {
+          "howToPlay": [
+            "Toque num grupo para pôr na sacola ou tirar de lá. Você também pode carimbar a sacola do jeito que está. Carimbe os dois pedidos antes de compará-los."
+          ],
+          "tips": [
+            "Quantas conchas Leo tem? Quantas conchas a mais Leo tem do que Mina?"
+          ]
+        },
+        "topic": "Ache e corrija erros",
+        "category": "Avaliação básica",
+        "count": "Avaliação básica",
+        "ageLabel": "6–8 anos · 1º–2º ano do fundamental · Ache e corrija erros",
+        "outcome": "Mina tem 2 conchas. Leo tem 3 a mais. Leo tem 5 conchas, mas só 3 a mais que Mina. Quais conchas a pergunta pede?",
+        "play": "Começar",
+        "resume": "Se o navegador puder salvar, você pode continuar na página do jogo neste navegador. Cada jogo incorporado é uma prática temporária. A página do jogo mantém o próprio progresso.",
+        "languages": "Idioma",
+        "language": "Idioma",
+        "coverAlt": "Mina tem 2 conchas. Leo tem 3 a mais que Mina. Na sacola: 3",
+        "afterAlt": "Primeira escolha: 3 Coloque mais 2.",
+        "flags": "Use Tab para navegar e Enter ou Espaço para escolher. Nos pedidos com números, você pode digitar um número.",
+        "pair": "Escolha um número. Você verá as figuras depois de carimbar os três pedidos. Quer uma dica? Este pedido vai contar como prática.",
+        "memoryHint": "Prática temporária",
+        "beforeCaption": "Quantas conchas Leo tem?",
+        "afterCaption": "Coloque mais 2. Coloque na sacola as conchas com par e as que sobram.",
+        "secondImage": "/images/games/cargo-check-crew/pt-BR-after.png",
+        "coverPath": "/images/games/cargo-check-crew/pt-BR-before.png",
+        "homeText": "Início"
+      },
+      "fr": {
+        "title": "L’équipe du quai",
+        "description": "Le responsable a-t-il entouré les bons coquillages ? Remplis le sac, mets le tampon et vérifie.",
+        "gameGuide": {
+          "howToPlay": [
+            "Touche un groupe pour le mettre dans le sac ou le remettre à sa place. Tu peux aussi tamponner le sac tel quel. Tamponne les deux commandes avant de les comparer."
+          ],
+          "tips": [
+            "Combien de coquillages Léo a-t-il ? Combien de coquillages Léo a-t-il de plus que Mina ?"
+          ]
+        },
+        "topic": "Repère et corrige les erreurs",
+        "category": "Évaluations du primaire",
+        "count": "Évaluations du primaire",
+        "ageLabel": "6–8 ans · CP–CE1 · Repère et corrige les erreurs",
+        "outcome": "Mina a 2 coquillages. Léo en a 3 de plus. Léo a 5 coquillages, mais seulement 3 de plus que Mina. Quels coquillages demande la question ?",
+        "play": "Commencer",
+        "resume": "Si le navigateur permet d’enregistrer, tu peux reprendre sur la page du jeu dans ce navigateur. Chaque jeu intégré sert d’entraînement temporaire. La page du jeu garde sa propre progression.",
+        "languages": "Langue",
+        "language": "Langue",
+        "coverAlt": "Mina a 2 coquillages. Léo en a 3 de plus que Mina. Dans le sac : 3",
+        "afterAlt": "Premier choix : 3 Ajoutes-en 2.",
+        "flags": "Utilise Tab pour te déplacer et Entrée ou Espace pour choisir. Pour une commande en chiffres, tu peux taper un nombre.",
+        "pair": "Choisis un nombre. Les images s’affichent après les trois tampons. Voir un indice ? Cette commande comptera comme entraînement.",
+        "memoryHint": "Entraînement temporaire",
+        "beforeCaption": "Combien de coquillages Léo a-t-il ?",
+        "afterCaption": "Ajoutes-en 2. Prends les coquillages appariés et ceux en plus.",
+        "secondImage": "/images/games/cargo-check-crew/fr-after.png",
+        "coverPath": "/images/games/cargo-check-crew/fr-before.png",
+        "homeText": "Accueil"
+      },
+      "de": {
+        "title": "Das Hafenteam",
+        "description": "Hat der Hafenhelfer die richtigen Muscheln eingekreist? Pack die Tüte, stemple sie und prüfe deine Wahl.",
+        "gameGuide": {
+          "howToPlay": [
+            "Tipp auf eine Gruppe, um sie einzupacken oder zurückzulegen. Du kannst die Tüte auch so stempeln, wie sie ist. Stemple beide Aufträge, bevor du sie vergleichst."
+          ],
+          "tips": [
+            "Wie viele Muscheln hat Leo? Wie viele Muscheln hat Leo mehr als Mina?"
+          ]
+        },
+        "topic": "Fehler finden und beheben",
+        "category": "Grundschultests",
+        "count": "Grundschultests",
+        "ageLabel": "6–8 Jahre · Klasse 1–2 · Fehler finden und beheben",
+        "outcome": "Mina hat 2 Muscheln. Leo hat 3 mehr. Leo hat 5 Muscheln, aber nur 3 mehr als Mina. Welche Muscheln sind gefragt?",
+        "play": "Start",
+        "resume": "Wenn der Browser speichern kann, kannst du auf der Spielseite in diesem Browser weiterspielen. Jedes eingebettete Spiel ist eine Übung für jetzt. Die Spielseite behält ihren eigenen Spielstand.",
+        "languages": "Sprache",
+        "language": "Sprache",
+        "coverAlt": "Mina hat 2 Muscheln. Leo hat 3 mehr als Mina. In der Tüte: 3",
+        "afterAlt": "Erste Wahl: 3 Pack 2 mehr ein.",
+        "flags": "Wechsle mit Tab und wähle mit Enter oder Leertaste. Bei einem Zahlenauftrag kannst du eine Zahl eingeben.",
+        "pair": "Wähle eine Zahl. Die Bilder siehst du nach allen drei Stempeln. Möchtest du einen Tipp? Dieser Auftrag zählt dann als Übung.",
+        "memoryHint": "Übung für jetzt",
+        "beforeCaption": "Wie viele Muscheln hat Leo?",
+        "afterCaption": "Pack 2 mehr ein. Pack die Muscheln mit Partner und die übrigen ein.",
+        "secondImage": "/images/games/cargo-check-crew/de-after.png",
+        "coverPath": "/images/games/cargo-check-crew/de-before.png",
+        "homeText": "Startseite"
+      },
+      "ko": {
+        "title": "물건 확인 탐험대",
+        "description": "담당자가 알맞은 조개껍데기에 동그라미를 쳤을까? 주머니에 담고 도장을 찍은 뒤 확인해 봐.",
+        "gameGuide": {
+          "howToPlay": [
+            "한 무리를 눌러 주머니에 담거나 제자리에 돌려놓아. 지금 그대로 도장을 찍어도 돼. 두 주문에 모두 도장을 찍은 뒤 비교해 봐."
+          ],
+          "tips": [
+            "레오에게 조개껍데기가 몇 개 있을까? 레오의 조개껍데기는 미나보다 몇 개 더 많을까?"
+          ]
+        },
+        "topic": "틀린 곳 찾아 고치기",
+        "category": "초등 평가",
+        "count": "초등 평가",
+        "ageLabel": "6–8세 · 초등 1–2학년 · 틀린 곳 찾아 고치기",
+        "outcome": "미나는 조개껍데기가 2개 있어. 레오는 미나보다 3개 더 많아. 레오에게는 5개가 있고, 미나와는 3개 차이가 나. 이 문제는 어떤 조개껍데기를 묻고 있을까?",
+        "play": "시작",
+        "resume": "저장할 수 있는 브라우저에서는 이 브라우저의 게임 페이지에서 이어서 할 수 있어. 다른 페이지에 삽입된 게임은 잠깐 연습하는 곳이야. 게임 페이지를 열면 그 페이지의 진행 기록으로 이어서 해.",
+        "languages": "언어",
+        "language": "언어",
+        "coverAlt": "미나는 조개껍데기가 2개 있어. 레오는 미나보다 3개 더 많아. 주머니 안: 3개",
+        "afterAlt": "처음 고른 수: 3 2개 더 담아.",
+        "flags": "Tab 키로 이동하고 Enter 키나 스페이스바로 골라. 숫자 주문에서는 숫자를 직접 입력해도 돼.",
+        "pair": "숫자를 골라. 주문 세 장에 모두 도장을 찍으면 그림을 볼 수 있어. 힌트를 볼까? 이 주문은 연습으로 기록돼.",
+        "memoryHint": "임시 연습",
+        "beforeCaption": "레오에게 조개껍데기가 몇 개 있을까?",
+        "afterCaption": "2개 더 담아. 짝이 있는 조개껍데기와 남는 조개껍데기를 모두 담아.",
+        "secondImage": "/images/games/cargo-check-crew/ko-after.png",
+        "coverPath": "/images/games/cargo-check-crew/ko-before.png",
+        "homeText": "홈"
+      },
+      "ru": {
+        "title": "Команда проверки грузов",
+        "description": "Работник обвёл нужные ракушки? Собери мешок, поставь печать и проверь свой выбор.",
+        "gameGuide": {
+          "howToPlay": [
+            "Нажми на группу, чтобы положить её в мешок или вернуть на место. Можно поставить печать и оставить мешок как есть. Поставь печать на оба заказа, прежде чем сравнивать их."
+          ],
+          "tips": [
+            "Сколько ракушек у Лео? На сколько ракушек у Лео больше, чем у Мины?"
+          ]
+        },
+        "topic": "Найди и исправь ошибки",
+        "category": "Начальная школа",
+        "count": "Начальная школа",
+        "ageLabel": "6–8 лет · 1–2 классы · Найди и исправь ошибки",
+        "outcome": "У Мины 2 ракушки. У Лео на 3 больше. У Лео 5 ракушек, всего на 3 больше, чем у Мины. Какие ракушки просит взять задание?",
+        "play": "Начать",
+        "resume": "Если браузер позволяет сохранять, продолжай на странице игры в этом браузере. Встроенная игра — временная тренировка. На странице игры сохраняется её собственный прогресс.",
+        "languages": "Язык",
+        "language": "Язык",
+        "coverAlt": "У Мины 2 ракушки. У Лео на 3 ракушки больше, чем у Мины. В мешке: 3",
+        "afterAlt": "Первый выбор: 3 Добавь ещё столько: 2.",
+        "flags": "Для перехода нажимай Tab, для выбора — Enter или пробел. В заказе с числом можно ввести число с клавиатуры.",
+        "pair": "Выбери число. Картинки появятся после печати на всех трёх заказах. Показать подсказку? Этот заказ будет считаться тренировкой.",
+        "memoryHint": "Временная тренировка",
+        "beforeCaption": "Сколько ракушек у Лео?",
+        "afterCaption": "Добавь ещё столько: 2. Возьми и ракушки с парой, и те, что остались без пары.",
+        "secondImage": "/images/games/cargo-check-crew/ru-after.png",
+        "coverPath": "/images/games/cargo-check-crew/ru-before.png",
+        "homeText": "Главная"
+      },
+      "hi": {
+        "title": "सामान जाँच टोली",
+        "description": "क्या कर्मचारी ने सही सीपियों पर घेरा लगाया? थैला भरो, मुहर लगाओ और फिर जाँचो।",
+        "gameGuide": {
+          "howToPlay": [
+            "किसी समूह को थैले में रखने या वापस रखने के लिए उस पर टैप करो। थैला जैसा है, उस पर वैसे ही मुहर लगा सकते हो। दोनों ऑर्डर पर मुहर लगाकर उनकी तुलना करो।"
+          ],
+          "tips": [
+            "लियो के पास कितनी सीपियाँ हैं? लियो के पास मीना से कितनी सीपियाँ ज़्यादा हैं?"
+          ]
+        },
+        "topic": "गलती ढूँढो और सुधारो",
+        "category": "प्राथमिक परीक्षा",
+        "count": "प्राथमिक परीक्षा",
+        "ageLabel": "6–8 साल · कक्षा 1–2 · गलती ढूँढो और सुधारो",
+        "outcome": "मीना के पास 2 सीपियाँ हैं। लियो के पास मीना से 3 सीपियाँ ज़्यादा हैं। लियो के पास 5 सीपियाँ हैं, यानी मीना से सिर्फ़ 3 ज़्यादा। सवाल में कौन-सी सीपियाँ माँगी गई हैं?",
+        "play": "शुरू करो",
+        "resume": "अगर इस ब्राउज़र में प्रगति सेव हो सकती है, तो इसी ब्राउज़र में खेल के पेज पर आगे खेल सकते हो। किसी दूसरे पेज में लगा खेल बस उसी समय के अभ्यास के लिए है। खेल का पेज खोलने पर वहाँ की अपनी प्रगति बनी रहती है।",
+        "languages": "भाषा",
+        "language": "भाषा",
+        "coverAlt": "मीना के पास 2 सीपियाँ हैं। लियो के पास मीना से 3 सीपियाँ ज़्यादा हैं। थैले में: 3",
+        "afterAlt": "पहली पसंद: 3 थैले में 2 और रखो।",
+        "flags": "आगे बढ़ने के लिए Tab दबाओ। चुनने के लिए Enter या स्पेस दबाओ। संख्या वाले ऑर्डर में संख्या टाइप भी कर सकते हो।",
+        "pair": "एक संख्या चुनो। तीनों ऑर्डर पर मुहर लगने के बाद तस्वीरें दिखेंगी। इशारा देखें? यह ऑर्डर अभ्यास माना जाएगा।",
+        "memoryHint": "अस्थायी अभ्यास",
+        "beforeCaption": "लियो के पास कितनी सीपियाँ हैं?",
+        "afterCaption": "थैले में 2 और रखो। जोड़ी वाली और बची हुई, दोनों तरह की सीपियाँ थैले में डालो।",
+        "secondImage": "/images/games/cargo-check-crew/hi-after.png",
+        "coverPath": "/images/games/cargo-check-crew/hi-before.png",
+        "homeText": "मुखपृष्ठ"
+      },
+      "ar": {
+        "title": "فريق فحص الشحنات",
+        "description": "هل وضع الموظف دائرة حول الأصداف المطلوبة؟ ضع الأصداف في الكيس، واختمه، ثم راجع اختيارك.",
+        "gameGuide": {
+          "howToPlay": [
+            "اضغط على مجموعة لتضعها في الكيس أو تعيدها إلى مكانها. يمكنك أيضًا ختم الكيس كما هو. اختم الطلبين قبل المقارنة بينهما."
+          ],
+          "tips": [
+            "كم صدفة لدى ليو؟ بكم صدفة يزيد ما لدى ليو عمّا لدى مينا؟"
+          ]
+        },
+        "topic": "اكتشف الأخطاء وصحّحها",
+        "category": "اختبارات الابتدائي",
+        "count": "اختبارات الابتدائي",
+        "ageLabel": "من 6 إلى 8 سنوات · الصفّان الأول والثاني · اكتشف الأخطاء وصحّحها",
+        "outcome": "لدى مينا صدفتان. لدى ليو 3 أصداف أكثر منها. لدى ليو 5 أصداف، أي أكثر من مينا بثلاث أصداف فقط. أي أصداف يطلبها السؤال؟",
+        "play": "ابدأ",
+        "resume": "إذا سمح المتصفّح بالحفظ، يمكنك متابعة اللعب من صفحة اللعبة في هذا المتصفّح. كل نسخة مضمّنة من اللعبة تدريب مؤقت. تحتفظ صفحة اللعبة بتقدّمها الخاص عند فتحها.",
+        "languages": "اللغة",
+        "language": "اللغة",
+        "coverAlt": "لدى مينا صدفتان. لدى ليو 3 أصداف أكثر من مينا. العدد في الكيس: 3",
+        "afterAlt": "الاختيار الأول: 3 أضف إلى الكيس: 2.",
+        "flags": "استخدم مفتاح Tab للتنقّل، ومفتاح الإدخال أو المسافة للاختيار. يمكنك كتابة عدد في طلبات الأعداد.",
+        "pair": "اختر عددًا. ستظهر الصور بعد ختم الطلبات الثلاثة. هل تريد تلميحًا؟ سيُحسب هذا الطلب تدريبًا.",
+        "memoryHint": "تدريب مؤقت",
+        "beforeCaption": "كم صدفة لدى ليو؟",
+        "afterCaption": "أضف إلى الكيس: 2. ضع الأصداف التي لها أزواج والأصداف الزائدة في الكيس.",
+        "secondImage": "/images/games/cargo-check-crew/ar-after.png",
+        "coverPath": "/images/games/cargo-check-crew/ar-before.png",
+        "homeText": "الرئيسية"
+      },
+      "he": {
+        "title": "צוות בדיקת המטען",
+        "description": "האם האחראי סימן את הצדפים הנכונים בעיגול? מלאו את השקית, הטביעו חותמת ובדקו.",
+        "gameGuide": {
+          "howToPlay": [
+            "הקישו על קבוצה כדי להכניס אותה לשקית או להחזיר אותה למקום. אפשר גם להחתים את השקית כמו שהיא. החתימו את שתי ההזמנות לפני שתשוו ביניהן."
+          ],
+          "tips": [
+            "כמה צדפים יש לליאו? כמה צדפים יותר יש לליאו מאשר למינה?"
+          ]
+        },
+        "topic": "מוצאים טעויות ומתקנים",
+        "category": "מבחני יסודי",
+        "count": "מבחני יסודי",
+        "ageLabel": "גילי 6–8 · כיתות א׳–ב׳ · מוצאים טעויות ומתקנים",
+        "outcome": "למינה יש 2 צדפים. לליאו יש 3 צדפים יותר ממינה. לליאו יש 5 צדפים, רק 3 יותר ממינה. אילו צדפים מבקשים בשאלה?",
+        "play": "התחלה",
+        "resume": "כשהדפדפן מאפשר שמירה, אפשר להמשיך בדף המשחק באותו דפדפן. כל משחק מוטמע הוא תרגול זמני. כשפותחים את דף המשחק ממשיכים מההתקדמות שנשמרה בדף עצמו.",
+        "languages": "שפה",
+        "language": "שפה",
+        "coverAlt": "למינה יש 2 צדפים. לליאו יש 3 צדפים יותר ממינה. בשקית: 3",
+        "afterAlt": "בחירה ראשונה: 3 להוסיף עוד 2 לשקית.",
+        "flags": "השתמשו ב־Tab למעבר וב־Enter או במקש רווח לבחירה. בהזמנה עם מספר אפשר להקליד אותו.",
+        "pair": "בחרו מספר. התמונות יופיעו אחרי שתחתימו את כל שלוש ההזמנות. להציג רמז? ההזמנה הזאת תיחשב תרגול.",
+        "memoryHint": "תרגול זמני",
+        "beforeCaption": "כמה צדפים יש לליאו?",
+        "afterCaption": "להוסיף עוד 2 לשקית. קחו את הצדפים שיש להם זוג וגם את אלה שנשארו בלעדיו.",
+        "secondImage": "/images/games/cargo-check-crew/he-after.png",
+        "coverPath": "/images/games/cargo-check-crew/he-before.png",
+        "homeText": "דף הבית"
+      }
+    }
   }
 ]

@@ -27,12 +27,13 @@ const wardrobe = game.slug === 'weather-wardrobe';
 const drums = game.slug === 'firefly-drum-crew';
 const attic = game.slug === 'attic-shadows';
 const commands = game.slug === 'command-garden';
-const direct = commands || attic || drums || wardrobe || birds || shots || hops || bridge || garden || desk || stash || game.slug === 'seed-voyage' || abacus;
+const cargo = game.slug === 'cargo-check-crew';
+const direct = cargo || commands || attic || drums || wardrobe || birds || shots || hops || bridge || garden || desk || stash || game.slug === 'seed-voyage' || abacus;
 const tide = game.slug === 'tideport-locks';
 const content = details(game) as Record<Locale, ReturnType<typeof details>[string]>;
 const t = content[Astro.props.lang as Locale];
-const frameWidth = commands ? 1024 : attic ? 568 : drums ? 480 : wardrobe ? 606 : birds ? 375 : shots ? 820 : hops ? 750 : bridge ? 1580 : garden ? 1280 : 692;
-const frameHeight = commands ? 800 : attic ? 413 : drums ? 850 : wardrobe ? 366 : birds ? (t.lang === 'zh' || t.lang === 'en' ? 790 : 592) : shots ? 385 : hops ? (['zh', 'ko', 'ar'].includes(t.lang) ? 934 : 948) : bridge ? 774 : garden ? 850 : 564;
+const frameWidth = cargo || commands ? 1024 : attic ? 568 : drums ? 480 : wardrobe ? 606 : birds ? 375 : shots ? 820 : hops ? 750 : bridge ? 1580 : garden ? 1280 : 692;
+const frameHeight = cargo || commands ? 800 : attic ? 413 : drums ? 850 : wardrobe ? 366 : birds ? (t.lang === 'zh' || t.lang === 'en' ? 790 : 592) : shots ? 385 : hops ? (['zh', 'ko', 'ar'].includes(t.lang) ? 934 : 948) : bridge ? 774 : garden ? 850 : 564;
 const collection = learning(t.lang);
 const card = collection.cards.find((c) => c.slug === game.slug)!;
 const banner = launches.some((slug) => slug === game.slug)
@@ -94,7 +95,7 @@ if (!direct) {
       gamePlatform: 'Web browser',
       inLanguage: game.uiLanguages,
       typicalAgeRange:
-        attic || drums || wardrobe || birds || shots ? '5-7' : commands || hops || bridge || garden
+        attic || drums || wardrobe || birds || shots ? '5-7' : cargo || commands || hops || bridge || garden
           ? '6-8'
           : desk
             ? '7-8'
@@ -126,7 +127,7 @@ if (!direct) {
           standalone={direct}
         >
           <section class="launch" id="intro" slot="intro">
-            <img class="art" alt="" src={banner} width={commands || attic || drums || wardrobe || birds || shots ? frameWidth : 1080} height={commands || attic || drums || wardrobe || birds || shots ? frameHeight : 620} fetchpriority="high" />
+            <img class="art" alt="" src={banner} width={cargo || commands || attic || drums || wardrobe || birds || shots ? frameWidth : 1080} height={cargo || commands || attic || drums || wardrobe || birds || shots ? frameHeight : 620} fetchpriority="high" />
             <div class="copy">
               <div class="meta">
                 <bdi data-label="ages">{card.ages}</bdi><span data-label="topic">{t.topic}</span><span
@@ -229,7 +230,7 @@ if (!direct) {
                   />
                   <img src={t.image} alt={t.coverAlt} width="1280" height="800" loading="lazy" />
                 </picture>
-              ) : commands || attic || drums || wardrobe || birds || stash || bridge || garden || hops || shots ? (
+              ) : cargo || commands || attic || drums || wardrobe || birds || stash || bridge || garden || hops || shots ? (
                 <>
                   <figure>
                     <>
