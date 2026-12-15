@@ -30,7 +30,7 @@ try {
     Object.defineProperty(navigator, 'share', { value: async ({ url }) => (window.shared = url) });
     if (innerWidth < 600) Object.defineProperty(document, 'fullscreenEnabled', { value: false });
   });
-  for (const width of [1360, 375]) {
+  for (const width of [1920, 1360, 375]) {
     await p.setViewportSize({ width, height: 844 });
     for (const { slug } of profiles) {
       const url = site + '/zh/games/' + slug + '/';

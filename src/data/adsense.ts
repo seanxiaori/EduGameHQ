@@ -4,6 +4,8 @@ export const displayAds = {
   home: '6219019448',
   listing: '3312192068',
   guide: '2088202749',
+  'game-start': '1922752061',
+  'game-end': '6873625561',
 } as const;
 
 export const adLabels = {

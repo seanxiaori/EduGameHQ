@@ -25,11 +25,68 @@ body {
 .room-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(294px, 24vw, 360px);
-  gap: clamp(18px, 2vw, 32px);
+  grid-template-areas: 'stage rail' 'guide rail';
+  column-gap: clamp(18px, 2vw, 32px);
   align-items: start;
 }
-.room-main {
+.game-stage {
+  grid-area: stage;
   min-width: 0;
+}
+.room-main {
+  grid-area: guide;
+  min-width: 0;
+}
+.room-grid > .game-rail {
+  grid-area: rail;
+}
+.game-stage > [data-ad-container] {
+  display: none;
+}
+/* Keep the player centered in its own row. The two ad tracks don't move
+   when inventory is late, unavailable, or only fills on one side. */
+@media (min-width: 1600px) {
+  .room-grid {
+    grid-template-areas: 'stage stage' 'guide rail';
+  }
+  .room-grid > .game-rail {
+    margin-top: 20px;
+  }
+  .game-stage {
+    width: min(100vw - 64px, 1788px);
+    justify-self: center;
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr) 160px;
+    grid-template-areas: 'start player end';
+    column-gap: 150px;
+    align-items: start;
+  }
+  .game-stage > .game-deck {
+    grid-area: player;
+    min-width: 0;
+  }
+  .game-stage > [data-ad-container='game-start'] {
+    grid-area: start;
+  }
+  .game-stage > [data-ad-container='game-end'] {
+    grid-area: end;
+  }
+  .game-stage > [data-ad-container] {
+    display: block;
+    width: 160px;
+    padding: 0;
+    margin: 0;
+  }
+  .game-stage > [data-ad-container] ins {
+    width: 160px;
+    height: 600px;
+  }
+  .room > [data-ad-container='guide'] {
+    display: none;
+  }
+}
+.room:has(.game-deck.expanded, :fullscreen) [data-ad-container] {
+  display: none;
 }
 .launch {
   isolation: isolate;
@@ -175,6 +232,10 @@ body {
 @media (max-width: 1080px) {
   .room-grid {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'stage' 'guide' 'rail';
+  }
+  .room-grid > .game-rail {
+    margin-top: 18px;
   }
   .room .launch {
     min-height: 360px;

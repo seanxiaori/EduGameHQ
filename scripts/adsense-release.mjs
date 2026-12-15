@@ -45,7 +45,7 @@ export function verifyAdPages(root, locales, slugs) {
     if (lang !== 'pt-BR') listings.push('new-games', 'trending');
     if (lang === 'en') listings.push('best-games');
     for (const route of listings) check(home + route, ['3312192068']);
-    for (const slug of slugs) check(home + 'games/' + slug, ['2088202749']);
+    for (const slug of slugs) check(home + 'games/' + slug, ['1922752061', '6873625561', '2088202749']);
     for (const route of ['family', 'favorites', 'recently-played', 'help']) check(home + route, []);
   }
   return { loader, checked };

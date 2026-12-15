@@ -1,5 +1,6 @@
 ---
 import AdSlot from './AdSlot.astro';
+import { adLabels } from '../data/adsense';
 import SiteHeader from './SiteHeader.astro';
 import LearningFooter from './LearningFooter.astro';
 import { playerUI } from '../data/player-ui';
@@ -37,6 +38,7 @@ if (!direct) {
     const copy = learning(code);
     const current = copy.cards.find((c) => c.slug === game.slug)!;
     Object.assign(content[code], {
+      adLabel: adLabels[code],
       languageCode: code === 'zh' ? '中文' : code.split('-')[0]!.toUpperCase(),
       library: copy.full,
       mine: copy.mine,
@@ -108,7 +110,7 @@ if (!direct) {
   <main class="room" data-slug={game.slug}>
     <GameSwitch lang={t.lang} slug={game.slug} />
     <div class="room-grid">
-      <div class="room-main">
+      <div class="game-stage">
         <GamePlayer
           lang={t.lang}
           slug={game.slug}
@@ -152,6 +154,10 @@ if (!direct) {
             </div>
           </section>
         </GamePlayer>
+        <AdSlot lang={t.lang} placement="game-start" />
+        <AdSlot lang={t.lang} placement="game-end" />
+      </div>
+      <div class="room-main">
         <OriginalEmbed entry={t} />
         <article id="guide" class="guide">
           <section class="panel">
@@ -347,6 +353,10 @@ if (!direct) {
         picker.value = t.lang;
         picker.setAttribute('aria-label', t.language);
         document.querySelectorAll('[data-label]').forEach((el) => (el.textContent = t[el.dataset.label]));
+        document.querySelectorAll('[data-ad-container]').forEach((slot) => {
+          slot.setAttribute('aria-label', t.adLabel);
+          slot.querySelector('.ad-label').textContent = t.adLabel;
+        });
         const search = document.getElementById('site-search');
         search.form.action = t.home + 'library/';
         search.placeholder = t.search;
