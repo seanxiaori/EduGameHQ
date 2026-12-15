@@ -3217,5 +3217,475 @@
         "coverPath": "/images/games/island-hops/he-before.png"
       }
     }
+  },
+  {
+    "slug": "shot-arcs",
+    "subcategory": "basketball",
+    "title": "Shot Arcs",
+    "category": "sports",
+    "categoryName": "Sports",
+    "iframeUrl": "https://games.edugamehq.com/games/shot-arcs/",
+    "description": "Can a low shot and a high shot land in the same basket?",
+    "gameGuide": {
+      "howToPlay": [
+        "Pick an angle and power, then tap Shoot. In practice the angle stays the same. Look at the dotted path. Change one thing and try again."
+      ],
+      "tips": [
+        "In practice, a soft shot falls short. Keep the angle and try a little more power."
+      ],
+      "controls": {
+        "keyboard": "Up and down change the angle. Left and right change power. Space shoots. Esc cancels.",
+        "touch": "Drag the ball up and right. Let go to shoot. Drag back to cancel.",
+        "mouse": "Drag the ball up and right. Let go to shoot. Drag back to cancel."
+      }
+    },
+    "thumbnailUrl": "/images/games/shot-arcs/low.png",
+    "image": "/images/games/shot-arcs/low.png",
+    "difficulty": "Easy",
+    "ageRange": "5–7",
+    "minAge": 5,
+    "maxAge": 7,
+    "tags": [
+      "Sports",
+      "Basketball",
+      "Angles"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ja",
+      "ko",
+      "ar",
+      "hi",
+      "zh",
+      "ru",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-15",
+    "localized": {
+      "en": {
+        "title": "Shot Arcs",
+        "description": "Can a low shot and a high shot land in the same basket?",
+        "gameGuide": {
+          "howToPlay": [
+            "Pick an angle and power, then tap Shoot. In practice the angle stays the same. Look at the dotted path. Change one thing and try again."
+          ],
+          "tips": [
+            "In practice, a soft shot falls short. Keep the angle and try a little more power."
+          ],
+          "controls": {
+            "keyboard": "Up and down change the angle. Left and right change power. Space shoots. Esc cancels.",
+            "touch": "Drag the ball up and right. Let go to shoot. Drag back to cancel.",
+            "mouse": "Drag the ball up and right. Let go to shoot. Drag back to cancel."
+          }
+        },
+        "topic": "Sports",
+        "category": "Life, health and character · Sports",
+        "count": "Solo free play · Simulation",
+        "ageLabel": "Ages 5–7 · Kindergarten to early primary",
+        "outcome": "Through the ring and into the basket!",
+        "play": "Play",
+        "resume": "To continue later, choose “Open with saves” and allow this browser to store your progress.",
+        "languages": "Game languages",
+        "language": "Language",
+        "coverAlt": "An otter on a floating pier shoots at 30° with medium power. The shallow dotted arc crosses the low ring. A flag is up and the ball has cleared the rim inside the net.",
+        "afterAlt": "From the same pier at the same distance and power, the otter shoots at 60°. The steep arc crosses the higher ring. The flag is up and the ball has cleared the rim inside the net.",
+        "flags": "Drag the ball up and right. Let go to shoot. Drag back to cancel.",
+        "memoryHint": "Trials and embedded games reset on refresh.",
+        "beforeCaption": "Low ring, low arc",
+        "afterCaption": "High ring, high arc",
+        "secondImage": "/images/games/shot-arcs/high.png",
+        "coverPath": "/images/games/shot-arcs/low.png"
+      },
+      "es": {
+        "title": "Tiros en arco",
+        "description": "¿Pueden entrar en la misma canasta un tiro bajo y uno alto?",
+        "gameGuide": {
+          "howToPlay": [
+            "Elige el ángulo y la fuerza, y toca «Lanzar». En la práctica, el ángulo no cambia. Mira el camino de puntitos. Cambia una cosa y vuelve a probar."
+          ],
+          "tips": [
+            "En la práctica, un tiro suave se queda corto. Mantén el ángulo y prueba con un poco más de fuerza."
+          ],
+          "controls": {
+            "keyboard": "Cambia el ángulo con ↑ y ↓, y la fuerza con ← y →. Pulsa la barra espaciadora para lanzar y Esc para cancelar.",
+            "touch": "Arrastra la pelota hacia arriba y a la derecha. Suéltala para lanzar. Arrástrala de vuelta para cancelar.",
+            "mouse": "Arrastra la pelota hacia arriba y a la derecha. Suéltala para lanzar. Arrástrala de vuelta para cancelar."
+          }
+        },
+        "topic": "Deportes",
+        "category": "Vida, salud y carácter · Deportes",
+        "count": "Juego libre individual · Simulación",
+        "ageLabel": "De 5 a 7 años · De infantil a primeros cursos de primaria",
+        "outcome": "¡Pasó por el aro luminoso y entró en la canasta!",
+        "play": "Jugar",
+        "resume": "Si permites guardar datos, vuelve en este navegador para continuar.",
+        "languages": "Idiomas del juego",
+        "language": "Idioma",
+        "coverAlt": "Una nutria lanza desde un muelle flotante a 30° con fuerza media. El arco bajo de puntitos pasa por el aro luminoso bajo. La bandera está levantada y la pelota ya pasó por completo el borde de la canasta y está dentro de la red.",
+        "afterAlt": "Desde el mismo muelle, a la misma distancia y con la misma fuerza, la nutria lanza a 60°. El arco pronunciado pasa por el aro luminoso más alto. La bandera está levantada y la pelota ya pasó por completo el borde de la canasta y está dentro de la red.",
+        "flags": "Arrastra la pelota hacia arriba y a la derecha. Suéltala para lanzar. Arrástrala de vuelta para cancelar.",
+        "memoryHint": "Partida temporal. Si recargas, empiezas de nuevo.",
+        "beforeCaption": "Aro luminoso bajo, arco bajo",
+        "afterCaption": "Aro luminoso alto, arco alto",
+        "secondImage": "/images/games/shot-arcs/high.png",
+        "coverPath": "/images/games/shot-arcs/low.png"
+      },
+      "pt-BR": {
+        "title": "Arcos da cesta",
+        "description": "Um arremesso baixo e um alto podem cair na mesma cesta?",
+        "gameGuide": {
+          "howToPlay": [
+            "Escolha o ângulo e a força e toque em «Arremessar». No treino, o ângulo fica igual. Olhe o caminho de pontinhos. Mude uma coisa e tente de novo."
+          ],
+          "tips": [
+            "No treino, um arremesso fraco não chega até a cesta. Mantenha o ângulo e tente com um pouco mais de força."
+          ],
+          "controls": {
+            "keyboard": "Use ↑ e ↓ para mudar o ângulo e ← e → para mudar a força. Aperte a barra de espaço para arremessar e Esc para cancelar.",
+            "touch": "Arraste a bola para cima e para a direita. Solte para arremessar. Arraste de volta para cancelar.",
+            "mouse": "Arraste a bola para cima e para a direita. Solte para arremessar. Arraste de volta para cancelar."
+          }
+        },
+        "topic": "Esportes",
+        "category": "Vida, saúde e caráter · Esportes",
+        "count": "Jogo livre individual · Simulação",
+        "ageLabel": "De 5 a 7 anos · Da educação infantil aos primeiros anos do ensino fundamental",
+        "outcome": "Passou pelo aro luminoso e caiu na cesta!",
+        "play": "Jogar",
+        "resume": "Se permitir o armazenamento, volte neste navegador para continuar.",
+        "languages": "Idiomas do jogo",
+        "language": "Idioma",
+        "coverAlt": "Uma lontra arremessa de um píer flutuante a 30° com força média. O arco baixo de pontinhos passa pelo aro luminoso mais baixo. A bandeira está levantada e a bola já passou por inteiro pela borda da cesta e está dentro da rede.",
+        "afterAlt": "Do mesmo píer, à mesma distância e com a mesma força, a lontra arremessa a 60°. O arco mais levantado passa pelo aro luminoso mais alto. A bandeira está levantada e a bola já passou por inteiro pela borda da cesta e está dentro da rede.",
+        "flags": "Arraste a bola para cima e para a direita. Solte para arremessar. Arraste de volta para cancelar.",
+        "memoryHint": "Jogo temporário. Ao recarregar, você começa de novo.",
+        "beforeCaption": "Aro luminoso baixo, arco baixo",
+        "afterCaption": "Aro luminoso alto, arco alto",
+        "secondImage": "/images/games/shot-arcs/high.png",
+        "coverPath": "/images/games/shot-arcs/low.png"
+      },
+      "fr": {
+        "title": "Tirs en cloche",
+        "description": "Un tir bas et un tir haut peuvent-ils finir dans le même panier ?",
+        "gameGuide": {
+          "howToPlay": [
+            "Choisis l’angle et la force, puis appuie sur « Tirer ». À l’entraînement, l’angle reste le même. Regarde le trajet en pointillés. Change une chose et réessaie."
+          ],
+          "tips": [
+            "À l’entraînement, si tu tires doucement, le ballon ne va pas assez loin. Garde le même angle et essaie avec un peu plus de force."
+          ],
+          "controls": {
+            "keyboard": "Change l’angle avec ↑ et ↓, et la force avec ← et →. Appuie sur la barre d’espace pour tirer et sur Échap pour annuler.",
+            "touch": "Fais glisser le ballon vers le haut et la droite. Lâche-le pour tirer. Ramène-le au point de départ pour annuler.",
+            "mouse": "Fais glisser le ballon vers le haut et la droite. Lâche-le pour tirer. Ramène-le au point de départ pour annuler."
+          }
+        },
+        "topic": "Sports",
+        "category": "Vie, santé et caractère · Sports",
+        "count": "Jeu libre en solo · Simulation",
+        "ageLabel": "5 à 7 ans · De la maternelle au début du primaire",
+        "outcome": "Le ballon est passé dans l’anneau lumineux et a fini dans le panier !",
+        "play": "Jouer",
+        "resume": "Si le stockage est autorisé, reprends ta partie dans ce navigateur.",
+        "languages": "Langues du jeu",
+        "language": "Langue",
+        "coverAlt": "Une loutre tire depuis un ponton flottant à 30°, avec une force moyenne. L’arc bas en pointillés passe dans l’anneau lumineux bas. Le drapeau est levé et le ballon a entièrement franchi le bord du panier. Il est dans le filet.",
+        "afterAlt": "Du même ponton, à la même distance et avec la même force, la loutre tire à 60°. L’arc plus raide passe dans l’anneau lumineux plus haut. Le drapeau est levé et le ballon a entièrement franchi le bord du panier. Il est dans le filet.",
+        "flags": "Fais glisser le ballon vers le haut et la droite. Lâche-le pour tirer. Ramène-le au point de départ pour annuler.",
+        "memoryHint": "Partie temporaire. Si tu recharges la page, tu recommences.",
+        "beforeCaption": "Anneau lumineux bas, arc bas",
+        "afterCaption": "Anneau lumineux haut, arc haut",
+        "secondImage": "/images/games/shot-arcs/high.png",
+        "coverPath": "/images/games/shot-arcs/low.png"
+      },
+      "de": {
+        "title": "Korbwürfe im Bogen",
+        "description": "Können ein flacher und ein hoher Wurf im selben Korb landen?",
+        "gameGuide": {
+          "howToPlay": [
+            "Wähl Winkel und Kraft und tipp auf „Werfen“. Beim Üben bleibt der Winkel gleich. Schau dir die gepunktete Flugbahn an. Ändere eine Sache und versuch’s noch mal."
+          ],
+          "tips": [
+            "Beim Üben fliegt der Ball bei einem schwachen Wurf zu kurz. Lass den Winkel gleich und versuch’s mit etwas mehr Kraft."
+          ],
+          "controls": {
+            "keyboard": "Mit ↑ und ↓ änderst du den Winkel, mit ← und → die Kraft. Die Leertaste wirft, Esc bricht ab.",
+            "touch": "Zieh den Ball nach oben und rechts. Lass ihn zum Werfen los. Zieh ihn zurück, um abzubrechen.",
+            "mouse": "Zieh den Ball nach oben und rechts. Lass ihn zum Werfen los. Zieh ihn zurück, um abzubrechen."
+          }
+        },
+        "topic": "Sport",
+        "category": "Leben, Gesundheit und Charakter · Sport",
+        "count": "Freies Spiel allein · Simulation",
+        "ageLabel": "5–7 Jahre · Kindergarten bis frühe Grundschule",
+        "outcome": "Durch den Leuchtring und in den Korb!",
+        "play": "Spielen",
+        "resume": "Wenn Speichern erlaubt ist, kannst du in diesem Browser weiterspielen.",
+        "languages": "Spielsprachen",
+        "language": "Sprache",
+        "coverAlt": "Ein Otter wirft von einem schwimmenden Steg im Winkel von 30° mit mittlerer Kraft. Der flache gepunktete Bogen führt durch den tiefen Leuchtring. Die Fahne ist oben und der Ball ist ganz am Korbrand vorbei und im Netz.",
+        "afterAlt": "Vom selben Steg, mit gleichem Abstand und gleicher Kraft wirft der Otter im Winkel von 60°. Der steile Bogen führt durch den höheren Leuchtring. Die Fahne ist oben und der Ball ist ganz am Korbrand vorbei und im Netz.",
+        "flags": "Zieh den Ball nach oben und rechts. Lass ihn zum Werfen los. Zieh ihn zurück, um abzubrechen.",
+        "memoryHint": "Vorübergehendes Spiel. Beim Neuladen fängst du von vorn an.",
+        "beforeCaption": "Tiefer Leuchtring, flacher Bogen",
+        "afterCaption": "Hoher Leuchtring, hoher Bogen",
+        "secondImage": "/images/games/shot-arcs/high.png",
+        "coverPath": "/images/games/shot-arcs/low.png"
+      },
+      "ja": {
+        "title": "シュートの弧",
+        "description": "低く投げても高く投げても、同じゴールに入るかな？",
+        "gameGuide": {
+          "howToPlay": [
+            "角度と強さをえらんで「シュート」をタップしよう。れんしゅうでは角度は変わらないよ。 点でできたボールの道を見よう。ひとつだけ変えて、もう一回やってみよう。"
+          ],
+          "tips": [
+            "れんしゅうで弱く投げると、ボールがとどかないよ。角度はそのままで、少し強く投げてみよう。"
+          ],
+          "controls": {
+            "keyboard": "↑と↓で角度、←と→で強さを変えるよ。スペースキーでシュート、Escキーでキャンセル。",
+            "touch": "ボールを右上にドラッグしよう。はなすとシュート。元の場所に戻すとキャンセルできるよ。",
+            "mouse": "ボールを右上にドラッグしよう。はなすとシュート。元の場所に戻すとキャンセルできるよ。"
+          }
+        },
+        "topic": "スポーツ",
+        "category": "生活・健康・心の成長 · スポーツ",
+        "count": "ひとりで自由にあそぶ · シミュレーション",
+        "ageLabel": "5～7歳 · 幼稚園から小学校低学年",
+        "outcome": "光る輪を通って、ゴールに入った！",
+        "play": "あそぶ",
+        "resume": "保存が有効な場合は、同じブラウザで続きを遊べます。",
+        "languages": "ゲームの言語",
+        "language": "言語",
+        "coverAlt": "ラッコが水に浮かぶ桟橋から、30°の角度で、中くらいの強さでシュート。点で描かれた低い弧は、低い位置の光る輪を通ります。旗が上がり、ボールはゴールのふちをすっかり通り抜けてネットの中にあります。",
+        "afterAlt": "ラッコが同じ桟橋から、同じ距離と強さで、今度は60°の角度でシュート。急に立ち上がる弧は、高い位置の光る輪を通ります。旗が上がり、ボールはゴールのふちをすっかり通り抜けてネットの中にあります。",
+        "flags": "ボールを右上にドラッグしよう。はなすとシュート。元の場所に戻すとキャンセルできるよ。",
+        "memoryHint": "一時プレイ。ページを開き直すとはじめからだよ。",
+        "beforeCaption": "光る輪は低く、弧も低く",
+        "afterCaption": "光る輪は高く、弧も高く",
+        "secondImage": "/images/games/shot-arcs/high.png",
+        "coverPath": "/images/games/shot-arcs/low.png"
+      },
+      "ko": {
+        "title": "농구공의 포물선",
+        "description": "낮게 던져도 높게 던져도 같은 바스켓에 넣을 수 있을까?",
+        "gameGuide": {
+          "howToPlay": [
+            "각도와 힘을 고른 뒤 ‘슛’을 눌러. 연습할 때는 각도가 그대로야. 점으로 표시된 공의 길을 봐. 한 가지만 바꿔서 다시 해 봐."
+          ],
+          "tips": [
+            "연습에서 약하게 던지면 공이 못 미쳐. 각도는 그대로 두고 조금 더 세게 던져 봐."
+          ],
+          "controls": {
+            "keyboard": "위아래 방향키로 각도를, 왼쪽과 오른쪽 방향키로 힘을 바꿔. 스페이스바로 슛하고 Esc 키로 취소해.",
+            "touch": "공을 오른쪽 위로 끌어 봐. 손을 떼면 슛! 취소하려면 공을 제자리로 끌어와.",
+            "mouse": "공을 오른쪽 위로 끌어 봐. 손을 떼면 슛! 취소하려면 공을 제자리로 끌어와."
+          }
+        },
+        "topic": "스포츠",
+        "category": "생활, 건강과 인성 · 스포츠",
+        "count": "혼자서 자유 놀이 · 시뮬레이션",
+        "ageLabel": "5~7세 · 유치원부터 초등 저학년까지",
+        "outcome": "빛나는 고리를 지나 바스켓에 들어갔어!",
+        "play": "시작",
+        "resume": "저장을 허용하면 같은 브라우저에서 이어서 할 수 있어요.",
+        "languages": "게임 언어",
+        "language": "언어",
+        "coverAlt": "수달이 물에 뜬 선착장에서 30° 각도로 중간 힘으로 슛해요. 점으로 그려진 낮은 곡선이 낮은 곳의 빛나는 고리를 지나가요. 깃발이 올라가 있고, 공은 바스켓 테두리를 완전히 지나 그물 안에 있어요.",
+        "afterAlt": "수달이 같은 선착장에서 같은 거리와 힘으로 60° 각도로 슛해요. 가파른 곡선이 더 높은 빛나는 고리를 지나가요. 깃발이 올라가 있고, 공은 바스켓 테두리를 완전히 지나 그물 안에 있어요.",
+        "flags": "공을 오른쪽 위로 끌어 봐. 손을 떼면 슛! 취소하려면 공을 제자리로 끌어와.",
+        "memoryHint": "임시 게임이에요. 새로고침하면 처음부터 시작해요.",
+        "beforeCaption": "낮은 빛나는 고리, 낮은 곡선",
+        "afterCaption": "높은 빛나는 고리, 높은 곡선",
+        "secondImage": "/images/games/shot-arcs/high.png",
+        "coverPath": "/images/games/shot-arcs/low.png"
+      },
+      "ar": {
+        "title": "أقواس التصويب",
+        "description": "هل يمكن أن تدخل رمية منخفضة ورمية عالية في السلّة نفسها؟",
+        "gameGuide": {
+          "howToPlay": [
+            "اختر الزاوية وقوّة الرمية، ثم اضغط على «ارمِ الكرة». تبقى الزاوية كما هي أثناء التدريب. انظر إلى مسار الكرة المنقّط. غيّر شيئًا واحدًا وجرّب من جديد."
+          ],
+          "tips": [
+            "في التدريب، لا تصل الكرة إذا رميتها بقوّة قليلة. أبقِ الزاوية كما هي وجرّب بقوّة أكبر قليلًا."
+          ],
+          "controls": {
+            "keyboard": "غيّر الزاوية بسهمَي الأعلى والأسفل، وقوّة الرمية بسهمَي اليمين واليسار. اضغط على مسافة لترمي الكرة، وعلى Esc للإلغاء.",
+            "touch": "اسحب الكرة إلى أعلى اليمين. اتركها لترميها. اسحبها إلى مكانها لتلغي الرمية.",
+            "mouse": "اسحب الكرة إلى أعلى اليمين. اتركها لترميها. اسحبها إلى مكانها لتلغي الرمية."
+          }
+        },
+        "topic": "الرياضة",
+        "category": "الحياة والصحة وبناء الشخصية · الرياضة",
+        "count": "لعب حرّ فردي · محاكاة",
+        "ageLabel": "من 5 إلى 7 سنوات · من الروضة إلى الصفوف الابتدائية الأولى",
+        "outcome": "مرّت الكرة عبر الحلقة المضيئة ودخلت السلّة!",
+        "play": "العب",
+        "resume": "إذا سمحت بحفظ البيانات، يمكنك متابعة اللعب في المتصفح نفسه.",
+        "languages": "لغات اللعبة",
+        "language": "اللغة",
+        "coverAlt": "يرمي ثعلب الماء الكرة من رصيف عائم بزاوية 30° وبقوّة متوسّطة. يمرّ القوس المنقّط المنخفض عبر الحلقة المضيئة المنخفضة. العلم مرفوع، وقد تجاوزت الكرة حافّة السلّة بالكامل وأصبحت داخل الشبكة.",
+        "afterAlt": "يرمي ثعلب الماء الكرة بزاوية 60° من الرصيف نفسه، وبالمسافة والقوّة نفسيهما. يمرّ القوس شديد الانحدار عبر الحلقة المضيئة الأعلى. العلم مرفوع، وقد تجاوزت الكرة حافّة السلّة بالكامل وأصبحت داخل الشبكة.",
+        "flags": "اسحب الكرة إلى أعلى اليمين. اتركها لترميها. اسحبها إلى مكانها لتلغي الرمية.",
+        "memoryHint": "لعبة مؤقتة. إعادة تحميل الصفحة تعيدك إلى البداية.",
+        "beforeCaption": "حلقة مضيئة منخفضة، وقوس منخفض",
+        "afterCaption": "حلقة مضيئة عالية، وقوس عالٍ",
+        "secondImage": "/images/games/shot-arcs/high.png",
+        "coverPath": "/images/games/shot-arcs/low.png"
+      },
+      "hi": {
+        "title": "बास्केटबॉल की उड़ान",
+        "description": "क्या नीची और ऊँची उड़ान वाली गेंद एक ही टोकरी में जा सकती है?",
+        "gameGuide": {
+          "howToPlay": [
+            "कोण और ताकत चुनो, फिर «गेंद फेंको» पर टैप करो। अभ्यास में कोण वही रहता है। बिंदुओं वाली राह देखो। एक चीज़ बदलकर फिर कोशिश करो।"
+          ],
+          "tips": [
+            "अभ्यास में हल्के से फेंकोगे तो गेंद नहीं पहुँचेगी। कोण वही रखो और थोड़ी ज़्यादा ताकत लगाकर देखो।"
+          ],
+          "controls": {
+            "keyboard": "ऊपर और नीचे वाले तीरों से कोण बदलो। बाएँ और दाएँ वाले तीरों से ताकत बदलो। गेंद फेंकने के लिए स्पेस दबाओ। रद्द करने के लिए Esc दबाओ।",
+            "touch": "गेंद को ऊपर और दाईं ओर खींचो। फेंकने के लिए छोड़ दो। रद्द करने के लिए वापस खींचो।",
+            "mouse": "गेंद को ऊपर और दाईं ओर खींचो। फेंकने के लिए छोड़ दो। रद्द करने के लिए वापस खींचो।"
+          }
+        },
+        "topic": "खेलकूद",
+        "category": "जीवन, सेहत और चरित्र · खेलकूद",
+        "count": "अकेले मनचाहा खेल · सिमुलेशन",
+        "ageLabel": "5–7 साल · किंडरगार्टन से शुरुआती प्राथमिक कक्षाएँ",
+        "outcome": "गेंद चमकते घेरे से होकर टोकरी में गई!",
+        "play": "खेलो",
+        "resume": "अगर सेव करने की अनुमति है, तो इसी ब्राउज़र में फिर से खेल जारी रखें।",
+        "languages": "खेल की भाषाएँ",
+        "language": "भाषा",
+        "coverAlt": "एक ऊदबिलाव पानी पर तैरते घाट से 30° के कोण पर मध्यम ताकत से गेंद फेंकता है। बिंदुओं वाली नीची उड़ान नीचे वाले चमकते घेरे से गुज़रती है। झंडा ऊपर है और पूरी गेंद टोकरी का किनारा पार करके जाल के अंदर है।",
+        "afterAlt": "उसी घाट से, उसी दूरी और ताकत के साथ, ऊदबिलाव 60° के कोण पर गेंद फेंकता है। तेज़ी से ऊपर उठती गेंद ऊँचे चमकते घेरे से गुज़रती है। झंडा ऊपर है और पूरी गेंद टोकरी का किनारा पार करके जाल के अंदर है।",
+        "flags": "गेंद को ऊपर और दाईं ओर खींचो। फेंकने के लिए छोड़ दो। रद्द करने के लिए वापस खींचो।",
+        "memoryHint": "यह खेल अस्थायी है। पेज फिर लोड करोगे तो खेल शुरू से चलेगा।",
+        "beforeCaption": "नीचा चमकता घेरा, नीची उड़ान",
+        "afterCaption": "ऊँचा चमकता घेरा, ऊँची उड़ान",
+        "secondImage": "/images/games/shot-arcs/high.png",
+        "coverPath": "/images/games/shot-arcs/low.png"
+      },
+      "zh": {
+        "title": "投篮弧线",
+        "description": "低低飞过去的球和高高飞过去的球，都能投进同一个篮筐吗？",
+        "gameGuide": {
+          "howToPlay": [
+            "选好角度和力度，再点「投篮」。练习时，角度保持不变。 看看虚线画出的飞行路线。只改一项，再试一次。"
+          ],
+          "tips": [
+            "练习时，投得太轻，球就飞不到。角度不变，再试着加一点力度。"
+          ],
+          "controls": {
+            "keyboard": "上下方向键调角度，左右方向键调力度。按空格键投篮，按 Esc 键取消。",
+            "touch": "把球向右上方拖。松手就投篮，拖回原处就取消。",
+            "mouse": "把球向右上方拖。松手就投篮，拖回原处就取消。"
+          }
+        },
+        "topic": "体育",
+        "category": "生活、健康与品格 · 体育",
+        "count": "单人自由玩 · 模拟",
+        "ageLabel": "5–7 岁 · 幼儿园至小学低年级",
+        "outcome": "穿过光环，投进篮筐了！",
+        "play": "开始玩",
+        "resume": "想下次接着玩，请选「独立玩 · 可存档」，并允许浏览器保存数据。",
+        "languages": "游戏语言",
+        "language": "语言",
+        "coverAlt": "一只水獭站在浮动码头上，以 30° 的角度和中等力度投篮。虚线画出的低弧线穿过低处的光环。旗子升起，整颗球已越过篮沿，进入球网。",
+        "afterAlt": "水獭从同一码头投篮，距离和力度相同，角度改为 60°。更陡的弧线穿过更高处的光环。旗子升起，整颗球已越过篮沿，进入球网。",
+        "flags": "把球向右上方拖。松手就投篮，拖回原处就取消。",
+        "memoryHint": "站内试玩和嵌入游戏不存档，刷新后重新开始。",
+        "beforeCaption": "低光环，低弧线",
+        "afterCaption": "高光环，高弧线",
+        "secondImage": "/images/games/shot-arcs/high.png",
+        "coverPath": "/images/games/shot-arcs/low.png"
+      },
+      "ru": {
+        "title": "Броски по дуге",
+        "description": "Могут ли низкий и высокий броски попасть в одну корзину?",
+        "gameGuide": {
+          "howToPlay": [
+            "Выбери угол и силу, затем нажми «Бросить». На тренировке угол остаётся тем же. Посмотри на путь мяча из точек. Измени что-нибудь одно и попробуй снова."
+          ],
+          "tips": [
+            "На тренировке при слабом броске мяч не долетает. Оставь тот же угол и брось чуть сильнее."
+          ],
+          "controls": {
+            "keyboard": "Стрелки вверх и вниз меняют угол, влево и вправо — силу. Нажми пробел для броска, Esc — для отмены.",
+            "touch": "Потяни мяч вверх и вправо. Отпусти, чтобы бросить. Потяни обратно, чтобы отменить бросок.",
+            "mouse": "Потяни мяч вверх и вправо. Отпусти, чтобы бросить. Потяни обратно, чтобы отменить бросок."
+          }
+        },
+        "topic": "Спорт",
+        "category": "Жизнь, здоровье и характер · Спорт",
+        "count": "Свободная игра для одного · Симуляция",
+        "ageLabel": "5–7 лет · От детского сада до первых классов школы",
+        "outcome": "Мяч пролетел сквозь светящееся кольцо и попал в корзину!",
+        "play": "Играть",
+        "resume": "Если хранение данных разрешено, продолжай в этом же браузере.",
+        "languages": "Языки игры",
+        "language": "Язык",
+        "coverAlt": "Выдра бросает мяч с плавучего причала под углом 30° со средней силой. Низкая дуга из точек проходит сквозь низкое светящееся кольцо. Флажок поднят, и мяч уже целиком прошёл за обод корзины и оказался в сетке.",
+        "afterAlt": "С того же причала, с того же расстояния и с той же силой выдра бросает под углом 60°. Крутая дуга проходит сквозь светящееся кольцо повыше. Флажок поднят, и мяч уже целиком прошёл за обод корзины и оказался в сетке.",
+        "flags": "Потяни мяч вверх и вправо. Отпусти, чтобы бросить. Потяни обратно, чтобы отменить бросок.",
+        "memoryHint": "Временная игра. Обновишь страницу — начнёшь заново.",
+        "beforeCaption": "Низкое светящееся кольцо, низкая дуга",
+        "afterCaption": "Высокое светящееся кольцо, высокая дуга",
+        "secondImage": "/images/games/shot-arcs/high.png",
+        "coverPath": "/images/games/shot-arcs/low.png"
+      },
+      "he": {
+        "title": "זריקות בקשת",
+        "description": "האם זריקה נמוכה וזריקה גבוהה יכולות להיכנס לאותו סל?",
+        "gameGuide": {
+          "howToPlay": [
+            "בחרו זווית ועוצמה ולחצו על ״לזרוק לסל״. באימון הזווית נשארת קבועה. הסתכלו על המסלול המנוקד. שנו דבר אחד ונסו שוב."
+          ],
+          "tips": [
+            "באימון, זריקה חלשה נופלת לפני הסל. השאירו את הזווית כמו שהיא ונסו לזרוק קצת יותר חזק."
+          ],
+          "controls": {
+            "keyboard": "החצים למעלה ולמטה משנים את הזווית. החצים שמאלה וימינה משנים את העוצמה. מקש הרווח זורק את הכדור. מקש Esc מבטל.",
+            "touch": "גררו את הכדור למעלה וימינה. שחררו כדי לזרוק. גררו אותו חזרה כדי לבטל.",
+            "mouse": "גררו את הכדור למעלה וימינה. שחררו כדי לזרוק. גררו אותו חזרה כדי לבטל."
+          }
+        },
+        "topic": "ספורט",
+        "category": "חיים, בריאות ואופי · ספורט",
+        "count": "משחק חופשי ליחיד · הדמיה",
+        "ageLabel": "גילאי 5–7 · מגן חובה עד הכיתות הראשונות ביסודי",
+        "outcome": "הכדור עבר דרך הטבעת הזוהרת ונכנס לסל!",
+        "play": "לשחק",
+        "resume": "אם שמירת הנתונים מותרת, אפשר להמשיך לשחק באותו דפדפן.",
+        "languages": "שפות המשחק",
+        "language": "שפה",
+        "coverAlt": "לוטרה זורקת ממזח צף בזווית של 30° ובעוצמה בינונית. הקשת הנמוכה והמנוקדת עוברת דרך הטבעת הזוהרת הנמוכה. הדגל מורם, והכדור כולו עבר את שפת הסל ונמצא בתוך הרשת.",
+        "afterAlt": "מאותו מזח, מאותו מרחק ובאותה עוצמה, הלוטרה זורקת בזווית של 60°. הקשת התלולה עוברת דרך הטבעת הזוהרת הגבוהה יותר. הדגל מורם, והכדור כולו עבר את שפת הסל ונמצא בתוך הרשת.",
+        "flags": "גררו את הכדור למעלה וימינה. שחררו כדי לזרוק. גררו אותו חזרה כדי לבטל.",
+        "memoryHint": "משחק זמני. אם מרעננים את הדף, מתחילים מחדש.",
+        "beforeCaption": "טבעת זוהרת נמוכה, קשת נמוכה",
+        "afterCaption": "טבעת זוהרת גבוהה, קשת גבוהה",
+        "secondImage": "/images/games/shot-arcs/high.png",
+        "coverPath": "/images/games/shot-arcs/low.png"
+      }
+    }
   }
 ]
