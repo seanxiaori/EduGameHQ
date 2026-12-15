@@ -3,8 +3,7 @@
 import GameCard from '../GameCard.astro';
 import { t } from '../../i18n/utils';
 import { isFootballGame } from '../../utils/footballGames';
-import fs from 'fs';
-import path from 'path';
+import allGamesData from '../../data/published-games';
 
 export interface Props {
   translations: Record<string, any>;
@@ -12,15 +11,6 @@ export interface Props {
 
 const { translations } = Astro.props;
 
-// 从JSON文件读取游戏数据
-const gamesDataPath = path.join(process.cwd(), 'src/data/games.json');
-let allGamesData = [];
-try {
-  const fileContent = fs.readFileSync(gamesDataPath, 'utf-8');
-  allGamesData = JSON.parse(fileContent);
-} catch (error) {
-  console.error('❌ 无法读取游戏数据文件:', error);
-}
 
 const newGames = allGamesData
   .filter((game: any) => game.isNew)

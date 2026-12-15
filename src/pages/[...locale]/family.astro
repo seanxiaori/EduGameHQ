@@ -1,6 +1,9 @@
 ---
+import SiteHeader from '../../components/SiteHeader.astro';
+import LearningFooter from '../../components/LearningFooter.astro';
 import {languages,copyFor} from '../../data/family';
-import games from '../../data/games.json';
+import type { Locale } from '../../data/tideport';
+import { learning } from '../../data/learning';
 import privacy from '../../data/familyPrivacy.json';
 import '../../styles/family.css';
 export function getStaticPaths(){
@@ -9,8 +12,9 @@ export function getStaticPaths(){
 const {lang}=Astro.props;
 const t=copyFor(lang);
 const home=lang==='en'?'/':'/'+lang+'/';
-const catalog=(games as any[]).map(g=>[g.slug,g.localized?.[lang==='pt-br'?'pt-BR':lang]?.title||g.title,
-  /^\/(images|screenshots)\//.test(g.image)?g.image:'']);
+const code=(lang==='pt-br'?'pt-BR':lang) as Locale;
+const collection=learning(code);
+const catalog=collection.cards.map(g=>[g.slug,g.title,g.small||g.image,g.url]);
 ---
 <!doctype html>
 <html lang={lang} dir={['ar','he'].includes(lang)?'rtl':'ltr'}>
@@ -22,13 +26,12 @@ const catalog=(games as any[]).map(g=>[g.slug,g.localized?.[lang==='pt-br'?'pt-B
   <title>{t.title} · EduGameHQ</title>
 </head>
 <body>
-  <header><a class="brand" href={home}><img src="/images/brand/edugamehq-icon-transparent.png" alt="" width="46" height="46"/>EduGame<b>HQ</b></a>
-  <a class="browse" href={home}>{t.explore} <span aria-hidden="true">{['ar','he'].includes(lang)?'←':'→'}</span></a></header>
+  <SiteHeader lang={code} route="family/" />
   <main>
     <h1>{t.title}</h1>
     <div class="columns">
       <div class="play">
-        <section class="puzzle">
+        <section class="puzzle" id="daily">
           <div class="sky" aria-hidden="true">
             <svg viewBox="0 0 280 240" fill="none">
               <circle cx="170" cy="117" r="111" fill="#ffffff" opacity=".055"/>
@@ -53,6 +56,11 @@ const catalog=(games as any[]).map(g=>[g.slug,g.localized?.[lang==='pt-br'?'pt-B
             <div id="feedback" role="status"></div>
           </div>
         </section>
+        <a hidden class="suggestion" id="suggestion">
+          <img alt="" width="100" height="70" />
+          <span><small>{collection.explore}</small><strong></strong><span></span></span>
+          <b aria-hidden="true">{['ar','he'].includes(lang)?'←':'→'}</b>
+        </a>
         <section id="learning" hidden>
           <h2>{t.records}</h2><p>{t.scope}</p>
           <form id="practice">
@@ -65,7 +73,7 @@ const catalog=(games as any[]).map(g=>[g.slug,g.localized?.[lang==='pt-br'?'pt-B
           <p id="notice" role="status"></p>
         </section>
         <section id="cloud" hidden><h2>{t.pins}</h2><div class="games" id="pins"></div></section>
-        <section><h2>{t.recent} <small>{t.local}</small></h2><div class="games" id="recent"></div></section>
+        <section id="shelf"><h2>{t.recent} <small>{t.local}</small></h2><div class="games" id="recent"></div></section>
         <section><h2>{t.favorites} <small>{t.local}</small></h2><div class="games" id="favorites"></div></section>
       </div>
       <aside>
@@ -96,7 +104,8 @@ const catalog=(games as any[]).map(g=>[g.slug,g.localized?.[lang==='pt-br'?'pt-B
       </aside>
     </div>
   </main>
-  <script type="application/json" id="data" is:inline set:html={JSON.stringify({t,catalog,home,lang}).replace(/</g,'\\u003c')}></script>
+  <div class="learn site-end"><LearningFooter lang={code} t={collection} /></div>
+  <script type="application/json" id="data" is:inline set:html={JSON.stringify({t,catalog,home,lang,recommendations:collection.cards.filter(c=>!c.fallback).map(c=>[c.slug,c.ages+' · '+c.skill])}).replace(/</g,'\\u003c')}></script>
   <script>import '../../scripts/family';</script>
 </body>
 </html>

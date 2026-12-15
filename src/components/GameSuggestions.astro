@@ -1,0 +1,289 @@
+---
+import Icon from './LearnIcon.astro';
+import { learning } from '../data/learning';
+import { suggestions } from '../data/game-suggestions';
+import type { Locale } from '../data/tideport';
+interface Props {
+  lang: Locale;
+  slug: string;
+  min: number;
+  max: number;
+}
+const { lang, slug, min, max } = Astro.props;
+const t = learning(lang);
+const { more: picks } = suggestions(t.cards, slug, min, max);
+---
+
+<section class="more" id="explore-games">
+  <div class="shelf-title">
+    <h2>
+      <img src="/learn/icons/rocket.webp" width="40" height="40" alt="" /><span data-label="explore"
+        >{t.explore}</span
+      >
+    </h2>
+    <a data-route="library/" href={t.home + 'library/'}
+      ><span data-label="library">{t.full}</span><Icon name="right" size={17} /></a
+    >
+  </div>
+  <div class="recommendations">
+    {
+      picks.map((g) => (
+        <a class="pick" href={t.home + 'games/' + g.slug + '/'} data-route={'games/' + g.slug + '/'}>
+          <div class="scene">
+            <img
+              src={g.image}
+              alt=""
+              loading="lazy"
+              width="480"
+              height="290"
+              data-fallback="/learn/icons/video_game.webp"
+            />
+            <bdi data-label={'age-' + g.slug}>{g.ages}</bdi>
+          </div>
+          <div class="caption">
+            <div>
+              <strong data-label={'title-' + g.slug}>{g.title}</strong>
+              <small data-label={'skill-' + g.slug}>{g.skill}</small>
+            </div>
+            <i>
+              <Icon name="play" size={17} />
+            </i>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</section>
+<style>
+  .more {
+    margin: 32px auto 40px;
+  }
+  .shelf-title,
+  .shelf-title h2,
+  .shelf-title a,
+  .caption,
+  .caption i {
+    display: flex;
+    align-items: center;
+  }
+  .shelf-title {
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .shelf-title h2 {
+    margin: 0;
+    gap: 10px;
+    font-size: clamp(23px, 2vw, 30px);
+    line-height: 1.2;
+    font-weight: 1000;
+  }
+  .shelf-title h2 img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex: none;
+  }
+  .shelf-title a {
+    gap: 5px;
+    font-size: 15px;
+    color: #5639c9;
+    font-weight: 900;
+    text-decoration: none;
+    padding: 8px 0;
+  }
+  .shelf-title a:hover {
+    text-decoration: underline;
+  }
+  :global([dir='rtl']) .shelf-title :global(svg) {
+    transform: rotate(180deg);
+  }
+  .recommendations {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(12px, 1.2vw, 22px);
+  }
+  .pick {
+    --tone: #6545dc;
+    --tint: #f0ebff;
+    display: block;
+    min-width: 0;
+    text-decoration: none;
+    background: white;
+    color: var(--ink);
+    border-radius: 21px;
+    overflow: hidden;
+    box-shadow:
+      0 4px 14px #22396912,
+      0 2px 1px #2239690c;
+  }
+  .pick:nth-child(2) {
+    --tone: #007955;
+    --tint: #dbf8ec;
+  }
+  .pick:nth-child(3) {
+    --tone: #bc4110;
+    --tint: #fff0db;
+  }
+  .pick:nth-child(4) {
+    --tone: #185ac4;
+    --tint: #e6f1ff;
+  }
+  .pick:nth-child(5) {
+    --tone: #b62262;
+    --tint: #ffe7f0;
+  }
+  .pick:hover {
+    color: var(--tone);
+    outline: 2px solid var(--tone);
+  }
+  .scene {
+    aspect-ratio: 1.65;
+    position: relative;
+    overflow: hidden;
+    background: var(--tint);
+  }
+  .scene img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .scene img[src^='/learn/icons/'] {
+    object-fit: contain;
+    padding: 14%;
+  }
+  .scene bdi {
+    position: absolute;
+    inset-inline-start: 10px;
+    top: 10px;
+    background: #111f40dd;
+    color: white;
+    border-radius: 10px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .caption {
+    justify-content: space-between;
+    gap: 6px;
+    padding: 13px 16px 16px;
+  }
+  .caption strong {
+    font-size: clamp(16px, 1.25vw, 21px);
+    font-weight: 950;
+    line-height: 1.23;
+    display: block;
+  }
+  .caption small {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 850;
+    border-radius: 8px;
+    color: var(--tone);
+    background: var(--tint);
+    padding: 3px 9px;
+  }
+  .caption i {
+    flex: none;
+    background: var(--tone);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    justify-content: center;
+    padding-left: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .scene img {
+      transition: transform 0.22s ease;
+    }
+    .pick:hover .scene img {
+      transform: scale(1.055);
+    }
+  }
+  @media (max-width: 1080px) {
+    .caption {
+      padding: 10px;
+    }
+    .caption i {
+      width: 28px;
+      height: 28px;
+    }
+    .caption small {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 900px) {
+    .recommendations {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .pick {
+      grid-column: span 2;
+      border-radius: 17px;
+    }
+    .pick:nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+    .pick:nth-child(-n + 2) .scene {
+      aspect-ratio: 2.1;
+    }
+    .more {
+      margin-block: 24px;
+    }
+  }
+  @media (max-width: 580px) {
+    .recommendations {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pick,
+    .pick:nth-child(-n + 2) {
+      grid-column: span 1;
+    }
+    .pick:first-child {
+      grid-column: 1/-1;
+    }
+    .pick:first-child .scene {
+      aspect-ratio: 2.22;
+    }
+    .pick:nth-child(2) .scene {
+      aspect-ratio: 1.65;
+    }
+    .shelf-title {
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .shelf-title h2 {
+      font-size: 21px;
+      gap: 6px;
+    }
+    .shelf-title h2 img {
+      width: 32px;
+      height: 32px;
+    }
+    .shelf-title a {
+      font-size: 13px;
+    }
+    .scene bdi {
+      font-size: 12px;
+      top: 7px;
+      inset-inline-start: 7px;
+      padding: 3px 7px;
+    }
+    .caption strong {
+      font-size: 15px;
+    }
+    .caption small {
+      margin-top: 5px;
+    }
+    .caption i {
+      width: 26px;
+      height: 26px;
+    }
+    .caption i :global(svg) {
+      width: 13px;
+    }
+  }
+</style>

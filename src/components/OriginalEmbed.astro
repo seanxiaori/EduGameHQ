@@ -1,50 +1,227 @@
 ---
+import Icon from './LearnIcon.astro';
 interface Props {
   entry: {
-    embed: string; embedHint: string; embedWarning: string; snippet: string;
-    copyLabel: string; copied: string; manual: string;
+    embed: string;
+    embedHint: string;
+    embedWarning: string;
+    snippet: string;
+    copyLabel: string;
+    copied: string;
+    manual: string;
   };
 }
 const { entry } = Astro.props;
 ---
-<details id="embed">
-  <summary data-label="embed">{entry.embed}</summary>
-  <p data-label="embedHint" id="embed-hint">{entry.embedHint}</p>
-  <p data-label="embedWarning">{entry.embedWarning}</p>
-  <textarea id="embed-code" dir="ltr" readonly spellcheck="false" aria-label="HTML" aria-describedby="embed-hint" rows="6">{entry.snippet}</textarea>
-  <button type="button" id="copy" data-label="copyLabel">{entry.copyLabel}</button>
+
+<section class="publish-game">
+  <details id="embed">
+    <summary
+      ><svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"><path d="M6 7l-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"></path></svg
+      ><span data-label="embed">{entry.embed}</span><Icon name="down" size={16} /></summary
+    >
+    <p data-label="embedHint" id="embed-hint">{entry.embedHint}</p>
+    <p data-label="embedWarning">{entry.embedWarning}</p>
+    <textarea
+      id="embed-code"
+      dir="ltr"
+      readonly
+      spellcheck="false"
+      aria-label="HTML"
+      aria-describedby="embed-hint"
+      rows="5">{entry.snippet}</textarea
+    >
+  </details>
+  <button type="button" id="copy" aria-controls="embed-code"
+    ><svg
+      width="19"
+      height="19"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      ><rect x="8" y="8" width="13" height="13" rx="3"></rect><path
+        d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"></path></svg
+    ><span data-label="copyLabel">{entry.copyLabel}</span></button
+  >
   <span role="status" aria-live="polite" aria-atomic="true" id="copy-status"></span>
   <span hidden data-label="copied">{entry.copied}</span>
   <span hidden data-label="manual">{entry.manual}</span>
-</details>
+</section>
 <script is:inline>
   (() => {
     const root = document.getElementById('embed');
-    const field = root.querySelector('textarea');
-    const status = root.querySelector('[role=status]');
-    if (location.hash === '#embed') root.open = true;
-    root.querySelector('button').addEventListener('click', async () => {
+    const field = document.getElementById('embed-code');
+    const status = document.getElementById('copy-status');
+    const reveal = () => {
+      if (location.hash === '#embed') {
+        root.open = true;
+        requestAnimationFrame(() => root.scrollIntoView({ block: 'start' }));
+      }
+    };
+    reveal();
+    window.addEventListener('hashchange', reveal);
+    field.addEventListener('click', () => field.select());
+    document.getElementById('copy').addEventListener('click', async () => {
       const code = field.value;
       status.textContent = '';
+      root.open = true;
       try {
         await navigator.clipboard.writeText(code);
-        if (code === field.value) status.textContent = root.querySelector('[data-label=copied]').textContent;
+        if (code === field.value)
+          status.textContent = document.querySelector('[data-label=copied]').textContent;
       } catch {
+        if (code !== field.value) return;
         field.focus();
         field.select();
-        status.textContent = root.querySelector('[data-label=manual]').textContent;
+        status.textContent = document.querySelector('[data-label=manual]').textContent;
       }
     });
   })();
 </script>
 <style>
-  details{border-top:2px solid var(--foam);margin-top:20px;padding-top:14px;font-size:15px}
-  summary{cursor:pointer;color:var(--sea);font-weight:750;padding-block:10px}
-  p{margin:6px 0}
-  p:empty{display:none}
-  [data-label=embedWarning]{font-weight:650}
-  textarea{display:block;width:100%;margin:12px 0;padding:10px;border-radius:10px;border:1px solid var(--sea);color:var(--ink);font:14px/1.5 monospace;resize:vertical;overflow-wrap:anywhere}
-  button{border-radius:12px;cursor:pointer;border:1px solid var(--sea);padding:10px 15px;background:white;color:var(--ink);min-height:44px;font:700 15px system-ui}
-  [role=status]{display:block;margin-top:6px;color:var(--sea)}
-  :focus-visible{outline:3px solid var(--sea);outline-offset:4px}
+  .publish-game {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    position: relative;
+    background: #fff;
+    border: 1px solid #dddff4;
+    border-radius: 20px;
+    padding: 13px 18px;
+    line-height: 1.45;
+  }
+  details {
+    min-width: 0;
+    scroll-margin-top: 32px;
+  }
+  summary,
+  button {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 10px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  summary {
+    padding-inline-end: min(39vw, 216px);
+    min-height: 48px;
+    list-style: none;
+    font-size: 17px;
+    color: var(--sea);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(svg),
+  button svg {
+    flex-shrink: 0;
+  }
+  details[open] summary :global(svg:last-child) {
+    transform: rotate(180deg);
+  }
+  .publish-game p,
+  textarea,
+  [role='status'] {
+    grid-column: 1/-1;
+  }
+  .publish-game p {
+    margin: 8px 0 0;
+    font-size: 15px;
+    color: #354968;
+  }
+  .publish-game [data-label='embedWarning'] {
+    font-size: 14px;
+    color: #87450c;
+  }
+  .publish-game p:empty {
+    display: none;
+  }
+  textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 12px 0 4px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid #ced6f1;
+    background: #f5f7ff;
+    color: #203760;
+    font:
+      14px/1.55 ui-monospace,
+      monospace;
+    resize: vertical;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  button {
+    position: absolute;
+    inset-block-start: 14px;
+    inset-inline-end: 18px;
+    max-width: min(36vw, 206px);
+    background: var(--sea);
+    border-radius: 13px;
+    cursor: pointer;
+    border: 0;
+    padding: 9px 16px;
+    color: white;
+    font-size: 15px;
+  }
+  button:hover {
+    background: #4226b4;
+  }
+  [role='status'] {
+    color: #00705b;
+    font-size: 15px;
+  }
+  [role='status']:not(:empty) {
+    margin: 6px 0;
+  }
+  :focus-visible {
+    outline: 3px solid var(--sea);
+    outline-offset: 4px;
+  }
+  @media (max-width: 620px) {
+    .publish-game {
+      padding: 10px 13px;
+      column-gap: 7px;
+    }
+    button,
+    summary {
+      font-size: 14px;
+      gap: 5px;
+    }
+    button {
+      inset-inline-end: 12px;
+      inset-block-start: 10px;
+      font-size: 13px;
+      padding: 7px;
+      max-width: 35vw;
+    }
+    summary:lang(zh) {
+      padding-inline-end: 92px;
+    }
+    summary {
+      min-height: 54px;
+    }
+    button svg {
+      display: none;
+    }
+    textarea {
+      font-size: 13px;
+      padding: 10px;
+      min-height: 185px;
+    }
+  }
 </style>

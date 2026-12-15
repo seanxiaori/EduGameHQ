@@ -1,0 +1,107 @@
+---
+import SiteHeader from './SiteHeader.astro';
+import LearningFooter from './LearningFooter.astro';
+import Layout from '../layouts/PreviewLayout.astro';
+import type { Locale } from '../data/tideport';
+import { learning } from '../data/learning';
+import { campaign, launches, picks } from '../data/spotlight';
+import { gameIndex } from '../data/game-index';
+import '../styles/learning.css';
+
+interface Props {
+  lang: Locale;
+  kind: 'new' | 'trending' | 'best' | 'math' | 'science' | 'puzzle' | 'art' | 'memory';
+}
+const { lang, kind } = Astro.props;
+const t = learning(lang);
+const games = gameIndex(t);
+const selected: readonly string[] | undefined =
+  kind === 'new' ? launches : kind === 'trending' || kind === 'best' ? picks : undefined;
+const cards = selected
+  ? selected.map((slug) => games.find((g) => g.path === t.home + 'games/' + slug + '/')!)
+  : games.filter((game) => {
+      if (kind === 'puzzle') return game.mode === '7';
+      if (kind === 'memory') return game.topic === 'E29';
+      return game.group === ({ math: '1', science: '2', art: '4' } as Record<string, string>)[kind];
+    });
+const title =
+  kind === 'new'
+    ? campaign(lang).fresh
+    : selected
+      ? campaign(lang).hot
+      : kind === 'puzzle'
+        ? t.play[7]!
+        : kind === 'memory'
+          ? t.filterUI.topics.find((item) => item.id === 'E29')!.label
+          : t.groups[Number(cards[0]!.group)]!;
+const route = kind === 'trending' ? 'trending/' : kind + '-games/';
+---
+
+<Layout
+  {lang}
+  title={title + ' | EduGameHQ'}
+  description={t.description!}
+  robots="index, follow"
+  canonical={new URL(t.home + route, Astro.site).href}
+  showAds={false}
+>
+  <SiteHeader {lang} {route} />
+  <div class="learn">
+    <main class="wrap">
+      <div class="toolbar">
+        <h1>{title}</h1>
+        <a class="primary" href={t.home + 'library/'}>{t.full}</a>
+      </div>
+      <div class="tiles">
+        {
+          cards.map((game) => (
+            <article class={'group-' + game.group}>
+              <a href={game.path}>
+                <div class="art">
+                  <img src={game.image} alt="" width="360" height="240" />
+                </div>
+                <div class="caption">
+                  <h3>{game.title}</h3>
+                  <div class="info">
+                    <>
+                      <span class="age">{game.age}</span>
+                      <span class="skill">{game.skill}</span>
+                    </>
+                  </div>
+                  <p class="trail">{game.detail}</p>
+                </div>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </main>
+    <LearningFooter {lang} {t} />
+  </div>
+</Layout>
+<style>
+  main {
+    min-height: 50vh;
+    padding-block: 24px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 34px);
+  }
+  .toolbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .learn main .tiles {
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  }
+  article {
+    max-width: 415px;
+  }
+  .trail {
+    font-size: 13px;
+    color: var(--quiet);
+    margin: 8px 0 0;
+  }
+</style>

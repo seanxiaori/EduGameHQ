@@ -12,7 +12,7 @@ const mf = new Miniflare({
   modules: true,
   compatibilityDate: "2025-06-01",
   script:
-    readFileSync("functions/api/family/[[path]].js", "utf8") +
+    readFileSync("functions/api/family/[[path]].js", "utf8").replace(/import \{ profiles \} from .*?;/, readFileSync("src/data/learning-profiles.js", "utf8")) +
     "\nexport default {fetch(request,env){return onRequest({request,env})}}",
   d1Databases: ["FAMILY_DB"],
   bindings: {
@@ -34,7 +34,7 @@ const mf = new Miniflare({
 });
 try {
   const db = await mf.getD1Database("FAMILY_DB");
-  const migration = readFileSync("migrations/0001_family.sql", "utf8");
+  const migration = readFileSync("migrations/0001_family.sql", "utf8") + readFileSync("migrations/0002_learning_profiles.sql","utf8");
   for (const stmt of migration.split(";"))
     if (stmt.trim()) await db.prepare(stmt).run();
   const call = async (op, data, cookie = "") =>
@@ -59,11 +59,11 @@ try {
   assert.equal(r.status, 200);
   const session = r.headers.get("set-cookie").split(";")[0];
   assert.equal(
-    (await call("pin", { slug: "sudoku-puzzle", save: true }, session)).status,
+    (await call("pin", { slug: "cloud-jam", save: true }, session)).status,
     200,
   );
   assert.deepEqual((await (await call("status", null, session)).json()).pins, [
-    "sudoku-puzzle",
+    "cloud-jam",
   ]);
   const day = Math.floor(Date.now() / 86400000);
   const report = { day, correct: 3, practice: 1, confirm: true };
@@ -81,7 +81,7 @@ try {
       .status,
     200,
   );
-  assert.deepEqual(await learning(), [{ day, correct: 3, practice: 5 }]);
+  assert.deepEqual(await learning(), [{ day, correct: 3, practice: 5, activities: [] }]);
   assert.equal(
     (await call("learning", { day, remove: true, confirm: true }, session))
       .status,
@@ -92,7 +92,7 @@ try {
   await db.batch(
     Array.from({ length: 30 }, (_, i) =>
       db
-        .prepare("INSERT INTO family_learning VALUES(?,?,1,1)")
+        .prepare("INSERT INTO family_learning(account,day,correct,practice) VALUES(?,?,1,1)")
         .bind(id, day - i - 1),
     ),
   );

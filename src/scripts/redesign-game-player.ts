@@ -2,7 +2,6 @@ import { rememberGame } from '../utils/recent-games';
 
 const card = document.querySelector('[data-game-player]');
 const frame = card?.querySelector('iframe') as HTMLIFrameElement | null;
-const touchOverlay = card?.querySelector('[data-touch-play-overlay]') as HTMLElement | null;
 const gameSlug = card?.getAttribute('data-game-slug');
 const tracksProgress = card?.hasAttribute('data-game-progress');
 const gameContext = {
@@ -25,16 +24,6 @@ function recordPlayIntent(method: 'touch_play' | 'frame_focus' | 'fullscreen') {
 }
 
 if (frame) {
-  if (touchOverlay && window.matchMedia('(pointer: coarse)').matches) {
-    touchOverlay.hidden = false;
-    frame.inert = true;
-    touchOverlay.querySelector('button')?.addEventListener('click', () => {
-      recordPlayIntent('touch_play');
-      revealPlayer();
-      frame.focus({ preventScroll: true });
-    });
-  }
-
   // Cross-origin games can expose frame focus without exposing in-game input.
   frame.addEventListener('focus', () => {
     if (!frame.inert) recordPlayIntent('frame_focus');
@@ -74,32 +63,14 @@ if (frame && gameSlug && tracksProgress) {
   });
 }
 
-function revealPlayer() {
-  if (touchOverlay) touchOverlay.hidden = true;
-  if (frame) frame.inert = false;
-}
+card
+  ?.querySelector('[data-fullscreen-player]')
+  ?.addEventListener('click', () => recordPlayIntent('fullscreen'));
 
-card?.querySelector('[data-fullscreen-player]')?.addEventListener('click', () => {
-  recordPlayIntent('fullscreen');
-  revealPlayer();
-  card.querySelector('.preview-player')?.requestFullscreen?.().catch(() => {});
-});
-
-const nextLink = card?.querySelector('[data-next-game]');
+const nextLink = document.querySelector('[data-next-game]');
 nextLink?.addEventListener('click', () => {
   window.gtag?.('event', 'game_next_click', {
     ...gameContext,
     next_game_slug: nextLink.getAttribute('data-next-game'),
   });
-});
-
-card?.querySelector('.detail-favorite-button')?.addEventListener('click', (event) => {
-  const slug = event.currentTarget?.getAttribute('data-game-slug');
-  if (!slug) return;
-  const favorites = JSON.parse(localStorage.getItem('favoriteGames') || '[]');
-  const index = favorites.indexOf(slug);
-  if (index >= 0) favorites.splice(index, 1);
-  else favorites.push(slug);
-  localStorage.setItem('favoriteGames', JSON.stringify(favorites));
-  window.dispatchEvent(new CustomEvent('favoritesChanged'));
 });

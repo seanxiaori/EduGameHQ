@@ -1,0 +1,167 @@
+---
+import { existsSync } from 'node:fs';
+import Icon from './LearnIcon.astro';
+import { campaign, launches, picks } from '../data/spotlight';
+import type { learning } from '../data/learning';
+import type { Locale } from '../data/tideport';
+
+interface Props {
+  lang: Locale;
+  t: ReturnType<typeof learning>;
+}
+const { lang, t } = Astro.props;
+const ui = campaign(lang);
+const getGame = (slug: string) => {
+  const card = t.cards.find((c) => c.slug === slug);
+  if (!card) throw Error('Unknown spotlight game ' + slug);
+  return card;
+};
+const featured = launches.map((slug) => {
+  const g = getGame(slug);
+  const base = '/learn/' + slug + '-hero-';
+  const banner = base + '1920.webp';
+  const small = base + '1080.webp';
+  if (!existsSync('public' + banner) || !existsSync('public' + small))
+    throw Error('Missing spotlight artwork for ' + slug);
+  return { ...g, banner, bannerSet: small + ' 1080w, ' + banner + ' 1920w' };
+});
+if (
+  featured.length !== ui.challenges.length ||
+  picks.length % 3 ||
+  picks.length < 6 ||
+  new Set([...launches, ...picks]).size !== launches.length + picks.length
+)
+  throw Error('Review banner copy and recommendation groups');
+---
+
+<section class="spotlight" aria-label={ui.fresh}>
+  <div class="billboard">
+    <div class="slides" aria-live="polite">
+      {
+        featured.map((game, i) => (
+          <div class="slide" hidden={i !== 0} data-slide={game.slug}>
+            <img
+              class="landscape"
+              src={i === 0 ? game.banner : undefined}
+              srcset={i === 0 ? game.bannerSet : undefined}
+              data-src={game.banner}
+              data-set={game.bannerSet}
+              sizes="(min-width: 1000px) 82vw, 100vw"
+              fetchpriority={i === 0 ? 'high' : 'auto'}
+              alt=""
+            />
+            <div class="wrap">
+              <div class="pitch">
+                <div class="facts">
+                  <span class="new">
+                    <Icon name="spark" size={17} />
+                    {ui.fresh}
+                  </span>
+                  <>
+                    <bdi>{game.ages}</bdi>
+                    <span>{game.skill}</span>
+                  </>
+                </div>
+                <h2>
+                  <a href={game.url}>{game.title}</a>
+                </h2>
+                <p>{ui.challenges[i]}</p>
+                <div class="launch-actions">
+                  <a
+                    class="start"
+                    href={game.destination}
+                    data-launch={game.slug}
+                    aria-label={ui.play + ' · ' + game.title}
+                  >
+                    <Icon name="play" size={20} />
+                    {ui.play}
+                  </a>
+                  <button
+                    type="button"
+                    class="wish"
+                    aria-label={t.family.favorites + ' · ' + game.title}
+                    aria-pressed="false"
+                    data-wish={game.slug}
+                  >
+                    <Icon name="heart" size={23} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <div class="wrap control-row">
+      <div class="slide-controls">
+        <button type="button" data-step="-1" aria-label={ui.prev}><Icon name="right" size={19} /></button>
+        <div class="markers">
+          {
+            featured.map((game, i) => (
+              <button
+                type="button"
+                data-index={i}
+                aria-label={game.title}
+                aria-current={i === 0 ? 'true' : 'false'}
+              >
+                <img src={game.small || game.image} width="76" height="48" alt="" />
+              </button>
+            ))
+          }
+        </div>
+        <button type="button" data-step="1" aria-label={ui.next}><Icon name="right" size={19} /></button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { bindFavorite } from '../utils/learning-favorites';
+  const stage = document.querySelector<HTMLElement>('.billboard')!;
+  const slides = [...stage.querySelectorAll<HTMLElement>('[data-slide]')];
+  const markers = [...stage.querySelectorAll<HTMLButtonElement>('[data-index]')];
+  let active = 0;
+  function show(index: number) {
+    active = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const art = slide.querySelector('img')!;
+      if (i === active && !art.hasAttribute('src')) {
+        art.srcset = art.dataset.set!;
+        art.src = art.dataset.src!;
+      }
+      slide.hidden = i !== active;
+      markers[i]!.setAttribute('aria-current', String(i === active));
+    });
+  }
+  markers.forEach((button, i) => (button.onclick = () => show(i)));
+  stage
+    .querySelectorAll<HTMLButtonElement>('[data-step]')
+    .forEach((b) => (b.onclick = () => show(active + Number(b.dataset.step))));
+  stage.querySelectorAll<HTMLButtonElement>('[data-wish]').forEach((b) => bindFavorite(b, b.dataset.wish!));
+  const direction = document.dir === 'rtl' ? -1 : 1;
+  stage.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    show(active + (event.key === 'ArrowRight' ? direction : -direction));
+    markers[active]!.focus({ preventScroll: true });
+  });
+  let start: Touch | undefined;
+  stage.addEventListener(
+    'touchstart',
+    (e) => {
+      start = e.touches.length === 1 ? e.touches[0] : undefined;
+    },
+    { passive: true },
+  );
+  stage.addEventListener(
+    'touchend',
+    (e) => {
+      const end = e.changedTouches[0];
+      if (!start || !end) return;
+      const dx = start.clientX - end.clientX;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(start.clientY - end.clientY) * 1.5)
+        show(active + Math.sign(dx) * direction);
+      start = undefined;
+    },
+    { passive: true },
+  );
+</script>

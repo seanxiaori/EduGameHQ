@@ -1,49 +1,121 @@
 ---
-import PreviewLayout from '../layouts/PreviewLayout.astro';
-import PreviewLogo from '../components/redesign/PreviewLogo.astro';
-import PreviewSearchForm from '../components/redesign/PreviewSearchForm.astro';
-import { DESKTOP_PUZZLES_PATH } from '../data/desktop-puzzles';
-import '../styles/redesign-preview.css';
+import Layout from '../layouts/PreviewLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import LearningFooter from '../components/LearningFooter.astro';
+import { locales, type Locale } from '../data/tideport';
+import { learning } from '../data/learning';
+const missing: Record<Locale, string> = {
+  en: 'This page is unavailable',
+  zh: '这个页面已无法访问',
+  ja: 'このページはご利用いただけません',
+  es: 'Esta página no está disponible',
+  fr: 'Cette page est indisponible',
+  de: 'Diese Seite ist nicht verfügbar',
+  ko: '이 페이지를 이용할 수 없습니다',
+  'pt-BR': 'Esta página não está disponível',
+  ru: 'Страница недоступна',
+  hi: 'यह पेज उपलब्ध नहीं है',
+  ar: 'هذه الصفحة غير متاحة',
+  he: 'הדף אינו זמין',
+};
 ---
 
-<PreviewLayout
+<Layout
   title="Page not found | EduGameHQ"
-  description="Search EduGameHQ or browse games to find something to play."
-  robots="noindex, follow"
+  description="Find an original educational game by age or subject."
   showAds={false}
 >
-  <main class="redesign-preview not-found">
-    <div class="preview-panel not-found-panel">
-      <PreviewLogo href="/" />
-      <h1>Page not found</h1>
-      <p>Search for a game or browse the desktop puzzle collection.</p>
-      <PreviewSearchForm />
-      <a class="preview-chip" href={DESKTOP_PUZZLES_PATH}>Browse desktop puzzles</a>
-    </div>
-  </main>
-</PreviewLayout>
-
+  {
+    locales.map((lang) => {
+      const t = learning(lang);
+      const Wrapper = lang === 'en' ? 'div' : 'template';
+      return (
+        <Wrapper data-error-lang={lang}>
+          <SiteHeader {lang} route="library/" />
+          <div class="learn">
+            <main class="wrap">
+              <img src="/learn/icons/compass.webp" width="68" height="68" alt="" />
+              <h1>{missing[lang]}</h1>
+              <h2>{t.explore}</h2>
+              <div class="tiles">
+                {t.cards.slice(0, 3).map((game) => (
+                  <article class={'group-' + game.group}>
+                    <a href={game.url}>
+                      <div class="art">
+                        <img src={game.small || game.image} alt="" width="360" height="240" />
+                      </div>
+                      <div class="caption">
+                        <h3>{game.title}</h3>
+                        <div class="info">
+                          <span class="age">{game.ages}</span>
+                          <span class="skill">{game.skill}</span>
+                        </div>
+                      </div>
+                    </a>
+                  </article>
+                ))}
+              </div>
+              <a class="primary" href={t.home + 'library/'}>
+                {t.full}
+              </a>
+            </main>
+            <LearningFooter {lang} {t} />
+          </div>
+        </Wrapper>
+      );
+    })
+  }
+  <script is:inline>
+    // One static 404 handles every language. Keep the HTTP status and the original URL.
+    (() => {
+      const prefix = location.pathname.split('/')[1];
+      const page = Array.from(document.querySelectorAll('template[data-error-lang]')).find(
+        (item) => item.dataset.errorLang.toLowerCase() === prefix,
+      );
+      if (!page) return;
+      document.documentElement.lang = page.dataset.errorLang;
+      document.documentElement.dir = ['ar', 'he'].includes(prefix) ? 'rtl' : 'ltr';
+      document.querySelector('div[data-error-lang]').replaceWith(page.content);
+      document.title = document.querySelector('h1').textContent + ' | EduGameHQ';
+    })();
+  </script>
+</Layout>
 <style>
-  .not-found {
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 24px;
+  main.wrap {
+    max-width: 890px;
+    text-align: center;
+    padding-block: 36px;
   }
-
-  .not-found-panel {
-    width: min(100%, 520px);
-    display: grid;
-    gap: 16px;
-    padding: clamp(20px, 5vw, 36px);
+  h1 {
+    font-size: clamp(22px, 3vw, 32px);
+    margin: 6px 0 24px;
   }
-
-  .not-found-panel h1,
-  .not-found-panel p {
-    margin: 0;
+  h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
   }
-
-  .not-found-panel .preview-chip {
-    justify-self: start;
+  .learn main .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    text-align: start;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 640px) {
+    .learn main .tiles {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .learn article > a {
+      display: flex;
+      align-items: center;
+    }
+    .learn .art {
+      width: 37%;
+      flex-shrink: 0;
+      aspect-ratio: 1.35;
+      border-radius: 16px;
+    }
+    main.wrap {
+      padding-block: 20px;
+    }
   }
 </style>

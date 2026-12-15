@@ -1,0 +1,14 @@
+---
+import RedesignGameDetailPage from '../../../components/redesign/RedesignGameDetailPage.astro';
+import { originalSlugs } from '../../../data/original-slugs';
+import games from '../../../data/published-games';
+import type { Game } from '../../../types/game';
+
+export function getStaticPaths() {
+  return games.filter(g => !originalSlugs.includes(g.slug)).map(game => ({
+    params: { slug: game.slug },
+    props: { game },
+  }));
+}
+---
+<RedesignGameDetailPage lang="pt-BR" game={Astro.props.game as Game} allGames={games as Game[]} />

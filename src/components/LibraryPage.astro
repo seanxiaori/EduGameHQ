@@ -1,0 +1,231 @@
+---
+import Layout from '../layouts/PreviewLayout.astro';
+import GameFinder from './GameFinder.astro';
+import LearningFooter from './LearningFooter.astro';
+import { learning } from '../data/learning';
+import { gameIndex } from '../data/game-index';
+import type { Locale } from '../data/tideport';
+import { getTranslations } from '../i18n/utils';
+import SiteHeader from './SiteHeader.astro';
+import '../styles/learning.css';
+
+interface Props {
+  lang: Locale;
+  view?: 'library' | 'favorites' | 'recently-played' | 'search';
+}
+const { lang, view = 'library' } = Astro.props;
+const t = learning(lang);
+const favorites = view === 'favorites';
+const shelf = favorites || view === 'recently-played';
+const title = shelf
+  ? favorites
+    ? t.family.favorites
+    : t.family.recent
+  : view === 'search'
+    ? t.search
+    : t.full;
+const art = shelf
+  ? favorites
+    ? 'red_heart'
+    : 'alarm_clock'
+  : view === 'search'
+    ? 'magnifying_glass_tilted_left'
+    : 'books';
+const strings = lang === 'pt-BR' ? null : await getTranslations(lang);
+const clear =
+  lang === 'pt-BR'
+    ? 'Limpar tudo'
+    : favorites
+      ? (strings?.favorites_page as any)?.clear_all
+      : (strings?.recently_played as any)?.actions?.clear_history;
+
+const entries = gameIndex(t);
+---
+
+<Layout
+  title={title + ' | EduGameHQ'}
+  description={t.description!}
+  lang={lang}
+  showAds={false}
+  robots="noindex, follow"
+>
+  <SiteHeader {lang} library route={view + '/'} />
+  <div class="learn catalog">
+    <main class="wrap" id="games">
+      <div class="toolbar">
+        <img src={'/learn/icons/' + art + '.webp'} width="38" height="38" alt="" /><h1>{title}</h1><small
+          id="total"
+          role="status"></small>
+        {
+          shelf && (
+            <button id="clear-shelf" hidden data-kind={view}>
+              {clear || 'Clear all'}
+            </button>
+          )
+        }
+      </div>
+      <div id="filter-area"><GameFinder {lang} {t} library /></div>
+      {
+        shelf && (
+          <div id="shelf-empty" hidden>
+            <img src="/learn/icons/backpack.webp" width="80" height="80" alt="" />
+            <p>{t.family.empty}</p>
+            <a class="primary" href={t.home + 'library/'}>
+              {t.family.explore}
+            </a>
+          </div>
+        )
+      }
+      <p hidden id="empty">{t.empty}</p>
+      <div class="tiles"></div>
+      <div class="archive" dir="ltr">
+        <button id="prev" aria-label="←">←</button><span id="page"></span><button id="next" aria-label="→"
+          >→</button
+        >
+      </div>
+      <noscript
+        >{
+          entries.map((g) => (
+            <p>
+              <a href={g.path}>{g.title}</a>
+            </p>
+          ))
+        }</noscript
+      >
+    </main>
+    <LearningFooter {lang} {t} />
+    <script
+      type="application/json"
+      is:inline
+      id="library-data"
+      set:html={JSON.stringify(entries).replace(/</g, '\\u003c')}
+    />
+  </div>
+  <script>
+    import { favorites } from '../utils/learning-favorites';
+    import { recentGameSlugs, clearRecentGames } from '../utils/recent-games';
+    import { setupFinder, drawResults } from '../scripts/game-finder';
+    import type { IndexGame } from '../data/game-index';
+    const data: IndexGame[] = JSON.parse(document.getElementById('library-data')!.textContent!);
+    const input = document.getElementById('query') as HTMLInputElement;
+    const prev = document.querySelector<HTMLButtonElement>('#prev')!,
+      next = document.querySelector<HTMLButtonElement>('#next')!;
+    const clear = document.querySelector<HTMLButtonElement>('#clear-shelf');
+    const favoriteView = clear?.dataset.kind === 'favorites';
+    const size = 24;
+    let page = 1,
+      found: IndexGame[] = [];
+    function render() {
+      const pages = Math.max(1, Math.ceil(found.length / size));
+      page = Math.max(1, Math.min(pages, page));
+      const url = new URL(location.href);
+      if (page === 1) url.searchParams.delete('page');
+      else url.searchParams.set('page', String(page));
+      if (location.href !== url.href) history.replaceState(null, '', url);
+      document.getElementById('total')!.textContent = String(found.length);
+      document.getElementById('empty')!.hidden = !!found.length || !!clear?.hidden;
+      document.getElementById('page')!.textContent = page + ' / ' + pages;
+      prev.disabled = page <= 1;
+      next.disabled = page >= pages;
+      prev.parentElement!.hidden = pages <= 1;
+      drawResults(
+        document.querySelector<HTMLElement>('.tiles')!,
+        found.slice((page - 1) * size, page * size),
+      );
+    }
+    setupFinder(input, ({ matches, params }, restore) => {
+      if (clear) {
+        const order = new Map(
+          (favoriteView ? favorites().reverse() : recentGameSlugs()).map((slug, i) => [slug, i]),
+        );
+        const rank = (g: IndexGame) => order.get(g.path.split('/').at(-2)!)!;
+        const saved = data.filter((g) => rank(g) !== undefined).sort((a, b) => rank(a) - rank(b));
+        clear.hidden = !saved.length;
+        document.getElementById('filter-area')!.hidden = !saved.length;
+        document.getElementById('shelf-empty')!.hidden = !!saved.length;
+        found = saved.filter(matches);
+      } else found = data.filter(matches);
+      page = restore ? parseInt(new URLSearchParams(location.search).get('page') || '1', 10) || 1 : 1;
+      const back = document.querySelector<HTMLAnchorElement>('#back-home')!;
+      params.delete('gameLanguage');
+      back.search = params.toString();
+      back.hash = params.size ? 'games' : '';
+      render();
+    });
+    if (clear) {
+      clear.onclick = () => {
+        if (!confirm(document.querySelector('h1')!.textContent + ' · ' + clear.textContent + '?')) return;
+        if (favoriteView) {
+          try {
+            localStorage.removeItem('favoriteGames');
+          } catch {
+            return;
+          }
+        } else clearRecentGames();
+        input.dispatchEvent(new Event('input'));
+      };
+      window.addEventListener('storage', () => input.dispatchEvent(new Event('input')));
+    }
+    input.form!.onsubmit = (e) => {
+      e.preventDefault();
+      render();
+    };
+    prev.onclick = () => {
+      page--;
+      render();
+      scrollTo(0, 0);
+    };
+    next.onclick = () => {
+      page++;
+      render();
+      scrollTo(0, 0);
+    };
+  </script>
+</Layout>
+<style>
+  #shelf-empty {
+    padding: 6vh 12px;
+    text-align: center;
+  }
+  #shelf-empty p {
+    margin: 15px 0 22px;
+  }
+  #clear-shelf {
+    margin-inline-start: auto;
+    font-size: 14px;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    overflow-wrap: anywhere;
+    font-size: clamp(23px, 2vw, 34px);
+    font-weight: 950;
+  }
+  #total {
+    font-size: 16px;
+    font-weight: 900;
+    padding: 4px 12px;
+    background: #e9e5ff;
+    color: #563ac9;
+    border-radius: 20px;
+  }
+  #page {
+    padding: 0 20px;
+  }
+  button:disabled {
+    opacity: 0.4;
+  }
+  .learn .archive {
+    margin: 0;
+    padding: 32px 0;
+  }
+  .catalog main {
+    width: min(95%, 1550px);
+  }
+  .catalog .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 44%), 1fr));
+  }
+</style>

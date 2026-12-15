@@ -1,3 +1,4 @@
+import { profiles } from "../data/learning-profiles.js";
 import { recentGameSlugs } from "../utils/recent-games";
 import type { copyFor } from "../data/family";
 const el = (id: string) => document.getElementById(id)!;
@@ -5,20 +6,36 @@ const input = (id: string) => el(id) as HTMLInputElement;
 const {
   t,
   catalog,
+  recommendations,
   home,
   lang,
 }: {
   t: ReturnType<typeof copyFor>;
-  catalog: [string, string, string][];
+  recommendations: [string,string][];
+  catalog: [string, string, string, string | null][];
   home: string;
   lang: string;
 } = JSON.parse(el("data").textContent!);
 const games = new Map(
-  catalog.map(([slug, title, image]) => [slug, { title, image }]),
+  catalog.map(([slug, title, image, url]) => [slug, { title, image, url }]),
 );
 const now = new Date();
 const day =
   Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+// Rotate a playable, localized suggestion on the visitor's calendar day.
+const todayPick = recommendations[day % recommendations.length];
+if (todayPick) {
+  const [slug, skill] = todayPick;
+  const game = games.get(slug);
+  const link = el("suggestion") as HTMLAnchorElement;
+  if (game?.url) {
+    link.href = game.url;
+    link.querySelector("img")!.src = game.image;
+    link.querySelector("strong")!.textContent = game.title;
+    link.querySelector("span span")!.textContent = skill;
+    link.hidden = false;
+  }
+}
 const progressKey = "family.number.v1";
 let round = 0,
   step = 0;
@@ -50,6 +67,7 @@ function puzzle() {
     choices.append(b);
   };
   function update() {
+    if (new Date().toDateString() !== now.toDateString()) return location.reload();
     try {
       localStorage.setItem(progressKey, JSON.stringify({ day, round, step }));
     } catch {}
@@ -95,9 +113,9 @@ puzzle();
 
 let signedIn = false;
 let pins: string[] = [];
-type Entry = { day: number; practice: number; correct: number };
+type Entry = { day: number; practice: number; activities?: string[]; correct: number };
 let reports: Entry[] = [];
-const topics = ["tideport-locks", "mirror-harbor", "cloud-jam"];
+const topics = profiles.map(p => p.slug);
 const checks = topics.map((slug) => {
   const label = document.createElement("label"),
     option = document.createElement("input");
@@ -112,23 +130,24 @@ function describe(r: Entry) {
     timeZone: "UTC",
   });
   const names = topics
-    .filter((_, i) => r.practice & (1 << i))
+    .filter((slug, i) => i < 3 ? (r.practice & (1 << i)) : r.activities?.includes(slug))
     .map((s) => games.get(s)?.title || s);
   if (r.correct) names.push(t.score + " " + r.correct);
   return [date, ...names].join(" · ");
 }
 function preview() {
-  const practice = checks.reduce(
-    (n, b, i) => (b.checked ? n | (1 << i) : n),
+  const activities = topics.slice(3).filter((_, i) => checks[i+3]?.checked);
+  const practice = checks.slice(0,3).reduce(
+    (n, b, i) => (b.checked ? n + 2 ** i : n),
     0,
   );
   const total = Math.min(round * 3 + step, 9999);
   input("numbers").disabled = !total;
   el("total").textContent = t.score + " " + total;
   const correct = input("numbers").checked ? total : 0;
-  const row = { day, practice, correct };
-  input("sync").disabled = !signedIn || !(practice || correct);
-  el("summary").textContent = practice || correct ? describe(row) : "";
+  const row = { day, practice, correct, activities };
+  input("sync").disabled = !signedIn || !(practice || correct || activities.length);
+  el("summary").textContent = practice || correct || activities.length ? describe(row) : "";
   el("notice").textContent = "";
   return row;
 }
@@ -141,7 +160,7 @@ function journal() {
     const li = document.createElement("li"),
       remove = document.createElement("button");
     remove.className = "plain";
-    remove.textContent = t.clearDay;
+    remove.textContent = t.clearDay!;
     remove.onclick = () =>
       run(async () => {
         if (!confirm(t.clearDay + "?\n" + describe(r))) return;
@@ -158,7 +177,7 @@ el("practice").onsubmit = (e) => {
   e.preventDefault();
   const record = preview(),
     today = new Date();
-  if (!signedIn || !(record.practice || record.correct)) return;
+  if (!signedIn || !(record.practice || record.correct || record.activities.length)) return;
   if (today.toDateString() !== now.toDateString()) {
     location.reload();
     return;
@@ -178,8 +197,7 @@ function list(id: string, slugs: string[]) {
     if (!game) continue;
     const card = document.createElement("div");
     const a = document.createElement("a");
-    const prefix = lang === "pt-br" && !topics.includes(slug) ? "/" : home;
-    a.href = prefix + "games/" + encodeURIComponent(slug) + "/";
+    a.href = game.url || home + "games/" + encodeURIComponent(slug) + "/";
     if (game.image) {
       const img = document.createElement("img");
       img.alt = "";
@@ -206,7 +224,11 @@ function list(id: string, slugs: string[]) {
   if (!container.children.length) {
     const p = document.createElement("p");
     p.className = "empty";
-    p.textContent = t.empty;
+    p.textContent = t.empty + " ";
+    const explore=document.createElement("a");
+    explore.href=home+"#games";
+    explore.textContent=t.explore;
+    if(id!=="pins")p.append(explore);
     container.append(p);
   }
 }
@@ -216,10 +238,10 @@ function render() {
     favorites = JSON.parse(localStorage.getItem("favoriteGames") || "[]");
   } catch {}
   list("favorites", Array.isArray(favorites) ? favorites : []);
-  list("recent", recentGameSlugs().slice(0, 6));
+  list("recent", recentGameSlugs().filter((slug) => games.has(slug)).slice(0, 6));
   list("pins", pins);
   el("cloud").hidden = el("member").hidden = !signedIn;
-  el("guest").hidden = signedIn;
+  el("guest").hidden = signedIn || input("access").disabled;
   journal();
   el("account").textContent = signedIn ? t.pins : t.account;
 }
@@ -267,6 +289,7 @@ async function refresh() {
   reports = signedIn && Array.isArray(state.learning) ? state.learning : [];
   render();
   access.disabled = !(state.google || state.email);
+  el("guest").hidden = signedIn || access.disabled;
   message.textContent = access.disabled ? t.unavailable : "";
   el("google").hidden = !access.disabled && !state.google;
   el("emailForm").hidden = !access.disabled && !state.email;

@@ -1,0 +1,225 @@
+---
+import type { learning } from '../data/learning';
+import { counts } from '../data/game-index';
+import uiText from '../data/tideport-ui.json';
+import { languageLabel } from '../data/game-languages';
+import { locales, type Locale } from '../data/tideport';
+import { subjectArt, topicArt, modeArt, comingSoon, bandHint } from '../data/finder';
+import Icon from './LearnIcon.astro';
+import '../styles/finder.css';
+interface Props {
+  lang: Locale;
+  t: ReturnType<typeof learning>;
+  library?: boolean;
+}
+const { lang, t, library } = Astro.props;
+const ui = t.filterUI;
+const soon = comingSoon[lang];
+const art = ['seedling', 'paintbrush', 'books', 'microscope', 'rocket'];
+---
+
+<div class="finder">
+  <div class="stages" role="group" aria-label={ui.age}>
+    {
+      t.bands.map((band, i) => (
+        <button data-band={i} data-range={band.match(/\d+/g)?.join(',')} aria-pressed="false">
+          <img src={'/learn/icons/' + art[i] + '.webp'} alt="" width="31" height="31" />
+          <span>
+            <>
+              <bdi>{band}</bdi>
+              <small>{ui.stages[i]}</small>
+            </>
+          </span>
+        </button>
+      ))
+    }
+  </div>
+  {
+    library && (
+      <div class="tracks" role="group" aria-label={ui.subject}>
+        <button data-subject="" aria-pressed="true">
+          <img src="/learn/icons/video_game.webp" alt="" width="30" height="30" />
+          {t.all}
+        </button>
+        {t.groups.map((name, i) => (
+          <button
+            data-subject={i}
+            data-soon={!counts.group[i] || undefined}
+            class={'group-' + i}
+            aria-pressed="false"
+          >
+            <img src={'/learn/icons/' + subjectArt[i] + '.webp'} width="34" height="34" alt="" />
+            <span>{name}</span>
+            {!counts.group[i] && <small>{soon}</small>}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <div class="fields">
+    <label
+      ><Icon name="people" size={17} /><span>{ui.exact}</span><Icon name="down" size={14} />
+      <select id="age" aria-label={ui.exact}>
+        <option value="">{t.ages}</option>
+        <optgroup label={ui.exact}
+          >{t.exactAges.map((n, i) => <option value={'y' + (i + 3)}>{n}</option>)}</optgroup
+        >
+        <optgroup label={ui.age}
+          >{
+            t.bands.map((band, i) => (
+              <option value={i}>
+                {band} · {ui.stages[i]}
+              </option>
+            ))
+          }</optgroup
+        >
+      </select></label
+    >
+    <label
+      ><Icon name="all" size={16} /><span>{ui.subject}</span><Icon name="down" size={14} />
+      <select id="subject" aria-label={ui.subject}>
+        <option value="">{ui.subject}</option>
+        {
+          t.groups.map((label, i) => (
+            <option value={i} data-soon={!counts.group[i] || undefined} data-name={label}>
+              {label} ({counts.group[i] || soon})
+            </option>
+          ))
+        }
+      </select></label
+    >
+    <label
+      ><Icon name="mind" size={17} /><span>{ui.topic}</span><Icon name="down" size={14} />
+      <select id="topic" aria-label={ui.topic}>
+        <option value="">{ui.topic}</option>
+        {
+          t.groups.map((group, i) => (
+            <optgroup label={group} data-parent={i}>
+              {ui.topics
+                .filter((topic) => topic.groupId === i)
+                .map((topic) => (
+                  <option
+                    value={topic.id}
+                    data-soon={!counts.topic[topic.id] || undefined}
+                    data-name={topic.label}
+                  >
+                    {topic.label} ({counts.topic[topic.id] || soon})
+                  </option>
+                ))}
+            </optgroup>
+          ))
+        }
+      </select></label
+    >
+    <div class="mode-field">
+      {
+        library ? (
+          <button type="button" id="show-modes" aria-controls="play-modes" aria-expanded="false">
+            <>
+              <Icon name="games" size={18} />
+              <span>{ui.mode}</span>
+              <Icon name="down" size={14} />
+            </>
+          </button>
+        ) : (
+          <label for="mode">
+            <>
+              <Icon name="games" size={18} />
+              <span>{ui.mode}</span>
+              <Icon name="down" size={14} />
+            </>
+          </label>
+        )
+      }
+      <select id="mode" hidden={library} aria-label={ui.mode}>
+        <option value="">{t.styles}</option>
+        {
+          t.play.map((name, i) => (
+            <option value={i} data-soon={!counts.mode[i] || undefined} data-name={name}>
+              {name} {counts.mode[i] ? '' : '· ' + soon}
+            </option>
+          ))
+        }
+      </select>
+    </div>
+    {
+      library && (
+        <label>
+          <>
+            <Icon name="globe" size={17} />
+            <span>{languageLabel[lang]}</span>
+            <Icon name="down" size={14} />
+          </>
+          <select id="gameLanguage" aria-label={languageLabel[lang]}>
+            <option value="">{languageLabel[lang]}</option>
+            {locales.map((code) => (
+              <option value={code} lang={code} dir="auto">
+                {uiText[code].name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )
+    }
+  </div>
+  <div class="subtopics" role="group" aria-label={ui.topic} hidden>
+    {
+      ui.topics.map((item) => (
+        <button
+          data-topic={item.id}
+          data-guide={lang === 'zh' ? item.age + ' · ' + item.goal : undefined}
+          data-group={item.groupId}
+          data-soon={!counts.topic[item.id] || undefined}
+          aria-pressed="false"
+          hidden
+        >
+          <img
+            src={'/learn/icons/' + topicArt[item.index] + '.webp'}
+            alt=""
+            width="28"
+            height="28"
+            loading="lazy"
+          />
+          <span>{item.label}</span>
+          {!counts.topic[item.id] && <small>{soon}</small>}
+        </button>
+      ))
+    }
+  </div>
+  {
+    library && (
+      <div id="play-modes" class="mode-buttons" hidden>
+        {t.play.map((name, i) => (
+          <button data-style={i} data-soon={!counts.mode[i] || undefined} aria-pressed="false">
+            <img src={'/learn/icons/' + modeArt[i] + '.webp'} alt="" width="32" height="32" loading="lazy" />
+            <span>{name}</span>
+            {!counts.mode[i] && <small>{soon}</small>}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <p class="age-note" hidden>{bandHint[lang]}</p>
+  <div class="selection" hidden>
+    <span id="summary" role="status"></span>
+    <button id="reset"><Icon name="rotate" size={15} />{t.reset}</button>
+  </div>
+  <div class="upcoming" hidden role="status">
+    <img alt="" width="58" height="58" />
+    <strong></strong><span>{soon}</span><p hidden></p>
+  </div>
+</div>
+<template id="result">
+  <article>
+    <a
+      ><div class="art">
+        <img loading="lazy" alt="" referrerpolicy="no-referrer" width="360" height="240" />
+      </div>
+      <div class="caption">
+        <h3></h3><div class="info"><span class="age"></span><span class="skill"></span></div><p class="trail">
+        </p>
+      </div></a
+    >
+    <a class="quick-play" title={uiText[lang].play}><Icon name="play" size={15} /></a>
+  </article>
+</template>

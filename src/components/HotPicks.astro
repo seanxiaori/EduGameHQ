@@ -1,0 +1,74 @@
+---
+import Icon from './LearnIcon.astro';
+import { campaign, picks } from '../data/spotlight';
+import type { learning } from '../data/learning';
+import type { Locale } from '../data/tideport';
+
+interface Props {
+  lang: Locale;
+  t: ReturnType<typeof learning>;
+}
+const { lang, t } = Astro.props;
+const ui = campaign(lang);
+const getGame = (slug: string) => {
+  const card = t.cards.find((c) => c.slug === slug);
+  if (!card) throw Error('Unknown spotlight game ' + slug);
+  return card;
+};
+const selected = picks.map(getGame).sort((a, b) => Number(a.fallback) - Number(b.fallback));
+---
+
+<aside class="picks" aria-label={ui.hot}>
+  <div class="picks-head">
+    <h2>
+      <img src="/learn/icons/fire.webp" alt="" width="29" height="29" />{ui.hot}
+    </h2>
+    <button type="button" id="shuffle" title={ui.shuffle} aria-label={ui.shuffle}
+      ><Icon name="rotate" size={17} />{lang === 'zh' && ui.shuffle}</button
+    >
+  </div>
+  <div class="hot-list" aria-live="polite">
+    {
+      selected.map((g, i) => (
+        <a href={g.destination} data-launch={g.slug} hidden={i >= 3}>
+          <img width="108" height="80" src={g.small || g.image} alt="" />
+          <div>
+            <>
+              <strong>{g.title}</strong>
+              <small>
+                <bdi>{g.ages}</bdi> · {g.skill}
+                {g.fallback ? ' · EN' : ''}
+              </small>
+            </>
+          </div>
+          <span class="open">
+            <Icon name="play" size={13} />
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</aside>
+<script>
+  import { recentGameSlugs } from '../utils/recent-games';
+  const list = [...document.querySelectorAll<HTMLElement>('.hot-list a')];
+  let group = 0;
+  let ordered = list;
+  function prioritizeNew() {
+    // Unplayed titles come first. If a repeat is unavoidable, show the oldest one.
+    const recent = recentGameSlugs().slice(0, 4).reverse();
+    ordered = [...list].sort((a, b) => recent.indexOf(a.dataset.launch!) - recent.indexOf(b.dataset.launch!));
+    group = 0;
+    ordered.forEach((link, i) => {
+      link.hidden = i >= 3;
+    });
+  }
+  prioritizeNew();
+  window.addEventListener('pageshow', prioritizeNew);
+  window.addEventListener('storage', prioritizeNew);
+
+  document.getElementById('shuffle')!.onclick = () => {
+    group = (group + 3) % list.length;
+    ordered.forEach((a, i) => (a.hidden = (i - group + list.length) % list.length >= 3));
+  };
+</script>

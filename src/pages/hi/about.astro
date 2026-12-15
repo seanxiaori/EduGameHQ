@@ -1,4 +1,5 @@
 ---
+import games from '../../data/published-games';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getTranslations, t } from '../../i18n/utils';
 
@@ -37,7 +38,7 @@ const teamMembers = [
 
 // 统计数据
 const stats = [
-  { number: "500+", label: t(translations, 'about_page.impact.games'), icon: "fas fa-gamepad" },
+  { number: String(games.length), label: t(translations, 'about_page.impact.games'), icon: "fas fa-gamepad" },
   { number: "50,000+", label: t(translations, 'about_page.impact.students'), icon: "fas fa-users" },
   { number: "120+", label: t(translations, 'about_page.impact.countries'), icon: "fas fa-globe" },
   { number: "100%", label: t(translations, 'about_page.impact.free'), icon: "fas fa-heart" }
@@ -282,8 +283,8 @@ const aboutSections = [
                 <p>{t(translations, 'about_page.contact_cta.description')}</p>
               </div>
               <div class="cta-actions">
-                <a href="/help" class="btn-primary">{t(translations, 'about_page.contact_cta.get_in_touch')}</a>
-                <a href="/privacy-policy" class="btn-secondary">{t(translations, 'about_page.contact_cta.our_policies')}</a>
+                <a href="/hi/help/" class="btn-primary">{t(translations, 'about_page.contact_cta.get_in_touch')}</a>
+                <a href="/hi/privacy-policy/" class="btn-secondary">{t(translations, 'about_page.contact_cta.our_policies')}</a>
               </div>
             </div>
           </section>

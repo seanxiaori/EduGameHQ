@@ -17,34 +17,15 @@ body {
     16px/1.5 system-ui,
     sans-serif;
 }
-header,
 main {
   width: min(1120px, 92%);
   margin: auto;
 }
-header,
-.brand,
 .adult,
 .games a {
   display: flex;
   align-items: center;
 }
-header {
-  height: 84px;
-  justify-content: space-between;
-  border-bottom: 1px solid #dde1ee;
-}
-.brand {
-  font-size: 22px;
-  letter-spacing: -1px;
-  font-weight: 900;
-}
-.brand img {
-  object-fit: contain;
-  margin-inline-end: 6px;
-}
-.brand b,
-.browse,
 .plain {
   color: #5344c7;
 }
@@ -212,11 +193,11 @@ input[type="checkbox"] {
   min-height: 20px;
   accent-color: #5344c7;
 }
-input:not([type="checkbox"]),
+main input:not([type="checkbox"]),
 aside button {
   width: 100%;
 }
-input:not([type="checkbox"]) {
+main input:not([type="checkbox"]) {
   border: 1px solid #bec6dc;
   margin: 6px 0 12px;
 }
@@ -285,16 +266,6 @@ small {
   }
 }
 @media (max-width: 580px) {
-  header {
-    height: 68px;
-    font-size: 14px;
-  }
-  .brand {
-    font-size: 18px;
-  }
-  .brand img {
-    width: 33px;
-  }
   .puzzle {
     padding: 20px 18px 0;
   }
@@ -333,3 +304,12 @@ small {
     }
   }
 }
+#topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:5px}
+:is(#daily,#shelf,#account){scroll-margin-top:26px}
+.suggestion:not([hidden]){display:flex;align-items:center;gap:16px;padding:12px;background:white;border-radius:18px;margin:18px 0 30px}
+.suggestion img{object-fit:cover;border-radius:12px;width:min(30%,110px)}
+.suggestion small{margin:0}
+.suggestion strong{display:block;font-size:18px}
+.suggestion span span,.games .empty a{color:#5344c7;font-size:14px}
+.suggestion b{margin-inline-start:auto;padding-inline-end:8px}
+.games .empty a{display:inline;padding:0}

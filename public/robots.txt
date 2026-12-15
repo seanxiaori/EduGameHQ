@@ -153,6 +153,6 @@ Sitemap: https://www.edugamehq.com/sitemap-index.xml
 # 网站信息
 # ============================================
 # EduGameHQ - Free Educational Games Platform
-# Target Audience: Students aged 6-18
-# Languages: 11 languages supported
+# Target Audience: Students and families
+# Languages: 12 languages supported
 # Visit: https://www.edugamehq.com 

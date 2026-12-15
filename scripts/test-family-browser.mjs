@@ -46,7 +46,7 @@ try {
     );
     localStorage.setItem(
       "favoriteGames",
-      JSON.stringify(["mathtrainer", "bad-data"]),
+      JSON.stringify(["mathtrainer", "star-shell-abacus", "bad-data"]),
     );
   });
   for (const lang of [
@@ -66,7 +66,7 @@ try {
     const home = lang === "en" ? "/" : "/" + lang + "/";
     const html = await (await p.request.get(origin + home)).text();
     assert.ok(
-      html.includes('href="' + home + 'family/"'),
+      html.includes('href="' + home + 'family/#account"'),
       lang + " missing home entry",
     );
     await p.goto(origin + home + "family/");
@@ -123,13 +123,15 @@ try {
   );
   await p.locator("#favorites button").click();
   await p.waitForSelector("#pins a");
-  assert.deepEqual(pins, ["mathtrainer"]);
+  assert.deepEqual(pins, ["star-shell-abacus"]);
   assert.equal(await p.isDisabled("#sync"), true);
   await p.locator("#topics input").nth(1).check();
+  await p.locator("#topics input").nth(8).check();
   assert.equal(learning.length, 0);
   await p.click("#sync");
   await p.waitForSelector("#reports li");
   assert.equal(learning[0].practice, 2);
+  assert.deepEqual(learning[0].activities, ["valley-mail-bridge"]);
   assert.equal(learning[0].correct, 0);
   await p.reload();
   await p.waitForSelector("#reports li");

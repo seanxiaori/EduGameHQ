@@ -1,4 +1,5 @@
 ---
+import games from '../data/published-games';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const faqs = [
@@ -8,19 +9,19 @@ const faqs = [
   },
   {
     question: "How many free educational games does EduGameHQ offer?",
-    answer: "EduGameHQ offers 247+ free educational games across multiple categories including math, science, language, puzzle, and creative games. All games are browser-based and require no downloads."
+    answer: `The full library lists ${games.length} games. Use the filters to choose an age, subject, topic or game language.`
   },
   {
     question: "What age groups are these games suitable for?",
-    answer: "Our games are suitable for ages 6-18, with specific age recommendations for each game. We have games for elementary school (6-10), middle school (11-14), and high school (15-18) students."
+    answer: "Choose an age from 3 to 18 or a school stage. Check the recommended ages on each game card."
   },
   {
     question: "Are these games really free?",
-    answer: "Yes, all 247+ games on EduGameHQ are completely free to play. No registration, no downloads, and no hidden fees required."
+    answer: "Yes, the games on EduGameHQ are completely free to play. No registration, no downloads, and no hidden fees required."
   },
   {
     question: "What languages are supported?",
-    answer: "EduGameHQ supports 11 languages: English, Chinese, Spanish, French, German, Japanese, Russian, Korean, Arabic, Hindi, and Hebrew. The website interface is fully translated."
+    answer: "The website offers 12 languages. Each game supports its own set of languages. Use the Game language filter to find games in yours."
   }
 ];
 
@@ -40,7 +41,7 @@ const faqSchema = {
 
 <BaseLayout
   title="FAQ - Frequently Asked Questions | EduGameHQ"
-  description="Common questions about EduGameHQ's 247+ free educational games. Learn about age ranges, languages, and how to use our platform."
+  description="Common questions about EduGameHQ's free educational games. Learn about age ranges, languages, and how to use our platform."
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 

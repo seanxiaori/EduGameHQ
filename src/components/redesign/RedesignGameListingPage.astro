@@ -1,14 +1,14 @@
 ---
+import SiteHeader from '../../components/SiteHeader.astro';
+import LearningFooter from '../../components/LearningFooter.astro';
+import { learning } from '../../data/learning';
 import PreviewLayout from '../../layouts/PreviewLayout.astro';
-import PreviewLogo from './PreviewLogo.astro';
 import PreviewNavIcon from './PreviewNavIcon.astro';
 import PreviewGameTile from './PreviewGameTile.astro';
-import PreviewSearchForm from './PreviewSearchForm.astro';
-import PreviewLanguageMenu from './PreviewLanguageMenu.astro';
 import PreviewAdSlot from './PreviewAdSlot.astro';
 import PreviewSidebar from './PreviewSidebar.astro';
 import { DESKTOP_PUZZLES_PATH } from '../../data/desktop-puzzles';
-import games from '../../data/games.json';
+import games from '../../data/published-games';
 import { FLAG_QUIZ_PATH } from '../../data/game-editorial';
 import '../../styles/redesign-preview.css';
 
@@ -404,28 +404,13 @@ const paginationPages = Array.from({ length: totalPages }, (_, index) => index +
   Math.abs(pageNumber - currentPage) <= 2
 ));
 const getPageHref = (pageNumber: number) => pageNumber === 1 ? config.href : `${config.href}page/${pageNumber}/`;
-const shareLinks = [
-  ['Facebook', 'facebook', 'https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.edugamehq.com%2F'],
-  ['X', 'x', 'https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.edugamehq.com%2F&text=Free%20educational%20browser%20games'],
-  ['LinkedIn', 'linkedin', 'https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.edugamehq.com%2F'],
-];
+
 ---
 
 <PreviewLayout lang={lang} title={pageTitle} description={pageDescription} robots="index, follow" canonical={canonical}>
-  <main id="top" class="redesign-preview">
-    <header class="preview-topbar">
-      <PreviewLogo href={ptListing ? '/pt-br/' : '/'} />
-      {ptListing ? <a href="/pt-br/">Início</a> : <>
-      <PreviewSearchForm />
-      <div class="preview-actions">
-        <PreviewLanguageMenu />
-        <a class="preview-chip" href="/favorites/">Favorites</a>
-        <a class="preview-icon-button" href={`/games/${randomGame?.slug || '2048'}/`} aria-label="Random Game">
-          <PreviewNavIcon name="random" tone="action" />
-        </a>
-      </div>
-      </>}
-    </header>
+  <SiteHeader lang={lang} />
+  <main class="redesign-preview">
+
 
     <div class={ptListing ? 'pt-science' : 'preview-shell'}>
       {!ptListing && <PreviewSidebar activeHref={config.href} activePlay={kind === 'new' ? '/new-games/' : kind === 'popular' ? '/best-games/' : kind === 'trending' ? '/trending/' : ''} />}
@@ -483,7 +468,7 @@ const shareLinks = [
                 )}
                 {paginationPages.map((pageNumber, index) => (
                   <>
-                    {index > 0 && pageNumber - paginationPages[index - 1] > 1 && <span class="preview-page-gap">...</span>}
+                    {index > 0 && pageNumber - paginationPages[index - 1]! > 1 && <span class="preview-page-gap">...</span>}
                     <a
                       class={`preview-page-button ${pageNumber === currentPage ? 'active' : ''}`}
                       href={getPageHref(pageNumber)}
@@ -538,39 +523,12 @@ const shareLinks = [
           </a>
         </section>
 
-        <footer class="preview-footer-dark">
-          <div class="preview-footer-main">
-            <PreviewLogo compact href="/" />
-            <p>Free educational browser games for quick play, classroom breaks, and curious learners.</p>
-            <p class="preview-footer-copy">© 2026 EduGameHQ</p>
-          </div>
-          <div class="preview-footer-links">
-            <strong>Explore</strong>
-            <nav aria-label="Footer links">
-              <a href="/about/">About</a>
-              <a href="/help/">Help</a>
-              <a href="/privacy-policy/">Privacy</a>
-              <a href="/terms-of-service/">Terms</a>
-              <a href="/search/">Search</a>
-              <a href="/best-games/">All games</a>
-            </nav>
-          </div>
-          <div class="preview-footer-social">
-            <strong>Share</strong>
-            <div class="preview-share-row" aria-label="Share EduGameHQ">
-              <span><PreviewNavIcon name="share" tone="action" />EduGameHQ</span>
-              {shareLinks.map(([label, icon, href]) => (
-                <a class="preview-social-button" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${label}`}>
-                  <PreviewNavIcon name={icon as any} tone="action" />
-                </a>
-              ))}
-            </div>
-          </div>
-        </footer>
+
         </>}
       </div>
     </div>
   </main>
+  <div class="learn site-end"><LearningFooter lang={lang} t={learning(lang)} /></div>
 </PreviewLayout>
 <style>
   .pt-science{max-width:1100px;margin:auto}

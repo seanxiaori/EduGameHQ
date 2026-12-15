@@ -1,4 +1,7 @@
 // Cloudflare Pages. No identity or provider credentials in client-side code.
+import { profiles } from "../../../src/data/learning-profiles.js";
+const publishedSlugs = new Set(profiles.map(p => p.slug));
+const activitySlugs = new Set(profiles.slice(3).map(p => p.slug));
 const base = "/api/family/";
 const sessionKey = "__Host-family";
 const challengeKey = "__Host-family-check";
@@ -106,15 +109,17 @@ async function handle(req, env) {
             "SELECT slug FROM family_saves WHERE account=? ORDER BY saved DESC",
             account,
           ).all()
-        ).results.map((x) => x.slug)
+        ).results.map((x) => x.slug).filter((slug) => publishedSlugs.has(slug))
       : [];
     const learning = account
       ? (
           await sql(
-            "SELECT day, correct, practice FROM family_learning WHERE account=? ORDER BY day DESC",
+            "SELECT * FROM family_learning WHERE account=? ORDER BY day DESC",
             account,
           ).all()
-        ).results
+        ).results.map(({ day, correct, practice, activities }) => ({
+          day, correct, practice, activities: JSON.parse(activities || "[]"),
+        }))
       : [];
     return reply({ google, email, signedIn: !!account, pins, learning });
   }
@@ -195,7 +200,7 @@ async function handle(req, env) {
   }
   if (op === "learning") {
     if (!account) return fail(401);
-    const { day, correct, practice } = body;
+    const { day, correct, practice, activities = [] } = body;
     const today = Math.floor(now / 86400);
     if (!Number.isSafeInteger(day) || body.confirm !== true) return fail();
     if (body.remove === true) {
@@ -215,19 +220,35 @@ async function handle(req, env) {
       !Number.isInteger(practice) ||
       practice < 0 ||
       practice > 7 ||
-      (!correct && !practice) ||
+      !Array.isArray(activities) ||
+      activities.length > activitySlugs.size ||
+      activities.some(slug => !activitySlugs.has(slug)) ||
+      new Set(activities).size !== activities.length ||
+      (!correct && !practice && !activities.length) ||
       Object.keys(body).some(
-        (k) => !["day", "correct", "practice", "confirm"].includes(k),
+        (k) => !["day", "correct", "practice", "activities", "confirm"].includes(k),
       )
     )
       return fail();
     await db.batch([
-      sql(
-        "INSERT INTO family_learning VALUES(?,?,?,?) ON CONFLICT(account,day) DO UPDATE SET correct=MAX(correct,excluded.correct), practice=practice | excluded.practice",
+      activities.length === 0 ? sql(
+        `INSERT INTO family_learning(account,day,correct,practice) VALUES(?,?,?,?)
+         ON CONFLICT(account,day) DO UPDATE SET correct=MAX(correct,excluded.correct),
+         practice=practice | excluded.practice`,
+        account, day, correct, practice,
+      ) : sql(
+        `INSERT INTO family_learning(account,day,correct,practice,activities) VALUES(?,?,?,?,?)
+         ON CONFLICT(account,day) DO UPDATE SET
+           correct=MAX(correct,excluded.correct), practice=practice | excluded.practice,
+           activities=(SELECT json_group_array(value) FROM (
+             SELECT value FROM json_each(family_learning.activities)
+             UNION SELECT value FROM json_each(excluded.activities)
+           ))`,
         account,
         day,
         correct,
         practice,
+        JSON.stringify(activities),
       ),
       sql(
         "DELETE FROM family_learning WHERE account=? AND day NOT IN (SELECT day FROM family_learning WHERE account=? ORDER BY day DESC LIMIT 30)",
@@ -243,16 +264,18 @@ async function handle(req, env) {
     if (
       typeof slug !== "string" ||
       !/^[a-zA-Z0-9_-]{1,150}$/.test(slug) ||
+      (body.save && !publishedSlugs.has(slug)) ||
       typeof body.save !== "boolean"
     )
       return fail();
     if (body.save) {
       const saved = await sql(
-        "INSERT OR IGNORE INTO family_saves SELECT ?,?,? WHERE (SELECT count(*) FROM family_saves WHERE account=?)<100 RETURNING slug",
+        "INSERT OR IGNORE INTO family_saves SELECT ?,?,? WHERE (SELECT count(*) FROM family_saves WHERE account=? AND slug IN (SELECT value FROM json_each(?)))<100 RETURNING slug",
         account,
         slug,
         now,
         account,
+        JSON.stringify([...publishedSlugs]),
       ).first();
       if (
         !saved &&

@@ -1,0 +1,135 @@
+---
+import { learning } from '../data/learning';
+import ui from '../data/tideport-ui.json';
+import type { Locale } from '../data/tideport';
+import { suggestions } from '../data/game-suggestions';
+import Icon from './LearnIcon.astro';
+interface Props {
+  lang: Locale;
+  slug: string;
+  min: number;
+  max: number;
+}
+const { lang, slug, min, max } = Astro.props;
+const t = learning(lang);
+const { rail: picks } = suggestions(t.cards, slug, min, max);
+---
+
+<aside class="game-rail">
+  <h2>
+    <img src="/learn/icons/game_die.webp" width="34" height="34" alt="" /><span data-label="more"
+      >{ui[lang].more}</span
+    >
+  </h2>
+  <div>
+    {
+      picks.map((g) => (
+        <a href={g.url} data-route={'games/' + g.slug + '/'}>
+          <img src={g.small || g.image} width="120" height="85" alt="" />
+          <span>
+            <strong data-label={'title-' + g.slug}>{g.title}</strong>
+            <small data-label={'skill-' + g.slug}>{g.skill}</small>
+            <bdi data-label={'age-' + g.slug}>{g.ages}</bdi>
+          </span>
+          <Icon name="play" size={15} />
+        </a>
+      ))
+    }
+  </div>
+</aside>
+<style>
+  .game-rail h2,
+  .game-rail a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .game-rail h2 {
+    font-size: 22px;
+    margin: 0 0 12px;
+  }
+  .game-rail > div {
+    display: grid;
+    gap: 12px;
+  }
+  .game-rail a {
+    padding: 7px;
+    border-radius: 18px;
+    background: white;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 3px 10px #273c7110;
+    border: 1px solid #e5e9f5;
+  }
+  .game-rail a:hover {
+    border-color: #927afa;
+    color: #5938cd;
+  }
+  .game-rail a img {
+    width: 38%;
+    height: auto;
+    aspect-ratio: 1.34;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+  .game-rail a :global(svg) {
+    margin-inline-start: auto;
+    color: #7154e6;
+    margin-inline-end: 6px;
+  }
+  .game-rail span {
+    min-width: 0;
+  }
+  .game-rail strong,
+  small,
+  bdi {
+    display: block;
+  }
+  .game-rail strong {
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .game-rail small {
+    color: #566581;
+    font-size: 14px;
+    margin-block: 3px;
+  }
+  .game-rail bdi {
+    font-size: 13px;
+    color: #5943ca;
+  }
+  @media (min-width: 1081px) and (min-height: 680px) {
+    .game-rail {
+      position: sticky;
+      top: 16px;
+    }
+  }
+  @media (max-width: 1080px) {
+    .game-rail > div {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .game-rail a {
+      display: block;
+    }
+    .game-rail a img {
+      width: 100%;
+      aspect-ratio: 1.6;
+    }
+    .game-rail span {
+      display: block;
+      padding: 3px;
+    }
+    .game-rail a :global(svg) {
+      display: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .game-rail > div {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .game-rail strong {
+      font-size: 15px;
+    }
+  }
+</style>

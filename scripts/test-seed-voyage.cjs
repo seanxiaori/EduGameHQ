@@ -42,7 +42,7 @@ async function verify(browser, lang) {
   let page = await ctx.newPage();
   page.setDefaultTimeout(9000);
   const base = home(lang);
-  const category = base + 'science-games/';
+  const category = base + 'library/';
   const detail = base + slug;
   const target = host + '/' + slug + '?lang=' + lang;
   const report = {lang,width,digest,checkpoints:{},returns:[],requests:[],messages:[],errors:[],gameRequests:[],pages:[]};
@@ -93,7 +93,8 @@ async function verify(browser, lang) {
     }));
     report.pages.push(state);
     assert.equal(state.lang,lang);
-    assert.equal(state.canonical,site+expected);
+    if (expected === category) assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
+    else assert.equal(state.canonical,site+expected);
     assert.equal(state.dir,['ar','he'].includes(lang) ? 'rtl' : 'ltr');
   };
   const gameURL = code => host+'/'+slug+'?lang='+code;
@@ -147,9 +148,9 @@ async function verify(browser, lang) {
     const before=report.gameRequests.length;
     stage=name;
     assert.equal(page.url(),returnURL(code));
-    assert.equal(await page.locator('#play').getAttribute('data-destination'),gameURL(code));
+    assert.equal(await page.locator('#standalone').getAttribute('href'),gameURL(code));
     const [response] = await Promise.all([
-      page.waitForResponse(r=>r.url()===gameURL(code)), action(page.locator('#play'))
+      page.waitForResponse(r=>r.url()===gameURL(code)), action(page.locator('#standalone'))
     ]);
     assert.equal(response.status(),200);
     await page.waitForURL(gameURL(code));
@@ -186,12 +187,13 @@ async function verify(browser, lang) {
     if (lang !== 'en') assert((await original.innerText()).includes(copy.title));
     await original.scrollIntoViewIfNeeded();
     await screen('home');
-    const categoryLink = page.locator(lang==='en' || lang==='pt-BR'
-      ? 'a[href="'+category+'"]:visible' : 'a.category-card.science');
-    assert.equal(await categoryLink.first().getAttribute('href'),category);
+    const categoryLink = page.locator('footer [data-library]');
+    assert.equal(await categoryLink.first().evaluate(a=>a.href),site+category);
     stage = 'category';
     await action(categoryLink.first());
     await check(category);
+    await page.selectOption('#topic','E12');
+    assert.equal(await page.inputValue('#topic'),'E12');
     const tile = page.locator('a[href="'+detail+'"]:visible').filter({hasText:copy.title}).first();
     await tile.scrollIntoViewIfNeeded();
     await screen('category');
@@ -210,10 +212,11 @@ async function verify(browser, lang) {
     assert(state.scroll <= width+1 && state.width === width);
     assert.equal(await page.locator('h1').innerText(),copy.title);
     assert.equal(await page.locator('#brand').getAttribute('href'),base);
-    assert.equal(await page.locator('footer a').getAttribute('href'),category);
+    assert.equal(await page.locator('footer [data-library]').evaluate(a=>a.href),site+category);
+    assert.equal(await page.locator('.course a').nth(1).getAttribute('href'),base+'library/?topic=E12');
     assert.equal(await page.locator('#site-language').inputValue(),lang);
-    assert.equal(await page.locator('#play').getAttribute('data-destination'),target);
-    assert.equal(await page.locator('iframe').count(),0);
+    assert.equal(await page.locator('#standalone').getAttribute('href'),target);
+    assert.equal(await page.locator('iframe[src]').count(),0);
     assert.equal(await page.locator('#embed textarea[readonly]').count(),1);
     assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index, follow');
     assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'),site+detail);
@@ -230,8 +233,8 @@ async function verify(browser, lang) {
     assert.equal(schema.url,state.canonical);
     assert.equal(schema.typicalAgeRange,'6-10');
     assert.equal(schema.aggregateRating,undefined);
-    const links = await page.locator('.more a').evaluateAll(nodes => nodes.map(a=>a.pathname));
-    assert.equal(links.length,2);
+    const links = await page.locator('.more .pick').evaluateAll(nodes => nodes.map(a=>a.pathname));
+    assert.equal(links.length,5);
     for (const link of links) {
       assert(link.startsWith(base+'games/'));
       assert(fs.existsSync(path.join(dist,link,'index.html')));
@@ -245,11 +248,13 @@ async function verify(browser, lang) {
     assert.equal(await page.locator('.cover img').getAttribute('alt'),copy.coverAlt);
     assert.equal(await page.locator('.cover img').evaluate(async img=>{await img.decode();return img.naturalWidth}),1280);
     const text = await page.locator('main').textContent();
-    for(const phrase of ['6–10',copy.flags,copy.outcome,copy.topic,copy.count,copy.gameGuide.howToPlay[0],copy.gameGuide.tips[0],copy.play,copy.resume])
+    for(const phrase of ['6–10',copy.flags,copy.outcome,copy.topic,copy.count,copy.gameGuide.howToPlay[0],copy.gameGuide.tips[0],copy.resume])
       assert(text.includes(phrase),phrase);
+    assert(await page.locator('#play').isVisible());
+    assert(await page.locator('#standalone').isVisible());
     await screen('detail');
     if (['ar','he'].includes(lang)) {
-      assert.equal(await page.locator('[data-label=age]').getAttribute('dir'),'ltr');
+      assert((await page.locator('bdi[data-label=ages]').innerText()).includes('6–10'));
       assert.equal(await page.locator('[data-label=instructions] bdi').count(),3);
     }
     report.detailWidths = {};
@@ -279,11 +284,11 @@ async function verify(browser, lang) {
     const next = languages[(languages.indexOf(lang)+1)%languages.length];
     await page.selectOption('#site-language',next);
     await page.waitForURL(site+home(next)+slug);
-    assert.equal(await page.locator('#play').getAttribute('data-destination'),host+'/'+slug+'?lang='+next);
+    assert.equal(await page.locator('#standalone').getAttribute('href'),host+'/'+slug+'?lang='+next);
     await page.goBack();
     await check(detail);
     assert.equal(await page.locator('#site-language').inputValue(),lang);
-    assert.equal(await page.locator('#play').getAttribute('data-destination'),target);
+    assert.equal(await page.locator('#standalone').getAttribute('href'),target);
     report.switchTo = next;
     assert.deepEqual(report.gameRequests,[]);
     await launch(lang,'cold');

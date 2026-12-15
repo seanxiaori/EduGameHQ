@@ -1,0 +1,64 @@
+---
+import { getTranslations } from '../i18n/utils';
+import type { learning } from '../data/learning';
+import type { Locale } from '../data/tideport';
+import Icon from './LearnIcon.astro';
+import '../styles/learning-footer.css';
+interface Props {
+  t: ReturnType<typeof learning>;
+  lang: Locale;
+}
+const { lang, t } = Astro.props;
+const { home, filterUI: ui } = t;
+const nav =
+  lang === 'pt-BR'
+    ? { home: 'Início', about: 'Sobre nós', terms: 'Termos de uso' }
+    : ((await getTranslations(lang)).nav as Record<string, string>);
+const base = lang === 'pt-BR' ? '/' : home;
+const family = home + 'family/';
+---
+
+<footer class="foot">
+  <div class="map">
+    <div class="signature">
+      <a class="brand" dir="ltr" href={home}
+        ><img width="44" height="40" src="/learn/icon.webp" alt="" />EduGame<b>HQ</b></a
+      >
+      <p>{t.description}</p>
+    </div>
+    <div>
+      <strong>{ui.age}</strong>
+      {
+        t.bands.map((band, i) => (
+          <a href={home + 'library/?age=' + i}>
+            <bdi>{band}</bdi> · {ui.stages[i]}
+          </a>
+        ))
+      }
+    </div>
+    <div>
+      <strong>{t.gamesLabel}</strong>
+      <a href={home}>{nav.home}</a>
+      <a href={home + '#games'}>{t.explore}</a>
+      <a href={home + 'library/'} data-library>{t.full}</a>
+      <a href={family + '#daily'}>{t.daily}</a>
+    </div>
+    <div>
+      <strong>{t.mine}</strong>
+      <a href={family + '#shelf'}>{t.family.recent}</a>
+      <a href={family + '#favorites'}>{t.family.favorites}</a>
+      <a href={family + '#account'}>{t.account}</a>
+    </div>
+    <div>
+      <strong>EduGameHQ</strong>
+      <a href={base + 'about/'}>{nav.about}</a>
+      <a href={home + 'help/'}>{t.utility[1]}</a>
+      <a href={base + 'privacy-policy/'}>{t.utility[0]}</a>
+      <a href={base + 'terms-of-service/'}>{nav.terms}</a>
+    </div>
+  </div>
+  <div class="bottom">
+    <span dir="ltr">© {new Date().getFullYear()} EduGameHQ</span><a href="#top"
+      >{ui.top}<Icon name="right" size={16} /></a>
+  </div>
+</footer>

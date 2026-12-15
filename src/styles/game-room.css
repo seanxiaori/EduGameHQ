@@ -1,0 +1,236 @@
+body {
+  --ink: #152747;
+  --sea: #583bce;
+  --foam: #e1dcff;
+  --buoy: #ffcf37;
+  background: #f5f7fe;
+  color: var(--ink);
+}
+.room {
+  width: min(95%, 1560px);
+  margin: auto;
+  overflow-wrap: anywhere;
+  font:
+    700 16px/1.5 Nunito,
+    system-ui,
+    sans-serif;
+}
+.room [hidden] {
+  display: none !important;
+}
+.room :focus-visible {
+  outline: 3px solid #8267fb;
+  outline-offset: 3px;
+}
+.room-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(294px, 24vw, 360px);
+  gap: clamp(18px, 2vw, 32px);
+  align-items: start;
+}
+.room-main {
+  min-width: 0;
+}
+.launch {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #0b2444;
+  overflow: hidden;
+  color: white;
+  border-radius: 28px;
+  min-height: clamp(385px, 35vw, 534px);
+  box-shadow: 0 7px 18px #1939761a;
+}
+.launch .art,
+.launch:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.launch:before {
+  content: '';
+  background: linear-gradient(90deg, #061532f7, #0b2140cf 30%, #09193691 47%, transparent 76%);
+  z-index: -1;
+}
+[dir='rtl'] .launch:before,
+[dir='rtl'] .launch .art {
+  transform: scaleX(-1);
+}
+.launch .copy {
+  padding: clamp(26px, 3vw, 54px);
+  width: 58%;
+  text-shadow: 0 2px 6px #07152d75;
+}
+.room .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 850;
+}
+.room .meta bdi {
+  background: #e2f8ff;
+  color: #13345f;
+  border-radius: 10px;
+  padding: 4px 10px;
+  text-shadow: none;
+}
+.room h1 {
+  font-size: clamp(36px, 3.6vw, 60px);
+  font-weight: 1000;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  margin: 17px 0 12px;
+  text-wrap: balance;
+}
+.room h1:lang(ar),
+.room h1:lang(hi) {
+  letter-spacing: normal;
+}
+.room p {
+  margin: 9px 0;
+}
+.room .copy p {
+  line-height: 1.6;
+  font-size: clamp(16px, 1.22vw, 20px);
+  max-width: 32em;
+}
+.room button,
+.room summary {
+  cursor: pointer;
+}
+.room #play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--buoy);
+  border: 0;
+  box-shadow: 0 5px #d88c0d;
+  border-radius: 18px;
+  font-weight: 1000;
+  font-size: clamp(19px, 1.5vw, 24px);
+  min-width: 58%;
+  color: #152747;
+  padding: 14px 28px;
+  margin: 16px 0 8px;
+}
+.room #play:hover {
+  background: #ffde5b;
+  transform: translateY(-2px);
+}
+.room #play:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px #d88c0d;
+}
+.room #play svg {
+  flex-shrink: 0;
+}
+.room .copy .fallback {
+  font-size: 14px;
+}
+.room .fallback:empty {
+  display: none;
+}
+.room .guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+.room .panel {
+  background: white;
+  padding: clamp(16px, 1.8vw, 28px);
+  border-radius: 22px;
+  border: 1px solid #e5e9f5;
+  line-height: 1.68;
+  color: #374866;
+  min-width: 0;
+}
+.room .panel h2 {
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.2;
+  font-size: clamp(21px, 1.65vw, 28px);
+  margin: 0 0 16px;
+  font-weight: 950;
+}
+.room .lesson {
+  background: #f0edff;
+  border-color: #e3defb;
+}
+.room .panel a,
+.room summary {
+  color: var(--sea);
+  text-underline-offset: 3px;
+}
+@media (max-width: 1080px) {
+  .room-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .room .launch {
+    min-height: 360px;
+  }
+  .room .launch .copy {
+    width: 60%;
+  }
+}
+@media (max-width: 740px) {
+  .room .guide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 15px 0;
+  }
+  .room .launch .copy {
+    width: 70%;
+    padding: 22px;
+  }
+  .room .launch {
+    border-radius: 21px;
+    min-height: 320px;
+  }
+  .room .meta {
+    font-size: 13px;
+  }
+  .room h1 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 540px) {
+  .room {
+    width: 93%;
+  }
+  .room .launch {
+    padding-top: 42%;
+    align-items: end;
+  }
+  .room .launch .art {
+    height: auto;
+    aspect-ratio: 1.52;
+    object-position: 65% center;
+  }
+  .room .launch:before {
+    background: linear-gradient(transparent 23vw, #0b2444 60vw);
+  }
+  .room .launch .copy {
+    padding: 12px 18px 19px;
+    width: 100%;
+  }
+  .room h1 {
+    margin: 10px 0 8px;
+    font-size: 30px;
+  }
+  .room #play {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+  }
+}

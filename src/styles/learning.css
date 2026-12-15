@@ -1,0 +1,536 @@
+@font-face {
+  font-family: Nunito;
+  src: url(/learn/nunito.woff2) format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+.learn {
+  --ink: #152747;
+  --purple: #6446e9;
+  --line: #dce2ec;
+  --quiet: #50617c;
+  background: #f7f9fd;
+  color: var(--ink);
+  font:
+    700 16px/1.4 Nunito,
+    'Avenir Next',
+    system-ui,
+    sans-serif;
+  min-height: 100vh;
+}
+.learn :where(h1, h2, h3, p) {
+  margin: 0;
+}
+.learn [hidden] {
+  display: none !important;
+}
+.learn svg {
+  flex-shrink: 0;
+}
+.learn a {
+  color: inherit;
+  text-decoration: none;
+}
+.learn .wrap {
+  width: min(91%, 1260px);
+  margin: auto;
+}
+.learn button,
+.learn label,
+.learn nav a,
+.learn .primary,
+.learn .archive a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.learn button,
+.learn label,
+.learn .archive a {
+  background: white;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  min-height: 42px;
+  padding: 8px 17px;
+}
+.learn :focus-visible,
+.learn label:focus-within,
+.learn form:focus-within {
+  outline: 3px solid #8466fc;
+  outline-offset: 3px;
+}
+.learn label {
+  position: relative;
+  white-space: nowrap;
+}
+.learn select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.learn header {
+  background: white;
+  border-bottom: 1px solid #e5eaf4;
+}
+.learn .mast,
+.learn nav,
+.learn .brand,
+.learn form,
+.learn .toolbar,
+.learn footer,
+.learn .info,
+.learn .skill {
+  display: flex;
+  align-items: center;
+}
+.learn .mast {
+  min-height: 80px;
+  gap: clamp(15px, 2.1vw, 34px);
+}
+.learn .brand {
+  font-size: 27px;
+  letter-spacing: -1.2px;
+  font-weight: 950;
+}
+.learn .brand b {
+  color: var(--purple);
+  font-weight: inherit;
+}
+.learn .brand img {
+  margin-right: 8px;
+  object-fit: contain;
+}
+.learn nav {
+  gap: 26px;
+}
+.learn nav a {
+  height: 80px;
+  position: relative;
+  white-space: nowrap;
+  color: var(--quiet);
+}
+.learn nav a.active,
+.learn nav a:hover,
+.learn footer a:hover {
+  color: var(--purple);
+}
+.learn nav .active:after {
+  content: '';
+  height: 3px;
+  background: currentColor;
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  border-radius: 3px;
+}
+.learn form {
+  flex: 1;
+  max-width: 352px;
+  margin-inline-start: auto;
+  padding: 0 16px;
+  gap: 10px;
+  color: #73819a;
+  background: #f4f6fb;
+  border: 1px solid #e4e9f1;
+  border-radius: 24px;
+  height: 44px;
+  min-width: 145px;
+}
+.learn input {
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  font-size: 15px;
+  outline: none !important;
+  border: none;
+  color: var(--ink);
+  font-weight: 650;
+}
+.learn input::placeholder {
+  color: #687893;
+}
+.learn .language {
+  padding: 0;
+  border: none;
+  gap: 7px;
+  font-size: 15px;
+}
+.learn .primary {
+  color: white;
+  background: var(--purple);
+  border-color: transparent;
+}
+.learn .primary {
+  border-radius: 28px;
+  padding: 12px 21px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.learn .account {
+  font-size: 15px;
+}
+.learn h2,
+.learn h3 {
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+}
+.learn #score:empty {
+  display: none;
+}
+.learn #surprise svg {
+  color: var(--purple);
+}
+.learn #games {
+  scroll-margin: 18px;
+  padding-top: 32px;
+}
+.learn .toolbar {
+  gap: 12px;
+}
+.learn h2 {
+  font-size: clamp(27px, 2.35vw, 34px);
+  margin-inline-end: auto;
+}
+.learn .toolbar label {
+  min-height: 40px;
+  font-size: 15px;
+  padding: 8px 15px;
+}
+.learn .toolbar label svg:last-of-type {
+  margin-inline-start: 4px;
+}
+.learn .group-1 {
+  --accent: #2564d9;
+  --pale: #eaf2ff;
+}
+.learn .group-2 {
+  --accent: #07865a;
+  --pale: #e1f8ef;
+}
+.learn .group-5 {
+  --accent: #8742cf;
+  --pale: #f4eaff;
+}
+.learn .group-4 {
+  --accent: #d53f78;
+  --pale: #ffebf4;
+}
+.learn .group-3 {
+  --accent: #af5a09;
+  --pale: #fff1db;
+}
+.learn .skill {
+  color: var(--accent, var(--purple));
+}
+.learn .tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 21px;
+}
+.learn article {
+  position: relative;
+  box-shadow:
+    0 3px 8px #14284909,
+    0 1px 3px #1428490d;
+  background: white;
+  border-radius: 20px;
+  min-width: 0;
+  outline: 1px solid #14284909;
+}
+.learn article > a {
+  display: block;
+  border-radius: inherit;
+  height: 100%;
+}
+.learn .art {
+  aspect-ratio: 1.73;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+  position: relative;
+  background: #e7eff8;
+}
+.learn .art img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.learn .art small {
+  position: absolute;
+  bottom: 9px;
+  inset-inline-start: 10px;
+  background: #142849e0;
+  color: white;
+  padding: 3px 9px;
+  border-radius: 15px;
+}
+.learn .save {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  background: #fffffff5;
+  box-shadow: 0 2px 6px #15274724;
+  min-height: 35px;
+  width: 35px;
+  padding: 0;
+  border: 0;
+}
+.learn .save[aria-pressed='true'] {
+  color: #e73a6b;
+}
+.learn .save[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.learn .caption {
+  padding: 16px 17px 18px;
+}
+.learn h3 {
+  font-size: clamp(18px, 1.53vw, 22px);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.learn .info {
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  margin-top: 11px;
+  font-weight: 800;
+}
+.learn .info span {
+  padding: 5px 9px;
+  border-radius: 9px;
+}
+.learn .age {
+  color: #4c5b74;
+  background: #f0f3f8;
+}
+.learn .skill {
+  background: var(--pale, #f2edff);
+  gap: 5px;
+}
+.learn .archive,
+.learn .empty {
+  margin: 32px auto;
+  text-align: center;
+}
+.learn .archive a {
+  color: var(--purple);
+}
+.learn footer {
+  border-top: 1px solid var(--line);
+  padding: 26px 0;
+  gap: 24px;
+  color: var(--quiet);
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.learn footer strong {
+  margin-inline-end: auto;
+}
+.learn .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.learn :is(h1, h2, h3):is(:lang(hi), :lang(ar)) {
+  letter-spacing: normal;
+}
+@media (hover: hover) {
+  .learn button:hover,
+  .learn label:hover,
+  .learn .archive a:hover {
+    color: var(--purple);
+    border-color: var(--purple);
+  }
+  .learn .primary:hover {
+    background: #5034d3;
+  }
+  .learn article:hover {
+    box-shadow: 0 10px 23px #1428491a;
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .learn article,
+  .learn button,
+  .learn a {
+    transition:
+      transform 0.18s,
+      box-shadow 0.18s,
+      background-color 0.18s,
+      color 0.18s;
+  }
+}
+@media (max-width: 1120px) {
+  .learn nav .active {
+    display: none;
+  }
+  .learn .mast {
+    gap: 18px;
+  }
+  .learn .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 890px) {
+  .learn .mast {
+    flex-wrap: wrap;
+    gap: 10px 17px;
+    padding: 13px 0;
+  }
+  .learn form {
+    order: 5;
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .learn nav {
+    margin-inline-start: auto;
+  }
+  .learn nav a {
+    height: auto;
+  }
+  .learn .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+@media (max-width: 680px) {
+  .learn .wrap {
+    width: 92%;
+  }
+  .learn .mast {
+    gap: 10px;
+  }
+  .learn .brand {
+    font-size: 21px;
+  }
+  .learn .brand img {
+    width: 34px;
+    height: 34px;
+    margin-right: 4px;
+  }
+  .learn nav {
+    order: 6;
+    width: 100%;
+    justify-content: space-between;
+    padding: 3px 1px;
+  }
+  .learn nav .active {
+    display: inline-flex;
+  }
+  .learn nav .active:after {
+    display: none;
+  }
+  .learn nav a {
+    font-size: 14px;
+    height: 28px;
+  }
+  .learn .language {
+    margin-inline-start: auto;
+    font-size: 13px;
+    gap: 3px;
+  }
+  .learn .language svg:last-of-type {
+    display: none;
+  }
+  .learn .account {
+    padding: 9px 12px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .learn .account svg {
+    display: none;
+  }
+  .learn form {
+    height: 39px;
+  }
+  .learn #games {
+    padding-top: 23px;
+  }
+  .learn .toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .learn .toolbar label {
+    font-size: 13px;
+    padding: 7px 12px;
+    min-height: 37px;
+    gap: 6px;
+  }
+  .learn h2 {
+    font-size: 25px;
+    width: 100%;
+    margin-bottom: 5px;
+  }
+  .learn .toolbar svg {
+    width: 16px;
+  }
+  .learn .tiles {
+    gap: 13px 10px;
+  }
+  .learn article {
+    border-radius: 14px;
+  }
+  .learn .art {
+    border-radius: 14px 14px 0 0;
+    aspect-ratio: 1.37;
+  }
+  .learn .save {
+    min-height: 32px;
+    width: 32px;
+    top: 7px;
+    inset-inline-end: 7px;
+  }
+  .learn .caption {
+    padding: 11px;
+  }
+  .learn h3 {
+    font-size: 16px;
+  }
+  .learn .info {
+    font-size: 12px;
+    gap: 5px;
+    margin-top: 7px;
+  }
+  .learn .info span {
+    padding: 3px 6px;
+  }
+  .learn .skill svg {
+    display: none;
+  }
+  .learn footer {
+    gap: 12px;
+  }
+}
+
+.learn #surprise:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.learn .empty p {
+  margin-bottom: 12px;
+}
+@media (max-width: 365px) {
+  .learn .account span {
+    display: none;
+  }
+  .learn .account svg {
+    display: block;
+  }
+  .learn .account {
+    padding: 9px;
+    border-radius: 50%;
+  }
+  .learn .toolbar label {
+    max-width: 100%;
+  }
+}

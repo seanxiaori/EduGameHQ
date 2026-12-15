@@ -1,0 +1,161 @@
+import { playerUI } from '../data/player-ui';
+import ui from '../data/tideport-ui.json';
+import type { Locale } from '../data/tideport';
+import { bindFavorite } from '../utils/learning-favorites';
+import { rememberGame } from '../utils/recent-games';
+
+const deck = document.querySelector<HTMLElement>('[data-game-player]')!;
+const slug = deck.dataset.gameSlug!;
+const intro = document.getElementById('intro')!;
+const play = document.getElementById('play') as HTMLButtonElement;
+const player = document.getElementById('player')!;
+const frame = player.querySelector('iframe')!;
+const after = document.querySelector<HTMLElement>('.after-player')!;
+const btn = (selector: string) => deck.querySelector<HTMLButtonElement>(selector)!;
+const refresh = btn('#restart');
+const details = btn('#show-info');
+const expand = btn('[data-fullscreen-player]');
+const save = btn('#game-save');
+const share = btn('#game-share');
+const how = document.getElementById('how');
+const external = deck.querySelector<HTMLAnchorElement>('#external')!;
+const dialog = deck.querySelector<HTMLDialogElement>('dialog')!;
+const field = dialog.querySelector('input')!;
+const status = dialog.querySelector('p')!;
+const native = btn('#native-share');
+let language = document.documentElement.lang as Locale;
+let text = playerUI(language);
+const label = (el: HTMLElement, value: string) => {
+  el.title = value;
+  el.setAttribute('aria-label', value);
+  el.querySelector('span')!.textContent = value;
+};
+const favoriteLabel = () =>
+  label(save, save.getAttribute('aria-pressed') === 'true' ? text.saved : text.favorite);
+bindFavorite(save, slug);
+new MutationObserver(favoriteLabel).observe(save, { attributes: true, attributeFilter: ['aria-pressed'] });
+const expanded = () => deck.classList.contains('expanded');
+function sync() {
+  language = document.documentElement.lang as Locale;
+  text = playerUI(language);
+  const labels = ui[language];
+  favoriteLabel();
+  label(share, text.share);
+  label(refresh, text.reload);
+  label(details, labels.details);
+  label(external, play.dataset.destination ? text.standalone : labels.external);
+  label(expand, expanded() ? text.exit : labels.full);
+  label(btn('#copy-link'), text.copyLink);
+  label(native, text.share);
+  btn('#share-close').setAttribute('aria-label', text.close);
+  field.setAttribute('aria-label', text.share);
+  if (frame.hasAttribute('src')) play.querySelector('span')!.textContent = text.resume;
+}
+sync();
+new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+const remember = () => {
+  if (window.self === window.top) rememberGame(slug);
+};
+external.addEventListener('click', remember);
+document.getElementById('standalone')?.addEventListener('click', remember);
+function load() {
+  frame.src = frame.dataset.src!;
+  frame.focus({ preventScroll: true });
+}
+function showGame() {
+  intro.hidden = true;
+  if (how) {
+    how.hidden = true;
+    external.hidden = false;
+  }
+  player.hidden = details.hidden = after.hidden = false;
+  refresh.disabled = false;
+  if (!frame.hasAttribute('src')) {
+    remember();
+    load();
+    sync();
+  }
+  deck.scrollIntoView({ block: 'start' });
+  frame.focus({ preventScroll: true });
+}
+play.onclick = showGame;
+refresh.onclick = () => {
+  if (confirm(text.confirmReload)) load();
+};
+function setExpanded(on: boolean) {
+  deck.classList.toggle('expanded', on);
+  expand.setAttribute('aria-pressed', String(on));
+  expand.querySelectorAll('i').forEach((icon, index) => (icon.hidden = index !== Number(on)));
+  label(expand, on ? text.exit : ui[language].full);
+  if (!on) deck.scrollIntoView({ block: 'nearest' });
+}
+async function collapse() {
+  if (document.fullscreenElement === deck) await document.exitFullscreen().catch(() => {});
+  setExpanded(false);
+}
+document.addEventListener('fullscreenchange', () => setExpanded(document.fullscreenElement === deck));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && expanded() && !dialog.open && !document.fullscreenElement) setExpanded(false);
+});
+expand.onclick = async () => {
+  if (expanded()) return collapse();
+  if (player.hidden) showGame();
+  // Mobile browsers without the Fullscreen API can still fill the viewport.
+  if (document.fullscreenEnabled && deck.requestFullscreen) {
+    try {
+      await deck.requestFullscreen();
+      return;
+    } catch {}
+  }
+  setExpanded(true);
+};
+details.onclick = async () => {
+  if (expanded()) await collapse();
+  player.hidden = details.hidden = after.hidden = true;
+  refresh.disabled = true;
+  intro.hidden = false;
+  if (how) {
+    how.hidden = false;
+    external.hidden = true;
+  }
+  deck.scrollIntoView({ block: 'start' });
+  play.focus({ preventScroll: true });
+};
+share.onclick = () => {
+  const title = deck.querySelector('h1')!.textContent!.trim();
+  dialog.querySelector('h2')!.textContent = title;
+  field.value = new URL(location.pathname, 'https://www.edugamehq.com').href;
+  native.hidden = typeof navigator.share !== 'function';
+  status.textContent = '';
+  dialog.showModal();
+  field.select();
+};
+field.onclick = () => field.select();
+btn('#share-close').onclick = () => dialog.close();
+dialog.onclick = (e) => {
+  if (e.target !== dialog) return;
+  const { left, right, top, bottom } = dialog.getBoundingClientRect();
+  if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) dialog.close();
+};
+btn('#copy-link').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(field.value);
+    status.textContent = text.linkCopied;
+  } catch {
+    field.focus();
+    field.select();
+    status.textContent = ui[language].manual;
+  }
+};
+native.onclick = async () => {
+  try {
+    await navigator.share({ title: dialog.querySelector('h2')!.textContent!, url: field.value });
+  } catch (error) {
+    if ((error as Error).name !== 'AbortError') {
+      field.focus();
+      field.select();
+      status.textContent = ui[language].manual;
+    }
+  }
+};

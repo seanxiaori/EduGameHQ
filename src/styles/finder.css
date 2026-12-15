@@ -1,0 +1,536 @@
+.finder {
+  margin-bottom: 17px;
+}
+.stages,
+.fields {
+  display: grid;
+  gap: clamp(5px, 0.65vw, 12px);
+}
+.stages {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.learn .stages button {
+  --tone: #145d49;
+  --wash: #d1f6e5;
+  background: var(--wash);
+  color: var(--tone);
+  padding: 9px 3px;
+  gap: clamp(4px, 0.6vw, 12px);
+  border: 2px solid transparent;
+  border-radius: 15px;
+  min-width: 0;
+  line-height: 1.15;
+}
+.learn .stages button:nth-child(2) {
+  --tone: #2156a8;
+  --wash: #d9ebff;
+}
+.learn .stages button:nth-child(3) {
+  --tone: #6740b9;
+  --wash: #ece3ff;
+}
+.learn .stages button:nth-child(4) {
+  --tone: #a44b10;
+  --wash: #ffebc6;
+}
+.learn .stages button:nth-child(5) {
+  --tone: #aa365d;
+  --wash: #ffe1ee;
+}
+.learn .stages button:is(:hover, [aria-pressed='true']) {
+  border-color: var(--tone);
+}
+.learn .stages button[aria-pressed='true'] {
+  box-shadow: 0 3px 0 var(--tone);
+  background: white;
+}
+.stages bdi,
+.stages small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.stages bdi {
+  font-size: clamp(15px, 1.12vw, 19px);
+  font-weight: 950;
+}
+.stages small {
+  font-size: 12px;
+  margin-top: 4px;
+}
+.fields {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 11px;
+}
+.fields:has(#gameLanguage) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.learn .fields :is(label, #show-modes) {
+  border-radius: 13px;
+  gap: 7px;
+  padding: 7px 12px;
+  min-height: 40px;
+  font-size: 14px;
+  min-width: 0;
+}
+.fields span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fields svg:first-child {
+  color: var(--purple);
+}
+.fields svg:last-of-type {
+  margin-inline-start: auto;
+}
+.learn .fields .chosen {
+  border-color: var(--purple);
+  color: #5235b7;
+}
+.finder .selection,
+.subtopics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+}
+.learn .finder .subtopics button {
+  font-size: 13px;
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 12px;
+}
+.learn .subtopics [aria-pressed='true'] {
+  background: var(--purple);
+  color: white;
+  border-color: transparent;
+}
+#summary {
+  font-size: 14px;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+}
+.learn .finder .selection #reset {
+  margin: 0;
+  margin-inline-start: auto;
+  font-size: 13px;
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--purple);
+  padding: 3px;
+}
+.learn .trail {
+  margin: 9px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+}
+.learn .trail:empty {
+  display: none;
+}
+.learn .extra h3 {
+  margin-block: 22px 14px;
+  font-size: 19px;
+}
+.learn .extra article h3 {
+  margin-block: 0;
+}
+.learn .extra .tiles {
+  margin-top: 12px;
+}
+.learn .origins {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #5b45c0;
+  margin-bottom: 10px;
+}
+.learn .group-0 {
+  --accent: #135c98;
+  --pale: #dff3ff;
+}
+.learn .group-6 {
+  --accent: #086247;
+  --pale: #d8f9eb;
+}
+.learn .fields select {
+  font-size: 16px;
+}
+@media (max-width: 1260px) {
+  .campus .stages button {
+    gap: 4px;
+  }
+  .campus .stages img {
+    width: 23px;
+    height: 23px;
+  }
+}
+@media (min-width: 620px) and (max-width: 1010px), (max-width: 580px) {
+  .campus .stages img {
+    display: none;
+  }
+  .campus .fields label {
+    font-size: 12px;
+    padding: 6px;
+    gap: 3px;
+  }
+  .campus .fields label svg:first-child {
+    display: none;
+  }
+}
+@media (max-width: 910px) {
+  .learn .stages button {
+    border-radius: 12px;
+    flex-direction: column;
+    padding: 7px 2px;
+  }
+  .stages bdi {
+    font-size: 14px;
+  }
+  .stages small {
+    font-size: 11px;
+  }
+  .learn .fields :is(label, #show-modes) {
+    padding: 6px 8px;
+    font-size: 13px;
+    gap: 4px;
+  }
+}
+@media (max-width: 760px) {
+  .fields label:has(#gameLanguage) {
+    grid-column: 1 / -1;
+  }
+  .learn .stages img {
+    display: none;
+  }
+  .learn .fields,
+  .fields:has(#gameLanguage) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .campus .fields label svg:first-child {
+    display: block;
+  }
+  .learn .fields :is(label, #show-modes) {
+    min-height: 37px;
+  }
+  .learn .stages bdi {
+    font-size: 13px;
+  }
+  .learn .stages small {
+    font-size: 11px;
+  }
+  .learn .trail {
+    font-size: 11px;
+  }
+}
+@media (max-width: 385px) {
+  .learn .stages small {
+    font-size: 10px;
+  }
+  .learn .stages bdi {
+    font-size: 12px;
+  }
+  .learn .stages button {
+    border-radius: 10px;
+    padding-inline: 0;
+  }
+  .learn .stages {
+    gap: 3px;
+  }
+}
+.learn .tracks {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+.learn .tracks button {
+  border-radius: 15px;
+  font-size: 14px;
+  padding: 10px 5px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  flex-direction: column;
+  gap: 5px;
+}
+.learn .tracks button[aria-pressed='true'] {
+  background: #6546ed;
+  color: white;
+  border-color: #6546ed;
+  box-shadow: 0 3px 0 #432bb8;
+}
+.learn .tracks button[aria-pressed='false']:hover {
+  background: var(--pale);
+  color: var(--accent);
+  border-color: currentColor;
+}
+.learn .art.placeholder-art {
+  background: radial-gradient(circle at center, #fff, var(--pale, #e6efff));
+  display: grid;
+  place-items: center;
+}
+.learn .art.placeholder-art img {
+  max-width: 88px;
+  max-height: 88px;
+  width: 38%;
+  height: 60%;
+  object-fit: contain;
+  transform: rotate(-7deg);
+}
+.learn article .quick-play {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 9px auto auto 9px;
+  color: #3a270d;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(#ffed7a, #ffc526);
+  border-radius: 50%;
+  box-shadow:
+    0 2px 0 #dd8613,
+    0 2px 6px #09193338;
+}
+.learn article .quick-play:hover {
+  transform: scale(1.1);
+}
+[dir='rtl'] .learn article .quick-play {
+  inset: 9px 9px auto auto;
+}
+@media (max-width: 960px) {
+  .learn .tracks {
+    gap: 6px;
+  }
+  .learn .tracks button {
+    flex-direction: row;
+    font-size: 13px;
+  }
+  .learn .tracks img {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-width: 550px) {
+  .learn .tracks button {
+    flex-direction: column;
+    font-size: 12px;
+    padding: 6px 3px;
+  }
+}
+
+.learn .finder .age-note {
+  font-size: 13px;
+  color: var(--quiet);
+  margin-top: 6px;
+}
+.campus #games .browse-all {
+  display: inline-flex;
+  align-items: center;
+  color: var(--purple);
+  font-size: 14px;
+  font-weight: 850;
+  gap: 3px;
+  padding: 7px;
+}
+[dir='rtl'] .browse-all svg {
+  transform: rotate(180deg);
+}
+.campus .topics button small {
+  font-size: 12px;
+}
+@media (max-width: 680px) {
+  .campus #games .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .campus #games .browse-all {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .campus .toolbar h2 {
+    margin-inline-end: auto;
+  }
+}
+@media (max-width: 360px) {
+  .campus #surprise span {
+    display: none;
+  }
+}
+
+/* Availability is specific to each workbook subject, topic or play style. */
+
+.learn .tracks button {
+  position: relative;
+  padding: 9px 3px;
+  min-height: 86px;
+  justify-content: center;
+}
+.learn [data-soon] small {
+  font-size: 11px;
+  line-height: 1.25;
+  color: #69508f;
+  background: #f0eaff;
+  border-radius: 7px;
+  display: inline-block;
+  padding: 2px 6px;
+  font-weight: 850;
+}
+.learn [data-soon][aria-pressed='true'] small {
+  color: inherit;
+  background: #ffffff30;
+}
+.learn .group-7 {
+  --accent: #835112;
+  --pale: #fff3ce;
+}
+.learn .group-8 {
+  --accent: #a43063;
+  --pale: #ffe9f5;
+}
+.learn .finder .subtopics button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  min-height: 44px;
+}
+.learn .finder .subtopics img {
+  object-fit: contain;
+  flex: none;
+}
+.mode-field {
+  position: relative;
+  min-width: 0;
+}
+.mode-field :is(label, #show-modes) {
+  width: 100%;
+  height: 100%;
+}
+.learn .mode-field select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.learn .mode-field:focus-within {
+  border-radius: 13px;
+  outline: 2px solid var(--purple);
+}
+.learn .fields .mode-field.chosen :is(button, label),
+.learn #show-modes[aria-expanded='true'] {
+  color: var(--purple);
+  border-color: currentColor;
+}
+.learn #show-modes[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.upcoming p {
+  width: 100%;
+  text-align: center;
+  font-size: 15px;
+  color: var(--quiet);
+}
+.mode-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(106px, 1fr));
+  gap: 7px;
+  margin-block: 6px 14px;
+}
+.learn .mode-buttons button {
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 5px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.learn .mode-buttons button[aria-pressed='true'] {
+  color: white;
+  background: var(--purple);
+}
+.upcoming {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  border-radius: 20px;
+  gap: 12px;
+  padding: 22px 10px;
+  background: white;
+  margin-top: 14px;
+}
+.upcoming strong {
+  font-size: 20px;
+}
+.upcoming span {
+  color: #6443c3;
+  font-size: 15px;
+}
+@media (max-width: 1270px) {
+  .learn .tracks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .learn .tracks button {
+    min-height: 56px;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 790px) {
+  .learn .tracks button {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .learn .tracks button[data-soon] small {
+    padding: 1px 3px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 520px) {
+  .learn .tracks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .learn .tracks button {
+    display: grid;
+    grid-template-columns: 32px auto;
+    justify-content: start;
+    text-align: start;
+    padding: 5px 8px;
+    gap: 1px 7px;
+    font-size: 13px;
+    min-height: 48px;
+  }
+  .learn .tracks button:first-child {
+    display: flex;
+    justify-content: flex-start;
+  }
+  .learn .tracks button img {
+    width: 29px;
+    height: 29px;
+    grid-row: 1 / span 2;
+  }
+  .learn .tracks button:not([data-soon]) span {
+    grid-row: 1 / span 2;
+  }
+  .learn .tracks button[data-soon] small {
+    justify-self: start;
+  }
+  .mode-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.learn .tracks button span {
+  text-wrap: balance;
+}
+@media (min-width: 1271px) and (max-width: 1380px) {
+  .learn .tracks button:lang(zh) {
+    font-size: 13px;
+  }
+}

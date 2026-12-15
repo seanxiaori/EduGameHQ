@@ -1,0 +1,285 @@
+---
+import { counts } from '../data/game-index';
+import { subjectArt, modeArt, comingSoon } from '../data/finder';
+import SiteLanguage from './SiteLanguage.astro';
+import GameFinder from './GameFinder.astro';
+import LearningFooter from './LearningFooter.astro';
+import Layout from '../layouts/PreviewLayout.astro';
+import GameSpotlight from './GameSpotlight.astro';
+import HotPicks from './HotPicks.astro';
+import Icon from './LearnIcon.astro';
+import ui from '../data/tideport-ui.json';
+import { learning } from '../data/learning';
+import { locales, type Locale } from '../data/tideport';
+import '../styles/learning.css';
+import '../styles/spotlight.css';
+import '../styles/lobby.css';
+import { launches, skillArt, skillHeading } from '../data/spotlight';
+const lang = Astro.props.lang as Locale;
+const t = learning(lang);
+const { home, cards } = t;
+const family = home + 'family/';
+const site = 'https://www.edugamehq.com';
+const subjectIcons = ['games', 'math', 'science', 'globe', 'art', 'mind', 'heart', 'math', 'people'];
+const soon = comingSoon[lang];
+const isZh = lang === 'zh';
+const shortcuts = skillArt.flatMap(([slug, icon]) => {
+  const game = cards.find((c) => c.slug === slug);
+  return game ? [{ ...game, icon }] : [];
+});
+const title =
+  lang === 'en'
+    ? 'Free Educational Games for Kids'
+    : lang === 'zh'
+      ? '免费儿童教育游戏'
+      : t.headline! + t.highlight!;
+const path = (locale: Locale) => (locale === 'en' ? '/' : '/' + locale.toLowerCase() + '/');
+---
+
+<Layout
+  lang={lang}
+  title={title + ' | EduGameHQ'}
+  description={t.description!}
+  canonical={site + home}
+  robots="index, follow"
+  showAds={false}
+>
+  <Fragment slot="head">
+    <link rel="preload" as="font" href="/learn/nunito.woff2" type="font/woff2" crossorigin />
+    {locales.map((code) => <link rel="alternate" hreflang={code} href={site + path(code)} />)}
+    <link rel="alternate" hreflang="x-default" href={site + '/'} />
+    <meta property="og:image" content={site + '/learn/' + launches[0] + '-hero-1920.webp'} />
+    <meta property="og:title" content={title + ' | EduGameHQ'} />
+    <meta property="og:description" content={t.description} />
+  </Fragment>
+  <div class="learn campus" id="top">
+    <header>
+      <div class="wrap mast">
+        <a class="brand" id="brand" href={home} dir="ltr"
+          ><img width="48" height="44" src="/learn/icon.webp" alt="" />EduGame<b>HQ</b></a
+        >
+        <nav>
+          <a href="#games" class="active"
+            ><img width="27" height="27" src="/learn/icons/video_game.webp" alt="" />{t.gamesLabel}</a
+          >
+          <a href={family + '#daily'} class="daily"
+            ><img width="25" height="25" src="/learn/icons/trophy.webp" alt="" />{t.daily}<span id="score"
+            ></span></a
+          >
+          <a href={family + '#shelf'}
+            ><img width="25" height="25" src="/learn/icons/backpack.webp" alt="" />{t.mine}</a
+          >
+        </nav>
+        <form action={home + 'library/'} role="search">
+          <Icon name="search" /><input
+            type="search"
+            name="q"
+            id="find"
+            placeholder={t.search}
+            aria-label={t.search}
+            autocomplete="off"
+          />
+        </form>
+        <SiteLanguage {lang} />
+        <a class="primary account" href={family + '#account'} aria-label={t.account}
+          ><Icon name="user" size={19} /><span>{t.account}</span></a
+        >
+      </div>
+    </header>
+    <main>
+      <h1 class="sr">{title}</h1>
+      <div class="lobby">
+        <aside class="browse">
+          <div class="topics">
+            <h2>{isZh ? '游戏分类' : t.gamesLabel}</h2>
+            <button data-subject="" aria-pressed="true">
+              <img src="/learn/icons/video_game.webp" width="38" height="38" alt="" />
+              {isZh ? '全部学科' : t.all}
+            </button>
+            {
+              t.groups.map((name, i) => (
+                <button
+                  data-subject={i}
+                  data-soon={!counts.group[i] || undefined}
+                  class={'group-' + i}
+                  aria-pressed="false"
+                >
+                  <img src={'/learn/icons/' + subjectArt[i] + '.webp'} width="38" height="38" alt="" />
+                  <>
+                    <span>{name}</span>
+                    <small>{counts.group[i] || soon}</small>
+                  </>
+                </button>
+              ))
+            }
+          </div>
+          <div class="play-styles" role="group" aria-label={t.filterUI.mode}>
+            <h2>{isZh ? '选个玩法' : t.styles}</h2>
+            {
+              t.play.map((name, i) => (
+                <button data-style={i} data-soon={!counts.mode[i] || undefined} aria-pressed="false">
+                  <img src={'/learn/icons/' + modeArt[i] + '.webp'} width="40" height="40" alt="" />
+                  <span>{name}</span>
+                  {!counts.mode[i] && <small>{soon}</small>}
+                </button>
+              ))
+            }
+          </div>
+          <a href={home + 'library/'} class="all-library" data-library>
+            <img src="/learn/icons/books.webp" width="35" height="35" alt="" />{t.full}<Icon
+              name="right"
+              size={16}
+            />
+          </a>
+        </aside>
+        <div class="center">
+          <GameSpotlight {lang} {t} />
+          <section id="games">
+            <div class="toolbar">
+              <h2>
+                <img src="/learn/icons/rocket.webp" width="35" height="35" alt="" /><span>{t.explore}</span>
+              </h2>
+              <a class="browse-all" data-library href={home + 'library/'}
+                >{t.full}<Icon name="right" size={15} /></a
+              >
+              <button id="surprise" aria-label={t.surprise} title={t.surprise}
+                ><img src="/learn/icons/game_die.webp" alt="" width="25" height="25" /><span
+                  >{t.surprise}</span
+                ></button
+              >
+            </div>
+            <GameFinder {lang} {t} />
+            <div class="origins" hidden><Icon name="spark" size={16} />{t.filterUI.originals}<b></b></div>
+            <div id="matches" role="status" class="sr"></div>
+            <div class="tiles">
+              {
+                cards.map((g, i) => (
+                  <article
+                    class={'group-' + g.group}
+                    data-game={g.slug}
+                    data-destination={g.destination}
+                    data-cover={g.small || g.image}
+                    data-group={g.group}
+                    data-course={g.topic}
+                    data-mode={g.mode}
+                    data-min={g.min}
+                    data-max={g.max}
+                    data-terms={g.keywords}
+                  >
+                    <a href={g.url}>
+                      <div class="art">
+                        <img
+                          src={g.image}
+                          srcset={g.small ? g.small + ' 360w, ' + g.image + ' 640w' : undefined}
+                          sizes="(max-width:680px) 46vw, (max-width:999px) 31vw, 19vw"
+                          loading={i < 4 ? 'eager' : 'lazy'}
+                          width="640"
+                          height="425"
+                          alt=""
+                        />
+                        {g.fallback && <small lang="en">English</small>}
+                      </div>
+                      <div class="caption">
+                        <h3>{g.title}</h3>
+                        <div class="info">
+                          <>
+                            <span class="age">
+                              <bdi>{g.ages}</bdi>
+                            </span>
+                            <span class="skill">
+                              <Icon name={subjectIcons[g.group]} size={16} />
+                              {g.skill}
+                            </span>
+                          </>
+                        </div>
+                        <p class="trail">
+                          {t.groups[g.group]} › {g.topicName}
+                        </p>
+                      </div>
+                    </a>
+                    <a
+                      class="quick-play"
+                      data-launch={g.slug}
+                      href={g.destination}
+                      aria-label={ui[lang].play + ' · ' + g.title}
+                      title={ui[lang].play}
+                    >
+                      <Icon name="play" size={15} />
+                    </a>
+                    <button
+                      class="save"
+                      aria-pressed="false"
+                      title={t.family.favorites}
+                      aria-label={t.family.favorites + ' · ' + g.title}
+                    >
+                      <Icon name="heart" size={19} />
+                    </button>
+                  </article>
+                ))
+              }
+            </div>
+            <div class="empty" hidden><p>{t.empty}</p></div>
+            <div class="archive">
+              <a href={home + 'library/'} id="library" data-library>{t.full}<Icon name="right" size={16} /></a
+              >
+            </div>
+          </section>
+        </div>
+        <aside class="side">
+          <section class="shelf recent" hidden>
+            <h2>
+              <img width="28" height="28" alt="" src="/learn/icons/alarm_clock.webp" />{
+                isZh ? '最近在玩' : t.family.recent
+              }
+            </h2>
+            <div class="covers" id="recent-covers"></div>
+          </section>
+          <HotPicks {lang} {t} />
+          <a class="quest" href={family + '#daily'}>
+            <strong>{t.daily}</strong>
+            <span id="earned"
+              >{[1, 2, 3].map(() => <img alt="" src="/learn/icons/star.webp" width="26" height="26" />)}</span
+            >
+            <span class="quest-play"><Icon name="play" size={15} /></span>
+          </a>
+          <section class="shelf saved" hidden>
+            <h2>
+              <img width="26" height="26" alt="" src="/learn/icons/red_heart.webp" />{t.family.favorites}<a
+                href={family + '#shelf'}
+                aria-label={t.mine}><Icon name="right" /></a
+              >
+            </h2>
+            <div class="covers" id="saved-covers"></div>
+          </section>
+          <section class="shortcuts">
+            <h2>{skillHeading[lang]}</h2>
+            {
+              shortcuts.map((g) => (
+                <a
+                  class={'group-' + g.group}
+                  href={g.destination}
+                  data-launch={g.slug}
+                  title={g.title + ' · ' + g.ages}
+                >
+                  <img width="28" height="28" alt="" src={'/learn/icons/' + g.icon + '.webp'} />
+                  <span>
+                    {g.skill}
+                    {g.fallback ? ' · EN' : ''}
+                  </span>
+                </a>
+              ))
+            }
+          </section>
+        </aside>
+      </div>
+      <template id="cover">
+        <a
+          ><img alt="" width="360" height="225" referrerpolicy="no-referrer" />
+          <span><Icon name="play" size={16} /></span><strong></strong>
+        </a>
+      </template>
+    </main>
+    <LearningFooter {lang} {t} />
+  </div>
+  <script src="../scripts/learning.ts"></script>
+</Layout>

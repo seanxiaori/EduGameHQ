@@ -1,8 +1,18 @@
 ---
+import SiteHeader from './SiteHeader.astro';
+import LearningFooter from './LearningFooter.astro';
+import { playerUI } from '../data/player-ui';
+import GamePlayer from './GamePlayer.astro';
+import GameSuggestions from './GameSuggestions.astro';
+import GameRail from './GameRail.astro';
+import { learning } from '../data/learning';
+import { launches } from '../data/spotlight';
+import '../styles/game-room.css';
+import GameSwitch from './GameSwitch.astro';
 import OriginalEmbed from './OriginalEmbed.astro';
 import PreviewLayout from '../layouts/PreviewLayout.astro';
 import { originals, details, locales, type Locale } from '../data/tideport';
-const game = originals.find(g => g.slug === Astro.props.slug)!;
+const game = originals.find((g) => g.slug === Astro.props.slug)!;
 const abacus = game.slug === 'star-shell-abacus';
 const stash = game.slug === 'squirrel-winter-stash';
 const desk = game.slug === 'lost-and-found-desk';
@@ -12,144 +22,307 @@ const direct = bridge || garden || desk || stash || game.slug === 'seed-voyage' 
 const tide = game.slug === 'tideport-locks';
 const content = details(game) as Record<Locale, ReturnType<typeof details>[string]>;
 const t = content[Astro.props.lang as Locale];
-const categoryPath = game.category+'-games/';
+const collection = learning(t.lang);
+const card = collection.cards.find((c) => c.slug === game.slug)!;
+const banner = launches.some((slug) => slug === game.slug)
+  ? '/learn/' + game.slug + '-hero-1080.webp'
+  : card.image;
+if (!direct) {
+  for (const code of locales) {
+    const copy = learning(code);
+    const current = copy.cards.find((c) => c.slug === game.slug)!;
+    Object.assign(content[code], {
+      languageCode: code === 'zh' ? '中文' : code.split('-')[0]!.toUpperCase(),
+      library: copy.full,
+      mine: copy.mine,
+      search: copy.search,
+      subject: copy.groups[current.group],
+      course: current.topicName,
+      mode: copy.play[current.mode],
+      explore: copy.explore,
+      save: copy.family.favorites,
+      ages: current.ages,
+      ...Object.fromEntries(
+        copy.cards.flatMap((g) => [
+          ['option-' + g.slug, g.title + ' · ' + g.ages + ' · ' + g.skill],
+          ['title-' + g.slug, g.title],
+          ['skill-' + g.slug, g.skill],
+          ['age-' + g.slug, g.ages],
+        ]),
+      ),
+    });
+  }
+}
 ---
-<PreviewLayout title={t.pageTitle} description={t.description} lang={t.lang} canonical={t.canonical} robots="index, follow">
+
+<PreviewLayout
+  title={t.pageTitle}
+  description={t.description}
+  lang={t.lang}
+  canonical={t.canonical}
+  robots="index, follow"
+>
   <Fragment slot="head">
-    {locales.map(code => <link rel="alternate" hreflang={code} href={content[code].canonical} />)}
+    {locales.map((code) => <link rel="alternate" hreflang={code} href={content[code].canonical} />)}
     <link rel="alternate" hreflang="x-default" href={content.en.canonical} />
     <meta property="og:title" content={t.pageTitle} />
     <meta property="og:description" content={t.description} />
     <meta property="og:url" content={t.canonical} />
     <meta property="og:image" content={new URL(t.image, Astro.site).href} />
   </Fragment>
-    <script is:inline type="application/ld+json" set:html={JSON.stringify({
-      '@context':'https://schema.org','@type':'VideoGame',name:t.title,url:t.canonical,
-      description:t.description,image:new URL(t.image, Astro.site).href,gamePlatform:'Web browser',
-      inLanguage:game.uiLanguages,typicalAgeRange:bridge || garden ? '6-8' : desk ? '7-8' : stash ? '6-7' : abacus ? '5-8' : direct ? '6-10' : undefined,playMode:'SinglePlayer',isAccessibleForFree:true,
-      author:{'@type':'Organization',name:'EduGameHQ'}
-    })} />
-  <main data-slug={game.slug}>
-    <header>
-      <a id="brand" href={t.home} dir="ltr"><img src="/images/brand/edugamehq-icon-transparent.png" alt="" width="38" height="38" /> EduGameHQ</a>
-      <a class="catalog" data-route={categoryPath} href={t.catalog+categoryPath} data-label="category">{t.category}</a>
-      <select id="site-language" aria-label={t.language}>
-        {locales.map(code => <option lang={code} dir="auto" value={code} selected={code === t.lang}>{content[code].name}</option>)}
-      </select>
-    </header>
-    <section class="launch" id="intro">
-      <div class="cover">
-        {desk ? <picture>
-          <source media="(max-width:480px)" srcset={'/images/games/lost-and-found-desk/'+t.lang+'-narrow.png'} />
-          <img src={t.image} alt={t.coverAlt} width="1280" height="800" fetchpriority="high" />
-        </picture> : stash || bridge || garden ? <>
-          <figure><img alt={t.coverAlt} src={t.image} width={bridge ? 1580 : garden ? 1280 : 692} height={bridge ? 774 : garden ? 850 : 564} fetchpriority="high" /><figcaption>{t.beforeCaption ?? t.coverAlt}</figcaption></figure>
-          <figure><img alt={t.afterAlt} src={t.afterImage} width={bridge ? 1580 : garden ? 1280 : 692} height={bridge ? 774 : garden ? 850 : 564} /><figcaption>{t.afterCaption ?? t.afterAlt}</figcaption></figure>
-        </> : <img alt={t.coverAlt} src={t.image} width={abacus ? 960 : direct ? 1280 : 1120} height={abacus ? 936 : direct ? 720 : 840} fetchpriority="high" />}
-      </div>
-      <div class="copy">
-        <div class="meta"><span data-label="topic">{t.topic}</span><span data-label="age" dir={direct && !bridge && !garden && !desk && !stash ? "ltr" : undefined}>{t.ageLabel ?? t.age}</span><span data-label="count">{t.count}</span></div>
-        <h1 data-label="title">{t.title}</h1>
-        <p data-label="description">{t.description}</p>
-        {direct && <details class="game-languages">
-          <summary>{t.languages} · <bdi>{t.name}</bdi></summary>
-          {locales.filter(code => game.uiLanguages?.includes(code)).map(code => <bdi lang={code}>{content[code].name}</bdi>)}
-        </details>}
-        {!direct && <p class="fallback" data-label="fallback">{t.fallback}</p>}
-        <button id="play" type="button" data-destination={direct ? t.url : undefined}>
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.9Q5 1.5 7.2 2.7L21 10.5Q23.3 12 21 13.5L7.2 21.3Q5 22.5 5 20.1Z"/></svg>
-          <span data-label="play">{t.play}</span>
-        </button>
-        {direct ? <p class="resume">{t.resume}</p> : <noscript><a href={t.url}>{t.external}</a></noscript>}
-      </div>
-    </section>
-    {!direct && <section hidden id="player" data-game-player data-game-progress={tide ? "" : undefined} data-game-slug={game.slug} data-game-category={game.category} data-embed-host="games.edugamehq.com">
-      <div class="tools">
-        <button type="button" id="show-info" data-label="details">{t.details}</button>
-        <button type="button" data-fullscreen-player data-label="full">{t.full}</button>
-      </div>
-      <iframe data-src={t.url} title={t.title} class="preview-player" allow="autoplay; fullscreen" allowfullscreen></iframe>
-      <a id="external" href={t.url} target="_blank" rel="noopener noreferrer" data-label="external">{t.external}</a>
-    </section>}
-    <article id="guide">
-      <section>
-        <h2 data-label="how">{t.how}</h2>
-        {t.flags && <p>{t.flags}</p>}
-        <p data-label="instructions">{direct && t.dir === 'rtl'
-          ? t.instructions.split(abacus ? /([0-9]+)/ : /([123])/).map((part: string, i: number) => i % 2 ? <bdi dir="ltr">{part}</bdi> : part)
-          : t.instructions}</p>
-        {t.pair && <p>{t.pair}</p>}
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'VideoGame',
+      name: t.title,
+      url: t.canonical,
+      description: t.description,
+      image: new URL(t.image, Astro.site).href,
+      gamePlatform: 'Web browser',
+      inLanguage: game.uiLanguages,
+      typicalAgeRange:
+        bridge || garden
+          ? '6-8'
+          : desk
+            ? '7-8'
+            : stash
+              ? '6-7'
+              : abacus
+                ? '5-8'
+                : direct
+                  ? '6-10'
+                  : undefined,
+      playMode: 'SinglePlayer',
+      isAccessibleForFree: true,
+      author: { '@type': 'Organization', name: 'EduGameHQ' },
+    })}
+  />
+  <SiteHeader lang={t.lang} original />
+  <main class="room" data-slug={game.slug}>
+    <GameSwitch lang={t.lang} slug={game.slug} />
+    <div class="room-grid">
+      <div class="room-main">
+        <GamePlayer
+          lang={t.lang}
+          slug={game.slug}
+          title={t.title}
+          category={game.category}
+          src={t.url}
+          tracks={tide}
+          poster={card.small || card.image}
+          standalone={direct}
+        >
+          <section class="launch" id="intro" slot="intro">
+            <img class="art" alt="" src={banner} width="1080" height="620" fetchpriority="high" />
+            <div class="copy">
+              <div class="meta">
+                <bdi data-label="ages">{card.ages}</bdi><span data-label="topic">{t.topic}</span><span
+                  data-label="count">{t.count}</span
+                >
+              </div>
+              <h1 data-label="title">{t.title}</h1>
+              <p data-label="description">{t.description}</p>
+              {!direct && <p class="fallback" data-label="fallback" set:text={t.fallback} />}
+              <button id="play" type="button" data-destination={direct ? t.url : undefined}>
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"
+                  ><path
+                    fill="currentColor"
+                    d="M5 3.9Q5 1.5 7.2 2.7L21 10.5Q23.3 12 21 13.5L7.2 21.3Q5 22.5 5 20.1Z"></path></svg
+                >
+                <span data-label="play">{direct ? playerUI(t.lang).trial : t.play}</span>
+              </button>
+              {
+                direct && (
+                  <div class="save-path">
+                    <a href={t.url} id="standalone">
+                      {playerUI(t.lang).standalone} ↗
+                    </a>
+                    <small>{t.embedWarning}</small>
+                  </div>
+                )
+              }
+              <noscript><a href={t.url}>{t.external}</a></noscript>
+            </div>
+          </section>
+        </GamePlayer>
         <OriginalEmbed entry={t} />
-      </section>
-      <section class="lesson">
-        <h2 data-label="learn">{t.learn}</h2>
-        {direct && <p>{t.question}</p>}
-        <p data-label="outcome">{t.outcome}</p>
-        {tide && <div class="rulers" dir="ltr" role="img" aria-label="1/4 + 1/4 = 1/2">
-          <div><b>¼</b><b>¼</b><i></i><i></i></div>
-          <div><b>½</b><i></i></div>
-        </div>}
-        {!direct && <p data-label="question">{t.question}</p>}
-      </section>
-    </article>
-    <section class="more">
-      <h2 data-label="more">{t.more}</h2>
-      <div>
-        {t.related.map(link => (
-          <a href={link.path}>
-            <img loading="lazy" src={link.image} width="112" height="84" alt="" />
-            <strong>{link.title}</strong>
-          </a>
-        ))}
+        <article id="guide" class="guide">
+          <section class="panel">
+            <h2>
+              <img src="/learn/icons/video_game.webp" alt="" width="36" height="36" /><span data-label="how"
+                >{t.how}</span
+              >
+            </h2>
+            {t.flags && <p>{t.flags}</p>}
+            <p data-label="instructions">
+              {
+                direct && t.dir === 'rtl'
+                  ? t.instructions
+                      .split(abacus ? /([0-9]+)/ : /([123])/)
+                      .map((part: string, i: number) => (i % 2 ? <bdi dir="ltr">{part}</bdi> : part))
+                  : t.instructions
+              }
+            </p>
+            {t.pair && <p>{t.pair}</p>}
+          </section>
+          <section class="panel lesson">
+            <h2>
+              <img src="/learn/icons/brain.webp" alt="" width="36" height="36" /><span data-label="learn"
+                >{t.learn}</span
+              >
+            </h2>
+            {direct && <p>{t.question}</p>}
+            <p data-label="outcome">{t.outcome}</p>
+            {
+              tide && (
+                <div class="rulers" dir="ltr" role="img" aria-label="1/4 + 1/4 = 1/2">
+                  <div>
+                    <>
+                      <b>¼</b>
+                      <b>¼</b>
+                      <i />
+                      <i />
+                    </>
+                  </div>
+                  <div>
+                    <>
+                      <b>½</b>
+                      <i />
+                    </>
+                  </div>
+                </div>
+              )
+            }
+            {!direct && <p data-label="question">{t.question}</p>}
+          </section>
+        </article>
+        <section class="panel examples">
+          <h2>
+            <img src="/learn/icons/magnifying_glass_tilted_left.webp" alt="" width="34" height="34" /><span
+              data-label="details">{t.details}</span
+            >
+          </h2>
+          <div class="cover">
+            {
+              desk ? (
+                <picture>
+                  <source
+                    media="(max-width:480px)"
+                    srcset={'/images/games/lost-and-found-desk/' + t.lang + '-narrow.png'}
+                  />
+                  <img src={t.image} alt={t.coverAlt} width="1280" height="800" loading="lazy" />
+                </picture>
+              ) : stash || bridge || garden ? (
+                <>
+                  <figure>
+                    <>
+                      <img
+                        alt={t.coverAlt}
+                        src={t.image}
+                        width={bridge ? 1580 : garden ? 1280 : 692}
+                        height={bridge ? 774 : garden ? 850 : 564}
+                        loading="lazy"
+                      />
+                      <figcaption>{t.beforeCaption ?? t.coverAlt}</figcaption>
+                    </>
+                  </figure>
+                  <figure>
+                    <>
+                      <img
+                        alt={t.afterAlt}
+                        src={t.afterImage}
+                        width={bridge ? 1580 : garden ? 1280 : 692}
+                        height={bridge ? 774 : garden ? 850 : 564}
+                      />
+                      <figcaption>{t.afterCaption ?? t.afterAlt}</figcaption>
+                    </>
+                  </figure>
+                </>
+              ) : (
+                <img
+                  alt={t.coverAlt}
+                  src={t.image}
+                  width={abacus ? 960 : direct ? 1280 : 1120}
+                  height={abacus ? 936 : direct ? 720 : 840}
+                  loading="lazy"
+                />
+              )
+            }
+          </div>
+
+          {direct && <p class="resume">{t.resume}</p>}
+          {
+            direct && (
+              <details class="game-languages">
+                <summary>
+                  {t.languages} · <bdi>{t.name}</bdi>
+                </summary>
+                {locales
+                  .filter((code) => game.uiLanguages?.includes(code))
+                  .map((code) => (
+                    <bdi lang={code}>{content[code].name}</bdi>
+                  ))}
+              </details>
+            )
+          }
+        </section>
       </div>
-    </section>
-    <footer><b dir="ltr">EduGameHQ</b><a href={t.catalog+categoryPath} data-route={categoryPath} data-label="category">{t.category}</a></footer>
+      <GameRail lang={t.lang} slug={game.slug} min={game.minAge!} max={game.maxAge!} />
+    </div>
+    <GameSuggestions lang={t.lang} slug={game.slug} min={game.minAge!} max={game.maxAge!} />
   </main>
-  <script>
-    import '../scripts/redesign-game-player';
-  </script>
-  {direct ? <script is:inline define:vars={{paths: Object.fromEntries(locales.map(code => [code, content[code].path]))}}>
+  <div class="learn site-end"><LearningFooter lang={t.lang} t={collection} /></div>
+  {
+    !direct &&
+      locales.map((code) => (
+        <template data-footer={code}>
+          <LearningFooter lang={code} t={learning(code)} />
+        </template>
+      ))
+  }
+
+  <script
+    is:inline
+    define:vars={{
+      config: direct
+        ? { paths: Object.fromEntries(locales.map((code) => [code, content[code].path])) }
+        : { content },
+    }}
+  >
     (() => {
       const picker = document.getElementById('site-language');
-      const play = document.getElementById('play');
-      picker.addEventListener('change', () => {
-        try { localStorage.setItem('edugamehq.siteLanguage', picker.value.toLowerCase()); } catch {}
-        location.assign(paths[picker.value] + (document.getElementById('embed').open ? '#embed' : ''));
-      });
-      play.addEventListener('click', () => {
-        if (play.disabled || window !== window.top) return;
-        play.disabled = true;
-        location.assign(play.dataset.destination);
-      });
-      window.addEventListener('pageshow', () => {
-        play.disabled = false;
-        picker.value = document.documentElement.lang;
-      });
-    })();
-  </script> : <script is:inline define:vars={{content}}>
-    (() => {
-      const picker = document.getElementById('site-language');
+      const { paths, content } = config;
+      if (paths) {
+        picker.addEventListener('change', () => {
+          try {
+            localStorage.setItem('edugamehq.siteLanguage', picker.value.toLowerCase());
+          } catch {}
+          location.assign(
+            paths[picker.value] +
+              location.search +
+              (document.getElementById('embed').open
+                ? '#embed'
+                : location.hash === '#embed'
+                  ? ''
+                  : location.hash),
+          );
+        });
+        window.addEventListener('pageshow', () => {
+          picker.value = document.documentElement.lang;
+        });
+        return;
+      }
       const frame = document.querySelector('[data-game-player] iframe');
       const field = document.querySelector('textarea[readonly]');
-      const play = document.getElementById('play');
-      const player = document.getElementById('player');
       const send = () => {
-        if (frame.hasAttribute('src')) frame.contentWindow.postMessage(
-          { type:'edugamehq-locale', lang:content[picker.value].gameLang }, new URL(frame.dataset.src).origin
-        );
+        if (frame.hasAttribute('src'))
+          frame.contentWindow.postMessage(
+            { type: 'edugamehq-locale', lang: content[picker.value].gameLang },
+            new URL(frame.dataset.src).origin,
+          );
       };
-      play.addEventListener('click', () => {
-        if (frame.hasAttribute('src')) { player.hidden=false; document.getElementById('intro').hidden=true; frame.focus(); return; }
-        player.hidden = false;
-        document.getElementById('intro').hidden = true;
-        frame.src = frame.dataset.src;
-        player.scrollIntoView({block:'start'});
-        frame.focus({preventScroll:true});
-      });
-      document.getElementById('show-info').addEventListener('click', () => {
-        player.hidden = true; document.getElementById('intro').hidden=false; play.focus();
-      });
-      if (!document.fullscreenEnabled) player.querySelector('[data-fullscreen-player]').hidden = true;
       frame.addEventListener('load', send);
       function apply(t) {
         document.documentElement.lang = t.lang;
@@ -157,29 +330,50 @@ const categoryPath = game.category+'-games/';
         document.title = t.pageTitle;
         document.querySelector('link[rel=canonical]').href = t.canonical;
         document.querySelector('meta[name=description]').content = t.description;
-        for (const [key,value] of Object.entries({title:t.pageTitle,description:t.description,url:t.canonical})) {
-          document.querySelector('meta[property="og:'+key+'"]').content = value;
+        for (const [key, value] of Object.entries({
+          title: t.pageTitle,
+          description: t.description,
+          url: t.canonical,
+        })) {
+          document.querySelector('meta[property="og:' + key + '"]').content = value;
         }
         document.getElementById('brand').href = t.home;
         picker.value = t.lang;
         picker.setAttribute('aria-label', t.language);
-        document.querySelectorAll('[data-label]').forEach(el => el.textContent = t[el.dataset.label]);
+        document.querySelectorAll('[data-label]').forEach((el) => (el.textContent = t[el.dataset.label]));
+        const search = document.getElementById('site-search');
+        search.form.action = t.home + 'library/';
+        search.placeholder = t.search;
+        search.setAttribute('aria-label', t.search);
+        const shelf = document.querySelector('.shelf-link');
+        shelf.href = t.home + 'family/#shelf';
+        shelf.setAttribute('aria-label', t.mine);
+        document.querySelector('.switcher select').setAttribute('aria-label', t.explore);
+        document
+          .querySelector('.site-end')
+          .replaceChildren(
+            document.querySelector('template[data-footer="' + t.lang + '"]').content.cloneNode(true),
+          );
+        const schema = document.querySelector('script[type="application/ld+json"]');
+        schema.textContent = JSON.stringify({
+          ...JSON.parse(schema.textContent),
+          name: t.title,
+          url: t.canonical,
+          description: t.description,
+          image: new URL(t.image, location.href).href,
+        });
         field.value = t.snippet;
         document.getElementById('copy-status').textContent = '';
         document.querySelector('.cover img').src = t.image;
         document.querySelector('meta[property="og:image"]').content = new URL(t.image, location.href).href;
-        document.querySelectorAll('.more a').forEach((a,i) => {
-          const link = t.related[i];
-          a.href = link.path;
-          a.querySelector('strong').textContent = link.title;
-          a.querySelector('img').src = link.image;
-        });
         frame.title = t.title;
         frame.dataset.src = t.url;
         document.querySelector('.cover img').alt = t.title;
         document.getElementById('external').href = t.url;
-        document.querySelectorAll('[data-route]').forEach(el => el.href = t.catalog + el.dataset.route);
-        try { localStorage.setItem('edugamehq.siteLanguage', t.lang.toLowerCase()); } catch {}
+        document.querySelectorAll('[data-route]').forEach((el) => (el.href = t.home + el.dataset.route));
+        try {
+          localStorage.setItem('edugamehq.siteLanguage', t.lang.toLowerCase());
+        } catch {}
         send();
       }
       picker.addEventListener('change', () => {
@@ -188,106 +382,100 @@ const categoryPath = game.category+'-games/';
         apply(t);
       });
       window.addEventListener('popstate', () => {
-        const t = Object.values(content).find(entry => entry.path === location.pathname);
+        const t = Object.values(content).find((entry) => entry.path === location.pathname);
         if (t) apply(t);
       });
     })();
-  </script>}
+  </script>
 </PreviewLayout>
 <style>
-  :global(body){--ink:#113854;--sea:#006862;--foam:#9de2d6;--wash:#f1f9f8;--buoy:#ffcc44;background:var(--wash);color:var(--ink)}
-  main{max-width:1192px;margin:auto;padding:0 28px;font:500 17px/1.58 system-ui,sans-serif;overflow-wrap:anywhere}
-  [hidden]{display:none!important}
-  a{color:var(--sea);text-underline-offset:4px}
-  header,footer,#brand,.meta,.tools,.more a{display:flex;align-items:center;gap:18px}
-  header{padding:18px 0 24px}
-  #brand,h1,h2,button,.more strong{font-family:"Avenir Next",ui-rounded,"Trebuchet MS",system-ui,sans-serif;font-weight:850;line-height:1.12}
-  #brand{gap:7px;font-size:23px;color:var(--ink);text-decoration:none;letter-spacing:-.04em}
-  .catalog{font-size:15px;font-weight:700;margin-inline-start:16px}
-  select,button{border-radius:12px;cursor:pointer;border:1px solid var(--sea);padding:10px 15px;background:white;color:var(--ink);min-height:44px}
-  select{margin-inline-start:auto;font-size:15px;max-width:45%}
-  :focus-visible{outline:3px solid var(--sea);outline-offset:4px}
-  .launch{display:grid;grid-template-columns:56fr 44fr;background:white;border-radius:28px;overflow:hidden;box-shadow:0 6px 0 var(--ink),0 18px 45px #11385413;border:2px solid var(--ink)}
-  .cover{position:relative;min-height:320px;background:var(--foam)}
-  .cover img{position:absolute;width:100%;height:100%;object-fit:cover}
-  .copy{padding:clamp(26px,3.1vw,46px);align-self:center}
-  .meta{font-weight:750;font-size:14px;line-height:1.4;flex-wrap:wrap;gap:6px 14px;color:var(--sea)}
-  .meta span+span{border-inline-start:2px solid var(--foam);padding-inline-start:14px}
-  h1{font-size:clamp(37px,4.15vw,60px);letter-spacing:-.018em;margin:17px 0 14px;text-wrap:balance}
-  h1:lang(ar),h1:lang(hi){letter-spacing:normal}
-  p{margin:10px 0}
-  #play{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--buoy);border:2px solid var(--ink);box-shadow:0 4px var(--ink);border-radius:16px;font-size:21px;min-width:66%;padding:16px 24px;margin:14px 0 5px}
-  #play:hover{transform:translateY(-2px);box-shadow:0 6px var(--ink)}
-  #play:active{transform:translateY(3px);box-shadow:0 1px var(--ink)}
-  article,.more>div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px)}
-  article{margin:52px 0 24px}
-  article section{min-width:0;padding:6px}
-  h2{font-size:clamp(24px,2.1vw,32px);letter-spacing:-.02em;margin:0 0 14px}
-  .keys,summary,#external,footer{font-size:15px}
-  .keys{margin-top:16px}
-  details{border-top:2px solid var(--foam);margin-top:20px;padding-top:14px}
-  summary{cursor:pointer;color:var(--sea);font-weight:750}
-  .fallback{color:var(--sea);font-size:15px}
-  .fallback:empty{display:none}
-  .rulers{display:grid;gap:6px;margin:18px 0}
-  .rulers div{display:flex;border-radius:8px;overflow:hidden;border:2px solid var(--ink);background:white}
-  .rulers b,.rulers i{flex:1;line-height:30px;text-align:center;font-size:21px}
-  .rulers b{background:var(--foam)}
-  .rulers div+div b{background:var(--buoy)}
-  .rulers div>*+*{border-inline-start:2px solid var(--ink)}
-  .more{padding:28px 0 34px;border-top:2px solid var(--foam)}
-  .more a{background:white;overflow:hidden;border:1px solid var(--foam);border-radius:14px;color:var(--ink);text-decoration:none}
-  .more a:hover{border-color:var(--sea)}
-  .more img{object-fit:cover;max-width:32%}
-  .more small{margin-inline-start:auto;padding-inline-end:14px}
-  footer,.tools{justify-content:space-between;padding:16px 0}
-  #player{max-width:1000px;margin:auto;text-align:center}
-  iframe{display:block;border:0;width:100%;height:830px;background:var(--wash);border-radius:18px}
-  #external{display:inline-block;margin-top:10px}
-  @media(max-width:900px){
-    main{max-width:720px;padding:0 18px}
-    .launch,article,.more>div{grid-template-columns:1fr}
-    .cover{min-height:auto;aspect-ratio:16/8}
-    .copy{padding:24px}
-    .more>div{gap:14px}
-    .catalog{display:none}
-    #play{width:100%}
-    article{margin-top:36px}
+  .save-path {
+    display: grid;
+    gap: 5px;
+    margin-top: 10px;
   }
-  @media(max-width:550px){
-    main{padding:0 12px;font-size:16px}
-    header{padding:12px 0 18px;gap:6px}
-    #brand{font-size:18px;gap:4px}
-    #brand img{width:28px;height:28px}
-    select,.tools button{padding:8px;font-size:14px}
-    .copy{padding:18px}
-    .meta{font-size:12px;gap:5px 9px}
-    .meta span+span{padding-inline-start:9px}
-    h1{font-size:34px;margin:12px 0 8px}
-    #player{margin:0 -12px}
-    iframe{height:766px}
-    .tools{padding:8px 12px}
+  .save-path a {
+    color: white;
+    font-size: 16px;
+    text-underline-offset: 4px;
+    width: fit-content;
+    padding: 4px 0;
   }
-  main[data-slug="mirror-harbor"]{--sea:#3447a2;--foam:#c5d1ff}
-  main[data-slug="cloud-jam"]{--sea:#8b275d;--foam:#f8c7dc}
-  .cover{aspect-ratio:4/3;align-self:center;min-height:0}
-  .cover img{inset:0}
-  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"],[data-slug="squirrel-winter-stash"],[data-slug="lost-and-found-desk"],[data-slug="color-garden"],[data-slug="valley-mail-bridge"]){--sea:#165b50;--foam:#c5e5bb;--buoy:#ffce62}
-  main[data-slug="squirrel-winter-stash"] .cover{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px;border-radius:18px}
-  main[data-slug="color-garden"] .cover,main[data-slug="valley-mail-bridge"] .cover{aspect-ratio:auto;display:grid;gap:10px;padding:8px;border-radius:18px}
-  .cover figure{margin:0;min-width:0;display:grid;grid-template-rows:auto 1fr;background:white;border-radius:12px;overflow:hidden}
-  .cover figure img{position:static;width:100%;height:auto}
-  figcaption{padding:8px 4px;text-align:center;font-size:14px;font-weight:750;align-self:center}
-  @media(min-width:801px){main[data-slug="squirrel-winter-stash"] .launch{grid-template-columns:1fr 1fr}}
-  main[data-slug="lost-and-found-desk"] .cover{aspect-ratio:8/5}
-  main[data-slug="lost-and-found-desk"] .copy{overflow-wrap:anywhere}
-  @media(max-width:480px){main[data-slug="lost-and-found-desk"] .cover{aspect-ratio:375/667;width:min(100%,220px);justify-self:center}}
-  main[data-slug="seed-voyage"] .cover{aspect-ratio:16/9}
-  main[data-slug="star-shell-abacus"] .cover{aspect-ratio:960/936}
-  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"],[data-slug="squirrel-winter-stash"],[data-slug="lost-and-found-desk"],[data-slug="color-garden"],[data-slug="valley-mail-bridge"]) .meta span{max-width:100%}
-  main:is([data-slug="seed-voyage"],[data-slug="star-shell-abacus"],[data-slug="squirrel-winter-stash"],[data-slug="lost-and-found-desk"],[data-slug="color-garden"],[data-slug="valley-mail-bridge"]) .copy{min-width:0}
-  .game-languages,.resume{font-size:15px}
-  .game-languages{margin-top:16px;padding:0;border:0;color:var(--sea)}
-  .game-languages bdi{display:inline-block;margin-inline-start:10px}
-  iframe:fullscreen{width:100%;height:100%;border-radius:0}
+  .save-path small {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  @media (max-width: 540px) {
+    .save-path {
+      text-align: center;
+      justify-items: center;
+    }
+  }
+
+  .cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .cover figure {
+    flex: 1 1 280px;
+    margin: 0;
+    text-align: center;
+  }
+  .cover img {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    display: block;
+    border-radius: 16px;
+  }
+  .cover figcaption {
+    font-size: 15px;
+    margin-top: 6px;
+  }
+  .cover picture {
+    max-width: 100%;
+  }
+  .game-languages bdi {
+    display: inline-block;
+    margin-inline-end: 12px;
+  }
+  .game-languages,
+  .resume {
+    font-size: 15px;
+  }
+  .resume {
+    padding-top: 14px;
+  }
+  .rulers {
+    display: grid;
+    gap: 6px;
+    margin: 18px 0;
+  }
+  .rulers div {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    background: white;
+  }
+  .rulers b,
+  .rulers i {
+    flex: 1;
+    line-height: 30px;
+    text-align: center;
+    font-size: 21px;
+  }
+  .rulers b {
+    background: var(--foam);
+  }
+  .rulers div + div b {
+    background: var(--buoy);
+  }
+  .rulers div > * + * {
+    border-inline-start: 2px solid var(--ink);
+  }
 </style>

@@ -54,7 +54,7 @@ for(const [i,[slug,rev,hash]] of builds.entries()){
     assert.equal(await p.getAttribute('link[rel=canonical]','href'),detail);
     assert.equal(await p.locator('link[hreflang]').count(),13);
     assert.equal(await p.locator('#player iframe[src]').count(),0);
-    assert.equal(await p.locator('.more a').count(),2);
+    assert.equal(await p.locator('.more .pick').count(),5);
     assert.equal(await p.locator('#embed textarea[readonly]').count(),1);
     assert.ok(await p.locator('#intro').isVisible());
     await p.locator('.cover img').evaluate(el=>el.decode());

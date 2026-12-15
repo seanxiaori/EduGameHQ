@@ -1,7 +1,7 @@
 {
   "name": "EduGameHQ - Educational Games Platform",
   "short_name": "EduGameHQ",
-  "description": "Free educational games for kids aged 6-18. Learn math, science, language, coding, and more through fun interactive games.",
+  "description": "Explore original educational games by age, subject and skill. Play for free in your browser.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
@@ -33,22 +33,6 @@
     "entertainment",
     "kids"
   ],
-  "screenshots": [
-    {
-      "src": "/images/screenshots/home-desktop.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "platform": "wide",
-      "label": "EduGameHQ Homepage"
-    },
-    {
-      "src": "/images/screenshots/games-mobile.png", 
-      "sizes": "360x640",
-      "type": "image/png",
-      "platform": "narrow",
-      "label": "Educational Games"
-    }
-  ],
   "shortcuts": [
     {
       "name": "Math Games",
@@ -63,22 +47,10 @@
       ]
     },
     {
-      "name": "Science Games", 
+      "name": "Science Games",
       "short_name": "Science",
       "description": "Explore science through games",
       "url": "/science-games",
-      "icons": [
-        {
-          "src": "/images/brand/edugamehq-icon-transparent.png",
-          "sizes": "800x530"
-        }
-      ]
-    },
-    {
-      "name": "Trending Games",
-      "short_name": "Trending", 
-      "description": "Most popular games right now",
-      "url": "/trending",
       "icons": [
         {
           "src": "/images/brand/edugamehq-icon-transparent.png",

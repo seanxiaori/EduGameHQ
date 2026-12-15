@@ -33,7 +33,7 @@ export const seoConfig: Record<string, SEOConfig> = {
       "@type": "WebSite",
       "name": "EduGameHQ",
       "alternateName": "Educational Games Headquarters",
-      "description": "Free educational games platform for kids aged 6-18. Learn through play with 100+ HTML5 games covering math, science, coding, language arts, sports, art, and geography.",
+      "description": "Find free original educational games by age and learning goal. Play in your browser with EduGameHQ.",
       "url": "https://www.edugamehq.com",
       "potentialAction": {
         "@type": "SearchAction",

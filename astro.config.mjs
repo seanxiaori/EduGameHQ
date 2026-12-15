@@ -1,3 +1,4 @@
+import originalRelease from './scripts/original-release.mjs';
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
@@ -35,6 +36,7 @@ export default defineConfig({
         },
       },
     }),
+    originalRelease(),
   ],
 
   // Vite配置

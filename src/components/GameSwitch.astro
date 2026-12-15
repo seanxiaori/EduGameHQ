@@ -1,0 +1,186 @@
+---
+import { learning } from '../data/learning';
+import { tagsForGame } from '../data/game-index';
+import type { Locale } from '../data/tideport';
+import Icon from './LearnIcon.astro';
+
+const { lang, slug, category, categoryLabel } = Astro.props as {
+  lang: Locale;
+  slug: string;
+  category?: string;
+  categoryLabel?: string;
+};
+const t = learning(lang);
+const tags = tagsForGame(slug);
+const topic = t.filterUI.topics.find((item) => item.id === tags?.topic);
+const library = t.home + 'library/';
+---
+
+<div class="switcher" data-switcher={slug}>
+  <div class="course">
+    {
+      topic ? (
+        <>
+          <a
+            data-route={'library/?subject=' + topic.groupId}
+            data-label="subject"
+            href={library + '?subject=' + topic.groupId}
+          >
+            {t.groups[topic.groupId]}
+          </a>
+          <Icon name="right" size={14} />
+          <a
+            data-route={'library/?topic=' + topic.id}
+            data-label="course"
+            href={library + '?topic=' + topic.id}
+          >
+            {topic.label}
+          </a>
+        </>
+      ) : (
+        <a href={library + '?category=' + category}>{categoryLabel}</a>
+      )
+    }
+    {
+      tags?.mode && (
+        <a
+          class="mode"
+          data-route={'library/?mode=' + tags.mode}
+          data-label="mode"
+          href={library + '?mode=' + tags.mode}
+        >
+          {t.play[Number(tags.mode)]}
+        </a>
+      )
+    }
+  </div>
+  <label
+    ><Icon name="games" /><span data-label="explore">{t.explore}</span><Icon name="down" size={14} />
+    <select aria-label={t.explore} autocomplete="off">
+      <option value="" data-label="explore">{t.explore}</option>
+      {
+        t.cards
+          .filter((g) => g.slug !== slug)
+          .map((g) => (
+            <option value={g.slug} data-label={'option-' + g.slug}>
+              {g.title} · {g.ages} · {g.skill}
+            </option>
+          ))
+      }
+    </select>
+  </label>
+</div>
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-switcher]')!;
+  const select = bar.querySelector('select')!;
+  const home = () =>
+    document.documentElement.lang === 'en' ? '/' : '/' + document.documentElement.lang.toLowerCase() + '/';
+  select.onchange = () => {
+    if (select.value) location.assign(home() + 'games/' + select.value + '/');
+  };
+  window.addEventListener('pageshow', () => (select.selectedIndex = 0));
+  // Keep the filtered library in this tab while moving between games or languages.
+  const previous = document.referrer && new URL(document.referrer);
+  let filters = '';
+  try {
+    if (previous && previous.origin === location.origin) {
+      if (previous.pathname.endsWith('/library/')) filters = previous.search;
+      else if (previous.pathname.includes('/games/'))
+        filters = sessionStorage.getItem('libraryFilters') || '';
+    }
+    sessionStorage.setItem('libraryFilters', filters);
+  } catch {}
+  const updateLink = () => {
+    const link = document.querySelector<HTMLAnchorElement>('#back-library')!;
+    link.href = home() + 'library/';
+    link.search = filters;
+  };
+  updateLink();
+  new MutationObserver(updateLink).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['lang'],
+  });
+</script>
+<style>
+  .switcher,
+  .course,
+  .switcher label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .switcher {
+    margin: 16px 0;
+    color: #405477;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .course {
+    margin-inline-end: auto;
+  }
+  .course a {
+    text-decoration: none;
+    color: inherit;
+  }
+  .course a:hover {
+    color: #573ac7;
+    text-decoration: underline;
+  }
+  .course .mode {
+    color: #007569;
+    background: #d9f6ed;
+    border-radius: 9px;
+    padding: 4px 10px;
+    font-size: 13px;
+    margin-inline-start: 5px;
+  }
+  :global([dir='rtl']) .course :global(svg) {
+    transform: scaleX(-1);
+  }
+  .switcher label {
+    position: relative;
+    background: white;
+    border-radius: 24px;
+    padding: 9px 15px;
+    border: 1px solid #dce1f0;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+  }
+  .switcher label:focus-within {
+    outline: 3px solid #6043d5;
+  }
+  .switcher select {
+    cursor: pointer;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+  @media (max-width: 780px) {
+    .switcher {
+      font-size: 13px;
+      margin: 11px 0;
+      gap: 6px;
+    }
+    .course {
+      gap: 4px;
+    }
+    .course .mode {
+      margin: 0;
+      font-size: 12px;
+      padding: 3px 6px;
+    }
+    .switcher label {
+      padding: 7px 10px;
+      gap: 4px;
+    }
+  }
+  @media (max-width: 540px) {
+    .switcher label {
+      margin-inline-start: auto;
+    }
+  }
+</style>

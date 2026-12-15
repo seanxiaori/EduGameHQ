@@ -1,0 +1,130 @@
+.learn .foot {
+  display: block;
+  margin: 32px 0 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: white;
+  color: #435878;
+  font-size: 14px;
+}
+.foot .map,
+.foot .bottom {
+  width: min(96%, 1660px);
+  margin: auto;
+}
+.foot .map {
+  display: grid;
+  grid-template-columns: 1.6fr 1.2fr 1fr 1fr 1fr;
+  gap: clamp(20px, 3.6vw, 70px);
+  padding: 36px 12px 28px;
+}
+.foot .map > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.foot .map .signature {
+  background: #b9f2ff url(/learn/trail-900.webp) 85% bottom / 135% auto no-repeat;
+  border-radius: 21px;
+  padding: 17px 18px 100px;
+  position: relative;
+  isolation: isolate;
+  min-height: 206px;
+}
+.foot .signature::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(#d9faff, #baf6ff 36%, transparent 70%);
+}
+.foot .brand {
+  font-size: 22px;
+  color: var(--ink);
+}
+.foot .brand img {
+  width: 36px;
+  height: 32px;
+}
+.foot .signature p {
+  max-width: 24em;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #23446a;
+}
+.foot strong {
+  color: var(--ink);
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+.foot .map a {
+  padding: 4px 0;
+}
+.foot .bottom {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 12px;
+}
+.foot .bottom a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--purple);
+}
+.foot .bottom svg {
+  transform: rotate(-90deg);
+}
+@media (max-width: 1120px) {
+  .foot .map {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .foot .map .signature {
+    grid-column: 1/-1;
+    padding: 16px;
+    min-height: 105px;
+    background-size: auto 150%;
+    background-position: right 48%;
+  }
+  .foot .signature::before {
+    background: linear-gradient(90deg, #cdf7ff 36%, transparent 76%);
+  }
+  [dir='rtl'] .foot .signature::before {
+    background: linear-gradient(270deg, #cdf7ff 45%, transparent);
+  }
+  .foot .signature p {
+    max-width: 60%;
+  }
+}
+@media (max-width: 720px) {
+  .foot .map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 22px;
+    gap: 20px 13px;
+  }
+  .foot .map .signature {
+    background-size: auto 110%;
+    background-position: right bottom;
+    padding: 11px;
+  }
+  .foot .signature::before {
+    background: linear-gradient(90deg, #cdf7ff 32%, transparent 74%);
+  }
+  .foot .signature p {
+    max-width: 65%;
+  }
+  .foot .brand {
+    font-size: 19px;
+  }
+  .foot .bottom {
+    font-size: 12px;
+  }
+}
+.learn.site-end { min-height: 0; }

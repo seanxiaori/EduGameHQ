@@ -1,8 +1,6 @@
 ---
 import SiteLocale from '../components/SiteLocale.astro';
 import { generateStructuredData, getOGImageUrl } from '../data/seo-config';
-import fs from 'fs';
-import path from 'path';
 // 多语言支持导入
 import { getLanguageFromPath, getTranslations, t, getLocalizedPath, isRTL, getLanguageInfo, getLanguageSwitchLinks, removeLanguagePrefix, type LanguageCode } from '../i18n/utils';
 import { defaultLanguage, languages } from '../i18n/config';
@@ -10,14 +8,13 @@ import { defaultLanguage, languages } from '../i18n/config';
 import { getLocalizedSEO } from '../utils/seo-i18n';
 import { isExcludedFromSearch } from '../utils/search-indexing.mjs';
 // 导入样式文件
-import '../styles/language-switcher.css';
-import '../styles/navbar.css';
-import '../styles/footer.css';
 import '../styles/category-icons.css';
 import '../styles/page-header.css';
 
 // 导入全新的Logo组件
-import Logo from '../components/ui/Logo.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import LearningFooter from '../components/LearningFooter.astro';
+import { learning } from '../data/learning';
 import GoogleAnalytics from '../components/analytics/GoogleAnalytics.astro';
 
 // 获取所有语言的首页路径
@@ -41,7 +38,7 @@ const currentPath = Astro.url.pathname;
 const isNoIndexPage = isExcludedFromSearch(currentPath);
 
 // 多语言配置
-const currentLang = lang || getLanguageFromPath(currentPath);
+const currentLang:LanguageCode = lang || getLanguageFromPath(currentPath);
 const langInfo = getLanguageInfo(currentLang);
 const translations = await getTranslations(currentLang);
 const isRTLLang = isRTL(currentLang);
@@ -501,7 +498,7 @@ const breadcrumbListData = breadcrumbs.length > 0 ? {
   <meta name="educational-subject" content="mathematics,science,language arts,computer science,physical education,arts">
   
   <!-- Favicon - 使用新设计的LOGO（添加版本号强制刷新缓存） -->
-  <link rel="icon" type="image/png" href="/images/brand/edugamehq-icon-transparent.png?v=7.0" />
+  <link rel="icon" type="image/png" href="/learn/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/brand/edugamehq-icon-transparent.png?v=7.0" />
   <link rel="manifest" href="/site.webmanifest" />
   
@@ -563,21 +560,21 @@ const breadcrumbListData = breadcrumbs.length > 0 ? {
   
   <!-- Structured Data (JSON-LD) -->
   {structuredData && (
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   )}
   
   <!-- 🔧 GEO优化：BreadcrumbList结构化数据（帮助AI理解页面层级关系） -->
   {breadcrumbListData && (
-    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbListData)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbListData)} />
   )}
   
   <!-- 🔧 GEO优化：额外的结构化数据（FAQ、CollectionPage等） -->
   {additionalStructuredData && (
-    <script type="application/ld+json" set:html={JSON.stringify(additionalStructuredData)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(additionalStructuredData)} />
   )}
   
   <!-- Additional structured data for educational content -->
-  <script type="application/ld+json" set:html={JSON.stringify(educationalOrgData)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(educationalOrgData)} />
   
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6509438403900392">
@@ -611,13 +608,13 @@ const breadcrumbListData = breadcrumbs.length > 0 ? {
   <link rel="manifest" href="/manifest.json" />
 
   <!-- 性能优化脚本 - 移动端优先 -->
-  <script src="/js/performance-optimizer.js" defer></script>
+  <script is:inline src="/js/performance-optimizer.js" defer></script>
   
   <!-- 游戏统计管理器 - 延迟加载 -->
   <script src="/js/game-stats-manager.js" defer is:inline></script>
   
   <!-- 全局页面语言标识 -->
-  <script define:vars={{ currentLang }} defer>
+  <script is:inline define:vars={{ currentLang }} defer>
     window.CURRENT_LANG = currentLang;
     window.GAMES_DATA = window.GAMES_DATA || [];
     // 开发环境日志输出（通过检查hostname判断）
@@ -644,482 +641,43 @@ const breadcrumbListData = breadcrumbs.length > 0 ? {
 
   
   <!-- Skip to main content for accessibility -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-gold-500 text-white px-4 py-2 rounded-lg z-50">
+  <a href="#main-content" class="skip-link">
     {t(translations, 'common.skip_to_content', 'Skip to main content')}
   </a>
   
   <!-- 页面内容 -->
   <div class="flex flex-col min-h-screen">
-    <!-- 导航栏 -->
-    <header class="navbar">
-      <div class="nav-container">
-        <!-- Logo -->
-        <a href="/" class="nav-logo flex items-center gap-3">
-          <Logo />
-        </a>
-        
-        <!-- 中间部分容器：包含面包屑和搜索框 -->
-        <div class="nav-center-group">
-          <!-- 智能面包屑导航 -->
-          <nav class="nav-menu" aria-label="Main navigation">
-            <div class="nav-breadcrumbs">
-              <!-- Step 1: 始终显示首页链接 -->
-              <a href={getLocalizedPath('/', currentLang)} class={`nav-link ${isHomePage ? 'current' : ''}`} aria-current={isHomePage ? 'page' : 'false'}>
-                <i class="fas fa-home"></i>
-                {t(translations, 'nav.home', 'Home')}
-              </a>
-
-              <!-- Step 2: 分类下拉菜单（游戏详情页隐藏，释放空间给游戏名称） -->
-              {!isGamePage && (
-              <div class="nav-dropdown">
-                <button class="nav-link dropdown-trigger" id="categoriesDropdown">
-                  <i class="fas fa-gamepad"></i>
-                  {t(translations, 'nav.categories', 'Categories')}
-                  <i class="fas fa-chevron-down dropdown-arrow"></i>
-                </button>
-                <div class="dropdown-menu" id="categoriesMenu">
-                  <!-- 游戏分类 -->
-                  {Object.entries(pageStructure.categories).map(([path, info]) => (
-                    <a href={getLocalizedPath(path, currentLang)} class={`dropdown-item ${info.color}`}>
-                      <i class={info.icon}></i>
-                      {t(translations, info.translationKey, info.fallback)}
-                    </a>
-                  ))}
-                  <!-- 分隔线 -->
-                  <hr class="dropdown-divider">
-                  <!-- 特殊页面 -->
-                  {Object.entries(pageStructure.special).map(([path, info]) => (
-                    <a href={getLocalizedPath(path, currentLang)} class={`dropdown-item ${info.color}`}>
-                      <i class={info.icon}></i>
-                      {t(translations, info.translationKey, info.fallback)}
-                    </a>
-                  ))}
-                </div>
-              </div>
-              )}
-
-              <!-- Step 3: 非首页时显示面包屑导航 -->
-              {!isHomePage && breadcrumbs.slice(1).map((crumb) => (
-                <div class="breadcrumb-item">
-                  <i class="fas fa-chevron-right breadcrumb-separator"></i>
-                  {crumb.isDropdown ? (
-                    <div class="nav-dropdown">
-                      <button class="nav-link dropdown-trigger" id={crumb.name === t(translations, 'footer.support', 'Support') ? 'supportDropdown' : 'defaultDropdown'}>
-                        <i class={crumb.icon}></i>
-                        {crumb.name}
-                        <i class="fas fa-chevron-down dropdown-arrow"></i>
-                      </button>
-                      <div class="dropdown-menu" id={crumb.name === t(translations, 'footer.support', 'Support') ? 'supportMenu' : 'defaultMenu'}>
-                        {crumb.name === t(translations, 'footer.support', 'Support') ? (
-                          <>
-                            {/* Support页面 */}
-                            {Object.entries(pageStructure.support).map(([path, info]) => (
-                              <a href={getLocalizedPath(path, currentLang)} class={`dropdown-item ${info.color} ${currentPath === path ? 'active' : ''}`}>
-                                <i class={info.icon}></i>
-                                {t(translations, info.translationKey, info.fallback)}
-                              </a>
-                            ))}
-                          </>
-                        ) : null}
-                      </div>
-                    </div>
-                  ) : (
-                    <a 
-                      href={crumb.url} 
-                      class={`nav-link ${crumb.isCurrent ? 'current' : ''} ${crumb.color || ''} ${crumb.isLongTitle ? 'long-title' : ''}`}
-                      title={crumb.fullName || crumb.name}
-                    >
-                      <i class={crumb.icon}></i>
-                      {crumb.name}
-                    </a>
-                  )}
-                </div>
-              ))}
-            </div>
-          </nav>
-          
-          <!-- 搜索区域 -->
-          <div class="search-container">
-            <div class="search-wrapper">
-              <i class="fas fa-search search-icon"></i>
-              <input 
-                type="text" 
-                class="search-box" 
-                placeholder={t(translations, 'search.placeholder', 'Search educational games...')}
-                autocomplete="off"
-              />
-              <button type="button" class="search-button" onclick="performSearch()">
-                <i class="fas fa-arrow-right"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-        
-        <!-- 右侧按钮组 -->
-        <div class="nav-actions">
-          <!-- 语言切换器 -->
-          <div class="nav-dropdown language-switcher">
-            <button class="nav-btn language-btn dropdown-trigger" id="languageDropdown" title={t(translations, 'language.switch', 'Switch Language')}>
-              <span class="language-flag">{langInfo.flag}</span>
-              <span class="language-code">{currentLang.toUpperCase()}</span>
-              <i class="fas fa-chevron-down dropdown-arrow"></i>
-            </button>
-            <div class="dropdown-menu language-menu" id="languageMenu">
-              {languageSwitchLinks.map(link => (
-                <a href={link.url} class={`dropdown-item language-item ${link.code === currentLang ? 'active' : ''}`} dir={link.dir}>
-                  <span class="language-flag">{link.flag}</span>
-                  <span class="language-name">{link.nativeName}</span>
-                  {link.code === currentLang && <i class="fas fa-check"></i>}
-                </a>
-              ))}
-            </div>
-          </div>
-          
-          <a href={getLocalizedPath('/favorites', currentLang)} class={`nav-btn favorites-btn ${currentPath === '/favorites' ? 'current' : ''}`} title={t(translations, 'nav.favorites', 'Favorites')}>
-            <i class="fas fa-heart"></i>
-            <span class="nav-btn-text">{t(translations, 'nav.favorites', 'Favorites')}</span>
-          </a>
-          <button class="nav-btn random-btn" onclick="playRandomGame()" title={t(translations, 'game.random', 'Random Game')}>
-            <i class="fas fa-dice"></i>
-            <span class="nav-btn-text">{t(translations, 'game.random', 'Random')}</span>
-          </button>
-          
-          <!-- 移动端菜单按钮 -->
-          <button class="mobile-menu-btn" id="mobileMenuBtn">
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-          </button>
-        </div>
-      </div>
-      
-      <!-- 移动端菜单 -->
-      <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-menu-content">
-          <a href={getLocalizedPath('/', currentLang)} class={`mobile-menu-item ${currentPath === '/' ? 'active' : ''}`}>
-            <i class="fas fa-home"></i>
-            {t(translations, 'nav.home', 'Home')}
-          </a>
-          
-          <div class="mobile-menu-section">
-            <div class="mobile-menu-title">{t(translations, 'footer.game_categories', 'Game Categories')}</div>
-            {Object.entries(pageStructure.categories).map(([path, info]) => (
-              <a href={getLocalizedPath(path, currentLang)} class={`mobile-menu-item ${info.color} ${currentPath === path ? 'active' : ''}`}>
-                <i class={info.icon}></i>
-                {t(translations, info.translationKey, info.fallback)}
-              </a>
-            ))}
-          </div>
-          
-          <div class="mobile-menu-section">
-            <div class="mobile-menu-title">{t(translations, 'nav.special', 'Special Pages')}</div>
-            {Object.entries(pageStructure.special).map(([path, info]) => (
-              <a href={getLocalizedPath(path, currentLang)} class={`mobile-menu-item ${info.color} ${currentPath === path ? 'active' : ''}`}>
-                <i class={info.icon}></i>
-                {t(translations, info.translationKey, info.fallback)}
-              </a>
-            ))}
-          </div>
-          
-          <div class="mobile-menu-section">
-            <div class="mobile-menu-title">{t(translations, 'footer.support', 'Support')}</div>
-            {Object.entries(pageStructure.support).map(([path, info]) => (
-              <a href={getLocalizedPath(path, currentLang)} class={`mobile-menu-item ${info.color} ${currentPath === path ? 'active' : ''}`}>
-                <i class={info.icon}></i>
-                {t(translations, info.translationKey, info.fallback)}
-              </a>
-            ))}
-          </div>
-          
-          <!-- 移动端语言切换 -->
-          <div class="mobile-menu-section">
-            <div class="mobile-menu-title">{t(translations, 'language.switch', 'Language')}</div>
-            {languageSwitchLinks.map(link => (
-              <a href={link.url} class={`mobile-menu-item language-item ${link.code === currentLang ? 'active' : ''}`} dir={link.dir}>
-                <span class="language-flag">{link.flag}</span>
-                <span class="language-name">{link.nativeName}</span>
-                {link.code === currentLang && <i class="fas fa-check"></i>}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </header>
-    
-    <!-- 主要内容 -->
-    <main id="main-content" class="flex-1">
+    <SiteHeader lang={currentLang} />
+    <div id="main-content" data-section={cleanPath.split('/')[1]}>
       <slot />
-    </main>
-    
-    <!-- 页脚 -->
-    <footer class="footer">
-      <div class="footer-container">
-        <div class="footer-content">
-          <!-- Logo和描述 -->
-          <div class="footer-section">
-            <div class="footer-brand">
-              <!-- Footer Logo图标 - 学士帽+游戏手柄 -->
-              <div class="footer-logo-icon">
-                <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="footer-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" style="stop-color:#EA580C"/>
-                      <stop offset="50%" style="stop-color:#F97316"/>
-                      <stop offset="100%" style="stop-color:#FB923C"/>
-                    </linearGradient>
-                  </defs>
-                  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#footer-gradient)"/>
-                  <polygon points="32,12 52,22 32,27 12,22" fill="#FCD34D"/>
-                  <circle cx="52" cy="22" r="2.5" fill="#F59E0B"/>
-                  <path d="M52 25 Q55 32 50 38" stroke="#F59E0B" stroke-width="2.5" fill="none"/>
-                  <rect x="14" y="34" width="36" height="18" rx="9" fill="white" opacity="0.95"/>
-                  <rect x="20" y="40" width="8" height="2.5" rx="1.25" fill="url(#footer-gradient)"/>
-                  <rect x="22" y="37" width="2.5" height="8" rx="1.25" fill="url(#footer-gradient)"/>
-                  <circle cx="40" cy="39" r="2.5" fill="#F59E0B"/>
-                  <circle cx="46" cy="42" r="2.5" fill="#10B981"/>
-                  <circle cx="40" cy="45" r="2.5" fill="#EF4444"/>
-                </svg>
-              </div>
-              <!-- Footer Logo文字 -->
-              <div class="footer-logo-text">
-                <span class="footer-edu">Edu</span><span class="footer-game">Game</span><span class="footer-hq">HQ</span>
-              </div>
-            </div>
-            <p class="footer-description">
-              {t(translations, 'footer.description', 'EduGameHQ is your go-to platform for educational games that make learning engaging and effective.')}
-            </p>
-          </div>
-
-          <!-- 游戏分类 -->
-          <div class="footer-section">
-            <h3 class="footer-title">{t(translations, 'footer.game_categories', 'Game Categories')}</h3>
-            <ul class="footer-links">
-              <li><a href={getLocalizedPath('/math-games', currentLang)}>{t(translations, 'categories.math-games', 'Math Games')}</a></li>
-              <li><a href={getLocalizedPath('/science-games', currentLang)}>{t(translations, 'categories.science-games', 'Science Games')}</a></li>
-              <li><a href={getLocalizedPath('/language-games', currentLang)}>{t(translations, 'categories.language-games', 'Language Games')}</a></li>
-              <li><a href={getLocalizedPath('/puzzle-games', currentLang)}>{t(translations, 'categories.puzzle-games', 'Puzzle Games')}</a></li>
-              <li><a href={getLocalizedPath('/sports-games', currentLang)}>{t(translations, 'categories.sports-games', 'Sports Games')}</a></li>
-              <li><a href={getLocalizedPath('/art-games', currentLang)}>{t(translations, 'categories.art-games', 'Art & Creativity')}</a></li>
-            </ul>
-          </div>
-
-          <!-- 快速链接 -->
-          <div class="footer-section">
-            <h3 class="footer-title">{t(translations, 'footer.quick_links', 'Quick Links')}</h3>
-            <ul class="footer-links">
-              <li><a href={getLocalizedPath('/recently-played', currentLang)}>{t(translations, 'nav.recent', 'Recently Played')}</a></li>
-              <li><a href={getLocalizedPath('/trending', currentLang)}>{t(translations, 'nav.trending', 'Trending Games')}</a></li>
-              <li><a href={getLocalizedPath('/new-games', currentLang)}>{t(translations, 'nav.new', 'New Games')}</a></li>
-            </ul>
-          </div>
-
-          <!-- 支持 -->
-          <div class="footer-section">
-            <h3 class="footer-title">{t(translations, 'footer.support', 'Support')}</h3>
-            <ul class="footer-links">
-              <li><a href={getLocalizedPath('/help', currentLang)}>{t(translations, 'nav.help', 'Help Center')}</a></li>
-              <li><a href={getLocalizedPath('/privacy-policy', currentLang)}>{t(translations, 'nav.privacy', 'Privacy Policy')}</a></li>
-              <li><a href={getLocalizedPath('/terms-of-service', currentLang)}>{t(translations, 'nav.terms', 'Terms of Service')}</a></li>
-              <li><a href={getLocalizedPath('/about', currentLang)}>{t(translations, 'nav.about', 'About Us')}</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 页脚底部 -->
-        <div class="footer-bottom">
-          <div class="footer-bottom-content">
-            <p class="footer-copyright">
-              {t(translations, 'footer.copyright', '© 2026 EduGameHQ. All rights reserved.')}
-            </p>
-            
-            <!-- 社交分享链接移动到这里 -->
-            <div class="footer-social-links">
-              <a href="https://facebook.com/EduGameHQ" class="social-link facebook" target="_blank" rel="noopener noreferrer" aria-label={t(translations, 'footer.social.facebook', 'Facebook')}>
-                <i class="fab fa-facebook-f"></i>
-              </a>
-              <a href="https://twitter.com/EduGameHQ" class="social-link twitter" target="_blank" rel="noopener noreferrer" aria-label={t(translations, 'footer.social.twitter', 'Twitter')}>
-                <i class="fab fa-twitter"></i>
-              </a>
-              <a href="https://youtube.com/EduGameHQ" class="social-link youtube" target="_blank" rel="noopener noreferrer" aria-label={t(translations, 'footer.social.youtube', 'YouTube')}>
-                <i class="fab fa-youtube"></i>
-              </a>
-              <a href="https://instagram.com/EduGameHQ" class="social-link instagram" target="_blank" rel="noopener noreferrer" aria-label={t(translations, 'footer.social.instagram', 'Instagram')}>
-                <i class="fab fa-instagram"></i>
-              </a>
-            </div>
-
-            <p class="footer-tagline">
-              {t(translations, 'footer.made_with_love', 'Made with ❤️ for learners worldwide')}
-            </p>
-          </div>
-        </div>
-      </div>
-    </footer>
+    </div>
+    <div class="learn site-end"><LearningFooter lang={currentLang} t={learning(currentLang)} /></div>
   </div>
-
-  <!-- 导航JavaScript -->
-  <script is:inline>
-    // 多语言搜索功能
-    function performSearch() {
-      const searchBox = document.querySelector('.search-box');
-      const query = searchBox.value.trim();
-      if (query) {
-        const currentLang = window.CURRENT_LANG || 'en';
-        const searchPath = currentLang === 'en' ? '/search' : `/${currentLang}/search`;
-        window.location.href = `${searchPath}?q=${encodeURIComponent(query)}`;
-      }
-    }
-
-    // 回车键搜索
-    document.addEventListener('DOMContentLoaded', function() {
-      console.log('🔧 初始化导航栏功能...');
-      
-      const searchBox = document.querySelector('.search-box');
-      if (searchBox) {
-        searchBox.addEventListener('keypress', function(e) {
-          if (e.key === 'Enter') {
-            performSearch();
-          }
-        });
-      }
-
-      // 下拉菜单功能 - 增强版
-      function initializeDropdowns() {
-        const dropdowns = document.querySelectorAll('.nav-dropdown');
-        console.log(`🔽 找到 ${dropdowns.length} 个下拉菜单`);
-        
-        // 详细检查每个下拉菜单的HTML结构
-        dropdowns.forEach((dropdown, index) => {
-          const trigger = dropdown.querySelector('.dropdown-trigger');
-          const menu = dropdown.querySelector('.dropdown-menu');
-          
-          console.log(`📋 下拉菜单 ${index + 1} 详细信息:`);
-          console.log('- 下拉菜单容器:', dropdown);
-          console.log('- 触发按钮:', trigger);
-          console.log('- 下拉菜单:', menu);
-          console.log('- 触发按钮ID:', trigger?.id || '无ID');
-          console.log('- 下拉菜单ID:', menu?.id || '无ID');
-          console.log('- 菜单项数量:', menu ? menu.querySelectorAll('.dropdown-item').length : 0);
-          console.log('- 完整HTML结构:', dropdown.outerHTML.substring(0, 500) + '...');
-          
-          if (trigger && menu) {
-            // 移除旧的事件监听器（如果存在）
-            trigger.removeEventListener('click', trigger._dropdownHandler);
-            
-            // 创建新的事件处理器
-            trigger._dropdownHandler = function(e) {
-              e.preventDefault();
-              e.stopPropagation();
-              
-              console.log(`🖱️ 点击下拉菜单: ${trigger.id || '未知'}`);
-              console.log(`📋 点击前状态:`, {
-                hasActiveClass: dropdown.classList.contains('active'),
-                menuOpacity: getComputedStyle(menu).opacity,
-                menuVisibility: getComputedStyle(menu).visibility,
-                menuDisplay: getComputedStyle(menu).display,
-                menuPointerEvents: getComputedStyle(menu).pointerEvents
-              });
-              
-              // 关闭其他下拉菜单
-              dropdowns.forEach(otherDropdown => {
-                if (otherDropdown !== dropdown) {
-                  otherDropdown.classList.remove('active');
-                }
-              });
-              
-              // 切换当前下拉菜单
-              const wasActive = dropdown.classList.contains('active');
-              dropdown.classList.toggle('active');
-              
-              console.log(`📊 下拉菜单状态: ${wasActive ? '关闭' : '打开'}`);
-              
-              // 检查切换后的状态
-              setTimeout(() => {
-                console.log(`🔍 点击后状态:`, {
-                  hasActiveClass: dropdown.classList.contains('active'),
-                  menuOpacity: getComputedStyle(menu).opacity,
-                  menuVisibility: getComputedStyle(menu).visibility,
-                  menuDisplay: getComputedStyle(menu).display,
-                  menuPointerEvents: getComputedStyle(menu).pointerEvents,
-                  menuZIndex: getComputedStyle(menu).zIndex
-                });
-              }, 100);
-            };
-            
-            // 绑定事件监听器
-            trigger.addEventListener('click', trigger._dropdownHandler);
-            console.log(`✅ 事件监听器已绑定到: ${trigger.id || '未知ID'}`);
-          } else {
-            console.log(`❌ 下拉菜单 ${index + 1} 缺少必要元素:`, {
-              hasTrigger: !!trigger,
-              hasMenu: !!menu
-            });
-          }
-        });
-      }
-
-      // 初始化下拉菜单
-      initializeDropdowns();
-
-      // 点击外部关闭下拉菜单
-      document.addEventListener('click', function(e) {
-        // 检查点击的元素是否在下拉菜单内
-        const clickedDropdown = e.target.closest('.nav-dropdown');
-        if (!clickedDropdown) {
-          const dropdowns = document.querySelectorAll('.nav-dropdown');
-          dropdowns.forEach(dropdown => {
-            dropdown.classList.remove('active');
-          });
-        }
-      });
-
-      // 移动端菜单
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-      const mobileMenu = document.getElementById('mobileMenu');
-      
-      if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', function(e) {
-          e.stopPropagation();
-          mobileMenu.classList.toggle('active');
-          mobileMenuBtn.classList.toggle('active');
-          console.log('📱 移动端菜单切换');
-        });
-      }
-
-      // 键盘导航支持
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-          // ESC键关闭所有下拉菜单
-          const dropdowns = document.querySelectorAll('.nav-dropdown');
-          dropdowns.forEach(dropdown => {
-            dropdown.classList.remove('active');
-          });
-          
-          // 关闭移动端菜单
-          if (mobileMenu) {
-            mobileMenu.classList.remove('active');
-            mobileMenuBtn?.classList.remove('active');
-          }
-        }
-      });
-
-      console.log('✅ 导航栏功能初始化完成');
-    });
-
-    // 随机游戏功能
-    function playRandomGame() {
-      const games = window.GAMES_DATA || [];
-      if (games.length > 0) {
-        const randomGame = games[Math.floor(Math.random() * games.length)];
-        const currentLang = window.CURRENT_LANG || 'en';
-        // 🔧 修复：英语使用根路径，其他语言使用语言前缀
-        const gamePath = currentLang === 'en' 
-          ? `/games/${randomGame.slug}` 
-          : `/${currentLang}/games/${randomGame.slug}`;
-        window.location.href = gamePath;
-      }
-    }
-  </script>
-  
 </body>
 </html>
+<style is:global>
+  body { margin:0; background:#f6f8fe; font-family:Nunito,system-ui,sans-serif }
+  *,*::after,*::before {box-sizing:border-box}
+  .skip-link:not(:focus) {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .skip-link:focus {position:relative;display:inline-block;padding:12px 22px;background:#fff}
+  #main-content {--page-icon:url(/learn/icons/books.webp);overflow-wrap:anywhere}
+  #main-content[data-section=math-games] {--page-icon:url(/learn/icons/abacus.webp)}
+  #main-content[data-section=art-games],#main-content[data-section=creative-games] {--page-icon:url(/learn/icons/artist_palette.webp)}
+  #main-content[data-section=science-games] {--page-icon:url(/learn/icons/microscope.webp)}
+  #main-content[data-section=trending] {--page-icon:url(/learn/icons/fire.webp)}
+  #main-content[data-section=new-games],#main-content[data-section=about] {--page-icon:url(/learn/icons/rocket.webp)}
+  #main-content[data-section=puzzle-games] {--page-icon:url(/learn/icons/puzzle_piece.webp)}
+  #main-content[data-section=memory-games] {--page-icon:url(/learn/icons/brain.webp)}
+  #main-content[data-section=sports-games] {--page-icon:url(/learn/icons/trophy.webp)}
+  #main-content[data-section=adventure-games] {--page-icon:url(/learn/icons/compass.webp)}
+  #main-content :is(.page-header,.policy-header,.about-header,.terms-header) {
+    border:0;border-radius:22px;padding:26px;box-shadow:none;background:#e5edff;
+  }
+  #main-content :is(.page-header,.policy-header,.about-header,.terms-header)::before {display:none}
+  #main-content .header-icon .section-icon {background:var(--page-icon) center/contain no-repeat;box-shadow:none}
+  #main-content .header-icon .section-icon i {display:none}
+  #main-content .page-title {color:#152747;background:none;-webkit-text-fill-color:currentColor}
+  #main-content .page-description {color:#374866}
+  #main-content .module-icon {background: url(/learn/icons/star.webp) center/contain no-repeat;box-shadow:none}
+  #main-content .module-icon i {display:none}
+</style>

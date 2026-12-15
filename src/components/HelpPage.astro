@@ -1,0 +1,183 @@
+---
+import PreviewLayout from '../layouts/PreviewLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import LearningFooter from './LearningFooter.astro';
+import { learning } from '../data/learning';
+import type { Locale } from '../data/tideport';
+import { languageLabel } from '../data/game-languages';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const t = learning(lang);
+const title = t.utility[1];
+const steps = {
+  zh: [
+    '先选年龄或学段，再选一级分类和二级分类。想练凑十法？试试选 7 岁，在搜索框输入“凑十”。点封面看玩法，点黄色播放键直接开始。',
+    '右上角的地球切换网站语言。想让游戏本身也用中文？在游戏库的“游戏内语言”中选择简体中文。切换网页语言会保留筛选条件。',
+    '在详情页点爱心收藏。打开“我的游戏”就能看到这台设备上的收藏和最近玩过的游戏。再点一次爱心就能取消收藏。',
+    '可以先玩，无需注册。由家长登录家庭账号管理家庭游戏架。关卡进度由各游戏分别保存，换浏览器前请先看游戏里的保存说明。',
+    '如果游戏没有打开，先检查网络连接。需要键盘的游戏请在电脑上玩。反馈问题时请附上游戏链接、设备和浏览器名称，请勿发送密码或验证码。',
+  ],
+  en: [
+    'Choose an age, subject and topic. Try searching for “making ten”. Select a cover for instructions or the yellow play button to start.',
+    'The globe changes the website language. Use the Game language filter in the library to find games that support your language.',
+    'Select the heart on a game page to save it. My games shows favorites and recent games on this device. Select the heart again to remove it.',
+    'Play without signing in. A parent can sign in to manage the family shelf. Each game handles level progress separately. Check its save instructions before changing browsers.',
+    'If a game does not open, check your connection. Use a computer for keyboard games. When reporting an issue, include the game link, device and browser. Never send passwords or verification codes.',
+  ],
+  ja: [
+    '年齢、分野、学習テーマを選びます。表紙を押すと遊び方が表示され、黄色の再生ボタンですぐに遊べます。',
+    '地球のマークでサイトの言語を変更します。ゲームの言語は一覧の絞り込みで選べます。',
+    'ハートを押すとお気に入りに追加されます。もう一度押すと解除できます。履歴とお気に入りはこの端末に保存されます。',
+    '登録なしで遊べます。保護者はログインして家族のゲーム棚を管理できます。進み具合の保存方法はゲームごとに異なります。',
+    '接続を確認してください。キーボードが必要なゲームはパソコンで遊んでください。お問い合わせにはゲームのリンクと端末、ブラウザの名前を添えてください。',
+  ],
+  es: [
+    'Elige edad, área y tema. Toca la portada para ver las instrucciones o el botón amarillo para jugar.',
+    'El globo cambia el idioma del sitio. Filtra por idioma del juego en la biblioteca.',
+    'El corazón guarda o quita un favorito. Los favoritos y juegos recientes se guardan en este dispositivo.',
+    'Puedes jugar sin registrarte. Un adulto puede iniciar sesión y gestionar la colección familiar. Cada juego guarda el progreso por separado.',
+    'Comprueba la conexión. Usa un ordenador para los juegos con teclado. Al escribirnos, incluye el enlace, dispositivo y navegador.',
+  ],
+  fr: [
+    'Choisis un âge, un domaine et un thème. Touche la couverture pour voir les règles ou le bouton jaune pour jouer.',
+    'Le globe change la langue du site. Filtre les jeux par langue dans la bibliothèque.',
+    'Le cœur ajoute ou retire un favori. Les favoris et les jeux récents sont enregistrés sur cet appareil.',
+    'Tu peux jouer sans compte. Un parent peut se connecter pour gérer la ludothèque familiale. Chaque jeu gère sa progression séparément.',
+    'Vérifie ta connexion. Utilise un ordinateur pour les jeux au clavier. Indique le lien du jeu, ton appareil et ton navigateur dans ton message.',
+  ],
+  de: [
+    'Wähle Alter, Fach und Thema. Tippe für die Anleitung auf das Bild oder zum Spielen auf die gelbe Taste.',
+    'Die Weltkugel ändert die Sprache der Website. Die Spielsprache kannst du in der Bibliothek filtern.',
+    'Mit dem Herz speicherst oder entfernst du Favoriten. Favoriten und zuletzt gespielte Spiele bleiben auf diesem Gerät.',
+    'Du kannst ohne Konto spielen. Eltern können die Familiensammlung nach der Anmeldung verwalten. Jedes Spiel speichert den Fortschritt separat.',
+    'Prüfe die Verbindung. Für Tastaturspiele eignet sich ein Computer. Nenne uns den Spiellink, das Gerät und den Browser.',
+  ],
+  'pt-BR': [
+    'Escolha idade, área e tema. Toque na capa para ver as instruções ou no botão amarelo para jogar.',
+    'O globo muda o idioma do site. Na biblioteca, filtre os jogos pelo idioma do jogo.',
+    'Toque no coração para adicionar ou remover favoritos. Os favoritos e jogos recentes ficam neste dispositivo.',
+    'Você pode jogar sem cadastro. Um responsável pode entrar para gerenciar a coleção da família. Cada jogo cuida do progresso separadamente.',
+    'Confira a conexão. Use um computador para jogos com teclado. Envie o link do jogo, o dispositivo e o navegador.',
+  ],
+  ko: [
+    '나이, 분야와 주제를 선택하세요. 표지를 누르면 설명이 나오고 노란 버튼을 누르면 바로 시작합니다.',
+    '지구본으로 사이트 언어를 바꿉니다. 게임 목록에서 게임 언어로 필터링하세요.',
+    '하트를 눌러 즐겨찾기에 추가하거나 해제하세요. 즐겨찾기와 최근 게임은 이 기기에 저장됩니다.',
+    '가입 없이 플레이할 수 있습니다. 보호자는 로그인해서 가족 게임을 관리할 수 있습니다. 진행 상황은 게임별로 저장됩니다.',
+    '인터넷 연결을 확인하세요. 키보드가 필요한 게임은 컴퓨터를 사용하세요. 문의할 때 게임 링크, 기기와 브라우저를 알려 주세요.',
+  ],
+  ru: [
+    'Выбери возраст, предмет и тему. Нажми на обложку для инструкций или на жёлтую кнопку для старта.',
+    'Глобус меняет язык сайта. Язык игры можно выбрать в фильтрах библиотеки.',
+    'Сердечко добавляет игру в избранное или убирает её. История и избранное хранятся на этом устройстве.',
+    'Играть можно без регистрации. Родитель может войти и управлять семейной коллекцией. Каждая игра сохраняет прогресс отдельно.',
+    'Проверь соединение. Для игр с клавиатурой используй компьютер. При обращении укажи ссылку на игру, устройство и браузер.',
+  ],
+  ar: [
+    'اختر العمر والمادة والموضوع. اضغط على الغلاف للتعليمات أو الزر الأصفر للعب.',
+    'تغيّر الكرة الأرضية لغة الموقع. يمكنك تصفية الألعاب حسب لغة اللعبة في المكتبة.',
+    'اضغط على القلب لإضافة لعبة إلى المفضلة أو إزالتها. تُحفظ المفضلة والألعاب الأخيرة على هذا الجهاز.',
+    'يمكنك اللعب دون تسجيل. يستطيع ولي الأمر تسجيل الدخول لإدارة مكتبة الأسرة. لكل لعبة طريقة خاصة لحفظ التقدم.',
+    'تحقق من الاتصال واستخدم حاسوبًا للألعاب التي تحتاج إلى لوحة مفاتيح. أرسل رابط اللعبة واسم الجهاز والمتصفح عند طلب المساعدة.',
+  ],
+  hi: [
+    'उम्र, विषय और पाठ चुनें। निर्देश के लिए तस्वीर और खेलने के लिए पीला बटन दबाएँ।',
+    'ग्लोब से साइट की भाषा बदलें। लाइब्रेरी में खेल की भाषा चुनकर खेल खोजें।',
+    'दिल पर टैप करके पसंदीदा में जोड़ें या हटाएँ। पसंदीदा और हाल के खेल इसी डिवाइस पर रहते हैं।',
+    'बिना खाते के खेल सकते हैं। अभिभावक लॉग इन करके परिवार का संग्रह सँभाल सकते हैं। हर खेल अपनी प्रगति अलग से सहेजता है।',
+    'कनेक्शन जाँचें। कीबोर्ड वाले खेल कंप्यूटर पर खेलें। सहायता के लिए खेल का लिंक, डिवाइस और ब्राउज़र का नाम भेजें।',
+  ],
+  he: [
+    'בחרו גיל, תחום ונושא. לחצו על התמונה להוראות או על הכפתור הצהוב למשחק.',
+    'סמל הגלובוס משנה את שפת האתר. אפשר לסנן לפי שפת המשחק בספרייה.',
+    'לחצו על הלב להוספה למועדפים או להסרה. המועדפים והמשחקים האחרונים נשמרים במכשיר הזה.',
+    'אפשר לשחק ללא הרשמה. הורה יכול להיכנס לניהול האוסף המשפחתי. כל משחק שומר התקדמות בנפרד.',
+    'בדקו את החיבור. במשחקי מקלדת השתמשו במחשב. בפנייה לעזרה ציינו את הקישור למשחק, המכשיר והדפדפן.',
+  ],
+}[lang];
+const destinations = [
+  [t.explore, 'books', t.home + 'library/'],
+  [languageLabel[lang], 'compass', t.home + 'library/#games'],
+  [t.mine, 'red_heart', t.home + 'family/#shelf'],
+  [t.account, 'backpack', t.home + 'family/#account'],
+  ['support@edugamehq.com', 'rocket', 'mailto:support@edugamehq.com'],
+];
+---
+
+<PreviewLayout
+  {lang}
+  title={title + ' | EduGameHQ'}
+  description={steps[0]!}
+  canonical={'https://www.edugamehq.com' + t.home + 'help/'}
+  robots="index, follow"
+  showAds={false}
+>
+  <SiteHeader {lang} route="help/" />
+  <div class="learn">
+    <main>
+      <h1>{title}</h1>
+      {
+        destinations.map(([name, art, url], i) => (
+          <section>
+            <img width="55" height="55" alt="" src={'/learn/icons/' + art + '.webp'} />
+            <div>
+              <>
+                <h2>
+                  <a href={url}>{name} ↗</a>
+                </h2>
+                <p>{steps[i]}</p>
+              </>
+            </div>
+          </section>
+        ))
+      }
+    </main>
+    <LearningFooter {lang} {t} />
+  </div>
+</PreviewLayout>
+<style>
+  main {
+    width: min(94%, 960px);
+    margin: auto;
+    padding: 25px 0;
+  }
+  section {
+    display: flex;
+    gap: 19px;
+    background: white;
+    padding: 22px;
+    border-radius: 20px;
+    margin: 14px 0;
+    border: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  section img {
+    flex-shrink: 0;
+  }
+  .learn h2 {
+    font-size: 21px;
+    color: var(--purple);
+  }
+  section p {
+    font-weight: 650;
+    line-height: 1.7;
+    margin-top: 8px;
+    color: #3d506f;
+  }
+  @media (max-width: 540px) {
+    section {
+      gap: 10px;
+      padding: 15px;
+    }
+    section img {
+      width: 30px;
+      height: 30px;
+    }
+    .learn h2 {
+      font-size: 17px;
+    }
+  }
+</style>

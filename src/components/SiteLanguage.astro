@@ -1,0 +1,61 @@
+---
+import Icon from './LearnIcon.astro';
+import ui from '../data/tideport-ui.json';
+import { locales, type Locale } from '../data/tideport';
+
+interface Props {
+  lang: Locale;
+  route?: string;
+  original?: boolean;
+}
+const { lang, route = '', original = false } = Astro.props;
+const root = (code: Locale) => (code === 'en' ? '/' : '/' + code.toLowerCase() + '/');
+const destination = (code: Locale) => {
+  if (original) return code;
+  const home = root(code);
+  if (!route || /^(library|family|games|help|search|favorites|recently-played)\//.test(route))
+    return home + route;
+  if (
+    code === 'en' ||
+    (code === 'pt-BR'
+      ? /^(art|math|memory|puzzle|science)-games\/$/
+      : /^(about|privacy-policy|terms-of-service|trending|(adventure|art|creative|language|math|memory|new|puzzle|science|sports)-games)\/$/
+    ).test(route)
+  )
+    return home + route;
+  return home + 'library/';
+};
+---
+
+<label class="language">
+  <Icon name="globe" />
+  <span data-label="languageCode">{lang === 'zh' ? '中文' : lang.split('-')[0]!.toUpperCase()}</span>
+  <Icon name="down" size={15} />
+  <select id={original ? 'site-language' : 'locale'} aria-label={ui[lang].language} autocomplete="off">
+    {
+      locales.map((code) => (
+        <option lang={code} dir="auto" value={destination(code)} data-code={code} selected={lang === code}>
+          {ui[code].name}
+        </option>
+      ))
+    }
+  </select>
+</label>
+<script>
+  const picker = document.querySelector<HTMLSelectElement>('.language #locale');
+  if (picker) {
+    picker.addEventListener('change', () => {
+      const code = picker.selectedOptions[0]!.dataset.code!;
+      try {
+        localStorage.setItem('edugamehq.siteLanguage', code.toLowerCase());
+      } catch {}
+      const next = new URL(picker.value, location.origin);
+      next.search = location.search;
+      if (!next.hash) next.hash = location.hash;
+      location.assign(next);
+    });
+    window.addEventListener('pageshow', () => {
+      picker.selectedIndex = Array.from(picker.options).findIndex((o) => o.defaultSelected);
+    });
+  }
+</script>

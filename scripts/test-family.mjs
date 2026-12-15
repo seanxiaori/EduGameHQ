@@ -99,9 +99,13 @@ assert.equal(
 );
 assert.equal(
   (await call("pin", { slug: "mathtrainer", save: true }, user)).status,
+  400,
+);
+assert.equal(
+  (await call("pin", { slug: "star-shell-abacus", save: true }, user)).status,
   200,
 );
-assert.deepEqual((await status(user)).pins, ["mathtrainer"]);
+assert.deepEqual((await status(user)).pins, ["star-shell-abacus"]);
 // Simulate the next time window and a second browser with no cookies.
 db.exec("DELETE FROM family_limits");
 const secondDeviceChallenge = cookieOf(await start(email));
@@ -109,7 +113,7 @@ const secondDevice = cookieOf(
   await call("verify", { code: otp }, secondDeviceChallenge),
 );
 assert.notEqual(secondDevice, user);
-assert.deepEqual((await status(secondDevice)).pins, ["mathtrainer"]);
+assert.deepEqual((await status(secondDevice)).pins, ["star-shell-abacus"]);
 const day = Math.floor(Date.now() / 86400000);
 const item = { day, correct: 3, practice: 1, confirm: true };
 assert.deepEqual((await status(secondDevice)).learning, []);
@@ -118,19 +122,27 @@ for (const bad of [
   { day: day - 9 },
   { correct: 3.1 },
   { practice: 8 },
+  { activities: ["unknown"] },
+  { activities: ["seed-voyage","seed-voyage"] },
   { name: "x" },
 ]) {
   assert.equal((await call("learning", { ...item, ...bad }, user)).status, 400);
 }
 assert.equal((await call("learning", item)).status, 401);
 assert.equal((await call("learning", item, user)).status, 200);
+// A pilot account and its saved day survive the additive migration.
+const originalJournal = [{ day, correct: 3, practice: 1, activities: [] }];
+assert.deepEqual((await status(user)).learning, originalJournal);
+db.exec(readFileSync("migrations/0002_learning_profiles.sql", "utf8"));
+assert.deepEqual((await status(user)).learning, originalJournal);
 assert.equal(
-  (await call("learning", { ...item, correct: 1, practice: 4 }, secondDevice))
+  (await call("learning", { ...item, correct: 1, practice: 4, activities: ["valley-mail-bridge"] }, secondDevice))
     .status,
   200,
 );
+assert.equal((await call("learning", { ...item, practice: 0, correct: 0, activities: ["seed-voyage"] }, user)).status, 200);
 assert.deepEqual((await status(user)).learning, [
-  { day, correct: 3, practice: 5 },
+  { day, correct: 3, practice: 5, activities: ["seed-voyage","valley-mail-bridge"] },
 ]);
 assert.equal(
   (await call("learning", { day, remove: true, confirm: true }, secondDevice))
