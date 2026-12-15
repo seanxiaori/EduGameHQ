@@ -275,7 +275,7 @@ try {
   await p.fill('#query', '跳岛棋');
   await p.click('.tiles a[href="/zh/games/island-hops/"]');
   await p.waitForSelector('#play');
-  await p.selectOption('#locale', '/ja/games/island-hops/');
+  await p.selectOption('#site-language', 'ja');
   await p.waitForURL('**/ja/games/island-hops/');
   await p.click('#game-save');
   await p.click('#play');
