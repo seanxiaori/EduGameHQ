@@ -241,17 +241,17 @@ try {
   await p.waitForURL('**/pt-br/library/');
   await go('/zh/search/?q=2048');
   await p.waitForSelector('#empty:visible');
-  await p.fill('#query', 'Tidal Trace');
-  await p.click('.tiles a[href="/zh/games/tidal-trace/"]');
+  await p.fill('#query', '跳岛棋');
+  await p.click('.tiles a[href="/zh/games/island-hops/"]');
   await p.waitForSelector('#play');
-  await p.selectOption('#locale', '/ja/games/tidal-trace/');
-  await p.waitForURL('**/ja/games/tidal-trace/');
+  await p.selectOption('#locale', '/ja/games/island-hops/');
+  await p.waitForURL('**/ja/games/island-hops/');
   await p.click('#game-save');
   await p.click('#play');
   await p.waitForSelector('#player iframe[src]');
   for (const page of ['favorites', 'recently-played']) {
     await go('/ja/' + page + '/');
-    await p.waitForSelector('.tiles a[href="/ja/games/tidal-trace/"]');
+    await p.waitForSelector('.tiles a[href="/ja/games/island-hops/"]');
     assert.equal(await p.locator('.tiles article').count(), 1);
   }
   await go('/zh/family/#shelf');

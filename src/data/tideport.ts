@@ -7,7 +7,6 @@ export const locales = Object.keys(ui) as Locale[];
 export const originals = originalSlugs.map((slug) => games.find((entry) => entry.slug === slug)!);
 
 export const embedHeights = new Map([
-  ['tidal-trace', 840],
   ['island-hops', 760],
   ['valley-mail-bridge', 960],
   ['tideport-locks', 820],

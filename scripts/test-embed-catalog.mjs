@@ -61,7 +61,7 @@ try {
       assert.equal(await iframe.count(), 1);
       assert.equal(await iframe.getAttribute('width'), '100%');
       assert.equal(await iframe.getAttribute('referrerpolicy'), 'no-referrer');
-      const expectedLang = slug === 'tidal-trace' ? 'en' : 'zh';
+      const expectedLang = 'zh';
       assert.equal(await iframe.getAttribute('src'), host + '/games/' + slug + '/?lang=' + expectedLang);
       await p.waitForFunction(() => document.querySelector('iframe').clientWidth === innerWidth);
       const outer = p.frames()[1];

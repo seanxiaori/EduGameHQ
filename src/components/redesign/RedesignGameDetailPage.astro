@@ -19,7 +19,6 @@ import { tagsForGame } from '../../data/game-index';
 import { locales, type Locale } from '../../data/tideport';
 import ui from '../../data/tideport-ui.json';
 import { getTranslations } from '../../i18n/utils';
-import { isEnglishOnlyGamePage } from '../../utils/search-indexing.mjs';
 import '../../styles/game-room.css';
 
 interface Props {
@@ -37,15 +36,6 @@ const editorial = lang === 'en' ? gameEditorial[game.slug] : undefined;
 const local = game.localized?.[lang];
 const title = local?.title || game.title;
 const examples: Record<string, { description: string; steps: string[]; tip: string }> = {
-  'tidal-trace': {
-    description: '浮标藏到哪里去了？记住海图上的位置，再跟着潮水把整组浮标移一格。',
-    steps: [
-      '选 Study chart，记住 4 × 4 海图上的浮标。准备好后点 Hide chart。',
-      '平静时点回原来的格子。有洋流时，把每个浮标沿箭头方向挪一格。',
-      '点 Check chart 核对位置。也可以用方向键移动，空格做标记，回车检查。',
-    ],
-    tip: '把相邻的浮标看成一个形状。潮水来了，形状不变，位置一起移动。',
-  },
   '2048': {
     description: '让相同的数字碰在一起，一路合成 2048。每次移动前，想一想下一块数字该放在哪儿。',
     steps: [
@@ -72,7 +62,7 @@ const age =
 const languages = gameLanguages(game.uiLanguages);
 const pagePath = 'games/' + game.slug + '/';
 const url = 'https://www.edugamehq.com';
-const alias = lang !== 'en' && (isEnglishOnlyGamePage('/' + pagePath) || (lang === 'pt-BR' && !local));
+const alias = lang === 'pt-BR' && !local;
 const canonical = url + (alias ? '/' : t.home) + pagePath;
 const iframeUrl = game.iframeUrl || game.embedUrl || '';
 const source = game.sourceUrl || game.url;
@@ -101,7 +91,7 @@ const pageTitle = editorial?.title || title + ' · ' + (topic?.label || category
     <meta property="og:image" content={new URL(image, url).href} />
     {
       locales
-        .filter((code) => code === 'en' || (!isEnglishOnlyGamePage('/' + pagePath) && code !== 'pt-BR'))
+        .filter((code) => code !== 'pt-BR')
         .map((code) => (
           <link
             rel="alternate"
