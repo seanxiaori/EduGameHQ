@@ -36,7 +36,7 @@ bindFavorite(save, slug);
 new MutationObserver(favoriteLabel).observe(save, { attributes: true, attributeFilter: ['aria-pressed'] });
 const expanded = () => deck.classList.contains('expanded');
 
-const trackRotationScroll = slug === 'island-hops' || slug === 'birdwatching-binoculars' || slug === 'color-garden' || slug === 'seed-voyage' || slug === 'weather-wardrobe' || slug === 'firefly-drum-crew' || slug === 'attic-shadows' || slug === 'command-garden' || slug === 'cargo-check-crew' || slug === 'town-radio';
+const trackRotationScroll = slug === 'island-hops' || slug === 'birdwatching-binoculars' || slug === 'color-garden' || slug === 'seed-voyage' || slug === 'weather-wardrobe' || slug === 'firefly-drum-crew' || slug === 'attic-shadows' || slug === 'command-garden' || slug === 'cargo-check-crew' || slug === 'town-radio' || slug === 'hanzi-sign-workshop';
 if (slug === 'valley-mail-bridge' || trackRotationScroll) {
   // Rotation changes the header height. Track a fully visible deck when
   // aligned at launch or left slightly below the top by fullscreen exit.
@@ -111,7 +111,7 @@ if (slug === 'valley-mail-bridge' || trackRotationScroll) {
     window.clearTimeout(settling);
     // Align the game board before the first landscape paint. A delayed
     // scroll can move Cancel away from a tap on the newly visible preview.
-    if ((slug === 'attic-shadows' || slug === 'command-garden' || slug === 'cargo-check-crew' || slug === 'town-radio') && width <= height && innerWidth > innerHeight && playing()) {
+    if ((slug === 'attic-shadows' || slug === 'command-garden' || slug === 'cargo-check-crew' || slug === 'town-radio' || slug === 'hanzi-sign-workshop') && width <= height && innerWidth > innerHeight && playing()) {
       settle();
       return;
     }

@@ -6542,5 +6542,421 @@
         "homeText": "דף הבית"
       }
     }
+  },
+  {
+    "slug": "hanzi-sign-workshop",
+    "title": "Hanzi Sign Workshop",
+    "category": "language",
+    "categoryName": "Chinese & Pinyin",
+    "iframeUrl": "https://games.edugamehq.com/games/hanzi-sign-workshop/",
+    "description": "For readers who know 河、池、何、他 and can read short sentences in Simplified Chinese. The sentences stay in Chinese when you switch languages.",
+    "gameGuide": {
+      "howToPlay": [
+        "Read the sentence. If the character fits, stamp it. Change any side that doesn’t fit. Try a handle twice to change a shape and change it back. A dot marks a change."
+      ],
+      "tips": [
+        "After both prints, compare the fewest side changes each order needs."
+      ]
+    },
+    "thumbnailUrl": "/images/games/hanzi-sign-workshop/en-before.png",
+    "image": "/images/games/hanzi-sign-workshop/en-before.png",
+    "difficulty": "Easy",
+    "ageRange": "6–8",
+    "minAge": 6,
+    "maxAge": 8,
+    "tags": [
+      "Simplified Chinese",
+      "Hanzi",
+      "Reading"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": true,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-16",
+    "localized": {
+      "zh": {
+        "title": "偏旁木工房",
+        "description": "须已认识河、池、何、他，读得懂简体中文短句。切换界面语言后，题句仍是简体中文。",
+        "topic": "修字牌",
+        "category": "汉字拼音",
+        "count": "汉字拼音",
+        "ageLabel": "6–8 · 修字牌",
+        "gameGuide": {
+          "howToPlay": [
+            "先读句子。字合适就直接印。哪边不合适，就换哪边。 点同一个把手两次，看看部件换掉又换回。小点表示有改动。"
+          ],
+          "tips": [
+            "两单印完，比比两种顺序最少各要换几边。"
+          ]
+        },
+        "outcome": "6–8 岁。读简中短句，可以换任意一边、撤销，再盖印。孩子应已认识河、池、何、他，理解如何、代词、深浅和宽窄。小明是唯一的男孩。这里只做练习，可以用阅读辅助，不评估手写。",
+        "pair": "同一句换张原牌，想想这次能留下哪一边。也可以选两张委托，自己定先后。第一张印对的字就是第二张的原牌。",
+        "play": "开始",
+        "resume": "浏览器允许存档时，可以在本浏览器的游戏页续玩。每个嵌入游戏都是临时练习。打开游戏页后，接着游戏页自己的进度玩。",
+        "languages": "语言",
+        "language": "语言",
+        "memoryHint": "这次是临时练习。刷新或离开后，进度可能清除。",
+        "coverAlt": "点同一个把手两次，看看部件换掉又换回。小点表示有改动。",
+        "afterAlt": "左边换过了。再点左柄就能换回。",
+        "beforeCaption": "点同一个把手两次，看看部件换掉又换回。小点表示有改动。",
+        "afterCaption": "左边换过了。再点左柄就能换回。",
+        "coverPath": "/images/games/hanzi-sign-workshop/zh-before.png",
+        "secondImage": "/images/games/hanzi-sign-workshop/zh-after.png",
+        "homeText": "首页"
+      },
+      "en": {
+        "title": "Hanzi Sign Workshop",
+        "description": "For readers who know 河、池、何、他 and can read short sentences in Simplified Chinese. The sentences stay in Chinese when you switch languages.",
+        "topic": "Hanzi signs",
+        "category": "Chinese & Pinyin",
+        "count": "Chinese & Pinyin",
+        "ageLabel": "6–8 · Hanzi signs",
+        "gameGuide": {
+          "howToPlay": [
+            "Read the sentence. If the character fits, stamp it. Change any side that doesn’t fit. Try a handle twice to change a shape and change it back. A dot marks a change."
+          ],
+          "tips": [
+            "After both prints, compare the fewest side changes each order needs."
+          ]
+        },
+        "outcome": "Ages 6–8. Read short Simplified Chinese sentences, change either side, undo and stamp. Children should already know 河、池、何、他 and understand 如何, pronouns, depth and width. Xiaoming is the only boy. Practice only. Reading aids may help. No handwriting assessment.",
+        "pair": "Try the same sentence with a different sign. Which side can you keep? Or take two orders and choose which to stamp first. The first correct print becomes the next starting sign.",
+        "play": "Start",
+        "resume": "Continue on the game page in this browser when storage is available. Each embedded game is temporary practice. Opening the game page keeps its own progress.",
+        "languages": "Language",
+        "language": "Language",
+        "memoryHint": "This session is temporary. Reloading or leaving may erase it.",
+        "coverAlt": "Try a handle twice to change a shape and change it back. A dot marks a change.",
+        "afterAlt": "The left side changed. Tap the left handle again to restore it.",
+        "beforeCaption": "Try a handle twice to change a shape and change it back. A dot marks a change.",
+        "afterCaption": "The left side changed. Tap the left handle again to restore it.",
+        "coverPath": "/images/games/hanzi-sign-workshop/en-before.png",
+        "secondImage": "/images/games/hanzi-sign-workshop/en-after.png",
+        "homeText": "Home"
+      },
+      "ja": {
+        "title": "漢字の木札工房",
+        "description": "河、池、何、他を知り、簡体字の短い文が読める人向けです。言語を変えても文は簡体字のままです。",
+        "topic": "木札の字直し",
+        "category": "漢字とピンイン",
+        "count": "漢字とピンイン",
+        "ageLabel": "6–8 · 木札の字直し",
+        "gameGuide": {
+          "howToPlay": [
+            "文を読もう。字が合っていたら、そのまま押そう。合わない方をかえよう。 同じ取っ手を2回タップしよう。形がかわってもとにもどるよ。点は、かわったしるしだよ。"
+          ],
+          "tips": [
+            "両方押したら、順番ごとに必要な最少の交換回数を比べよう。"
+          ]
+        },
+        "outcome": "6〜8歳向け。簡体字の短い文を読み、左右の部品を取りかえたり、もどしたりして、木札の字を紙に押します。河、池、何、他をすでに知り、如何、代名詞、深さ、幅がわかるお子さん向けです。男の子は小明だけです。練習用です。読むための補助を使えます。手書き文字は評価しません。",
+        "pair": "同じ文で木札を替えてみよう。どちら側を残せるかな？ 注文を2つ選んだら順番は自由。最初に正しく押した字が次の木札になるよ。",
+        "play": "はじめる",
+        "resume": "このブラウザーで保存できるときは、ゲームページでつづきから遊べるよ。うめこみのゲームは、その場だけのれんしゅうだよ。ゲームページを開くと、そこでのつづきから遊べるよ。",
+        "languages": "言語",
+        "language": "ことば",
+        "memoryHint": "この回は一時あそびだよ。読みこみ直したり出たりすると、きえることがあるよ。",
+        "coverAlt": "同じ取っ手を2回タップしよう。形がかわってもとにもどるよ。点は、かわったしるしだよ。",
+        "afterAlt": "左側が変わったよ。左の取っ手をもう一度押すと戻るよ。",
+        "beforeCaption": "同じ取っ手を2回タップしよう。形がかわってもとにもどるよ。点は、かわったしるしだよ。",
+        "afterCaption": "左側が変わったよ。左の取っ手をもう一度押すと戻るよ。",
+        "coverPath": "/images/games/hanzi-sign-workshop/ja-before.png",
+        "secondImage": "/images/games/hanzi-sign-workshop/ja-after.png",
+        "homeText": "ホーム"
+      },
+      "es": {
+        "title": "Taller de letreros hanzi",
+        "description": "Hay que conocer 河、池、何、他 y leer frases cortas en chino simplificado. Las frases siguen en chino al cambiar de idioma.",
+        "topic": "Letreros chinos",
+        "category": "Caracteres chinos y pinyin",
+        "count": "Caracteres chinos y pinyin",
+        "ageLabel": "6–8 · Letreros chinos",
+        "gameGuide": {
+          "howToPlay": [
+            "Lee la frase. Si el carácter encaja, estámpalo. Cambia el lado que no encaje. Toca una palanca dos veces para cambiar la pieza y volver a dejarla como estaba. El punto indica un cambio."
+          ],
+          "tips": [
+            "Al acabar compara el mínimo de cambios de cada orden."
+          ]
+        },
+        "outcome": "De 6 a 8 años. Lee frases cortas en chino simplificado, cambia cualquiera de los lados, deshaz y estampa. Los niños ya deben conocer 河、池、何、他 y entender 如何, los pronombres, la profundidad y el ancho. Xiaoming es el único niño. Es una práctica. Se pueden usar ayudas de lectura. No se evalúa la escritura a mano.",
+        "pair": "Prueba otro letrero con la misma frase. ¿Qué lado puedes conservar? Con dos encargos eliges el orden. El primer carácter correcto pasa al segundo letrero.",
+        "play": "Empezar",
+        "resume": "Si el navegador permite guardar, puedes seguir en la página del juego desde este navegador. Cada juego incrustado es una práctica temporal. La página del juego conserva su propio progreso.",
+        "languages": "Idioma",
+        "language": "Idioma",
+        "memoryHint": "Esta sesión es temporal. Si recargas o sales, puede borrarse.",
+        "coverAlt": "Toca una palanca dos veces para cambiar la pieza y volver a dejarla como estaba. El punto indica un cambio.",
+        "afterAlt": "Cambió el lado izquierdo. Toca otra vez la palanca izquierda para restaurarlo.",
+        "beforeCaption": "Toca una palanca dos veces para cambiar la pieza y volver a dejarla como estaba. El punto indica un cambio.",
+        "afterCaption": "Cambió el lado izquierdo. Toca otra vez la palanca izquierda para restaurarlo.",
+        "coverPath": "/images/games/hanzi-sign-workshop/es-before.png",
+        "secondImage": "/images/games/hanzi-sign-workshop/es-after.png",
+        "homeText": "Inicio"
+      },
+      "pt-BR": {
+        "title": "Oficina de placas hanzi",
+        "description": "É preciso conhecer 河、池、何、他 e ler frases curtas em chinês simplificado. As frases continuam em chinês ao trocar o idioma.",
+        "topic": "Placas em chinês",
+        "category": "Caracteres chineses e pinyin",
+        "count": "Caracteres chineses e pinyin",
+        "ageLabel": "6–8 · Placas em chinês",
+        "gameGuide": {
+          "howToPlay": [
+            "Leia a frase. Se o caractere servir, carimbe. Troque o lado que não servir. Toque duas vezes na mesma alavanca para mudar a peça e voltar ao que era. Um ponto marca a mudança."
+          ],
+          "tips": [
+            "No fim, compare o mínimo de trocas em cada ordem."
+          ]
+        },
+        "outcome": "De 6 a 8 anos. Leia frases curtas em chinês simplificado, troque qualquer lado, desfaça e carimbe. A criança já deve conhecer 河、池、何、他 e entender 如何, pronomes, profundidade e largura. Xiaoming é o único menino. É só prática. Recursos de leitura podem ajudar. A escrita à mão não é avaliada.",
+        "pair": "Troque a placa e mantenha a frase. Qual lado dá para manter? Com dois pedidos, escolha a ordem. O primeiro acerto vira a placa inicial do segundo pedido.",
+        "play": "Começar",
+        "resume": "Se o navegador puder salvar, você pode continuar na página do jogo neste navegador. Cada jogo incorporado é uma prática temporária. A página do jogo mantém o próprio progresso.",
+        "languages": "Idioma",
+        "language": "Idioma",
+        "memoryHint": "Esta sessão é temporária. Recarregar ou sair pode apagá-la.",
+        "coverAlt": "Toque duas vezes na mesma alavanca para mudar a peça e voltar ao que era. Um ponto marca a mudança.",
+        "afterAlt": "O lado esquerdo mudou. Toque de novo na alavanca esquerda para voltar.",
+        "beforeCaption": "Toque duas vezes na mesma alavanca para mudar a peça e voltar ao que era. Um ponto marca a mudança.",
+        "afterCaption": "O lado esquerdo mudou. Toque de novo na alavanca esquerda para voltar.",
+        "coverPath": "/images/games/hanzi-sign-workshop/pt-BR-before.png",
+        "secondImage": "/images/games/hanzi-sign-workshop/pt-BR-after.png",
+        "homeText": "Início"
+      },
+      "fr": {
+        "title": "Atelier des pancartes hanzi",
+        "description": "Il faut connaître 河、池、何、他 et savoir lire de courtes phrases en chinois simplifié. Elles restent en chinois quelle que soit la langue choisie.",
+        "topic": "Pancartes en chinois",
+        "category": "Caractères chinois et pinyin",
+        "count": "Caractères chinois et pinyin",
+        "ageLabel": "6–8 · Pancartes en chinois",
+        "gameGuide": {
+          "howToPlay": [
+            "Lis la phrase. Si le caractère convient, imprime-le. Change chaque côté qui ne convient pas. Touche deux fois la même poignée pour changer la forme, puis la remettre comme avant. Un point signale un changement."
+          ],
+          "tips": [
+            "À la fin, compare le nombre minimal de changements pour chaque ordre."
+          ]
+        },
+        "outcome": "De 6 à 8 ans. Lis de courtes phrases en chinois simplifié, change un côté ou l’autre, annule et imprime. Les enfants doivent déjà connaître 河、池、何、他 et comprendre 如何, les pronoms, la profondeur et la largeur. Xiaoming est le seul garçon. C’est un entraînement. Les aides à la lecture peuvent être utiles. L’écriture à la main n’est pas évaluée.",
+        "pair": "Essaie une autre pancarte avec la même phrase. Quel côté garder ? Pour deux commandes, choisis l’ordre. Le premier caractère réussi sert de départ au second.",
+        "play": "Démarrer",
+        "resume": "Si le navigateur permet d’enregistrer, tu peux reprendre sur la page du jeu dans ce navigateur. Chaque jeu intégré sert d’entraînement temporaire. La page du jeu garde sa propre progression.",
+        "languages": "Langue",
+        "language": "Langue",
+        "memoryHint": "Cette session est temporaire. Si tu recharges la page ou la quittes, elle risque de s’effacer.",
+        "coverAlt": "Touche deux fois la même poignée pour changer la forme, puis la remettre comme avant. Un point signale un changement.",
+        "afterAlt": "Le côté gauche a changé. Touche à nouveau la poignée gauche pour revenir en arrière.",
+        "beforeCaption": "Touche deux fois la même poignée pour changer la forme, puis la remettre comme avant. Un point signale un changement.",
+        "afterCaption": "Le côté gauche a changé. Touche à nouveau la poignée gauche pour revenir en arrière.",
+        "coverPath": "/images/games/hanzi-sign-workshop/fr-before.png",
+        "secondImage": "/images/games/hanzi-sign-workshop/fr-after.png",
+        "homeText": "Accueil"
+      },
+      "de": {
+        "title": "Hanzi-Schilderwerkstatt",
+        "description": "Du solltest 河、池、何、他 kennen und kurze Sätze in vereinfachtem Chinesisch lesen können. Auch nach dem Sprachwechsel bleiben die Sätze auf Chinesisch.",
+        "topic": "Chinesische Schilder",
+        "category": "Chinesische Zeichen und Pinyin",
+        "count": "Chinesische Zeichen und Pinyin",
+        "ageLabel": "6–8 · Chinesische Schilder",
+        "gameGuide": {
+          "howToPlay": [
+            "Lies den Satz. Passt das Zeichen, stemple es. Tausche jede Seite, die nicht passt. Tipp zweimal auf denselben Griff, um die Form zu ändern und zurückzuwechseln. Ein Punkt zeigt eine Änderung an."
+          ],
+          "tips": [
+            "Vergleiche am Ende, wie viele Seiten du je Reihenfolge mindestens ändern musst."
+          ]
+        },
+        "outcome": "6–8 Jahre. Lies kurze Sätze auf vereinfachtem Chinesisch, tausche eine beliebige Seite, mach Änderungen rückgängig und stemple. Kinder sollten 河、池、何、他 schon kennen und 如何, Fürwörter sowie Tiefe und Breite verstehen. Xiaoming ist der einzige Junge. Dies ist eine Übung. Lesehilfen können helfen. Handschrift wird nicht bewertet.",
+        "pair": "Nimm für denselben Satz ein anderes Schild. Welche Seite kannst du lassen? Bei zwei Aufträgen wählst du die Reihenfolge. Das erste richtige Zeichen wird zum nächsten Startzeichen.",
+        "play": "Start",
+        "resume": "Wenn der Browser speichern kann, kannst du auf der Spielseite in diesem Browser weiterspielen. Jedes eingebettete Spiel ist eine Übung für jetzt. Die Spielseite behält ihren eigenen Spielstand.",
+        "languages": "Sprache",
+        "language": "Sprache",
+        "memoryHint": "Diese Sitzung ist vorübergehend. Beim Neuladen oder Verlassen kann sie verloren gehen.",
+        "coverAlt": "Tipp zweimal auf denselben Griff, um die Form zu ändern und zurückzuwechseln. Ein Punkt zeigt eine Änderung an.",
+        "afterAlt": "Links hat sich die Form geändert. Tippe noch einmal auf den linken Griff, um sie zurückzuändern.",
+        "beforeCaption": "Tipp zweimal auf denselben Griff, um die Form zu ändern und zurückzuwechseln. Ein Punkt zeigt eine Änderung an.",
+        "afterCaption": "Links hat sich die Form geändert. Tippe noch einmal auf den linken Griff, um sie zurückzuändern.",
+        "coverPath": "/images/games/hanzi-sign-workshop/de-before.png",
+        "secondImage": "/images/games/hanzi-sign-workshop/de-after.png",
+        "homeText": "Startseite"
+      },
+      "ko": {
+        "title": "한자 팻말 공방",
+        "description": "河、池、何、他를 알고 중국어 간체로 쓴 짧은 문장을 읽을 수 있어야 해요. 언어를 바꿔도 문장은 간체 그대로예요.",
+        "topic": "한자 팻말",
+        "category": "한자와 병음",
+        "count": "한자와 병음",
+        "ageLabel": "6–8 · 한자 팻말",
+        "gameGuide": {
+          "howToPlay": [
+            "문장을 읽어 봐. 글자가 잘 맞으면 그대로 찍어. 맞지 않는 쪽은 바꿔 봐. 같은 손잡이를 두 번 눌러 모양을 바꿨다가 다시 돌려 봐. 점은 바뀐 곳을 알려 줘."
+          ],
+          "tips": [
+            "두 장을 찍은 뒤 순서별 최소 교체 횟수를 비교해요."
+          ]
+        },
+        "outcome": "6~8세. 짧은 중국어 간체 문장을 읽고 왼쪽이나 오른쪽을 바꾸거나 되돌린 뒤 찍어 봐요. 河、池、何、他를 이미 알고, 如何와 대명사, 깊이와 너비를 이해하는 어린이를 위한 연습이에요. 남자아이는 샤오밍 한 명이에요. 읽기 도움을 이용할 수 있어요. 손글씨를 평가하지 않아요.",
+        "pair": "같은 문장에 다른 팻말을 써 봐요. 어느 쪽을 남길까요? 두 주문은 순서를 골라요. 처음 맞힌 글자로 다음 주문을 시작해요.",
+        "play": "시작",
+        "resume": "저장할 수 있는 브라우저에서는 이 브라우저의 게임 페이지에서 이어서 할 수 있어. 다른 페이지에 삽입된 게임은 잠깐 연습하는 곳이야. 게임 페이지를 열면 그 페이지의 진행 기록으로 이어서 해.",
+        "languages": "언어",
+        "language": "언어",
+        "memoryHint": "이번 연습은 임시로 진행돼. 새로고침하거나 나가면 사라질 수 있어.",
+        "coverAlt": "같은 손잡이를 두 번 눌러 모양을 바꿨다가 다시 돌려 봐. 점은 바뀐 곳을 알려 줘.",
+        "afterAlt": "왼쪽이 바뀌었어요. 왼쪽 손잡이를 다시 누르면 돌아와요.",
+        "beforeCaption": "같은 손잡이를 두 번 눌러 모양을 바꿨다가 다시 돌려 봐. 점은 바뀐 곳을 알려 줘.",
+        "afterCaption": "왼쪽이 바뀌었어요. 왼쪽 손잡이를 다시 누르면 돌아와요.",
+        "coverPath": "/images/games/hanzi-sign-workshop/ko-before.png",
+        "secondImage": "/images/games/hanzi-sign-workshop/ko-after.png",
+        "homeText": "홈"
+      },
+      "ru": {
+        "title": "Мастерская табличек с иероглифами",
+        "description": "Нужно знать 河、池、何、他 и читать короткие фразы на упрощённом китайском. При смене языка фразы остаются на китайском.",
+        "topic": "Таблички с иероглифами",
+        "category": "Иероглифы и пиньинь",
+        "count": "Иероглифы и пиньинь",
+        "ageLabel": "6–8 · Таблички с иероглифами",
+        "gameGuide": {
+          "howToPlay": [
+            "Прочитай предложение. Если знак подходит, сделай оттиск. Замени ту сторону, которая не подходит. Нажми на одну и ту же ручку дважды, чтобы поменять часть и вернуть её. Точка отмечает изменение."
+          ],
+          "tips": [
+            "Сравни, сколько замен нужно как минимум для каждого порядка."
+          ]
+        },
+        "outcome": "6–8 лет. Читай короткие предложения на упрощённом китайском, меняй любую сторону знака, отменяй изменения и делай оттиск. Дети должны уже знать 河、池、何、他 и понимать 如何, местоимения, глубину и ширину. Сяомин — единственный мальчик. Это тренировка. Подсказки для чтения могут помочь. Почерк не оценивается.",
+        "pair": "Возьми другую табличку для той же фразы. Какую сторону оставить? Для двух заказов выбери порядок. Первый верный оттиск станет началом второго заказа.",
+        "play": "Начать",
+        "resume": "Если браузер позволяет сохранять, продолжай на странице игры в этом браузере. Встроенная игра — временная тренировка. На странице игры сохраняется её собственный прогресс.",
+        "languages": "Язык",
+        "language": "Язык",
+        "memoryHint": "Эта сессия временная. При перезагрузке или выходе она может пропасть.",
+        "coverAlt": "Нажми на одну и ту же ручку дважды, чтобы поменять часть и вернуть её. Точка отмечает изменение.",
+        "afterAlt": "Левая часть изменилась. Нажми на левую ручку ещё раз, чтобы вернуть её.",
+        "beforeCaption": "Нажми на одну и ту же ручку дважды, чтобы поменять часть и вернуть её. Точка отмечает изменение.",
+        "afterCaption": "Левая часть изменилась. Нажми на левую ручку ещё раз, чтобы вернуть её.",
+        "coverPath": "/images/games/hanzi-sign-workshop/ru-before.png",
+        "secondImage": "/images/games/hanzi-sign-workshop/ru-after.png",
+        "homeText": "Главная"
+      },
+      "hi": {
+        "title": "चीनी अक्षरों की तख्तीशाला",
+        "description": "河、池、何、他 की पहचान और सरल चीनी लिपि में छोटे वाक्य पढ़ना ज़रूरी है। भाषा बदलने पर भी वाक्य चीनी में रहते हैं।",
+        "topic": "चीनी अक्षरों की तख्तियाँ",
+        "category": "चीनी अक्षर और पिनयिन",
+        "count": "चीनी अक्षर और पिनयिन",
+        "ageLabel": "6–8 · चीनी अक्षरों की तख्तियाँ",
+        "gameGuide": {
+          "howToPlay": [
+            "वाक्य पढ़ो। अक्षर सही बैठता है तो छाप लगाओ। जो तरफ़ सही नहीं बैठती, उसे बदलो। एक ही हत्थे पर दो बार टैप करो। टुकड़ा बदलेगा और फिर पहले जैसा हो जाएगा। बिंदी बताती है कि बदलाव हुआ है।"
+          ],
+          "tips": [
+            "अंत में दोनों क्रम में ज़रूरी बदलावों की न्यूनतम संख्या मिलाओ।"
+          ]
+        },
+        "outcome": "6–8 साल। सरल चीनी लिपि के छोटे वाक्य पढ़ो, कोई भी तरफ़ बदलो, बदलाव वापस लो और छाप लगाओ। बच्चों को 河、池、何、他 पहले से पहचानने चाहिए और 如何, सर्वनाम, गहराई और चौड़ाई समझनी चाहिए। श्याओमिंग अकेला लड़का है। यह सिर्फ़ अभ्यास है। पढ़ने की मदद ले सकते हो। हाथ की लिखाई नहीं जाँची जाती।",
+        "pair": "उसी वाक्य के लिए दूसरी तख्ती लो। कौन सा हिस्सा रख सकते हो? दो कामों का क्रम खुद चुनो। पहली सही छाप से दूसरा काम शुरू होता है।",
+        "play": "शुरू करो",
+        "resume": "अगर इस ब्राउज़र में प्रगति सेव हो सकती है, तो इसी ब्राउज़र में खेल के पेज पर आगे खेल सकते हो। किसी दूसरे पेज में लगा खेल बस उसी समय के अभ्यास के लिए है। खेल का पेज खोलने पर वहाँ की अपनी प्रगति बनी रहती है।",
+        "languages": "भाषा",
+        "language": "भाषा",
+        "memoryHint": "यह सत्र अस्थायी है। फिर से लोड करने या बाहर जाने पर यह मिट सकता है।",
+        "coverAlt": "एक ही हत्थे पर दो बार टैप करो। टुकड़ा बदलेगा और फिर पहले जैसा हो जाएगा। बिंदी बताती है कि बदलाव हुआ है।",
+        "afterAlt": "बायाँ हिस्सा बदला। वापस लाने के लिए बायाँ हत्था फिर दबाओ।",
+        "beforeCaption": "एक ही हत्थे पर दो बार टैप करो। टुकड़ा बदलेगा और फिर पहले जैसा हो जाएगा। बिंदी बताती है कि बदलाव हुआ है।",
+        "afterCaption": "बायाँ हिस्सा बदला। वापस लाने के लिए बायाँ हत्था फिर दबाओ।",
+        "coverPath": "/images/games/hanzi-sign-workshop/hi-before.png",
+        "secondImage": "/images/games/hanzi-sign-workshop/hi-after.png",
+        "homeText": "मुखपृष्ठ"
+      },
+      "ar": {
+        "title": "ورشة لافتات الحروف الصينية",
+        "description": "يلزم معرفة ⁦河、池、何、他⁩ وقراءة جمل قصيرة بالصينية المبسّطة. تبقى الجمل بالصينية عند تغيير اللغة.",
+        "topic": "لافتات صينية",
+        "category": "الحروف الصينية والبينيين",
+        "count": "الحروف الصينية والبينيين",
+        "ageLabel": "6–8 · لافتات صينية",
+        "gameGuide": {
+          "howToPlay": [
+            "اقرأ الجملة. إذا ناسبها الحرف، فاطبعه. بدّل أيّ جانب لا يناسبها. اضغط على المقبض نفسه مرتين. سيتغيّر الشكل ثم يعود كما كان. تشير النقطة إلى التغيير."
+          ],
+          "tips": [
+            "قارن في النهاية أقل عدد من التبديلات لكل ترتيب."
+          ]
+        },
+        "outcome": "من 6 إلى 8 سنوات. اقرأ جملًا قصيرة بالصينية المبسّطة، وبدّل أيّ جانب، وتراجع ثم اطبع. ينبغي أن يعرف الأطفال 河、池、何、他 مسبقًا، وأن يفهموا 如何 والضمائر والعمق والعرض. شياو مينغ هو الصبي الوحيد. هذا تدريب فقط. يمكن استخدام وسائل مساعدة للقراءة. لا يُقيَّم خط اليد.",
+        "pair": "جرّب لوحة أخرى للجملة نفسها. أي جانب يمكنك إبقاؤه؟ اختر ترتيب الطلبين. تبدأ الطلب الثاني بأول حرف طبعته بشكل صحيح.",
+        "play": "ابدأ",
+        "resume": "إذا سمح المتصفّح بالحفظ، يمكنك متابعة اللعب من صفحة اللعبة في هذا المتصفّح. كل نسخة مضمّنة من اللعبة تدريب مؤقت. تحتفظ صفحة اللعبة بتقدّمها الخاص عند فتحها.",
+        "languages": "اللغة",
+        "language": "اللغة",
+        "memoryHint": "هذه جلسة مؤقتة. قد تُمحى إذا أعدت التحميل أو غادرت.",
+        "coverAlt": "اضغط على المقبض نفسه مرتين. سيتغيّر الشكل ثم يعود كما كان. تشير النقطة إلى التغيير.",
+        "afterAlt": "تغيّر الجانب الأيسر. اضغط على المقبض الأيسر مجددًا لإعادته.",
+        "beforeCaption": "اضغط على المقبض نفسه مرتين. سيتغيّر الشكل ثم يعود كما كان. تشير النقطة إلى التغيير.",
+        "afterCaption": "تغيّر الجانب الأيسر. اضغط على المقبض الأيسر مجددًا لإعادته.",
+        "coverPath": "/images/games/hanzi-sign-workshop/ar-before.png",
+        "secondImage": "/images/games/hanzi-sign-workshop/ar-after.png",
+        "homeText": "الرئيسية"
+      },
+      "he": {
+        "title": "סדנת שלטים בסינית",
+        "description": "צריך להכיר את ⁦河、池、何、他⁩ ולקרוא משפטים קצרים בסינית מפושטת. המשפטים נשארים בסינית גם כשמשנים שפה.",
+        "topic": "שלטים בסינית",
+        "category": "סימניות סיניות ופיניין",
+        "count": "סימניות סיניות ופיניין",
+        "ageLabel": "6–8 · שלטים בסינית",
+        "gameGuide": {
+          "howToPlay": [
+            "קראו את המשפט. אם הסימן מתאים, הטביעו אותו. החליפו כל צד שאינו מתאים. הקישו פעמיים על אותה ידית כדי לשנות צורה ולהחזיר אותה. נקודה מסמנת שינוי."
+          ],
+          "tips": [
+            "בסוף השוו את מספר ההחלפות המזערי בכל סדר."
+          ]
+        },
+        "outcome": "לגילי 6–8. קראו משפטים קצרים בסינית מפושטת, החליפו כל צד שתרצו, בטלו והטביעו על הנייר. הילדים צריכים להכיר מראש את 河、池、何、他 ולהבין את 如何, כינויי הגוף, העומק והרוחב. יש רק בן אחד, שיאומינג. זהו תרגול. אפשר להיעזר בכלי קריאה. כתב היד אינו נבדק.",
+        "pair": "נסו שלט אחר לאותו משפט. איזה צד אפשר להשאיר? בשתי הזמנות בוחרים את הסדר. ההטבעה הנכונה הראשונה היא נקודת הפתיחה של השנייה.",
+        "play": "התחלה",
+        "resume": "כשהדפדפן מאפשר שמירה, אפשר להמשיך בדף המשחק באותו דפדפן. כל משחק מוטמע הוא תרגול זמני. כשפותחים את דף המשחק ממשיכים מההתקדמות שנשמרה בדף עצמו.",
+        "languages": "שפה",
+        "language": "שפה",
+        "memoryHint": "הפעילות הזאת זמנית. טעינה מחדש או יציאה עלולות למחוק אותה.",
+        "coverAlt": "הקישו פעמיים על אותה ידית כדי לשנות צורה ולהחזיר אותה. נקודה מסמנת שינוי.",
+        "afterAlt": "צד שמאל השתנה. לחצו שוב על הידית השמאלית כדי להחזיר אותו.",
+        "beforeCaption": "הקישו פעמיים על אותה ידית כדי לשנות צורה ולהחזיר אותה. נקודה מסמנת שינוי.",
+        "afterCaption": "צד שמאל השתנה. לחצו שוב על הידית השמאלית כדי להחזיר אותו.",
+        "coverPath": "/images/games/hanzi-sign-workshop/he-before.png",
+        "secondImage": "/images/games/hanzi-sign-workshop/he-after.png",
+        "homeText": "דף הבית"
+      }
+    }
   }
 ]

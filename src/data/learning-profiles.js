@@ -19,4 +19,5 @@ export const profiles = [
   { slug: 'command-garden', topic: 'E14', mode: 7 },
   { slug: 'cargo-check-crew', topic: 'E39', mode: 0 },
   { slug: 'town-radio', topic: 'E02', mode: 2 },
+  { slug: 'hanzi-sign-workshop', topic: 'E01', mode: 0 },
 ];
