@@ -6958,5 +6958,421 @@
         "homeText": "דף הבית"
       }
     }
+  },
+  {
+    "slug": "island-mail-routes",
+    "title": "Island Mail Routes",
+    "category": "puzzle",
+    "categoryName": "Strategy & planning",
+    "iframeUrl": "https://games.edugamehq.com/games/island-mail-routes/",
+    "description": "Plan your deliveries. Can you catch the ferry?",
+    "gameGuide": {
+      "howToPlay": [
+        "Pick the islands in order, then set sail. Tap, click or use Tab and Enter or Space. To swap two stops, pick both islands again."
+      ],
+      "tips": [
+        "Remember the trip from the last island to the ferry."
+      ]
+    },
+    "thumbnailUrl": "/images/games/island-mail-routes/en-before.png",
+    "image": "/images/games/island-mail-routes/en-before.png",
+    "difficulty": "Medium",
+    "ageRange": "9–12",
+    "minAge": 9,
+    "maxAge": 12,
+    "tags": [
+      "Route planning",
+      "Time windows",
+      "Strategy"
+    ],
+    "source": "EduGameHQ Original",
+    "iframeCompatible": true,
+    "verified": false,
+    "technology": "HTML5",
+    "mobileSupport": true,
+    "responsive": true,
+    "language": "en",
+    "developer": "EduGameHQ",
+    "uiLanguages": [
+      "en",
+      "ja",
+      "zh",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
+    ],
+    "languageSupportLevel": "multilingual",
+    "textHeavy": false,
+    "nonEnglishFriendly": true,
+    "isNew": true,
+    "lastUpdated": "2026-12-16",
+    "localized": {
+      "en": {
+        "title": "Island Mail Routes",
+        "description": "Plan your deliveries. Can you catch the ferry?",
+        "topic": "Plan a Mail Route",
+        "category": "Strategic planning",
+        "count": "Strategic planning",
+        "ageLabel": "Ages 9–12 · Upper primary · Plan a Mail Route",
+        "gameGuide": {
+          "howToPlay": [
+            "Pick the islands in order, then set sail. Tap, click or use Tab and Enter or Space. To swap two stops, pick both islands again."
+          ],
+          "tips": [
+            "Remember the trip from the last island to the ferry."
+          ]
+        },
+        "outcome": "Arrive at tick 2. Opens at tick 4. Wait 2 ticks.",
+        "pair": "Leave at 0. Each number on the map is a travel time in ticks. Arrive early and wait. Deliver instantly, even at closing time. Arrive late and keep the bag.",
+        "play": "Start",
+        "resume": "Continue on the game page in this browser when storage is available. Each embedded game is temporary practice. Opening the game page keeps its own progress.",
+        "languages": "Language",
+        "language": "Language",
+        "memoryHint": "This session is temporary. Reloading or leaving may erase it.",
+        "coverAlt": "Two islands · Travel time in ticks",
+        "afterAlt": "Arrive at tick 2. Opens at tick 4. Wait 2 ticks.",
+        "beforeCaption": "Two islands · Delivery times",
+        "afterCaption": "Arrive at tick 2. Opens at tick 4. Wait 2 ticks.",
+        "coverPath": "/images/games/island-mail-routes/en-before.png",
+        "secondImage": "/images/games/island-mail-routes/en-after.png",
+        "homeText": "Home"
+      },
+      "ja": {
+        "title": "島めぐり郵便ルート",
+        "description": "配達する順番を決めよう。連絡船に間に合うかな？",
+        "topic": "郵便船のルートを決めよう",
+        "category": "作戦を立てる",
+        "count": "作戦を立てる",
+        "ageLabel": "9〜12歳 · 小学校高学年 · 郵便船のルートを決めよう",
+        "gameGuide": {
+          "howToPlay": [
+            "島を順番に選んで出発しよう。タップ、クリック、またはTabキーで移動してEnterキーかスペースキーで選べるよ。 寄る順番を入れかえたい2つの島を、もう一度選ぼう。"
+          ],
+          "tips": [
+            "最後の島から連絡船の乗り場までの航海も忘れずに。"
+          ]
+        },
+        "outcome": "目盛り2で着くよ。目盛り4から受け取るので、2目盛り分待とう。",
+        "pair": "目盛り0で出発。地図の数字は航海にかかる目盛りの数だよ。早く着いたら待とう。配達に時間はかからず、受付が閉まる目盛りでも渡せるよ。遅れたら郵便袋は船に残るよ。",
+        "play": "はじめる",
+        "resume": "このブラウザーで保存できるときは、ゲームページでつづきから遊べるよ。うめこみのゲームは、その場だけのれんしゅうだよ。ゲームページを開くと、そこでのつづきから遊べるよ。",
+        "languages": "言語",
+        "language": "言語",
+        "memoryHint": "この回は一時あそびだよ。読みこみ直したり出たりすると、きえることがあるよ。",
+        "coverAlt": "2つの島 · 航海（目盛り数）",
+        "afterAlt": "目盛り2で着くよ。目盛り4から受け取るので、2目盛り分待とう。",
+        "beforeCaption": "2つの島 · 配達受付時間",
+        "afterCaption": "目盛り2で着くよ。目盛り4から受け取るので、2目盛り分待とう。",
+        "coverPath": "/images/games/island-mail-routes/ja-before.png",
+        "secondImage": "/images/games/island-mail-routes/ja-after.png",
+        "homeText": "ホーム"
+      },
+      "zh": {
+        "title": "群岛邮路",
+        "description": "排好投递顺序，看看能不能赶上班船。",
+        "topic": "安排邮船航线",
+        "category": "策略规划",
+        "count": "策略规划",
+        "ageLabel": "9–12 岁 · 小学高年级 · 安排邮船航线",
+        "gameGuide": {
+          "howToPlay": [
+            "按顺序选岛，再出发。可点按、点击，或用 Tab 移焦后按回车键或空格键。 要交换两站，就再选一次这两座岛。"
+          ],
+          "tips": [
+            "别忘了最后一座岛到班船码头还要航行。"
+          ]
+        },
+        "outcome": "第2格到，第4格开始收件，要等2格。",
+        "pair": "从第0格出港。地图上的数字是航程格数。早到要等。投递不耗时，踩着关门时刻也能交。迟到就把信袋留在船上。",
+        "play": "开始",
+        "resume": "浏览器允许存档时，可以在本浏览器的游戏页续玩。每个嵌入游戏都是临时练习。打开游戏页后，接着游戏页自己的进度玩。",
+        "languages": "语言",
+        "language": "语言",
+        "memoryHint": "这次是临时练习。刷新或离开后，进度可能清除。",
+        "coverAlt": "两座岛 · 航程（格）",
+        "afterAlt": "第2格到，第4格开始收件，要等2格。",
+        "beforeCaption": "两座岛 · 收件时段",
+        "afterCaption": "第2格到，第4格开始收件，要等2格。",
+        "coverPath": "/images/games/island-mail-routes/zh-before.png",
+        "secondImage": "/images/games/island-mail-routes/zh-after.png",
+        "homeText": "首页"
+      },
+      "es": {
+        "title": "Rutas postales insulares",
+        "description": "Planifica las entregas. ¿Llegarás al ferry a tiempo?",
+        "topic": "Traza una ruta postal",
+        "category": "Planificación estratégica",
+        "count": "Planificación estratégica",
+        "ageLabel": "9–12 años · Últimos cursos de primaria · Traza una ruta postal",
+        "gameGuide": {
+          "howToPlay": [
+            "Elige las islas en orden y zarpa. Toca, haz clic o usa Tab y luego Enter o Espacio. Para intercambiar dos paradas, vuelve a elegir esas dos islas."
+          ],
+          "tips": [
+            "Recuerda el trayecto desde la última isla hasta el ferry."
+          ]
+        },
+        "outcome": "Llegas en la marca 2. Abre en la 4. Esperas 2 pasos.",
+        "pair": "Zarpa en la marca 0. Cada número del mapa indica cuántos pasos dura un trayecto. Si llegas pronto, espera. La entrega no lleva tiempo y vale incluso al cerrar. Si llegas tarde, la bolsa se queda a bordo.",
+        "play": "Empezar",
+        "resume": "Si el navegador permite guardar, puedes seguir en la página del juego desde este navegador. Cada juego incrustado es una práctica temporal. La página del juego conserva su propio progreso.",
+        "languages": "Idioma",
+        "language": "Idioma",
+        "memoryHint": "Esta sesión es temporal. Si recargas o sales, puede borrarse.",
+        "coverAlt": "Dos islas · Trayecto (pasos)",
+        "afterAlt": "Llegas en la marca 2. Abre en la 4. Esperas 2 pasos.",
+        "beforeCaption": "Dos islas · Horario de entrega",
+        "afterCaption": "Llegas en la marca 2. Abre en la 4. Esperas 2 pasos.",
+        "coverPath": "/images/games/island-mail-routes/es-before.png",
+        "secondImage": "/images/games/island-mail-routes/es-after.png",
+        "homeText": "Inicio"
+      },
+      "pt-BR": {
+        "title": "Rotas de correio entre ilhas",
+        "description": "Planeje suas entregas. Dá tempo de pegar a balsa?",
+        "topic": "Planeje uma rota postal",
+        "category": "Planejamento estratégico",
+        "count": "Planejamento estratégico",
+        "ageLabel": "9–12 anos · Fim dos anos iniciais do fundamental · Planeje uma rota postal",
+        "gameGuide": {
+          "howToPlay": [
+            "Escolha as ilhas em ordem e zarpe. Toque, clique ou use Tab e depois Enter ou Espaço. Para trocar duas paradas de lugar, escolha de novo as duas ilhas."
+          ],
+          "tips": [
+            "Lembre do trajeto da última ilha até a balsa."
+          ]
+        },
+        "outcome": "Você chega na marca 2. Abre na marca 4. Espere 2 passos.",
+        "pair": "Saia na marca 0. Cada número no mapa indica quantos passos dura o trajeto. Se chegar cedo, espere. Entregar não leva tempo, e dá para entregar na hora de fechar. Se chegar tarde, a bolsa fica a bordo.",
+        "play": "Começar",
+        "resume": "Se o navegador puder salvar, você pode continuar na página do jogo neste navegador. Cada jogo incorporado é uma prática temporária. A página do jogo mantém o próprio progresso.",
+        "languages": "Idioma",
+        "language": "Idioma",
+        "memoryHint": "Esta sessão é temporária. Recarregar ou sair pode apagá-la.",
+        "coverAlt": "Duas ilhas · Trajeto (passos)",
+        "afterAlt": "Você chega na marca 2. Abre na marca 4. Espere 2 passos.",
+        "beforeCaption": "Duas ilhas · Horários de entrega",
+        "afterCaption": "Você chega na marca 2. Abre na marca 4. Espere 2 passos.",
+        "coverPath": "/images/games/island-mail-routes/pt-BR-before.png",
+        "secondImage": "/images/games/island-mail-routes/pt-BR-after.png",
+        "homeText": "Início"
+      },
+      "fr": {
+        "title": "Routes du courrier des îles",
+        "description": "Prépare tes livraisons. Pourras-tu prendre le ferry ?",
+        "topic": "Trace une route postale",
+        "category": "Planification stratégique",
+        "count": "Planification stratégique",
+        "ageLabel": "9–12 ans · Fin du primaire · Trace une route postale",
+        "gameGuide": {
+          "howToPlay": [
+            "Choisis les îles dans l’ordre, puis pars. Touche, clique, ou utilise Tab puis Entrée ou Espace. Pour échanger deux arrêts, choisis à nouveau ces deux îles."
+          ],
+          "tips": [
+            "Pense au trajet de la dernière île jusqu’au ferry."
+          ]
+        },
+        "outcome": "Tu arrives au repère 2. La réception ouvre au repère 4. Attends 2 pas.",
+        "pair": "Pars au repère 0. Sur la carte, chaque nombre indique la durée du trajet en pas. Si tu arrives tôt, attends. La livraison est immédiate, même à la fermeture. Si tu arrives trop tard, le sac reste à bord.",
+        "play": "Démarrer",
+        "resume": "Si le navigateur permet d’enregistrer, tu peux reprendre sur la page du jeu dans ce navigateur. Chaque jeu intégré sert d’entraînement temporaire. La page du jeu garde sa propre progression.",
+        "languages": "Langue",
+        "language": "Langue",
+        "memoryHint": "Cette session est temporaire. Si tu recharges la page ou la quittes, elle risque de s’effacer.",
+        "coverAlt": "Deux îles · Trajet (pas)",
+        "afterAlt": "Tu arrives au repère 2. La réception ouvre au repère 4. Attends 2 pas.",
+        "beforeCaption": "Deux îles · Horaires de livraison",
+        "afterCaption": "Tu arrives au repère 2. La réception ouvre au repère 4. Attends 2 pas.",
+        "coverPath": "/images/games/island-mail-routes/fr-before.png",
+        "secondImage": "/images/games/island-mail-routes/fr-after.png",
+        "homeText": "Accueil"
+      },
+      "de": {
+        "title": "Insel-Postrouten",
+        "description": "Plane deine Lieferungen. Erreichst du die Fähre rechtzeitig?",
+        "topic": "Plane eine Postroute",
+        "category": "Strategisch planen",
+        "count": "Strategisch planen",
+        "ageLabel": "9–12 Jahre · Höhere Grundschulklassen · Plane eine Postroute",
+        "gameGuide": {
+          "howToPlay": [
+            "Wähle die Inseln der Reihe nach und leg ab. Tipp, klick oder nutze Tab und dann Enter oder die Leertaste. Wähle beide Inseln erneut, um ihre Plätze zu tauschen."
+          ],
+          "tips": [
+            "Denk an die Fahrt von der letzten Insel zur Fähre."
+          ]
+        },
+        "outcome": "Ankunft bei Marke 2. Geöffnet ab Marke 4. Warte 2 Zeitschritte.",
+        "pair": "Leg bei Marke 0 ab. Jede Zahl auf der Karte zeigt die Fahrzeit in Zeitschritten. Kommst du zu früh, warte. Die Lieferung kostet keine Zeit und geht auch genau beim Schließen. Kommst du zu spät, bleibt der Postsack an Bord.",
+        "play": "Start",
+        "resume": "Wenn der Browser speichern kann, kannst du auf der Spielseite in diesem Browser weiterspielen. Jedes eingebettete Spiel ist eine Übung für jetzt. Die Spielseite behält ihren eigenen Spielstand.",
+        "languages": "Sprache",
+        "language": "Sprache",
+        "memoryHint": "Diese Sitzung ist vorübergehend. Beim Neuladen oder Verlassen kann sie verloren gehen.",
+        "coverAlt": "Zwei Inseln · Fahrzeit (Schritte)",
+        "afterAlt": "Ankunft bei Marke 2. Geöffnet ab Marke 4. Warte 2 Zeitschritte.",
+        "beforeCaption": "Zwei Inseln · Lieferzeiten",
+        "afterCaption": "Ankunft bei Marke 2. Geöffnet ab Marke 4. Warte 2 Zeitschritte.",
+        "coverPath": "/images/games/island-mail-routes/de-before.png",
+        "secondImage": "/images/games/island-mail-routes/de-after.png",
+        "homeText": "Startseite"
+      },
+      "ko": {
+        "title": "섬을 잇는 우편길",
+        "description": "배달 순서를 정해 봐. 여객선 시간에 맞출 수 있을까?",
+        "topic": "우편선 항로 짜기",
+        "category": "전략 짜기",
+        "count": "전략 짜기",
+        "ageLabel": "9–12세 · 초등 고학년 · 우편선 항로 짜기",
+        "gameGuide": {
+          "howToPlay": [
+            "섬을 순서대로 고르고 출항해. 터치나 클릭으로 고르거나, Tab으로 이동해 Enter나 스페이스바를 눌러. 두 정박지를 바꾸려면 두 섬을 다시 골라."
+          ],
+          "tips": [
+            "마지막 섬에서 여객선 선착장까지 가는 길도 잊지 마."
+          ]
+        },
+        "outcome": "눈금 2에 도착해. 눈금 4부터 받으니 2칸 기다려.",
+        "pair": "눈금 0에서 출항해. 지도 숫자는 항해에 걸리는 칸 수야. 일찍 오면 기다려. 배달은 시간이 들지 않고, 문을 닫는 눈금에도 배달할 수 있어. 늦으면 우편 자루는 배에 남아.",
+        "play": "시작",
+        "resume": "저장할 수 있는 브라우저에서는 이 브라우저의 게임 페이지에서 이어서 할 수 있어. 다른 페이지에 삽입된 게임은 잠깐 연습하는 곳이야. 게임 페이지를 열면 그 페이지의 진행 기록으로 이어서 해.",
+        "languages": "언어",
+        "language": "언어",
+        "memoryHint": "이번 연습은 임시로 진행돼. 새로고침하거나 나가면 사라질 수 있어.",
+        "coverAlt": "섬 두 개 · 항해 시간(칸)",
+        "afterAlt": "눈금 2에 도착해. 눈금 4부터 받으니 2칸 기다려.",
+        "beforeCaption": "섬 두 개 · 배달 가능 시간",
+        "afterCaption": "눈금 2에 도착해. 눈금 4부터 받으니 2칸 기다려.",
+        "coverPath": "/images/games/island-mail-routes/ko-before.png",
+        "secondImage": "/images/games/island-mail-routes/ko-after.png",
+        "homeText": "홈"
+      },
+      "ru": {
+        "title": "Островные почтовые маршруты",
+        "description": "Распланируй доставку. Успеешь на паром?",
+        "topic": "Спланируй почтовый маршрут",
+        "category": "Стратегическое планирование",
+        "count": "Стратегическое планирование",
+        "ageLabel": "9–12 лет · Старшие классы начальной школы · Спланируй почтовый маршрут",
+        "gameGuide": {
+          "howToPlay": [
+            "Выбери острова по порядку, затем отплывай. Нажми на экран или мышью либо используй Tab, затем Enter или пробел. Чтобы поменять две остановки местами, выбери оба острова ещё раз."
+          ],
+          "tips": [
+            "Не забудь про путь от последнего острова до парома."
+          ]
+        },
+        "outcome": "Ты прибываешь на отметке 2. Приём открывается на отметке 4. Подожди 2 деления.",
+        "pair": "Отплывай на отметке 0. Числа на карте показывают время в пути в делениях. Прибыл рано — подожди. Доставка мгновенная, даже точно в момент закрытия. Опоздал — мешок останется на борту.",
+        "play": "Начать",
+        "resume": "Если браузер позволяет сохранять, продолжай на странице игры в этом браузере. Встроенная игра — временная тренировка. На странице игры сохраняется её собственный прогресс.",
+        "languages": "Язык",
+        "language": "Язык",
+        "memoryHint": "Эта сессия временная. При перезагрузке или выходе она может пропасть.",
+        "coverAlt": "Два острова · В пути (деления)",
+        "afterAlt": "Ты прибываешь на отметке 2. Приём открывается на отметке 4. Подожди 2 деления.",
+        "beforeCaption": "Два острова · Время приёма почты",
+        "afterCaption": "Ты прибываешь на отметке 2. Приём открывается на отметке 4. Подожди 2 деления.",
+        "coverPath": "/images/games/island-mail-routes/ru-before.png",
+        "secondImage": "/images/games/island-mail-routes/ru-after.png",
+        "homeText": "Главная"
+      },
+      "hi": {
+        "title": "द्वीपों के डाक रास्ते",
+        "description": "डाक पहुँचाने का क्रम तय करो। क्या तुम फ़ेरी पकड़ पाओगे?",
+        "topic": "डाक नाव का रास्ता बनाओ",
+        "category": "रणनीति बनाना",
+        "count": "रणनीति बनाना",
+        "ageLabel": "9–12 साल · प्राथमिक कक्षाओं के बड़े बच्चे · डाक नाव का रास्ता बनाओ",
+        "gameGuide": {
+          "howToPlay": [
+            "द्वीप क्रम से चुनो, फिर नाव चलाओ। टैप या क्लिक करो, या Tab के बाद Enter या स्पेस दबाओ। दो ठहरावों की जगह बदलने के लिए दोनों द्वीप फिर चुनो।"
+          ],
+          "tips": [
+            "आखिरी द्वीप से फ़ेरी तक का सफ़र याद रखो।"
+          ]
+        },
+        "outcome": "निशान 2 पर पहुँचो। निशान 4 पर दरवाज़ा खुलता है। 2 कदम इंतज़ार करो।",
+        "pair": "निशान 0 पर चलो। नक्शे पर हर संख्या बताती है कि नाव को कितने समय-कदम लगेंगे। जल्दी पहुँचो तो रुको। डाक तुरंत दे सकते हो, बंद होने के ठीक समय भी। देर हो जाए तो थैला नाव में रहता है।",
+        "play": "शुरू करो",
+        "resume": "अगर इस ब्राउज़र में प्रगति सेव हो सकती है, तो इसी ब्राउज़र में खेल के पेज पर आगे खेल सकते हो। किसी दूसरे पेज में लगा खेल बस उसी समय के अभ्यास के लिए है। खेल का पेज खोलने पर वहाँ की अपनी प्रगति बनी रहती है।",
+        "languages": "भाषा",
+        "language": "भाषा",
+        "memoryHint": "यह सत्र अस्थायी है। फिर से लोड करने या बाहर जाने पर यह मिट सकता है।",
+        "coverAlt": "दो द्वीप · सफ़र का समय (कदम)",
+        "afterAlt": "निशान 2 पर पहुँचो। निशान 4 पर दरवाज़ा खुलता है। 2 कदम इंतज़ार करो।",
+        "beforeCaption": "दो द्वीप · डाक लेने का समय",
+        "afterCaption": "निशान 2 पर पहुँचो। निशान 4 पर दरवाज़ा खुलता है। 2 कदम इंतज़ार करो।",
+        "coverPath": "/images/games/island-mail-routes/hi-before.png",
+        "secondImage": "/images/games/island-mail-routes/hi-after.png",
+        "homeText": "मुखपृष्ठ"
+      },
+      "ar": {
+        "title": "مسارات البريد بين الجزر",
+        "description": "رتّب تسليم البريد. هل ستلحق بالعبّارة؟",
+        "topic": "خطّط لمسار قارب البريد",
+        "category": "التخطيط الاستراتيجي",
+        "count": "التخطيط الاستراتيجي",
+        "ageLabel": "من 9 إلى 12 عامًا · الصفوف الابتدائية العليا · خطّط لمسار قارب البريد",
+        "gameGuide": {
+          "howToPlay": [
+            "اختر الجزر بالترتيب، ثم أبحر. المس أو انقر، أو تنقّل بمفتاح Tab ثم اختر بمفتاح الإدخال أو المسافة. لتبديل ترتيب محطتين، اختر الجزيرتين مجددًا."
+          ],
+          "tips": [
+            "تذكّر الرحلة من الجزيرة الأخيرة إلى العبّارة."
+          ]
+        },
+        "outcome": "تصل عند العلامة 2. يبدأ الاستلام عند 4. انتظر خطوتين.",
+        "pair": "انطلق عند العلامة 0. كل رقم على الخريطة يبيّن مدة الإبحار بالخطوات. إذا وصلت مبكرًا، فانتظر. التسليم فوري، ويمكنك التسليم عند الإغلاق تمامًا. إذا تأخرت، فتبقى الحقيبة على القارب.",
+        "play": "ابدأ",
+        "resume": "إذا سمح المتصفّح بالحفظ، يمكنك متابعة اللعب من صفحة اللعبة في هذا المتصفّح. كل نسخة مضمّنة من اللعبة تدريب مؤقت. تحتفظ صفحة اللعبة بتقدّمها الخاص عند فتحها.",
+        "languages": "اللغة",
+        "language": "اللغة",
+        "memoryHint": "هذه جلسة مؤقتة. قد تُمحى إذا أعدت التحميل أو غادرت.",
+        "coverAlt": "جزيرتان · مدة الإبحار (خطوات)",
+        "afterAlt": "تصل عند العلامة 2. يبدأ الاستلام عند 4. انتظر خطوتين.",
+        "beforeCaption": "جزيرتان · أوقات التسليم",
+        "afterCaption": "تصل عند العلامة 2. يبدأ الاستلام عند 4. انتظر خطوتين.",
+        "coverPath": "/images/games/island-mail-routes/ar-before.png",
+        "secondImage": "/images/games/island-mail-routes/ar-after.png",
+        "homeText": "الرئيسية"
+      },
+      "he": {
+        "title": "נתיבי דואר בין האיים",
+        "description": "תכננו את המשלוחים. תספיקו למעבורת?",
+        "topic": "תכננו נתיב לדואר",
+        "category": "תכנון אסטרטגי",
+        "count": "תכנון אסטרטגי",
+        "ageLabel": "גילי 9–12 · הכיתות הגבוהות ביסודי · תכננו נתיב לדואר",
+        "gameGuide": {
+          "howToPlay": [
+            "בחרו את האיים לפי הסדר ואז הפליגו. הקישו, לחצו או עברו עם Tab ובחרו עם Enter או רווח. כדי להחליף את הסדר של שתי עצירות, בחרו שוב את שני האיים."
+          ],
+          "tips": [
+            "זכרו את הדרך מהאי האחרון למעבורת."
+          ]
+        },
+        "outcome": "מגיעים בסימון 2. הקבלה נפתחת בסימון 4. מחכים 2 צעדים.",
+        "pair": "צאו בסימון 0. כל מספר במפה מציין כמה צעדי זמן נמשכת ההפלגה. אם הגעתם מוקדם, חכו. המסירה מיידית, גם בדיוק ברגע הסגירה. אם איחרתם, השק נשאר על הסירה.",
+        "play": "התחלה",
+        "resume": "כשהדפדפן מאפשר שמירה, אפשר להמשיך בדף המשחק באותו דפדפן. כל משחק מוטמע הוא תרגול זמני. כשפותחים את דף המשחק ממשיכים מההתקדמות שנשמרה בדף עצמו.",
+        "languages": "שפה",
+        "language": "שפה",
+        "memoryHint": "הפעילות הזאת זמנית. טעינה מחדש או יציאה עלולות למחוק אותה.",
+        "coverAlt": "שני איים · זמן הפלגה (צעדים)",
+        "afterAlt": "מגיעים בסימון 2. הקבלה נפתחת בסימון 4. מחכים 2 צעדים.",
+        "beforeCaption": "שני איים · זמני מסירה",
+        "afterCaption": "מגיעים בסימון 2. הקבלה נפתחת בסימון 4. מחכים 2 צעדים.",
+        "coverPath": "/images/games/island-mail-routes/he-before.png",
+        "secondImage": "/images/games/island-mail-routes/he-after.png",
+        "homeText": "דף הבית"
+      }
+    }
   }
 ]

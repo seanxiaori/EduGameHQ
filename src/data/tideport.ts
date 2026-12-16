@@ -15,6 +15,7 @@ export const embedHeights = new Map([
   ['cargo-check-crew', 900],
   ['town-radio', 600],
   ['hanzi-sign-workshop', 600],
+  ['island-mail-routes', 692],
   ['shot-arcs', 940],
   ['island-hops', 760],
   ['valley-mail-bridge', 960],
@@ -45,6 +46,7 @@ export function embedCode(slug: string, lang: Locale, title: string) {
 
 export function details(game: (typeof originals)[number]) {
   const direct =
+    game.slug === 'island-mail-routes' ||
     game.slug === 'hanzi-sign-workshop' ||
     game.slug === 'town-radio' ||
     game.slug === 'cargo-check-crew' ||
@@ -72,7 +74,7 @@ export function details(game: (typeof originals)[number]) {
       const url = game.iframeUrl + '?lang=' + gameLocale;
       const pageTitle = entry.title + ' – ' + entry.topic + ' | EduGameHQ';
       const cover = (g: typeof game) =>
-        g.slug === 'hanzi-sign-workshop' || g.slug === 'town-radio' || g.slug === 'cargo-check-crew' || g.slug === 'command-garden' || g.slug === 'firefly-drum-crew' || g.slug === 'birdwatching-binoculars' || g.slug === 'shot-arcs' || g.slug === 'island-hops' || g.slug === 'lost-and-found-desk' || g.slug === 'color-garden'
+        g.slug === 'island-mail-routes' || g.slug === 'hanzi-sign-workshop' || g.slug === 'town-radio' || g.slug === 'cargo-check-crew' || g.slug === 'command-garden' || g.slug === 'firefly-drum-crew' || g.slug === 'birdwatching-binoculars' || g.slug === 'shot-arcs' || g.slug === 'island-hops' || g.slug === 'lost-and-found-desk' || g.slug === 'color-garden'
           ? (g.localized as any)[lang].coverPath
           : g.slug === 'attic-shadows' || g.slug === 'weather-wardrobe' || g.slug === 'valley-mail-bridge' || g.slug === 'seed-voyage' || g.slug === 'squirrel-winter-stash'
             ? g.image

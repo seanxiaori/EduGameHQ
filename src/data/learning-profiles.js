@@ -20,4 +20,5 @@ export const profiles = [
   { slug: 'cargo-check-crew', topic: 'E39', mode: 0 },
   { slug: 'town-radio', topic: 'E02', mode: 2 },
   { slug: 'hanzi-sign-workshop', topic: 'E01', mode: 0 },
+  { slug: 'island-mail-routes', topic: 'E32', mode: 4 },
 ];
