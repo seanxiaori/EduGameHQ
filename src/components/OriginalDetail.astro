@@ -40,7 +40,7 @@ const frameWidth = mailRoutes || hanzi || radio || cargo || commands ? 1024 : at
 const frameHeight = mailRoutes || hanzi || radio || cargo || commands ? 800 : attic ? 413 : drums ? 850 : wardrobe ? 366 : birds ? (t.lang === 'zh' || t.lang === 'en' ? 790 : 592) : shots ? 385 : hops ? (['zh', 'ko', 'ar'].includes(t.lang) ? 934 : 948) : bridge ? 774 : garden ? 850 : 564;
 const collection = learning(t.lang);
 const card = collection.cards.find((c) => c.slug === game.slug)!;
-const banner = !cloud && launches.some((slug) => slug === game.slug)
+const banner = !cloud && !cargo && launches.some((slug) => slug === game.slug)
   ? '/learn/' + game.slug + '-hero-1080.webp'
   : card.image;
 if (!direct) {
@@ -155,6 +155,8 @@ if (!direct) {
                       {playerUI(t.lang).standalone} ↗
                     </a>
                     {!cloud && <small>{t.embedWarning}</small>}
+                    {cargo && t.legacyUrl && <a href={t.legacyUrl} id="legacy-standalone">{t.legacyLink} ↗</a>}
+                    {cargo && <small>{t.legacyNote}</small>}
                   </div>
                 )
               }
