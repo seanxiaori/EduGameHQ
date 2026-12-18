@@ -32,7 +32,8 @@ export const embedHeights = new Map([
 export function embedCode(slug: string, lang: Locale, title: string) {
   const height = embedHeights.get(slug);
   if (!height || !locales.includes(lang)) throw new Error('Invalid embed target');
-  const src = 'https://games.edugamehq.com/games/' + slug + '/?lang=' + lang;
+  const suffix = slug === 'cloud-jam' ? 'r7-player.html?embed=1&lang=' : '?lang=';
+  const src = 'https://games.edugamehq.com/games/' + slug + '/' + suffix + lang;
   const label = title
     .replaceAll('&', '&amp;')
     .replaceAll('"', '&quot;')
@@ -46,6 +47,7 @@ export function embedCode(slug: string, lang: Locale, title: string) {
 
 export function details(game: (typeof originals)[number]) {
   const direct =
+    game.slug === 'cloud-jam' ||
     game.slug === 'island-mail-routes' ||
     game.slug === 'hanzi-sign-workshop' ||
     game.slug === 'town-radio' ||
@@ -71,10 +73,12 @@ export function details(game: (typeof originals)[number]) {
       // 顶层入口始终传页面语言。已验证的游戏语言单独来自目录，不能由入口推断。
       const supported = game.uiLanguages?.includes(lang);
       const gameLocale = direct || supported ? lang : 'en';
-      const url = game.iframeUrl + '?lang=' + gameLocale;
+      const cloud = game.slug === 'cloud-jam';
+      const url = game.iframeUrl + (cloud ? 'r7.html' : '') + '?lang=' + gameLocale;
+      const playerUrl = cloud ? game.iframeUrl + 'r7-player.html?lang=' + gameLocale : url;
       const pageTitle = entry.title + ' – ' + entry.topic + ' | EduGameHQ';
       const cover = (g: typeof game) =>
-        g.slug === 'island-mail-routes' || g.slug === 'hanzi-sign-workshop' || g.slug === 'town-radio' || g.slug === 'cargo-check-crew' || g.slug === 'command-garden' || g.slug === 'firefly-drum-crew' || g.slug === 'birdwatching-binoculars' || g.slug === 'shot-arcs' || g.slug === 'island-hops' || g.slug === 'lost-and-found-desk' || g.slug === 'color-garden'
+        g.slug === 'cloud-jam' || g.slug === 'island-mail-routes' || g.slug === 'hanzi-sign-workshop' || g.slug === 'town-radio' || g.slug === 'cargo-check-crew' || g.slug === 'command-garden' || g.slug === 'firefly-drum-crew' || g.slug === 'birdwatching-binoculars' || g.slug === 'shot-arcs' || g.slug === 'island-hops' || g.slug === 'lost-and-found-desk' || g.slug === 'color-garden'
           ? (g.localized as any)[lang].coverPath
           : g.slug === 'attic-shadows' || g.slug === 'weather-wardrobe' || g.slug === 'valley-mail-bridge' || g.slug === 'seed-voyage' || g.slug === 'squirrel-winter-stash'
             ? g.image
@@ -109,6 +113,7 @@ export function details(game: (typeof originals)[number]) {
           home,
           path,
           url,
+          playerUrl,
           pageTitle,
           lang,
           gameLang: gameLocale,

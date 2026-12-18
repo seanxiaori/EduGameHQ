@@ -31,7 +31,8 @@ const cargo = game.slug === 'cargo-check-crew';
 const mailRoutes = game.slug === 'island-mail-routes';
 const hanzi = game.slug === 'hanzi-sign-workshop';
 const radio = game.slug === 'town-radio';
-const direct = mailRoutes || hanzi || radio || cargo || commands || attic || drums || wardrobe || birds || shots || hops || bridge || garden || desk || stash || game.slug === 'seed-voyage' || abacus;
+const cloud = game.slug === 'cloud-jam';
+const direct = cloud || mailRoutes || hanzi || radio || cargo || commands || attic || drums || wardrobe || birds || shots || hops || bridge || garden || desk || stash || game.slug === 'seed-voyage' || abacus;
 const tide = game.slug === 'tideport-locks';
 const content = details(game) as Record<Locale, ReturnType<typeof details>[string]>;
 const t = content[Astro.props.lang as Locale];
@@ -39,7 +40,7 @@ const frameWidth = mailRoutes || hanzi || radio || cargo || commands ? 1024 : at
 const frameHeight = mailRoutes || hanzi || radio || cargo || commands ? 800 : attic ? 413 : drums ? 850 : wardrobe ? 366 : birds ? (t.lang === 'zh' || t.lang === 'en' ? 790 : 592) : shots ? 385 : hops ? (['zh', 'ko', 'ar'].includes(t.lang) ? 934 : 948) : bridge ? 774 : garden ? 850 : 564;
 const collection = learning(t.lang);
 const card = collection.cards.find((c) => c.slug === game.slug)!;
-const banner = launches.some((slug) => slug === game.slug)
+const banner = !cloud && launches.some((slug) => slug === game.slug)
   ? '/learn/' + game.slug + '-hero-1080.webp'
   : card.image;
 if (!direct) {
@@ -98,7 +99,7 @@ if (!direct) {
       gamePlatform: 'Web browser',
       inLanguage: game.uiLanguages,
       typicalAgeRange:
-        mailRoutes ? '9-12' : radio || attic || drums || wardrobe || birds || shots ? '5-7' : hanzi || cargo || commands || hops || bridge || garden
+        cloud ? `${game.minAge}-${game.maxAge}` : mailRoutes ? '9-12' : radio || attic || drums || wardrobe || birds || shots ? '5-7' : hanzi || cargo || commands || hops || bridge || garden
           ? '6-8'
           : desk
             ? '7-8'
@@ -124,7 +125,8 @@ if (!direct) {
           slug={game.slug}
           title={t.title}
           category={game.category}
-          src={t.url}
+          src={t.playerUrl}
+          externalSrc={t.url}
           tracks={tide}
           poster={card.small || card.image}
           standalone={direct}
@@ -133,9 +135,7 @@ if (!direct) {
             <img class="art" alt="" src={banner} width={mailRoutes || hanzi || radio || cargo || commands || attic || drums || wardrobe || birds || shots ? frameWidth : 1080} height={mailRoutes || hanzi || radio || cargo || commands || attic || drums || wardrobe || birds || shots ? frameHeight : 620} fetchpriority="high" />
             <div class="copy">
               <div class="meta">
-                <bdi data-label="ages">{card.ages}</bdi><span data-label="topic">{t.topic}</span><span
-                  data-label="count">{t.count}</span
-                >
+                <bdi data-label="ages">{card.ages}</bdi><span data-label="topic">{t.topic}</span>{!cloud && <span data-label="count">{t.count}</span>}
               </div>
               <h1 data-label="title">{t.title}</h1>
               <p data-label="description">{t.description}</p>
@@ -146,7 +146,7 @@ if (!direct) {
                     fill="currentColor"
                     d="M5 3.9Q5 1.5 7.2 2.7L21 10.5Q23.3 12 21 13.5L7.2 21.3Q5 22.5 5 20.1Z"></path></svg
                 >
-                <span data-label="play">{direct ? playerUI(t.lang).trial : t.play}</span>
+                <span data-label="play">{direct && !cloud ? playerUI(t.lang).trial : t.play}</span>
               </button>
               {
                 direct && (
@@ -154,7 +154,7 @@ if (!direct) {
                     <a href={t.url} id="standalone">
                       {playerUI(t.lang).standalone} ↗
                     </a>
-                    <small>{t.embedWarning}</small>
+                    {!cloud && <small>{t.embedWarning}</small>}
                   </div>
                 )
               }
@@ -184,6 +184,7 @@ if (!direct) {
                   : t.instructions
               }
             </p>
+            {cloud && <p>{t.count}</p>}
             {t.pair && <p>{t.pair}</p>}
           </section>
           <section class="panel lesson">
@@ -263,8 +264,8 @@ if (!direct) {
                 <img
                   alt={t.coverAlt}
                   src={t.image}
-                  width={abacus ? 960 : direct ? 1280 : 1120}
-                  height={abacus ? 936 : direct ? 720 : 840}
+                  width={cloud ? 800 : abacus ? 960 : direct ? 1280 : 1120}
+                  height={cloud ? 460 : abacus ? 936 : direct ? 720 : 840}
                   loading="lazy"
                 />
               )
@@ -307,13 +308,23 @@ if (!direct) {
     is:inline
     define:vars={{
       config: direct
-        ? { paths: Object.fromEntries(locales.map((code) => [code, content[code].path])) }
+        ? { paths: Object.fromEntries(locales.map((code) => [code, content[code].path])), cloudLang: cloud ? t.gameLang : null }
         : { content },
     }}
   >
     (() => {
       const picker = document.getElementById('site-language');
-      const { paths, content } = config;
+      const { paths, content, cloudLang } = config;
+      if (cloudLang) {
+        const frame = document.querySelector('[data-game-player] iframe');
+        frame.addEventListener('load', () => {
+          if (!frame.hasAttribute('src')) return;
+          frame.contentWindow.postMessage(
+            { type: 'edugamehq-locale', lang: cloudLang },
+            new URL(frame.dataset.src).origin,
+          );
+        });
+      }
       if (paths) {
         picker.dataset.reloadGame = 'true';
         picker.addEventListener('change', () => {
