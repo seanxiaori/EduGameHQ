@@ -452,17 +452,17 @@
     "category": "math",
     "categoryName": "Math",
     "iframeUrl": "https://games.edugamehq.com/games/cloud-jam/",
-    "description": "Open your mountaintop jam shop. Match three fruits and decide which jar to make first.",
+    "description": "Swap fruit to match three and fill your basket. Before you fill a jar, check what the other order needs.",
     "gameGuide": {
       "howToPlay": [
-        "Swipe or tap neighboring fruits. Or use arrows, Space and Enter. Preview stock before confirming an order."
+        "Swipe or tap two neighbors. Use the arrows to move and Enter or Space to select. Escape cancels."
       ],
       "tips": [
-        "With 7 lemons and orders for 4 and 7, which would you fill first? How many more will you need?"
+        "Have 7, use 3, leave 4."
       ]
     },
-    "thumbnailUrl": "/images/games/cloud-jam.jpg",
-    "image": "/images/games/cloud-jam.jpg",
+    "thumbnailUrl": "/images/games/cloud-jam/r7-en.jpg",
+    "image": "/images/games/cloud-jam/r7-en.jpg",
     "difficulty": "Easy",
     "ageRange": "8–12",
     "minAge": 8,
@@ -484,8 +484,17 @@
     "developer": "EduGameHQ",
     "uiLanguages": [
       "en",
+      "ja",
       "zh",
-      "ja"
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
     ],
     "languageSupportLevel": "multilingual",
     "textHeavy": false,
@@ -495,165 +504,219 @@
     "localized": {
       "en": {
         "title": "Cloud Jam",
-        "description": "Open your mountaintop jam shop. Match three fruits and decide which jar to make first.",
+        "description": "Swap fruit to match three and fill your basket. Before you fill a jar, check what the other order needs.",
         "gameGuide": {
           "howToPlay": [
-            "Swipe or tap neighboring fruits. Or use arrows, Space and Enter. Preview stock before confirming an order."
+            "Swipe or tap two neighbors. Use the arrows to move and Enter or Space to select. Escape cancels."
           ],
           "tips": [
-            "With 7 lemons and orders for 4 and 7, which would you fill first? How many more will you need?"
+            "Have 7, use 3, leave 4."
           ]
         },
         "topic": "Managing resources",
-        "count": "Free play · Daily",
-        "outcome": "Subtract ingredients from a shared basket. Balance a reward now against what the next jar will need."
+        "count": "Play freely or try 25 valid swaps in Daily. Each mode saves separately. The daily board resets each day.",
+        "outcome": "Count each target fruit once across the lines made directly by the swap. Aim for the target. If no swap reaches it, pick the swap that gets the most. Choose No match only if no swap directly matches that fruit. Chains and powers come later. Then choose a ready order and predict both amounts missing for the other. Check your answers, set fruit aside, and fill the jars.",
+        "coverAlt": "The fruit board, shared basket and two jam orders.",
+        "coverPath": "/images/games/cloud-jam/r7-en.jpg",
+        "memoryHint": "Progress in an embedded game is lost when the page closes or reloads."
       },
       "ja": {
         "title": "空のジャム屋",
-        "description": "山の上のジャム屋さん。果物を3個そろえて、どの注文から作るか決めよう。",
+        "description": "フルーツを入れ替えて同じものを3つそろえ、かごに集めよう。びんに詰める前に、もう一方の注文に何が足りないか見てみよう。",
         "gameGuide": {
           "howToPlay": [
-            "隣同士をスワイプかタップで交換。矢印キー、スペース、Enter でも操作できるよ。材料を確認してから瓶に詰めよう。"
+            "フルーツをスワイプするか、となり合う2つをタップ。矢印キーで移動、Enterキーかスペースキーで選択、Escキーで取り消せるよ。"
           ],
           "tips": [
-            "レモンが7個。注文は4個と7個。どちらを先に作る？あと何個必要？"
+            "7個あって3個使うと、4個残るよ。"
           ]
         },
         "topic": "お店と計画",
-        "count": "自由 · 日替り",
-        "outcome": "二つの注文が一つのかごを共有。引き算で残りと不足を比べ、次の注文にも備えよう。"
+        "count": "自由に遊ぶか、日替わりで有効な入れ替え25回に挑戦しよう。進み具合はモードごとに保存されるよ。日替わりの盤面は毎日変わるよ。",
+        "outcome": "入れ替えで直接そろった列だけを数え、同じフルーツは1回だけ数えよう。目標に届く入れ替えがなければ、一番多くそろうものを選ぼう。どの入れ替えでもそのフルーツが直接そろわないときだけ「そろわない」を選ぼう。連鎖や特別な効果はそのあと。準備できた注文を選び、もう一方に足りない数を2つ予想しよう。確かめて、フルーツを取り分け、びんに詰めよう。",
+        "coverAlt": "フルーツの盤面、共通のかご、ジャムの注文2件。",
+        "coverPath": "/images/games/cloud-jam/r7-en.jpg",
+        "memoryHint": "埋め込み版ではページを閉じたり再読み込みしたりすると進み具合が消えます。"
       },
       "zh": {
         "title": "云端果酱坊",
-        "description": "山顶的果酱小店开门啦。把三颗相同的水果排成一线，看看今天先做哪一罐。",
+        "description": "换水果，凑满三颗收进果篮。装罐前，看看另一张单还要留多少。",
         "gameGuide": {
           "howToPlay": [
-            "轻扫或点选相邻水果交换。也可用方向键移动、空格选中、回车交换。攒够水果点装罐，先比较余量，确认后才会扣除。"
+            "滑动水果，或依次点两个相邻水果。用方向键移动，按回车键或空格键选择，按 Esc 取消。"
           ],
           "tips": [
-            "手里有 7 个柠檬，今天的两单分别要 4 个和 7 个。先做哪单？还得补几个？"
+            "已有 7 颗，用掉 3 颗，剩下 4 颗。"
           ]
         },
         "topic": "经营与取舍",
-        "count": "自由经营 · 每日挑战",
-        "outcome": "两单共用一个果篮。通过减法比较库存和缺口，权衡眼前的奖励与下一单的用料。"
+        "count": "自由模式不限交换次数。每日挑战可做 25 次有效交换，棋盘每天更新。两种模式各自保存。",
+        "outcome": "只数交换后直接连成的目标水果，交叉处只数一次。先试着达到目标，达不到就选能直连最多的换法。当前棋盘怎么换都连不到这种水果，才选「无可连」。连锁和特效额外消掉的水果不算。再选一张备齐的订单，预测另一单的两个缺数。核对后留料，再装罐。",
+        "coverAlt": "水果棋盘、共用果篮和两张果酱订单。",
+        "coverPath": "/images/games/cloud-jam/r7-zh.jpg",
+        "memoryHint": "嵌入版在关闭或刷新页面后会清空进度。"
       },
       "es": {
         "title": "Cloud Jam",
-        "description": "Combina frutas y prepara mermeladas para dos pedidos.",
+        "description": "Intercambia frutas para juntar tres iguales y llenar la cesta. Antes de llenar un frasco, mira qué le falta al otro pedido.",
         "gameGuide": {
           "howToPlay": [
-            "Intercambia frutas vecinas para alinear tres iguales. Revisa la cesta antes de llenar el tarro."
+            "Desliza una fruta o toca dos frutas vecinas. Usa las flechas para moverte y la tecla Intro o la barra espaciadora para elegir. Pulsa Esc para cancelar."
           ],
-          "tips": []
+          "tips": [
+            "Tienes 7, usas 3 y te quedan 4."
+          ]
         },
         "topic": "Cálculo",
-        "count": "English · 日本語 · 中文",
-        "outcome": "Resta los ingredientes y calcula cuánto falta para el próximo pedido."
+        "count": "Juega en modo libre o haz 25 intercambios válidos en el reto diario. Cada modo se guarda por separado. El tablero diario se renueva cada día.",
+        "outcome": "Cuenta cada pieza de la fruta pedida una sola vez en las líneas que forma el intercambio. Intenta llegar al objetivo. Si no se puede, elige el intercambio que da más. Marca «Sin combinación» solo si ninguno combina esa fruta directamente. Las cadenas y los poderes vienen después. Elige un pedido listo y calcula las dos cantidades que le faltarán al otro. Comprueba, reserva fruta y llena los frascos.",
+        "coverAlt": "El tablero de frutas, la cesta compartida y dos pedidos de mermelada.",
+        "coverPath": "/images/games/cloud-jam/r7-en.jpg",
+        "memoryHint": "Al cerrar o recargar la página se pierde el progreso de la partida insertada."
       },
       "pt-BR": {
         "title": "Cloud Jam",
-        "description": "Combine frutas e faça geleia para dois pedidos.",
+        "description": "Troque frutas para juntar três iguais e encher a cesta. Antes de encher um pote, veja o que falta no outro pedido.",
         "gameGuide": {
           "howToPlay": [
-            "Troque frutas vizinhas para alinhar três iguais. Confira a cesta antes de encher o pote."
+            "Deslize uma fruta ou toque em duas frutas vizinhas. Use as setas para se mover e Enter ou Espaço para selecionar. Esc cancela."
           ],
-          "tips": []
+          "tips": [
+            "Você tem 7, usa 3 e fica com 4."
+          ]
         },
         "topic": "Cálculo",
-        "count": "English · 日本語 · 中文",
-        "outcome": "Subtraia os ingredientes e calcule o que falta para o próximo pedido."
+        "count": "Jogue à vontade ou faça 25 trocas válidas no desafio diário. Cada modo salva o próprio progresso. O tabuleiro diário muda a cada dia.",
+        "outcome": "Conte cada unidade da fruta pedida uma vez nas linhas formadas pela troca. Tente alcançar o objetivo. Se não der, escolha a troca que reúne a maior quantidade. Marque “Sem combinação” só se nenhuma troca combinar essa fruta diretamente. As sequências e os poderes vêm depois. Escolha um pedido pronto e estime quanto de cada fruta vai faltar no outro. Confira, reserve frutas e encha os potes.",
+        "coverAlt": "O tabuleiro de frutas, a cesta compartilhada e dois pedidos de geleia.",
+        "coverPath": "/images/games/cloud-jam/r7-en.jpg",
+        "memoryHint": "Na versão incorporada, fechar ou recarregar a página apaga o progresso."
       },
       "fr": {
         "title": "Cloud Jam",
-        "description": "Aligne les fruits et prépare de la confiture pour deux commandes.",
+        "description": "Échange des fruits pour en aligner trois identiques et remplir ton panier. Avant de remplir un pot, regarde ce qui manque à l’autre commande.",
         "gameGuide": {
           "howToPlay": [
-            "Échange deux fruits voisins pour en aligner trois identiques. Vérifie le panier avant de remplir un pot."
+            "Fais glisser un fruit ou touche deux fruits voisins. Déplace-toi avec les flèches et sélectionne avec Entrée ou Espace. Échap annule."
           ],
-          "tips": []
+          "tips": [
+            "Tu en as 7, tu en utilises 3, il en reste 4."
+          ]
         },
         "topic": "Calcul",
-        "count": "English · 日本語 · 中文",
-        "outcome": "Soustrais les fruits utilisés pour savoir ce qui manque à la commande suivante."
+        "count": "Joue librement ou fais 25 échanges valides dans le défi du jour. Chaque mode est sauvegardé séparément. Le plateau du défi change chaque jour.",
+        "outcome": "Compte chaque fruit demandé une seule fois dans les lignes formées par l’échange. Vise l’objectif. Si tu ne peux pas l’atteindre, choisis l’échange qui en aligne le plus. Choisis « Aucun alignement » seulement si aucun échange n’aligne directement ce fruit. Les cascades et les pouvoirs viennent après. Choisis une commande prête, puis calcule les deux quantités qui manqueront à l’autre. Vérifie, réserve les fruits et remplis les pots.",
+        "coverAlt": "Le plateau de fruits, le panier commun et deux commandes de confiture.",
+        "coverPath": "/images/games/cloud-jam/r7-en.jpg",
+        "memoryHint": "Fermer ou recharger la page efface la progression du jeu intégré."
       },
       "de": {
         "title": "Cloud Jam",
-        "description": "Kombiniere Früchte und koche Marmelade für zwei Bestellungen.",
+        "description": "Tausche Früchte, um drei gleiche in eine Reihe zu bringen und deinen Korb zu füllen. Schau vor dem Abfüllen, was dem anderen Auftrag noch fehlt.",
         "gameGuide": {
           "howToPlay": [
-            "Tausche benachbarte Früchte für eine Dreierreihe. Prüfe den Korb vor dem Abfüllen."
+            "Wische über eine Frucht oder tippe zwei benachbarte Früchte an. Bewege dich mit den Pfeiltasten und wähle mit Enter oder der Leertaste. Mit Esc brichst du ab."
           ],
-          "tips": []
+          "tips": [
+            "Du hast 7, nimmst 3 und behältst 4."
+          ]
         },
         "topic": "Rechnen",
-        "count": "English · 日本語 · 中文",
-        "outcome": "Ziehe die Zutaten ab und berechne, was für die nächste Bestellung fehlt."
+        "count": "Spiel frei oder mach 25 gültige Tauschaktionen in der Tagesaufgabe. Beide Modi werden einzeln gespeichert. Das Tagesfeld wechselt jeden Tag.",
+        "outcome": "Zähle jede gesuchte Frucht nur einmal in den Reihen, die direkt durch den Tausch entstehen. Versuche, das Ziel zu erreichen. Geht das nicht, wähle den Tausch, der am meisten bringt. Wähle „Keine Reihe“ nur, wenn kein Tausch eine direkte Reihe mit dieser Sorte bildet. Ketten und Spezialeffekte kommen später. Wähle einen fertigen Auftrag und schätze beide Fehlmengen des anderen. Prüfe die Zahlen, lege Obst zurück und fülle die Gläser.",
+        "coverAlt": "Das Obstfeld, der gemeinsame Korb und zwei Marmeladenaufträge.",
+        "coverPath": "/images/games/cloud-jam/r7-en.jpg",
+        "memoryHint": "Beim Schließen oder Neuladen der Seite geht der Spielstand im eingebetteten Spiel verloren."
       },
       "ko": {
         "title": "Cloud Jam",
-        "description": "과일을 모아 주문 두 건에 필요한 잼을 만들어요.",
+        "description": "과일을 바꿔 같은 과일 세 개를 줄 맞추고 바구니를 채워요. 병에 담기 전에 다른 주문에 어떤 과일이 더 필요한지 살펴봐요.",
         "gameGuide": {
           "howToPlay": [
-            "이웃한 과일을 바꿔 같은 과일 세 개를 이으세요. 병을 채우기 전에 바구니를 확인해요."
+            "과일을 밀거나 이웃한 과일 두 개를 차례로 눌러요. 방향키로 이동하고 Enter나 스페이스바로 골라요. Esc로 취소해요."
           ],
-          "tips": []
+          "tips": [
+            "7개 중 3개를 쓰면 4개가 남아요."
+          ]
         },
         "topic": "계산",
-        "count": "English · 日本語 · 中文",
-        "outcome": "사용한 과일을 빼고 다음 주문에 얼마나 더 필요한지 계산해요."
+        "count": "자유롭게 놀거나 오늘의 도전에서 25번의 유효한 교환에 도전해요. 두 모드의 진행 상황은 따로 저장돼요. 오늘의 도전 판은 매일 바뀌어요.",
+        "outcome": "교환해서 바로 맞은 줄의 목표 과일만 세고, 겹친 과일은 한 번만 세어요. 목표만큼 맞출 수 없다면 가장 많이 맞는 교환을 골라요. 이 과일이 바로 맞는 교환이 하나도 없을 때만 ‘맞출 수 없음’을 골라요. 연쇄와 특수 효과는 그다음이에요. 준비된 주문을 골라 다른 주문에 부족할 두 수를 예상해요. 확인하고 과일을 따로 둔 뒤 병에 담아요.",
+        "coverAlt": "과일 판, 함께 쓰는 바구니, 잼 주문 두 건.",
+        "coverPath": "/images/games/cloud-jam/r7-en.jpg",
+        "memoryHint": "삽입한 게임은 페이지를 닫거나 새로 고치면 진행 상황이 사라집니다."
       },
       "ru": {
         "title": "Cloud Jam",
-        "description": "Собери фрукты и приготовь варенье для двух заказов.",
+        "description": "Меняй фрукты местами, чтобы собрать по три одинаковых и наполнить корзину. Перед тем как наполнить банку, посмотри, чего не хватает для другого заказа.",
         "gameGuide": {
           "howToPlay": [
-            "Меняй соседние фрукты местами, чтобы собрать три в ряд. Проверь корзину перед наполнением банки."
+            "Смахни фрукт или нажми на два соседних фрукта. Перемещайся стрелками, выбирай клавишей Enter или пробелом. Для отмены нажми Esc."
           ],
-          "tips": []
+          "tips": [
+            "Есть 7, берём 3, остаётся 4."
+          ]
         },
         "topic": "Счёт",
-        "count": "English · 日本語 · 中文",
-        "outcome": "Вычти использованные фрукты и посчитай, сколько не хватает для следующего заказа."
+        "count": "Играй свободно или сделай 25 удачных обменов в задании дня. Прогресс каждого режима сохраняется отдельно. Поле задания дня обновляется каждый день.",
+        "outcome": "Считай каждый нужный плод один раз в рядах, которые образуются сразу после обмена. Если цель недостижима, выбери обмен, который даёт больше всего. Нажимай «Нет совпадений», только если никакой обмен не образует ряд с этим фруктом. Цепочки и особые эффекты идут позже. Выбери готовый заказ и оцени, сколько фруктов каждого вида будет не хватать для другого. Проверь расчёт, отложи фрукты и наполни банки.",
+        "coverAlt": "Поле с фруктами, общая корзина и два заказа на варенье.",
+        "coverPath": "/images/games/cloud-jam/r7-en.jpg",
+        "memoryHint": "Если закрыть или обновить страницу, прогресс во встроенной игре исчезнет."
       },
       "hi": {
         "title": "Cloud Jam",
-        "description": "फल मिलाकर दो ऑर्डर के लिए जैम बनाओ।",
+        "description": "फलों की जगह बदलकर तीन एक जैसे फल मिलाओ और टोकरी भरो। जार भरने से पहले देखो कि दूसरे ऑर्डर के लिए क्या कम है।",
         "gameGuide": {
           "howToPlay": [
-            "पास के फल बदलकर तीन एक जैसे फल कतार में लगाओ। जार भरने से पहले टोकरी देखो।"
+            "किसी फल को स्वाइप करो या पास-पास के दो फलों पर टैप करो। तीर वाली कुंजियों से आगे बढ़ो और Enter या स्पेस से चुनो। Esc से रद्द करो।"
           ],
-          "tips": []
+          "tips": [
+            "7 फल हैं। 3 इस्तेमाल करो तो 4 बचेंगे।"
+          ]
         },
         "topic": "गिनती",
-        "count": "English · 日本語 · 中文",
-        "outcome": "इस्तेमाल हुए फल घटाकर गिनो कि अगले ऑर्डर के लिए कितने और चाहिए।"
+        "count": "मुक्त खेल खेलो या दैनिक चुनौती में 25 सही अदला-बदलियाँ करो। दोनों की प्रगति अलग-अलग सेव होती है। दैनिक बोर्ड हर दिन नया होता है।",
+        "outcome": "अदला-बदली से सीधे बनी लाइनों में हर माँगे गए फल को एक ही बार गिनो। लक्ष्य पूरा न हो सके तो वह अदला-बदली चुनो जिससे सबसे ज़्यादा मिलें। “कोई मेल नहीं” तभी चुनो जब किसी अदला-बदली से उस फल का सीधा मेल न बने। बाद में बनने वाले मेल और खास असर अलग हैं। फिर तैयार ऑर्डर चुनो और अंदाज़ा लगाओ कि दूसरे के लिए दोनों फल कितने कम पड़ेंगे। जाँचो, फल अलग रखो और जार भरो।",
+        "coverAlt": "फलों का बोर्ड, साझा टोकरी और जैम के दो ऑर्डर।",
+        "coverPath": "/images/games/cloud-jam/r7-en.jpg",
+        "memoryHint": "पेज बंद करने या फिर से लोड करने पर एम्बेड किए गए खेल की प्रगति मिट जाएगी।"
       },
       "ar": {
         "title": "Cloud Jam",
-        "description": "اجمع الفاكهة وحضّر المربّى لطلبين.",
+        "description": "بدّل الفواكه لتجمع ثلاث حبات من النوع نفسه وتملأ سلتك. قبل أن تملأ برطمانًا، انظر ما ينقص الطلب الآخر.",
         "gameGuide": {
           "howToPlay": [
-            "بدّل ثمرتين متجاورتين لترتيب ثلاث ثمرات متماثلة. راجع السلة قبل ملء المرطبان."
+            "مرّر حبة فاكهة أو اضغط حبتين متجاورتين. تحرّك بالأسهم واختر بمفتاح الإدخال أو المسافة. اضغط Esc للإلغاء."
           ],
-          "tips": []
+          "tips": [
+            "معك 7 حبات. استخدم 3، فتبقى 4."
+          ]
         },
         "topic": "الحساب",
-        "count": "English · 日本語 · 中文",
-        "outcome": "اطرح الثمار المستخدمة واحسب ما تحتاج إليه للطلب التالي."
+        "count": "العب بحرية أو جرّب 25 تبديلًا صالحًا في التحدي اليومي. يُحفظ تقدّم كل وضع على حدة. تتجدد لوحة التحدي كل يوم.",
+        "outcome": "عُدّ كل حبة من النوع المطلوب مرة واحدة في الخطوط التي يصنعها التبديل مباشرة. حاول بلوغ العدد المطلوب، وإلا فاختر التبديل الذي يعطيك أكبر عدد. اختر «لا تطابق» فقط إن لم يكن هناك أي تبديل يطابق الفاكهة مباشرة. تأتي السلاسل والقوى الخاصة لاحقًا. ثم اختر طلبًا جاهزًا وقدّر الكميتين الناقصتين في الطلب الآخر. تحقّق ثم احجز الفواكه واملأ البرطمانين.",
+        "coverAlt": "لوحة الفواكه والسلة المشتركة وطلبان للمربى.",
+        "coverPath": "/images/games/cloud-jam/r7-en.jpg",
+        "memoryHint": "يُفقد التقدّم في اللعبة المضمّنة عند إغلاق الصفحة أو إعادة تحميلها."
       },
       "he": {
         "title": "Cloud Jam",
-        "description": "התאימו פירות והכינו ריבה לשתי הזמנות.",
+        "description": "מחליפים פירות כדי לסדר שלושה מאותו סוג ולמלא את הסל. לפני שממלאים צנצנת, בודקים מה חסר להזמנה השנייה.",
         "gameGuide": {
           "howToPlay": [
-            "החליפו פירות סמוכים כדי לסדר שלושה זהים בשורה. בדקו את הסל לפני מילוי הצנצנת."
+            "מחליקים פרי או מקישים על שני פירות סמוכים. עוברים בין משבצות בחיצים, בוחרים עם Enter או רווח ומבטלים עם Esc."
           ],
-          "tips": []
+          "tips": [
+            "יש 7, משתמשים ב־3 ונשארים 4."
+          ]
         },
         "topic": "חשבון",
-        "count": "English · 日本語 · 中文",
-        "outcome": "החסירו את הפירות שנוצלו וחשבו כמה חסרים להזמנה הבאה."
+        "count": "אפשר לשחק חופשי או לנסות 25 החלפות תקפות באתגר היומי. ההתקדמות בכל מצב נשמרת בנפרד. הלוח היומי מתחדש בכל יום.",
+        "outcome": "סופרים כל פרי מתאים פעם אחת בשורות שנוצרות ישירות מההחלפה. מנסים להגיע ליעד. אם זה לא אפשרי, בוחרים את ההחלפה שנותנת הכי הרבה. בוחרים ״אין התאמה״ רק אם שום החלפה לא יוצרת התאמה ישירה עם הפרי הזה. שרשראות וכוחות מיוחדים באים אחר כך. בוחרים הזמנה מוכנה ומעריכים את שתי הכמויות שיחסרו לשנייה. בודקים, שומרים פירות בצד וממלאים את הצנצנות.",
+        "coverAlt": "לוח פירות, סל משותף ושתי הזמנות ריבה.",
+        "coverPath": "/images/games/cloud-jam/r7-en.jpg",
+        "memoryHint": "סגירת הדף או טעינתו מחדש מוחקת את ההתקדמות במשחק המוטמע."
       }
     }
   },
