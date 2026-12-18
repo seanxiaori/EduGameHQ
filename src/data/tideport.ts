@@ -32,7 +32,7 @@ export const embedHeights = new Map([
 export function embedCode(slug: string, lang: Locale, title: string) {
   const height = embedHeights.get(slug);
   if (!height || !locales.includes(lang)) throw new Error('Invalid embed target');
-  const suffix = slug === 'cloud-jam' ? 'r7-player.html?embed=1&lang=' : '?lang=';
+  const suffix = slug === 'cloud-jam' ? 'r7-player.html?embed=1&lang=' : slug === 'cargo-check-crew' ? 'r15-player.html?lang=' : '?lang=';
   const src = 'https://games.edugamehq.com/games/' + slug + '/' + suffix + lang;
   const label = title
     .replaceAll('&', '&amp;')
@@ -74,7 +74,7 @@ export function details(game: (typeof originals)[number]) {
       const supported = game.uiLanguages?.includes(lang);
       const gameLocale = direct || supported ? lang : 'en';
       const cloud = game.slug === 'cloud-jam';
-      const url = game.iframeUrl + (cloud ? 'r7.html' : '') + '?lang=' + gameLocale;
+      const url = game.iframeUrl + (cloud ? 'r7.html' : game.slug === 'cargo-check-crew' ? 'r15.html' : '') + '?lang=' + gameLocale;
       const playerUrl = cloud ? game.iframeUrl + 'r7-player.html?lang=' + gameLocale : url;
       const pageTitle = entry.title + ' – ' + entry.topic + ' | EduGameHQ';
       const cover = (g: typeof game) =>
@@ -114,6 +114,9 @@ export function details(game: (typeof originals)[number]) {
           path,
           url,
           playerUrl,
+          legacyUrl: game.slug === 'cargo-check-crew' ? game.iframeUrl + 'index.html?lang=' + gameLocale : undefined,
+          legacyLink: entry.legacyLink,
+          legacyNote: entry.legacyNote,
           pageTitle,
           lang,
           gameLang: gameLocale,
