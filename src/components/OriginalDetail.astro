@@ -32,12 +32,13 @@ const mailRoutes = game.slug === 'island-mail-routes';
 const hanzi = game.slug === 'hanzi-sign-workshop';
 const radio = game.slug === 'town-radio';
 const cloud = game.slug === 'cloud-jam';
-const direct = cloud || mailRoutes || hanzi || radio || cargo || commands || attic || drums || wardrobe || birds || shots || hops || bridge || garden || desk || stash || game.slug === 'seed-voyage' || abacus;
+const mirror = game.slug === 'mirror-harbor';
+const direct = mirror || cloud || mailRoutes || hanzi || radio || cargo || commands || attic || drums || wardrobe || birds || shots || hops || bridge || garden || desk || stash || game.slug === 'seed-voyage' || abacus;
 const tide = game.slug === 'tideport-locks';
 const content = details(game) as Record<Locale, ReturnType<typeof details>[string]>;
 const t = content[Astro.props.lang as Locale];
-const frameWidth = mailRoutes || hanzi || radio || cargo || commands ? 1024 : attic ? 568 : drums ? 480 : wardrobe ? 606 : birds ? 375 : shots ? 820 : hops ? 750 : bridge ? 1580 : garden ? 1280 : 692;
-const frameHeight = mailRoutes || hanzi || radio || cargo || commands ? 800 : attic ? 413 : drums ? 850 : wardrobe ? 366 : birds ? (t.lang === 'zh' || t.lang === 'en' ? 790 : 592) : shots ? 385 : hops ? (['zh', 'ko', 'ar'].includes(t.lang) ? 934 : 948) : bridge ? 774 : garden ? 850 : 564;
+const frameWidth = mirror ? 700 : mailRoutes || hanzi || radio || cargo || commands ? 1024 : attic ? 568 : drums ? 480 : wardrobe ? 606 : birds ? 375 : shots ? 820 : hops ? 750 : bridge ? 1580 : garden ? 1280 : 692;
+const frameHeight = mirror ? 700 : mailRoutes || hanzi || radio || cargo || commands ? 800 : attic ? 413 : drums ? 850 : wardrobe ? 366 : birds ? (t.lang === 'zh' || t.lang === 'en' ? 790 : 592) : shots ? 385 : hops ? (['zh', 'ko', 'ar'].includes(t.lang) ? 934 : 948) : bridge ? 774 : garden ? 850 : 564;
 const collection = learning(t.lang);
 const card = collection.cards.find((c) => c.slug === game.slug)!;
 const banner = !cloud && !cargo && launches.some((slug) => slug === game.slug)
@@ -99,7 +100,7 @@ if (!direct) {
       gamePlatform: 'Web browser',
       inLanguage: game.uiLanguages,
       typicalAgeRange:
-        cloud ? `${game.minAge}-${game.maxAge}` : mailRoutes ? '9-12' : radio || attic || drums || wardrobe || birds || shots ? '5-7' : hanzi || cargo || commands || hops || bridge || garden
+        cloud || mirror ? `${game.minAge}-${game.maxAge}` : mailRoutes ? '9-12' : radio || attic || drums || wardrobe || birds || shots ? '5-7' : hanzi || cargo || commands || hops || bridge || garden
           ? '6-8'
           : desk
             ? '7-8'
@@ -155,8 +156,8 @@ if (!direct) {
                       {playerUI(t.lang).standalone} ↗
                     </a>
                     {!cloud && <small>{t.embedWarning}</small>}
-                    {cargo && t.legacyUrl && <a href={t.legacyUrl} id="legacy-standalone">{t.legacyLink} ↗</a>}
-                    {cargo && <small>{t.legacyNote}</small>}
+                    {(cargo || mirror) && t.legacyUrl && <a href={t.legacyUrl} id="legacy-standalone">{t.legacyLink} ↗</a>}
+                    {(cargo || mirror) && <small>{t.legacyNote}</small>}
                   </div>
                 )
               }
@@ -236,7 +237,7 @@ if (!direct) {
                   />
                   <img src={t.image} alt={t.coverAlt} width="1280" height="800" loading="lazy" />
                 </picture>
-              ) : mailRoutes || hanzi || radio || cargo || commands || attic || drums || wardrobe || birds || stash || bridge || garden || hops || shots ? (
+              ) : mirror || mailRoutes || hanzi || radio || cargo || commands || attic || drums || wardrobe || birds || stash || bridge || garden || hops || shots ? (
                 <>
                   <figure>
                     <>
@@ -310,19 +311,19 @@ if (!direct) {
     is:inline
     define:vars={{
       config: direct
-        ? { paths: Object.fromEntries(locales.map((code) => [code, content[code].path])), cloudLang: cloud ? t.gameLang : null }
+        ? { paths: Object.fromEntries(locales.map((code) => [code, content[code].path])), trustedFrameLang: cloud || mirror ? t.gameLang : null }
         : { content },
     }}
   >
     (() => {
       const picker = document.getElementById('site-language');
-      const { paths, content, cloudLang } = config;
-      if (cloudLang) {
+      const { paths, content, trustedFrameLang } = config;
+      if (trustedFrameLang) {
         const frame = document.querySelector('[data-game-player] iframe');
         frame.addEventListener('load', () => {
           if (!frame.hasAttribute('src')) return;
           frame.contentWindow.postMessage(
-            { type: 'edugamehq-locale', lang: cloudLang },
+            { type: 'edugamehq-locale', lang: trustedFrameLang },
             new URL(frame.dataset.src).origin,
           );
         });
