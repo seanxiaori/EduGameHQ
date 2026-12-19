@@ -252,7 +252,7 @@
       ]
     },
     "thumbnailUrl": "/images/games/mirror-harbor.jpg",
-    "image": "/images/games/mirror-harbor.jpg",
+    "image": "/images/games/mirror-harbor/r5a-before.png",
     "difficulty": "Easy",
     "ageRange": "7–12",
     "minAge": 7,
@@ -273,8 +273,17 @@
     "developer": "EduGameHQ",
     "uiLanguages": [
       "en",
+      "ja",
       "zh",
-      "ja"
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ko",
+      "ru",
+      "hi",
+      "ar",
+      "he"
     ],
     "languageSupportLevel": "multilingual",
     "textHeavy": false,
@@ -284,167 +293,294 @@
     "localized": {
       "en": {
         "title": "Mirror Harbor",
-        "description": "Night falls over the harbor. Rotate mirrors and light every beacon with a single beam.",
+        "description": "Turn mirrors to guide light around the harbor and light every tower.",
         "gameGuide": {
           "howToPlay": [
-            "Tap mirrors or use arrows and Enter. Lit towers stay on. Hints reveal the beam end, a search area and finally a mirror."
+            "Tap a mirror, or select it with the arrow keys and press Enter or Space."
           ],
           "tips": [
-            "After lighting a tower, what if you turn the same mirror back?"
+            "On charts with purple portals, light towers in order. Linked mirrors turn together. Grey mirrors stay fixed."
           ]
         },
         "topic": "Spatial reasoning",
-        "count": "32 charts",
-        "outcome": "Predict reflections and save turns. The last eight charts use imaginary teleport gates and numbered towers."
+        "count": "Practice · Explore",
+        "outcome": "Follow the light. Once a tower lights up, it stays lit until you undo or restart.",
+        "coverPath": "/images/games/mirror-harbor/r5a-before.png",
+        "secondImage": "/images/games/mirror-harbor/r5a-after.png",
+        "coverAlt": "The beam stops short of an unlit tower.",
+        "afterAlt": "After turning a mirror, the beam reaches a tower.",
+        "beforeCaption": "Before turning: follow the beam.",
+        "afterCaption": "After turning: the tower lights up.",
+        "legacyLink": "Continue old game",
+        "legacyNote": "The old game supports English, Chinese and Japanese. Other languages open in English. New progress is saved separately.",
+        "resume": "Save on this site or the game page when storage is available. Play on other sites is temporary."
       },
       "ja": {
         "title": "かがみの港",
-        "description": "夜の港で鏡を回し、一筋の光ですべての灯台を照らそう。",
+        "description": "鏡を回して港に光を通し、すべての灯台を照らそう。",
         "gameGuide": {
           "howToPlay": [
-            "鏡をタップするか、矢印キーで選んで Enter。灯りは消えないよ。ヒントは光の先、場所、鏡の順に出るよ。"
+            "鏡をタップするか、矢印キーで鏡を選び、Enterかスペースで回そう。"
           ],
           "tips": [
-            "灯台が一つ点いた後に、同じ鏡を元に戻すとどうなる？"
+            "紫のゲートがある海図では番号順に点灯しよう。連動する鏡は一緒に回り、灰色の鏡は動かないよ。"
           ]
         },
         "topic": "空間推理",
-        "count": "32 枚の海図",
-        "outcome": "反射の向きを予測して少ない手数を目指そう。最後の8枚では紫のワープゲートを使い、番号順に点灯。"
+        "count": "練習 · 自由探索",
+        "outcome": "光の道を追おう。ついた灯りは、もどすかやり直すまで消えないよ。",
+        "coverPath": "/images/games/mirror-harbor/r5a-before.png",
+        "secondImage": "/images/games/mirror-harbor/r5a-after.png",
+        "coverAlt": "光はまだ消えている灯台に届いていない。",
+        "afterAlt": "鏡を回したあと、光が灯台に届く。",
+        "beforeCaption": "回す前：光をたどろう。",
+        "afterCaption": "回したあと：灯台がついたよ。",
+        "legacyLink": "旧版を続ける",
+        "legacyNote": "旧版は英語、中国語、日本語に対応しています。ほかの言語では英語版が開きます。新版の進み具合は別に保存されます。",
+        "resume": "ブラウザーで保存できるときは、このサイトかゲームページで進み具合を保存できます。ほかのサイトではその場だけ遊べます。"
       },
       "zh": {
         "title": "镜光港",
-        "description": "夜色降临，灯塔还没亮。转动海面上的镜子，用一道光照亮整座港湾。",
+        "description": "转动镜子，让光绕过港湾里的障碍，点亮所有灯塔。",
         "gameGuide": {
           "howToPlay": [
-            "点镜子改变光路，或用方向键选择、回车转动。亮过的灯塔会保持点亮。遇到困难时，提示会从光束终点逐步引导到镜子。"
+            "点镜子，或用方向键选中镜子，再按回车或空格转动。"
           ],
           "tips": [
-            "一座灯塔亮了之后，把刚转过的镜子转回来，会发生什么？"
+            "有紫门的海图要按编号点灯。联动镜一起转，灰镜不能转。"
           ]
         },
         "topic": "空间推理",
-        "count": "32 张海图",
-        "outcome": "预测反射方向，规划最少转动次数。后八张海图的紫门是传送机关，需要按编号点灯。"
+        "count": "练习 · 自由探索",
+        "outcome": "沿着光看。灯塔点亮后会留亮，撤销或重开可以恢复先前状态。",
+        "coverPath": "/images/games/mirror-harbor/r5a-before.png",
+        "secondImage": "/images/games/mirror-harbor/r5a-after.png",
+        "coverAlt": "光束还没照到未亮的灯塔。",
+        "afterAlt": "转镜后，光束照到灯塔。",
+        "beforeCaption": "转镜前：看看光到哪儿。",
+        "afterCaption": "转镜后：灯塔亮了。",
+        "legacyLink": "继续旧版",
+        "legacyNote": "旧版支持英语、中文和日语。其他语言会打开英文版。新版进度单独保存。",
+        "resume": "浏览器允许时，可在本站或游戏页保存进度。在其他网站试玩是临时的。"
       },
       "es": {
         "title": "Mirror Harbor",
-        "description": "Gira los espejos para iluminar los faros en 32 mapas.",
+        "description": "Gira los espejos para guiar la luz por el puerto y encender todas las torres.",
         "gameGuide": {
           "howToPlay": [
-            "Toca un espejo para desviar el rayo. Los faros encendidos no se apagan."
+            "Toca un espejo o elígelo con las flechas y pulsa Intro o Espacio para girarlo."
           ],
-          "tips": []
+          "tips": [
+            "En las cartas con portales morados, enciende las torres en orden. Los espejos unidos giran juntos. Los grises no se mueven."
+          ]
         },
         "topic": "Reflexión",
-        "count": "English · 日本語 · 中文",
-        "outcome": "Predice el recorrido de la luz y prueba a usar menos giros."
+        "count": "Práctica · Explorar",
+        "outcome": "Sigue la luz. Las torres encendidas siguen así hasta que deshagas o reinicies.",
+        "coverPath": "/images/games/mirror-harbor/r5a-before.png",
+        "secondImage": "/images/games/mirror-harbor/r5a-after.png",
+        "coverAlt": "El haz se queda antes de llegar a una torre apagada.",
+        "afterAlt": "Después de girar un espejo, el haz llega a una torre.",
+        "beforeCaption": "Antes del giro: sigue el haz.",
+        "afterCaption": "Después del giro: la torre se enciende.",
+        "legacyLink": "Seguir en la versión anterior",
+        "legacyNote": "La versión anterior está en inglés, chino y japonés. Con otros idiomas, se abre en inglés. La nueva guarda su progreso por separado.",
+        "resume": "Guarda en este sitio o en la página del juego si tu navegador lo permite. En otros sitios la partida es temporal."
       },
       "pt-BR": {
         "title": "Mirror Harbor",
-        "description": "Gire espelhos para acender faróis em 32 mapas.",
+        "description": "Gire espelhos para guiar a luz pelo porto e acender todas as torres.",
         "gameGuide": {
           "howToPlay": [
-            "Toque num espelho para desviar a luz. Os faróis continuam acesos."
+            "Toque no espelho ou escolha com as setas e gire com Enter ou Espaço."
           ],
-          "tips": []
+          "tips": [
+            "Nas cartas com portais roxos, acenda as torres em ordem. Espelhos ligados giram juntos. Os cinzas não giram."
+          ]
         },
         "topic": "Reflexão",
-        "count": "English · 日本語 · 中文",
-        "outcome": "Preveja o caminho da luz com menos giros."
+        "count": "Treino · Explorar",
+        "outcome": "Siga a luz. Uma torre acesa fica acesa até você desfazer ou recomeçar.",
+        "coverPath": "/images/games/mirror-harbor/r5a-before.png",
+        "secondImage": "/images/games/mirror-harbor/r5a-after.png",
+        "coverAlt": "O feixe para antes de alcançar uma torre apagada.",
+        "afterAlt": "Depois de girar um espelho, o feixe chega à torre.",
+        "beforeCaption": "Antes do giro: siga o feixe.",
+        "afterCaption": "Depois do giro: a torre acende.",
+        "legacyLink": "Continuar no jogo antigo",
+        "legacyNote": "O jogo antigo tem inglês, chinês e japonês. Em outros idiomas, ele abre em inglês. O progresso do jogo novo é salvo separadamente.",
+        "resume": "Salve neste site ou na página do jogo se o navegador permitir. Em outros sites, a partida é temporária."
       },
       "fr": {
         "title": "Mirror Harbor",
-        "description": "Tourne les miroirs pour allumer les phares sur 32 cartes.",
+        "description": "Tourne les miroirs pour guider la lumière dans le port et allumer toutes les tours.",
         "gameGuide": {
           "howToPlay": [
-            "Touche un miroir pour dévier le rayon. Les phares restent allumés."
+            "Touche un miroir ou choisis-le avec les flèches, puis tourne-le avec Entrée ou Espace."
           ],
-          "tips": []
+          "tips": [
+            "Sur les cartes à portails violets, allume les tours dans l’ordre. Les miroirs liés tournent ensemble. Les gris sont fixes."
+          ]
         },
         "topic": "Réflexion",
-        "count": "English · 日本語 · 中文",
-        "outcome": "Prévois le trajet de la lumière en faisant moins de rotations."
+        "count": "Entraînement · Explorer",
+        "outcome": "Suis la lumière. Les tours allumées le restent jusqu’à une annulation ou un redémarrage.",
+        "coverPath": "/images/games/mirror-harbor/r5a-before.png",
+        "secondImage": "/images/games/mirror-harbor/r5a-after.png",
+        "coverAlt": "Le faisceau s’arrête avant une tour éteinte.",
+        "afterAlt": "Après avoir tourné un miroir, le faisceau atteint une tour.",
+        "beforeCaption": "Avant de tourner : suis le faisceau.",
+        "afterCaption": "Après la rotation : la tour s’allume.",
+        "legacyLink": "Reprendre l’ancien jeu",
+        "legacyNote": "L’ancien jeu est disponible en anglais, en chinois et en japonais. Pour les autres langues, il s’ouvre en anglais. Le nouveau jeu sauvegarde sa progression séparément.",
+        "resume": "Enregistre ta partie sur ce site ou sur la page du jeu si le navigateur le permet. Sur d’autres sites, la partie est temporaire."
       },
       "de": {
         "title": "Mirror Harbor",
-        "description": "Drehe Spiegel und entzünde auf 32 Karten die Leuchtfeuer.",
+        "description": "Drehe Spiegel, leite das Licht durch den Hafen und bring alle Türme zum Leuchten.",
         "gameGuide": {
           "howToPlay": [
-            "Tippe auf einen Spiegel, um das Licht umzulenken. Die Leuchtfeuer bleiben an."
+            "Tippe auf einen Spiegel oder wähle ihn mit den Pfeiltasten und drehe ihn mit Enter oder der Leertaste."
           ],
-          "tips": []
+          "tips": [
+            "Auf Karten mit violetten Toren leuchten die Türme der Reihe nach auf. Verbundene Spiegel drehen zusammen. Graue Spiegel sind fest."
+          ]
         },
         "topic": "Spiegelung",
-        "count": "English · 日本語 · 中文",
-        "outcome": "Sage den Lichtweg voraus und versuche, weniger zu drehen."
+        "count": "Übung · Erkunden",
+        "outcome": "Verfolge das Licht. Ein Turm bleibt an, bis du einen Zug rückgängig machst oder neu startest.",
+        "coverPath": "/images/games/mirror-harbor/r5a-before.png",
+        "secondImage": "/images/games/mirror-harbor/r5a-after.png",
+        "coverAlt": "Der Strahl endet vor einem dunklen Turm.",
+        "afterAlt": "Nach dem Drehen eines Spiegels erreicht der Strahl einen Turm.",
+        "beforeCaption": "Vor dem Drehen: Verfolge den Strahl.",
+        "afterCaption": "Nach dem Drehen: Der Turm leuchtet.",
+        "legacyLink": "Altes Spiel fortsetzen",
+        "legacyNote": "Das alte Spiel gibt es auf Englisch, Chinesisch und Japanisch. Bei anderen Sprachen öffnet es sich auf Englisch. Der neue Spielstand wird getrennt gespeichert.",
+        "resume": "Speichere auf dieser Website oder auf der Spielseite, wenn der Browser das erlaubt. Auf anderen Websites spielst du nur vorübergehend."
       },
       "ko": {
         "title": "Mirror Harbor",
-        "description": "32개 지도에서 거울을 돌려 등대를 켜요.",
+        "description": "거울을 돌려 항구에 빛길을 만들고 등대를 모두 켜요.",
         "gameGuide": {
           "howToPlay": [
-            "거울을 눌러 빛의 방향을 바꿔요. 켜진 등대는 꺼지지 않아요."
+            "거울을 누르거나 방향키로 고른 뒤 Enter 또는 스페이스바로 돌려요."
           ],
-          "tips": []
+          "tips": [
+            "보라색 문이 있는 해도에서는 번호순으로 등대를 켜요. 연결된 거울은 함께 돌고 회색 거울은 고정돼요."
+          ]
         },
         "topic": "빛의 반사",
-        "count": "English · 日本語 · 中文",
-        "outcome": "빛의 경로를 예측하고 거울을 덜 돌려 보세요."
+        "count": "연습 · 탐험",
+        "outcome": "빛을 따라가요. 켜진 등대는 되돌리거나 다시 시작하기 전까지 켜져요.",
+        "coverPath": "/images/games/mirror-harbor/r5a-before.png",
+        "secondImage": "/images/games/mirror-harbor/r5a-after.png",
+        "coverAlt": "빛줄기가 꺼진 등대에 닿지 못해요.",
+        "afterAlt": "거울을 돌리니 빛줄기가 등대에 닿아요.",
+        "beforeCaption": "돌리기 전: 빛을 따라가요.",
+        "afterCaption": "돌린 뒤: 등대가 켜져요.",
+        "legacyLink": "이전 버전 이어 하기",
+        "legacyNote": "이전 버전은 영어, 중국어, 일본어를 지원해요. 다른 언어에서는 영어로 열려요. 새 버전의 진행 상황은 따로 저장돼요.",
+        "resume": "브라우저에서 저장할 수 있으면 이 사이트나 게임 페이지에서 진행 상황을 저장할 수 있어요. 다른 사이트에서는 잠깐만 놀 수 있어요."
       },
       "ru": {
         "title": "Mirror Harbor",
-        "description": "Поворачивай зеркала и зажигай маяки на 32 картах.",
+        "description": "Поворачивай зеркала, чтобы провести свет по гавани и зажечь все башни.",
         "gameGuide": {
           "howToPlay": [
-            "Нажми на зеркало, чтобы направить луч. Зажжённые маяки не гаснут."
+            "Нажми на зеркало или выбери его стрелками и поверни клавишей Enter или пробелом."
           ],
-          "tips": []
+          "tips": [
+            "На картах с фиолетовыми порталами зажигай башни по порядку. Связанные зеркала поворачиваются вместе. Серые неподвижны."
+          ]
         },
         "topic": "Отражение",
-        "count": "English · 日本語 · 中文",
-        "outcome": "Предскажи путь луча и попробуй сделать меньше поворотов."
+        "count": "Тренировка · Исследовать",
+        "outcome": "Следи за лучом. Зажжённая башня горит, пока ход не отменишь или не начнёшь заново.",
+        "coverPath": "/images/games/mirror-harbor/r5a-before.png",
+        "secondImage": "/images/games/mirror-harbor/r5a-after.png",
+        "coverAlt": "Луч не доходит до погасшей башни.",
+        "afterAlt": "После поворота зеркала луч достигает башни.",
+        "beforeCaption": "До поворота: проследи за лучом.",
+        "afterCaption": "После поворота: башня загорается.",
+        "legacyLink": "Продолжить старую игру",
+        "legacyNote": "Старая игра доступна на английском, китайском и японском. При выборе другого языка она откроется на английском. Новый прогресс сохраняется отдельно.",
+        "resume": "Сохраняй прогресс на этом сайте или на странице игры, если браузер позволяет. На других сайтах игра временная."
       },
       "hi": {
         "title": "Mirror Harbor",
-        "description": "32 नक्शों पर दर्पण घुमाकर प्रकाशस्तंभ जलाओ।",
+        "description": "आईने घुमाकर पूरे बंदरगाह में रोशनी पहुँचाओ और हर मीनार जलाओ।",
         "gameGuide": {
           "howToPlay": [
-            "किरण मोड़ने के लिए दर्पण छुओ। जले हुए प्रकाशस्तंभ जलते रहेंगे।"
+            "आईने पर टैप करो या तीर से चुनकर Enter या स्पेस से घुमाओ।"
           ],
-          "tips": []
+          "tips": [
+            "बैंगनी दरवाज़ों वाले नक्शों में मीनारें क्रम से जलाओ। जुड़े आईने साथ घूमते हैं। धूसर आईने स्थिर रहते हैं।"
+          ]
         },
         "topic": "परावर्तन",
-        "count": "English · 日本語 · 中文",
-        "outcome": "प्रकाश का रास्ता सोचो और कम बार दर्पण घुमाओ।"
+        "count": "अभ्यास · खोजो",
+        "outcome": "रोशनी का रास्ता देखो। मीनार जलने के बाद तब तक जली रहती है, जब तक चाल वापस न लो या फिर शुरू न करो।",
+        "coverPath": "/images/games/mirror-harbor/r5a-before.png",
+        "secondImage": "/images/games/mirror-harbor/r5a-after.png",
+        "coverAlt": "रोशनी बुझी मीनार तक नहीं पहुँचती।",
+        "afterAlt": "आईना घुमाने पर रोशनी मीनार तक पहुँचती है।",
+        "beforeCaption": "घुमाने से पहले: किरण का रास्ता देखो।",
+        "afterCaption": "घुमाने के बाद: मीनार जल उठती है।",
+        "legacyLink": "पुराना खेल जारी रखो",
+        "legacyNote": "पुराना खेल अंग्रेज़ी, चीनी और जापानी में है। बाकी भाषाओं में वह अंग्रेज़ी में खुलता है। नए खेल की प्रगति अलग से सेव होती है।",
+        "resume": "ब्राउज़र की अनुमति हो तो इस साइट या खेल के पेज पर प्रगति सेव करो। दूसरी साइटों पर खेल अस्थायी है।"
       },
       "ar": {
         "title": "Mirror Harbor",
-        "description": "أدر المرايا لإضاءة المنارات في ٣٢ خريطة.",
+        "description": "أدر المرايا لتوجيه الضوء في الميناء وإضاءة الأبراج كلها.",
         "gameGuide": {
           "howToPlay": [
-            "المس المرآة لتغيير مسار الضوء. تبقى المنارات مضيئة."
+            "اضغط مرآة أو اخترها بالأسهم وأدرها بمفتاح Enter أو المسافة."
           ],
-          "tips": []
+          "tips": [
+            "في الخرائط ذات البوابات البنفسجية، أضئ الأبراج بالترتيب. تدور المرايا المترابطة معًا، وتبقى الرمادية ثابتة."
+          ]
         },
         "topic": "الانعكاس",
-        "count": "English · 日本語 · 中文",
-        "outcome": "توقّع مسار الشعاع وحاول تقليل عدد الدورانات."
+        "count": "تدريب · استكشف",
+        "outcome": "تتبّع الضوء. يبقى البرج مضاءً حتى تتراجع أو تبدأ من جديد.",
+        "coverPath": "/images/games/mirror-harbor/r5a-before.png",
+        "secondImage": "/images/games/mirror-harbor/r5a-after.png",
+        "coverAlt": "يتوقف شعاع الضوء قبل أن يصل إلى برج مطفأ.",
+        "afterAlt": "بعد تدوير مرآة، يصل الشعاع إلى برج.",
+        "beforeCaption": "قبل التدوير: تتبّع الشعاع.",
+        "afterCaption": "بعد التدوير: يضيء البرج.",
+        "legacyLink": "تابع اللعبة القديمة",
+        "legacyNote": "تدعم اللعبة القديمة الإنجليزية والصينية واليابانية. تفتح بالإنجليزية عند اختيار أي لغة أخرى. يُحفظ التقدّم الجديد بشكل منفصل.",
+        "resume": "احفظ تقدّمك على هذا الموقع أو صفحة اللعبة إذا سمح المتصفح. اللعب على مواقع أخرى مؤقت."
       },
       "he": {
         "title": "Mirror Harbor",
-        "description": "סובבו מראות כדי להדליק מגדלורים ב־32 מפות.",
+        "description": "מסובבים מראות, מכוונים את האור ברחבי הנמל ומדליקים את כל המגדלים.",
         "gameGuide": {
           "howToPlay": [
-            "לחצו על מראה כדי להטות את הקרן. המגדלורים נשארים דולקים."
+            "מקישים על מראה או בוחרים אותה בחיצים ומסובבים עם Enter או רווח."
           ],
-          "tips": []
+          "tips": [
+            "במפות עם שערים סגולים מדליקים את המגדלים לפי הסדר. מראות מחוברות מסתובבות יחד. האפורות קבועות."
+          ]
         },
         "topic": "החזרה",
-        "count": "English · 日本語 · 中文",
-        "outcome": "חזו את מסלול האור ונסו לסובב פחות."
+        "count": "תרגול · סיור",
+        "outcome": "עוקבים אחרי האור. מגדל שנדלק נשאר מואר עד שמבטלים או מתחילים מחדש.",
+        "coverPath": "/images/games/mirror-harbor/r5a-before.png",
+        "secondImage": "/images/games/mirror-harbor/r5a-after.png",
+        "coverAlt": "קרן האור נעצרת לפני מגדל כבוי.",
+        "afterAlt": "אחרי סיבוב מראה, הקרן מגיעה למגדל.",
+        "beforeCaption": "לפני הסיבוב: עוקבים אחרי הקרן.",
+        "afterCaption": "אחרי הסיבוב: המגדל נדלק.",
+        "legacyLink": "להמשיך במשחק הישן",
+        "legacyNote": "המשחק הישן זמין באנגלית, בסינית וביפנית. בבחירת שפה אחרת הוא נפתח באנגלית. ההתקדמות החדשה נשמרת בנפרד.",
+        "resume": "שומרים התקדמות באתר הזה או בדף המשחק אם הדפדפן מאפשר זאת. באתרים אחרים המשחק זמני."
       }
-    }
+    },
+    "secondImage": "/images/games/mirror-harbor/r5a-after.png"
   },
   {
     "slug": "cloud-jam",

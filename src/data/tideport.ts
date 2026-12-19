@@ -32,7 +32,7 @@ export const embedHeights = new Map([
 export function embedCode(slug: string, lang: Locale, title: string) {
   const height = embedHeights.get(slug);
   if (!height || !locales.includes(lang)) throw new Error('Invalid embed target');
-  const suffix = slug === 'cloud-jam' ? 'r7-player.html?embed=1&lang=' : slug === 'cargo-check-crew' ? 'r15-player.html?lang=' : '?lang=';
+  const suffix = slug === 'cloud-jam' ? 'r7-player.html?embed=1&lang=' : slug === 'cargo-check-crew' ? 'r15-player.html?lang=' : slug === 'mirror-harbor' ? 'r5-player.html?lang=' : '?lang=';
   const src = 'https://games.edugamehq.com/games/' + slug + '/' + suffix + lang;
   const label = title
     .replaceAll('&', '&amp;')
@@ -46,7 +46,8 @@ export function embedCode(slug: string, lang: Locale, title: string) {
 }
 
 export function details(game: (typeof originals)[number]) {
-  const direct =
+  const mirror = game.slug === 'mirror-harbor';
+  const direct = mirror ||
     game.slug === 'cloud-jam' ||
     game.slug === 'island-mail-routes' ||
     game.slug === 'hanzi-sign-workshop' ||
@@ -74,10 +75,11 @@ export function details(game: (typeof originals)[number]) {
       const supported = game.uiLanguages?.includes(lang);
       const gameLocale = direct || supported ? lang : 'en';
       const cloud = game.slug === 'cloud-jam';
-      const url = game.iframeUrl + (cloud ? 'r7.html' : game.slug === 'cargo-check-crew' ? 'r15.html' : '') + '?lang=' + gameLocale;
+      const url = game.iframeUrl + (cloud ? 'r7.html' : game.slug === 'cargo-check-crew' ? 'r15.html' : mirror ? 'r5.html' : '') + '?lang=' + gameLocale;
       const playerUrl = cloud ? game.iframeUrl + 'r7-player.html?lang=' + gameLocale : url;
       const pageTitle = entry.title + ' – ' + entry.topic + ' | EduGameHQ';
       const cover = (g: typeof game) =>
+      g.slug === 'mirror-harbor' ||
         g.slug === 'cloud-jam' || g.slug === 'island-mail-routes' || g.slug === 'hanzi-sign-workshop' || g.slug === 'town-radio' || g.slug === 'cargo-check-crew' || g.slug === 'command-garden' || g.slug === 'firefly-drum-crew' || g.slug === 'birdwatching-binoculars' || g.slug === 'shot-arcs' || g.slug === 'island-hops' || g.slug === 'lost-and-found-desk' || g.slug === 'color-garden'
           ? (g.localized as any)[lang].coverPath
           : g.slug === 'attic-shadows' || g.slug === 'weather-wardrobe' || g.slug === 'valley-mail-bridge' || g.slug === 'seed-voyage' || g.slug === 'squirrel-winter-stash'
@@ -114,7 +116,7 @@ export function details(game: (typeof originals)[number]) {
           path,
           url,
           playerUrl,
-          legacyUrl: game.slug === 'cargo-check-crew' ? game.iframeUrl + 'index.html?lang=' + gameLocale : undefined,
+          legacyUrl: mirror ? game.iframeUrl + 'r4.html?lang=' + (['zh','en','ja'].includes(lang) ? lang : 'en') : game.slug === 'cargo-check-crew' ? game.iframeUrl + 'index.html?lang=' + gameLocale : undefined,
           legacyLink: entry.legacyLink,
           legacyNote: entry.legacyNote,
           pageTitle,
